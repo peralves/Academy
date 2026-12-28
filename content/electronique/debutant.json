@@ -351,25 +351,1434 @@
       "id": "m2",
       "title": "Le matériel",
       "summary": "Plaque d’essai, multimètre, lecture de schémas.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Le multimètre",
+          "duration": 8,
+          "essentiel": [
+            "## Trois mesures de base",
+            "| Mesure | Symbole | Branchement | Circuit |",
+            "|---|---|---|---|",
+            "| Tension | V ⎓ | **en parallèle** | sous tension |",
+            "| Courant | A / mA | **en série** (on ouvre le circuit) | sous tension |",
+            "| Résistance | Ω | aux bornes du composant | **hors tension** |",
+            "La **continuité** (symbole sonore) fait biper l’appareil si deux points sont reliés.",
+            "## Les prises",
+            "La pointe noire va dans **COM**, la rouge dans **VΩ**. Pour un courant, on la déplace dans la prise **mA** ou **10 A**, puis on la remet aussitôt.",
+            "> Piège : en mode courant, l’appareil se comporte comme un fil. Branché directement aux bornes d’une pile ou d’une alimentation, il fait un **court-circuit**.",
+            "## Le calibre",
+            "Sur un appareil non automatique, choisissez un calibre **supérieur** à la valeur attendue, en commençant par le plus grand si vous l’ignorez. L’affichage *1* ou *OL* signifie dépassement.",
+            "## Signe négatif",
+            "Une tension négative indique seulement que les pointes sont inversées.",
+            "## Sécurité",
+            "Débutez sur piles. Les mesures sur le secteur 230 V exigent un appareil de catégorie adaptée et de l’expérience : ne les faites pas."
+          ],
+          "approfondi": [
+            "## Tester une pile",
+            "Une pile de 1,5 V qui affiche 1,1 V à vide est presque usée."
+          ],
+          "keyPoints": [
+            "Tension en parallèle, courant en série.",
+            "Résistance : circuit hors tension.",
+            "Jamais le mode courant aux bornes d’une source."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Mesurer une tension",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔋",
+                    "label": "Pile"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧪",
+                    "label": "Pointes"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📟",
+                    "label": "Multimètre"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "contact",
+                    "text": "Les pointes touchent les deux bornes."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "9 V",
+                    "text": "L’appareil affiche la tension."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "On mesure une tension :",
+              "ok": "en parallèle",
+              "no": [
+                "en série",
+                "circuit coupé obligatoirement"
+              ],
+              "why": "Aux bornes."
+            },
+            {
+              "id": "m2q12",
+              "q": "Avant de mesurer une résistance :",
+              "ok": "couper l’alimentation",
+              "no": [
+                "augmenter la tension",
+                "court-circuiter la pile"
+              ],
+              "why": "Hors tension."
+            },
+            {
+              "id": "m2q13",
+              "q": "La pointe noire va dans :",
+              "ok": "COM",
+              "no": [
+                "10 A",
+                "VΩ"
+              ],
+              "why": "Commun."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "La plaque d’essai",
+          "duration": 7,
+          "essentiel": [
+            "## Monter sans souder",
+            "La **plaque d’essai** (*breadboard*) relie les composants par des lamelles cachées sous les trous.",
+            "## Ce qui est relié",
+            "| Zone | Liaison |",
+            "|---|---|",
+            "| rangée centrale | 5 trous alignés sur un même côté |",
+            "| rails latéraux + et − | dans toute la longueur |",
+            "| de part et d’autre de la rainure | **non reliés** |",
+            "Sur certaines grandes plaques, les rails sont **interrompus au milieu** : on les ponte avec un fil.",
+            "## Placer les composants",
+            "- Les deux pattes d’une résistance vont dans **deux bandes différentes**, sinon elle est court-circuitée.",
+            "- Un circuit intégré chevauche la **rainure** centrale.",
+            "## Les fils",
+            "Des *straps* ou fils Dupont. Convention utile : **rouge** pour +, **noir** pour la masse.",
+            "## Méthode",
+            "1. Alimentation débranchée.",
+            "2. Monter en suivant le schéma.",
+            "3. Vérifier les courts-circuits entre rails.",
+            "4. Mettre sous tension.",
+            "Si quelque chose chauffe, débranchez immédiatement.",
+            "## Limites",
+            "Faible courant et basses fréquences seulement ; jamais de 230 V sur une plaque d’essai."
+          ],
+          "approfondi": [
+            "## Dépanner",
+            "Mesurez d’abord la tension sur les rails, puis suivez le circuit point par point."
+          ],
+          "keyPoints": [
+            "5 trous reliés par bande.",
+            "La rainure sépare.",
+            "Débrancher avant de modifier."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Les zones d’une plaque d’essai",
+              "params": {
+                "root": {
+                  "tag": "Plaque",
+                  "info": "Permet de monter un circuit sans soudure.",
+                  "children": [
+                    {
+                      "tag": "Rails",
+                      "text": "+ et −",
+                      "info": "Lignes d’alimentation reliées dans la longueur."
+                    },
+                    {
+                      "tag": "Bandes",
+                      "text": "5 trous",
+                      "info": "Chaque demi-rangée de cinq trous est reliée."
+                    },
+                    {
+                      "tag": "Rainure",
+                      "info": "Sépare les deux côtés : on y place les circuits intégrés."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Dans une bande centrale, sont reliés :",
+              "ok": "les 5 trous d’un même côté",
+              "no": [
+                "toute la plaque",
+                "les deux côtés de la rainure"
+              ],
+              "why": "Lamelles de cinq."
+            },
+            {
+              "id": "m2q22",
+              "q": "Un circuit intégré se place :",
+              "ok": "à cheval sur la rainure",
+              "no": [
+                "dans un rail",
+                "sur une seule bande"
+              ],
+              "why": "Pattes séparées."
+            },
+            {
+              "id": "m2q23",
+              "q": "Les deux pattes d’une résistance dans la même bande :",
+              "ok": "elle est court-circuitée",
+              "no": [
+                "sa valeur double",
+                "elle chauffe toujours"
+              ],
+              "why": "Même point."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Lire un schéma",
+          "duration": 7,
+          "essentiel": [
+            "## Une carte du circuit",
+            "Un **schéma** montre les liaisons électriques, pas la position physique.",
+            "## Les symboles",
+            "| Composant | Symbole |",
+            "|---|---|",
+            "| résistance | rectangle (ou zigzag) |",
+            "| condensateur | deux traits parallèles |",
+            "| diode | triangle et barre |",
+            "| LED | diode avec deux flèches sortantes |",
+            "| pile | un trait long (+) et un court (−) |",
+            "| interrupteur | un trait qui ouvre la ligne |",
+            "| masse | traits en bas, notés GND |",
+            "## Les repères",
+            "*R1, C2, D1, U1* : résistance, condensateur, diode, circuit intégré.",
+            "## Les nœuds",
+            "Deux fils qui se croisent **avec un point** sont reliés ; **sans point**, ils ne le sont pas.",
+            "## La masse",
+            "**GND** est la référence de 0 V. Tous les symboles GND sont reliés entre eux, même sans trait.",
+            "## Lecture",
+            "On lit généralement l’alimentation en haut, la masse en bas, et le signal de gauche à droite. Repérez d’abord la source, puis chaque boucle de courant.",
+            "## Valeurs",
+            "*4k7* signifie 4,7 kΩ ; *2R2* signifie 2,2 Ω."
+          ],
+          "approfondi": [
+            "## Étiquettes",
+            "Deux points portant le même nom (*VCC, LED1*) sont reliés."
+          ],
+          "keyPoints": [
+            "Point = connexion.",
+            "GND = référence 0 V.",
+            "4k7 = 4,7 kΩ."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "Un circuit et son schéma",
+              "params": {
+                "mode": "led"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Deux fils croisés sans point :",
+              "ok": "ne sont pas reliés",
+              "no": [
+                "sont reliés",
+                "sont en court-circuit"
+              ],
+              "why": "Simple croisement."
+            },
+            {
+              "id": "m2q32",
+              "q": "*4k7* vaut :",
+              "ok": "4,7 kΩ",
+              "no": [
+                "47 kΩ",
+                "4 007 Ω"
+              ],
+              "why": "La lettre remplace la virgule."
+            },
+            {
+              "id": "m2q33",
+              "q": "*GND* désigne :",
+              "ok": "la masse, référence 0 V",
+              "no": [
+                "le plus de la pile",
+                "une résistance"
+              ],
+              "why": "Ground."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "Un courant se mesure :",
+          "ok": "en série",
+          "no": [
+            "en parallèle",
+            "hors tension"
+          ],
+          "why": "Il traverse l’appareil."
+        },
+        {
+          "id": "m2e2",
+          "q": "*OL* à l’écran :",
+          "ok": "dépassement ou circuit ouvert",
+          "no": [
+            "pile neuve",
+            "court-circuit certain"
+          ],
+          "why": "Over limit."
+        },
+        {
+          "id": "m2e3",
+          "q": "Les rails d’une plaque sont reliés :",
+          "ok": "dans la longueur",
+          "no": [
+            "en travers",
+            "jamais"
+          ],
+          "why": "Alimentation."
+        },
+        {
+          "id": "m2e4",
+          "q": "Symbole à deux traits parallèles :",
+          "ok": "condensateur",
+          "no": [
+            "résistance",
+            "diode"
+          ],
+          "why": "Armatures."
+        },
+        {
+          "id": "m2e5",
+          "q": "La continuité sert à :",
+          "ok": "vérifier que deux points sont reliés",
+          "no": [
+            "mesurer la puissance",
+            "charger une pile"
+          ],
+          "why": "Bip."
+        },
+        {
+          "id": "m2e6",
+          "q": "Sur une plaque d’essai, le 230 V est :",
+          "ok": "interdit",
+          "no": [
+            "permis avec prudence",
+            "recommandé"
+          ],
+          "why": "Danger de mort."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Composants passifs",
       "summary": "Condensateurs, potentiomètres, capteurs résistifs.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Les résistances en pratique",
+          "duration": 7,
+          "essentiel": [
+            "## Choisir une résistance",
+            "Trois caractéristiques : la **valeur** (Ω), la **tolérance** (%) et la **puissance** admissible (W).",
+            "## Les séries normalisées",
+            "On ne fabrique pas toutes les valeurs. La série **E12** : 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, multipliées par 10, 100, 1000…",
+            "## Tolérance",
+            "| Anneau | Tolérance |",
+            "|---|---|",
+            "| or | 5 % |",
+            "| argent | 10 % |",
+            "| marron | 1 % |",
+            "Une résistance de 1 kΩ à 5 % vaut entre 950 et 1050 Ω.",
+            "## La puissance",
+            "**P = U × I = U² / R = R × I²**. Pour 12 V sur 1 kΩ : 144 / 1000 = 0,144 W : une 0,25 W convient. Prenez une marge du double.",
+            "## Le potentiomètre",
+            "Résistance **variable** à trois bornes. Les deux extrêmes sont fixes, la borne centrale (**curseur**) se déplace : il forme un diviseur de tension réglable.",
+            "## Résistances qui mesurent",
+            "- **LDR** : sa résistance diminue quand la lumière augmente.",
+            "- **CTN** : sa résistance diminue quand la température augmente.",
+            "## Exemple de choix",
+            "Le calcul donne 700 Ω ? En E12, on prend 820 Ω (ou 680 Ω si le courant un peu plus fort reste admissible)."
+          ],
+          "approfondi": [
+            "## Cinq anneaux",
+            "Les résistances à 1 % ont trois chiffres significatifs avant le multiplicateur."
+          ],
+          "keyPoints": [
+            "E12, tolérance, puissance.",
+            "P = U² / R.",
+            "Potentiomètre : curseur au centre."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "Courant et résistance",
+              "params": {
+                "mode": "ohm"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "1 kΩ à 5 % peut valoir :",
+              "ok": "1040 Ω",
+              "no": [
+                "1100 Ω",
+                "900 Ω"
+              ],
+              "why": "Entre 950 et 1050."
+            },
+            {
+              "id": "m3q12",
+              "q": "Une LDR, en pleine lumière :",
+              "ok": "sa résistance diminue",
+              "no": [
+                "sa résistance augmente",
+                "elle produit du courant"
+              ],
+              "why": "Photorésistance."
+            },
+            {
+              "id": "m3q13",
+              "q": "10 V aux bornes de 100 Ω dissipent :",
+              "ok": "1 W",
+              "no": [
+                "0,1 W",
+                "10 W"
+              ],
+              "why": "U²/R."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les condensateurs",
+          "duration": 7,
+          "essentiel": [
+            "## Stocker des charges",
+            "Un **condensateur** accumule de l’énergie électrique entre deux armatures isolées. Unité : le **farad** (F).",
+            "| Préfixe | Valeur |",
+            "|---|---|",
+            "| µF | 10⁻⁶ F |",
+            "| nF | 10⁻⁹ F |",
+            "| pF | 10⁻¹² F |",
+            "1 µF = 1000 nF.",
+            "## Les types",
+            "- **Céramique** : petites valeurs, non polarisé.",
+            "- **Électrolytique** : grandes valeurs, **polarisé** (bande du côté −).",
+            "- **Film** : stable, non polarisé.",
+            "## Lire le code",
+            "*104* = 10 suivi de 4 zéros, en **pF** : 100 000 pF = **100 nF**. *473* = 47 nF.",
+            "## Comportement",
+            "- En continu, une fois chargé, il **ne laisse plus passer** de courant.",
+            "- Il laisse passer les variations (signal alternatif).",
+            "- Sa tension ne peut pas changer instantanément : il lisse.",
+            "## Associations",
+            "En **parallèle**, les capacités **s’ajoutent** ; en série, la capacité totale diminue (l’inverse des résistances).",
+            "## Précautions",
+            "Respecter la **tension maximale** (marge confortable) et la polarité. Un gros condensateur reste chargé : ne pas toucher l’intérieur d’une alimentation secteur."
+          ],
+          "approfondi": [
+            "## Énergie",
+            "E = ½ C U²."
+          ],
+          "keyPoints": [
+            "Code 104 = 100 nF.",
+            "Parallèle : les capacités s’ajoutent.",
+            "Électrolytique : polarisé."
+          ],
+          "visuals": [
+            {
+              "type": "signal",
+              "title": "Charge d’un condensateur",
+              "params": {
+                "mode": "rc"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Un condensateur marqué 104 vaut :",
+              "ok": "100 nF",
+              "no": [
+                "104 µF",
+                "10 pF"
+              ],
+              "why": "10 × 10⁴ pF."
+            },
+            {
+              "id": "m3q22",
+              "q": "Deux 10 µF en parallèle :",
+              "ok": "20 µF",
+              "no": [
+                "5 µF",
+                "10 µF"
+              ],
+              "why": "Addition."
+            },
+            {
+              "id": "m3q23",
+              "q": "En courant continu, chargé, il :",
+              "ok": "bloque le courant",
+              "no": [
+                "laisse tout passer",
+                "crée du courant sans fin"
+              ],
+              "why": "Isolant."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Bobines et interrupteurs",
+          "duration": 8,
+          "essentiel": [
+            "## La bobine",
+            "Une **bobine** (inductance, en **henrys**, H) stocke de l’énergie dans un champ magnétique. Elle **s’oppose aux variations de courant**.",
+            "C’est le miroir du condensateur, qui s’oppose aux variations de tension.",
+            "## Où la trouver",
+            "Moteurs, relais, haut-parleurs, transformateurs, alimentations à découpage.",
+            "## Le danger à la coupure",
+            "Couper brusquement son courant produit une **surtension**. On la maîtrise avec une **diode de roue libre** en parallèle, bloquée en fonctionnement normal.",
+            "## Les interrupteurs",
+            "| Type | Comportement |",
+            "|---|---|",
+            "| interrupteur | reste dans sa position |",
+            "| bouton-poussoir NO | ferme tant qu’on appuie (*normalement ouvert*) |",
+            "| bouton-poussoir NC | ouvre tant qu’on appuie |",
+            "## Le relais",
+            "Une bobine qui actionne un contact : un petit courant commande un circuit **séparé électriquement**. Bornes : **COM, NO, NC**.",
+            "## Le fusible",
+            "Il fond et coupe le circuit si le courant est excessif. On le remplace par un fusible **de même calibre**, jamais par un fil.",
+            "> Un relais qui commute du 230 V doit être monté par une personne qualifiée, en boîtier fermé."
+          ],
+          "approfondi": [
+            "## Transformateur",
+            "Deux bobines couplées, qui ne fonctionnent qu’en alternatif."
+          ],
+          "keyPoints": [
+            "La bobine s’oppose aux variations de courant.",
+            "NO : fermé à l’appui.",
+            "Fusible : même calibre."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Coupure d’une bobine",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔘",
+                    "label": "Interrupteur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌀",
+                    "label": "Bobine"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⚡",
+                    "label": "Surtension"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "ouverture",
+                    "text": "Le courant est coupé."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "pointe",
+                    "text": "La bobine réagit par une surtension."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Une bobine s’oppose aux variations de :",
+              "ok": "courant",
+              "no": [
+                "couleur",
+                "résistance"
+              ],
+              "why": "Inductance."
+            },
+            {
+              "id": "m3q32",
+              "q": "Un bouton *NO* au repos est :",
+              "ok": "ouvert",
+              "no": [
+                "fermé",
+                "en court-circuit"
+              ],
+              "why": "Normalement ouvert."
+            },
+            {
+              "id": "m3q33",
+              "q": "Un fusible grillé se remplace par :",
+              "ok": "un fusible de même calibre",
+              "no": [
+                "un fil",
+                "un plus gros"
+              ],
+              "why": "Protection."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Série E12, valeur existante :",
+          "ok": "4,7 kΩ",
+          "no": [
+            "5,1 kΩ",
+            "4,0 kΩ"
+          ],
+          "why": "47 en E12."
+        },
+        {
+          "id": "m3e2",
+          "q": "Un potentiomètre a :",
+          "ok": "trois bornes",
+          "no": [
+            "une borne",
+            "cinq bornes"
+          ],
+          "why": "Deux fixes et un curseur."
+        },
+        {
+          "id": "m3e3",
+          "q": "1 µF vaut :",
+          "ok": "1000 nF",
+          "no": [
+            "100 nF",
+            "10 pF"
+          ],
+          "why": "Préfixes."
+        },
+        {
+          "id": "m3e4",
+          "q": "Une CTN chauffée :",
+          "ok": "voit sa résistance baisser",
+          "no": [
+            "voit sa résistance monter",
+            "ne change pas"
+          ],
+          "why": "Coefficient négatif."
+        },
+        {
+          "id": "m3e5",
+          "q": "Unité de l’inductance :",
+          "ok": "henry",
+          "no": [
+            "farad",
+            "ohm"
+          ],
+          "why": "H."
+        },
+        {
+          "id": "m3e6",
+          "q": "La diode de roue libre sert à :",
+          "ok": "absorber la surtension",
+          "no": [
+            "augmenter la vitesse",
+            "allumer le relais"
+          ],
+          "why": "Protection."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Diodes et transistors",
       "summary": "Premiers interrupteurs électroniques.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "La diode",
+          "duration": 7,
+          "essentiel": [
+            "## Un sens unique",
+            "Une **diode** laisse passer le courant de l’**anode** (A) vers la **cathode** (K) et le bloque dans l’autre sens. La **bague** sur le boîtier marque la cathode.",
+            "## La chute de tension",
+            "En conduction, elle garde à ses bornes une tension presque constante.",
+            "| Diode | Chute approximative |",
+            "|---|---|",
+            "| silicium (1N4007, 1N4148) | 0,7 V |",
+            "| Schottky | 0,2 à 0,4 V |",
+            "| LED | 2 à 3 V |",
+            "## Usages",
+            "- **Protection contre l’inversion** de polarité : en série avec l’alimentation.",
+            "- **Roue libre** sur une bobine.",
+            "- **Redressement** : transformer l’alternatif en continu.",
+            "- **Zener** : utilisée à l’envers, elle stabilise une tension.",
+            "## Calcul",
+            "Avec 5 V, une diode silicium et 1 kΩ : I = (5 − 0,7) / 1000 = **4,3 mA**.",
+            "## Limites",
+            "Chaque diode a un courant maximal (1 A pour la 1N4007) et une tension inverse maximale. Une résistance ou la charge doit limiter le courant.",
+            "## Tester",
+            "Le mode diode du multimètre affiche environ 0,6 V dans un sens, *OL* dans l’autre."
+          ],
+          "approfondi": [
+            "## Pont",
+            "Quatre diodes redressent les deux alternances."
+          ],
+          "keyPoints": [
+            "A → K seulement.",
+            "Silicium : 0,7 V.",
+            "La bague = cathode."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "Une diode qui conduit",
+              "params": {
+                "mode": "led"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "La bague d’une diode indique :",
+              "ok": "la cathode",
+              "no": [
+                "l’anode",
+                "la valeur"
+              ],
+              "why": "Repère."
+            },
+            {
+              "id": "m4q12",
+              "q": "Chute d’une diode silicium :",
+              "ok": "environ 0,7 V",
+              "no": [
+                "5 V",
+                "0 V exactement"
+              ],
+              "why": "Seuil."
+            },
+            {
+              "id": "m4q13",
+              "q": "Une diode Zener sert à :",
+              "ok": "stabiliser une tension",
+              "no": [
+                "amplifier",
+                "stocker des charges"
+              ],
+              "why": "Régulation."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Le transistor en interrupteur",
+          "duration": 7,
+          "essentiel": [
+            "## Trois bornes",
+            "Le transistor **bipolaire NPN** a une **base**, un **collecteur** et un **émetteur**.",
+            "## Deux états utiles",
+            "| État | Base | Collecteur-émetteur |",
+            "|---|---|---|",
+            "| bloqué | pas de courant | ouvert |",
+            "| saturé | courant suffisant | presque fermé |",
+            "## Montage type",
+            "- Charge entre le **+** et le collecteur.",
+            "- Émetteur à la **masse**.",
+            "- **Résistance de base** entre la commande et la base (souvent 1 kΩ).",
+            "La base-émetteur se comporte comme une diode : environ 0,7 V.",
+            "## Le gain",
+            "Ic = β × Ib tant que le transistor n’est pas saturé. β vaut souvent 100 ou plus, mais varie beaucoup : pour un interrupteur, on fournit un courant de base **largement suffisant** (environ Ic / 10).",
+            "## PNP",
+            "Le PNP fonctionne en miroir : il conduit quand la base est tirée vers le bas.",
+            "## Références",
+            "2N2222, BC547 : petits NPN courants. Vérifiez l’ordre des pattes dans la fiche technique : il varie."
+          ],
+          "approfondi": [
+            "## Chaleur",
+            "En saturation, la tension Vce est faible (≈ 0,2 V), donc les pertes restent petites."
+          ],
+          "keyPoints": [
+            "Base, collecteur, émetteur.",
+            "Résistance de base obligatoire.",
+            "Saturé = interrupteur fermé."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Commander une LED",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧠",
+                    "label": "Signal"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔺",
+                    "label": "Transistor"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💡",
+                    "label": "LED"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "petit courant",
+                    "text": "La base reçoit la commande."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "grand courant",
+                    "text": "Le collecteur laisse passer la charge."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "La borne de commande est :",
+              "ok": "la base",
+              "no": [
+                "l’émetteur",
+                "le collecteur"
+              ],
+              "why": "Base."
+            },
+            {
+              "id": "m4q22",
+              "q": "Sans résistance de base :",
+              "ok": "le courant de base est excessif",
+              "no": [
+                "rien ne change",
+                "le gain devient nul"
+              ],
+              "why": "Jonction type diode."
+            },
+            {
+              "id": "m4q23",
+              "q": "Transistor bloqué :",
+              "ok": "il se comporte comme un interrupteur ouvert",
+              "no": [
+                "comme un fil",
+                "comme une pile"
+              ],
+              "why": "Pas de courant de base."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Lire une fiche technique",
+          "duration": 7,
+          "essentiel": [
+            "## La datasheet",
+            "Le fabricant y donne les caractéristiques d’un composant. On la trouve en cherchant sa référence.",
+            "## Où regarder",
+            "| Rubrique | Contenu |",
+            "|---|---|",
+            "| *Absolute maximum ratings* | limites à **ne jamais** dépasser |",
+            "| *Electrical characteristics* | valeurs en fonctionnement normal |",
+            "| *Pinout* | rôle de chaque patte |",
+            "| *Package* | forme du boîtier |",
+            "| *Typical application* | schéma d’exemple |",
+            "## Vocabulaire",
+            "- *Vcc / Vdd* : alimentation.",
+            "- *Vf* : tension directe d’une diode.",
+            "- *Ic max* : courant maximal de collecteur.",
+            "- *Typ / Min / Max* : valeur typique, minimale, maximale.",
+            "## Règle de conception",
+            "On dimensionne avec le **pire cas** (min ou max), pas la valeur typique, et l’on garde une marge de sécurité, souvent autour de 30 à 50 % sous les maximums.",
+            "## Brochage",
+            "Deux transistors de même forme peuvent avoir des pattes dans un ordre différent. Le dessin indique s’il est vu de face, de dessus ou de dessous."
+          ],
+          "approfondi": [
+            "## Courbes",
+            "Les graphiques montrent l’effet de la température."
+          ],
+          "keyPoints": [
+            "*Absolute maximum* = limite à ne pas atteindre.",
+            "Vérifier le brochage.",
+            "Concevoir au pire cas."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Les trois questions",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "⚡",
+                    "label": "Tension max"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔁",
+                    "label": "Courant max"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📌",
+                    "label": "Brochage"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "puis",
+                    "text": "On vérifie les limites."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "puis",
+                    "text": "On câble sans erreur."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*Absolute maximum ratings* :",
+              "ok": "limites à ne jamais dépasser",
+              "no": [
+                "valeurs conseillées en usage",
+                "prix"
+              ],
+              "why": "Au-delà, dommage."
+            },
+            {
+              "id": "m4q32",
+              "q": "Pour dimensionner, on utilise :",
+              "ok": "le pire cas",
+              "no": [
+                "la valeur typique seule",
+                "le hasard"
+              ],
+              "why": "Sécurité."
+            },
+            {
+              "id": "m4q33",
+              "q": "*Pinout* :",
+              "ok": "le rôle des pattes",
+              "no": [
+                "la puissance",
+                "la couleur"
+              ],
+              "why": "Brochage."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Sens passant d’une diode :",
+          "ok": "anode vers cathode",
+          "no": [
+            "cathode vers anode",
+            "les deux"
+          ],
+          "why": "Sens unique."
+        },
+        {
+          "id": "m4e2",
+          "q": "5 V, diode 0,7 V, 430 Ω :",
+          "ok": "10 mA",
+          "no": [
+            "1 mA",
+            "100 mA"
+          ],
+          "why": "4,3/430."
+        },
+        {
+          "id": "m4e3",
+          "q": "Les bornes d’un NPN :",
+          "ok": "base, collecteur, émetteur",
+          "no": [
+            "grille, drain, source",
+            "anode, cathode"
+          ],
+          "why": "Bipolaire."
+        },
+        {
+          "id": "m4e4",
+          "q": "En saturation le transistor :",
+          "ok": "conduit presque comme un fil",
+          "no": [
+            "est ouvert",
+            "produit de la tension"
+          ],
+          "why": "Interrupteur fermé."
+        },
+        {
+          "id": "m4e5",
+          "q": "Redresser signifie :",
+          "ok": "passer de l’alternatif au continu",
+          "no": [
+            "augmenter la fréquence",
+            "mesurer"
+          ],
+          "why": "Diodes."
+        },
+        {
+          "id": "m4e6",
+          "q": "*Vcc* :",
+          "ok": "l’alimentation",
+          "no": [
+            "la masse",
+            "un courant"
+          ],
+          "why": "Tension positive."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Premier Arduino",
       "summary": "Faire clignoter, lire un bouton.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "La carte et le programme",
+          "duration": 7,
+          "essentiel": [
+            "## Qu’est-ce qu’Arduino ?",
+            "Une carte avec un **microcontrôleur**, programmable par USB depuis l’**IDE Arduino**. La Uno travaille en **5 V**.",
+            "## Les broches",
+            "| Groupe | Rôle |",
+            "|---|---|",
+            "| 0 à 13 | numériques (0 et 1 servent aussi à l’USB) |",
+            "| ~3, 5, 6, 9, 10, 11 | PWM |",
+            "| A0 à A5 | entrées analogiques |",
+            "| 5V, 3V3, GND | alimentation |",
+            "## La structure d’un programme",
+            "- **setup()** : exécuté **une seule fois** au démarrage.",
+            "- **loop()** : répété **sans fin**.",
+            "## Les instructions de base",
+            "| Instruction | Rôle |",
+            "|---|---|",
+            "| pinMode(broche, OUTPUT) | configurer la broche |",
+            "| digitalWrite(broche, HIGH) | mettre à 5 V |",
+            "| delay(1000) | attendre 1000 ms |",
+            "Chaque instruction se termine par un **point-virgule**.",
+            "## Limite de courant",
+            "Environ **20 mA** par broche : une LED avec sa résistance (220 à 330 Ω) convient, pas un moteur.",
+            "## Envoyer",
+            "Choisir la carte et le port, puis *Téléverser*.",
+            "## Commentaires",
+            "Le texte après *//* est ignoré par la carte : il sert à expliquer le programme à la personne qui le lit, vous y compris dans six mois."
+          ],
+          "approfondi": [
+            "## LED intégrée",
+            "La constante *LED_BUILTIN* désigne la LED soudée sur la carte."
+          ],
+          "keyPoints": [
+            "setup une fois, loop en boucle.",
+            "delay en millisecondes.",
+            "20 mA par broche."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Faire clignoter",
+              "params": {
+                "code": [
+                  "void setup() {",
+                  "  pinMode(13, OUTPUT);",
+                  "}",
+                  "void loop() {",
+                  "  digitalWrite(13, HIGH);",
+                  "  delay(1000);",
+                  "  digitalWrite(13, LOW);",
+                  "  delay(1000);",
+                  "}"
+                ],
+                "steps": [
+                  {
+                    "line": 2,
+                    "text": "La broche 13 devient une sortie, une seule fois."
+                  },
+                  {
+                    "line": 5,
+                    "text": "La LED s’allume."
+                  },
+                  {
+                    "line": 6,
+                    "text": "On attend une seconde."
+                  },
+                  {
+                    "line": 7,
+                    "text": "La LED s’éteint."
+                  },
+                  {
+                    "line": 8,
+                    "text": "On attend, puis loop() recommence."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "La fonction exécutée en boucle :",
+              "ok": "loop()",
+              "no": [
+                "setup()",
+                "start()"
+              ],
+              "why": "Boucle."
+            },
+            {
+              "id": "m5q12",
+              "q": "*delay(500)* attend :",
+              "ok": "une demi-seconde",
+              "no": [
+                "500 secondes",
+                "5 secondes"
+              ],
+              "why": "Millisecondes."
+            },
+            {
+              "id": "m5q13",
+              "q": "Avant d’écrire sur une broche, on appelle :",
+              "ok": "pinMode",
+              "no": [
+                "delayMode",
+                "pinRead"
+              ],
+              "why": "Configuration."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Lire un bouton et un capteur",
+          "duration": 7,
+          "essentiel": [
+            "## Entrées numériques",
+            "**digitalRead(broche)** renvoie **HIGH** ou **LOW**.",
+            "## L’entrée flottante",
+            "Une entrée non reliée capte du bruit et change au hasard. On fixe son état de repos avec une **résistance de tirage**.",
+            "**INPUT_PULLUP** active celle intégrée au microcontrôleur : le bouton se branche entre la broche et **GND**.",
+            "| Bouton | Lecture avec INPUT_PULLUP |",
+            "|---|---|",
+            "| relâché | HIGH |",
+            "| appuyé | **LOW** |",
+            "La logique est donc inversée.",
+            "## Entrées analogiques",
+            "**analogRead(A0)** renvoie de **0 à 1023** pour 0 à 5 V. Utile pour un potentiomètre ou une LDR en diviseur.",
+            "## Conditions",
+            "```",
+            "if (valeur > 500) {",
+            "  // ...",
+            "} else {",
+            "  // ...",
+            "}",
+            "```",
+            "## Variables",
+            "*int* pour un entier ; *=* affecte, **==** compare.",
+            "## Observer",
+            "*Serial.begin(9600);* puis *Serial.println(valeur);* affiche dans le moniteur série.",
+            "## Un exemple complet",
+            "Déclarez la broche 2 en *INPUT_PULLUP* et la broche 13 en *OUTPUT* dans *setup()*, puis, dans *loop()*, lisez le bouton et allumez la LED quand la lecture vaut *LOW*."
+          ],
+          "approfondi": [
+            "## Rebond",
+            "Un court délai de 20 à 50 ms après un appui filtre les rebonds."
+          ],
+          "keyPoints": [
+            "INPUT_PULLUP : appuyé = LOW.",
+            "analogRead : 0 à 1023.",
+            "*==* compare."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un bouton allume une LED",
+              "params": {
+                "code": [
+                  "pinMode(2, INPUT_PULLUP);",
+                  "int etat = digitalRead(2);",
+                  "if (etat == LOW) {",
+                  "  digitalWrite(13, HIGH);",
+                  "}"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "La résistance interne tire l’entrée vers 5 V."
+                  },
+                  {
+                    "line": 2,
+                    "text": "On lit la broche."
+                  },
+                  {
+                    "line": 3,
+                    "text": "Appuyé, le bouton relie la broche à la masse."
+                  },
+                  {
+                    "line": 4,
+                    "text": "La LED s’allume."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Avec INPUT_PULLUP, bouton appuyé :",
+              "ok": "LOW",
+              "no": [
+                "HIGH",
+                "1023"
+              ],
+              "why": "Relié à la masse."
+            },
+            {
+              "id": "m5q22",
+              "q": "*analogRead* renvoie au maximum :",
+              "ok": "1023",
+              "no": [
+                "255",
+                "5"
+              ],
+              "why": "10 bits."
+            },
+            {
+              "id": "m5q23",
+              "q": "Pour comparer deux valeurs :",
+              "ok": "==",
+              "no": [
+                "=",
+                "=>"
+              ],
+              "why": "Le simple = affecte."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Un premier projet",
+          "duration": 7,
+          "essentiel": [
+            "## La veilleuse",
+            "Allumer une LED quand il fait sombre.",
+            "## Le matériel",
+            "Arduino, LDR, résistance de 10 kΩ, LED, résistance de 330 Ω, plaque d’essai.",
+            "## Le câblage",
+            "- LDR entre **5 V** et **A0**.",
+            "- 10 kΩ entre **A0** et **GND** : on obtient un diviseur de tension.",
+            "- Broche 9 → 330 Ω → LED → GND.",
+            "Plus il fait clair, plus la résistance de la LDR baisse, et plus la tension sur A0 **monte**.",
+            "## Le programme",
+            "```",
+            "void setup() {",
+            "  pinMode(9, OUTPUT);",
+            "}",
+            "void loop() {",
+            "  int lumiere = analogRead(A0);",
+            "  digitalWrite(9, lumiere < 300 ? HIGH : LOW);",
+            "  delay(100);",
+            "}",
+            "```",
+            "## Régler le seuil",
+            "Affichez la valeur au moniteur série dans le noir et en plein jour, puis choisissez un seuil **entre les deux**.",
+            "## Méthode de projet",
+            "Testez chaque partie séparément : d’abord la LED, puis le capteur, puis l’ensemble.",
+            "## Sécurité",
+            "Ce montage reste en 5 V. Ne le reliez jamais à une lampe 230 V."
+          ],
+          "approfondi": [
+            "## Aller plus loin",
+            "Ajoutez un second seuil (hystérésis) pour éviter le clignotement à la limite."
+          ],
+          "keyPoints": [
+            "Diviseur avec la LDR.",
+            "Régler le seuil sur mesures réelles.",
+            "Tester partie par partie."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Veilleuse automatique",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "lum",
+                    "label": "Luminosité",
+                    "type": "range",
+                    "min": 0,
+                    "max": 1023,
+                    "value": 700,
+                    "unit": ""
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "led",
+                    "icon": "💡",
+                    "label": "Veilleuse",
+                    "when": [
+                      {
+                        "input": "lum",
+                        "op": "<",
+                        "value": 300
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "La LDR et la résistance forment :",
+              "ok": "un diviseur de tension",
+              "no": [
+                "un filtre secteur",
+                "un relais"
+              ],
+              "why": "Deux en série."
+            },
+            {
+              "id": "m5q32",
+              "q": "Pour choisir le seuil :",
+              "ok": "mesurer au moniteur série",
+              "no": [
+                "prendre toujours 1023",
+                "deviner sans tester"
+              ],
+              "why": "Calibrage."
+            },
+            {
+              "id": "m5q33",
+              "q": "Dans ce montage, dans le noir, la valeur sur A0 :",
+              "ok": "diminue",
+              "no": [
+                "augmente",
+                "reste à 1023"
+              ],
+              "why": "LDR très résistive."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*setup()* s’exécute :",
+          "ok": "une fois",
+          "no": [
+            "en boucle",
+            "à chaque appui"
+          ],
+          "why": "Initialisation."
+        },
+        {
+          "id": "m5e2",
+          "q": "Tension logique d’une Uno :",
+          "ok": "5 V",
+          "no": [
+            "230 V",
+            "12 V"
+          ],
+          "why": "5 V."
+        },
+        {
+          "id": "m5e3",
+          "q": "Une instruction C++ finit par :",
+          "ok": "un point-virgule",
+          "no": [
+            "un point",
+            "deux-points"
+          ],
+          "why": "Syntaxe."
+        },
+        {
+          "id": "m5e4",
+          "q": "Entrée non connectée :",
+          "ok": "lecture aléatoire",
+          "no": [
+            "toujours LOW",
+            "toujours HIGH"
+          ],
+          "why": "Flottante."
+        },
+        {
+          "id": "m5e5",
+          "q": "Courant conseillé par broche :",
+          "ok": "environ 20 mA",
+          "no": [
+            "2 A",
+            "500 mA"
+          ],
+          "why": "Limite."
+        },
+        {
+          "id": "m5e6",
+          "q": "Broches analogiques :",
+          "ok": "A0 à A5",
+          "no": [
+            "0 à 13",
+            "GND"
+          ],
+          "why": "Repère A."
+        }
+      ]
     }
   ]
 }

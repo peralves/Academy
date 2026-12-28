@@ -432,25 +432,1589 @@
       "id": "m2",
       "title": "UART et SPI",
       "summary": "Liaisons série et débits élevés.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "La liaison série UART",
+          "duration": 7,
+          "essentiel": [
+            "## Principe",
+            "L’**UART** transmet des octets **sans horloge commune** (liaison asynchrone) : les deux côtés doivent être réglés à la **même vitesse**.",
+            "## Câblage",
+            "| Carte A | Carte B |",
+            "|---|---|",
+            "| TX | **RX** |",
+            "| RX | **TX** |",
+            "| GND | GND |",
+            "Les lignes se **croisent** et la masse est commune.",
+            "## La trame",
+            "1. **Bit de départ** (0).",
+            "2. 8 bits de données, le **poids faible d’abord**.",
+            "3. Parité facultative.",
+            "4. **Bit d’arrêt** (1).",
+            "Le format courant **8N1** : 8 bits, pas de parité, 1 stop.",
+            "## Vitesse",
+            "En **bauds** : 9600 ou 115200. En 8N1, un octet occupe 10 bits : à 9600 bauds, **960 octets par seconde**.",
+            "## Niveaux",
+            "TTL 3,3 ou 5 V. Le **RS-232** utilise des tensions plus élevées et inversées : il faut un convertisseur. Le **RS-485** différentiel porte loin.",
+            "## Arduino",
+            "```",
+            "Serial.begin(115200);",
+            "if (Serial.available()) char c = Serial.read();",
+            "```",
+            "Des caractères illisibles signalent presque toujours une mauvaise vitesse.",
+            "## Dépanner",
+            "Reliez TX et RX d’une même carte : ce qui est envoyé doit revenir, ce qui prouve que le port fonctionne."
+          ],
+          "approfondi": [
+            "## Tampon",
+            "S’il n’est pas vidé, il déborde et perd des octets."
+          ],
+          "keyPoints": [
+            "TX vers RX, masses communes.",
+            "Même vitesse.",
+            "8N1 : 10 bits par octet."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Deux fils croisés",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🅰️",
+                    "label": "Carte A"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔁",
+                    "label": "TX vers RX"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🅱️",
+                    "label": "Carte B"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "0x41",
+                    "text": "A émet sur TX."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "0x41",
+                    "text": "B reçoit sur RX."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "On relie TX à :",
+              "ok": "RX",
+              "no": [
+                "TX",
+                "VCC"
+              ],
+              "why": "Croisement."
+            },
+            {
+              "id": "m2q12",
+              "q": "Caractères illisibles : vérifier d’abord :",
+              "ok": "la vitesse en bauds",
+              "no": [
+                "la couleur des fils",
+                "le poids de la carte"
+              ],
+              "why": "Asynchrone."
+            },
+            {
+              "id": "m2q13",
+              "q": "À 115200 bauds 8N1, débit :",
+              "ok": "11520 octets/s",
+              "no": [
+                "115200 octets/s",
+                "1152 octets/s"
+              ],
+              "why": "÷ 10."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Le bus SPI",
+          "duration": 8,
+          "essentiel": [
+            "## Quatre signaux",
+            "| Signal | Rôle |",
+            "|---|---|",
+            "| SCK | horloge, fournie par le maître |",
+            "| MOSI | données maître → esclave |",
+            "| MISO | données esclave → maître |",
+            "| CS / SS | sélection de l’esclave, active à **0** |",
+            "## Caractéristiques",
+            "- **Synchrone** : l’horloge accompagne les données.",
+            "- **Full duplex** : on émet et reçoit simultanément.",
+            "- Rapide : plusieurs MHz.",
+            "- **Une ligne CS par esclave** ; pas d’adresses.",
+            "## Les modes",
+            "La polarité (**CPOL**) et la phase (**CPHA**) de l’horloge donnent quatre modes, 0 à 3 : il faut celui indiqué par la fiche technique.",
+            "## Lire",
+            "Pour recevoir, le maître doit **envoyer** un octet, souvent factice (0x00), afin de produire l’horloge.",
+            "## Code",
+            "```",
+            "digitalWrite(CS, LOW);",
+            "byte r = SPI.transfer(0x9F);",
+            "digitalWrite(CS, HIGH);",
+            "```",
+            "## Usages",
+            "Cartes SD, écrans, mémoires flash, modules radio.",
+            "## Niveaux",
+            "Attention aux périphériques 3,3 V.",
+            "## Câblage type",
+            "Reliez SCK, MOSI et MISO à tous les esclaves en commun, puis un fil CS séparé vers chacun, et une masse partagée. Un esclave non sélectionné libère la ligne MISO."
+          ],
+          "approfondi": [
+            "## Chaînage",
+            "Certains circuits se mettent en série, MISO vers MOSI, avec un seul CS."
+          ],
+          "keyPoints": [
+            "SCK, MOSI, MISO, CS.",
+            "Un CS par esclave.",
+            "Émission et réception simultanées."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Échange SPI",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧠",
+                    "label": "Maître"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔁",
+                    "label": "MOSI/MISO"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💾",
+                    "label": "Esclave"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "CS bas",
+                    "text": "Le maître sélectionne."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "octet",
+                    "text": "Les bits circulent au rythme de SCK."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n1",
+                    "message": "réponse",
+                    "text": "Un octet revient en même temps."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Le signal CS est généralement actif :",
+              "ok": "à l’état bas",
+              "no": [
+                "à l’état haut",
+                "en PWM"
+              ],
+              "why": "Sélection."
+            },
+            {
+              "id": "m2q22",
+              "q": "Pour lire un octet, le maître :",
+              "ok": "envoie un octet pour générer l’horloge",
+              "no": [
+                "attend sans horloge",
+                "inverse l’alimentation"
+              ],
+              "why": "Synchrone."
+            },
+            {
+              "id": "m2q23",
+              "q": "SPI identifie l’esclave par :",
+              "ok": "sa ligne CS",
+              "no": [
+                "une adresse 7 bits",
+                "sa vitesse"
+              ],
+              "why": "Pas d’adressage."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Choisir son bus",
+          "duration": 7,
+          "essentiel": [
+            "## Comparaison",
+            "| | UART | I²C | SPI |",
+            "|---|---|---|---|",
+            "| fils de signal | 2 | 2 | 3 + 1 par esclave |",
+            "| horloge | aucune | SCL | SCK |",
+            "| participants | 2 | nombreux (adresses) | nombreux (CS) |",
+            "| vitesse typique | faible à moyenne | 100 à 400 kHz | plusieurs MHz |",
+            "| duplex | total | semi | total |",
+            "## Critères",
+            "- **Peu de broches**, plusieurs capteurs lents : I²C.",
+            "- **Débit élevé** (écran, carte SD) : SPI.",
+            "- **Liaison entre deux appareils** (GPS, module radio) : UART.",
+            "## Distance",
+            "Ces bus sont pensés pour une carte ou un boîtier. Au-delà : RS-485 ou CAN.",
+            "## Le bus CAN",
+            "Différentiel, robuste, avec arbitrage des messages : automobile et industrie.",
+            "## Déboguer",
+            "Un **analyseur logique** montre les trames et les décode ; un oscilloscope révèle les fronts déformés.",
+            "## Vérifications rapides",
+            "1. Masse commune.",
+            "2. Niveaux compatibles.",
+            "3. Bon sens des fils.",
+            "4. Vitesse et mode.",
+            "## Exemple",
+            "Une station météo : capteurs en I²C, carte SD en SPI, module GPS en UART. Les trois coexistent sur le même microcontrôleur."
+          ],
+          "approfondi": [
+            "## USB",
+            "Souvent relié à l’UART par un convertisseur intégré à la carte."
+          ],
+          "keyPoints": [
+            "I²C : économe en broches.",
+            "SPI : rapide.",
+            "UART : point à point."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Comparer",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧵",
+                    "label": "UART"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔗",
+                    "label": "I²C"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⚡",
+                    "label": "SPI"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "adresses",
+                    "text": "I²C partage deux fils."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "vitesse",
+                    "text": "SPI va plus vite."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Pour un écran à fort débit :",
+              "ok": "SPI",
+              "no": [
+                "I²C à 100 kHz",
+                "1-Wire"
+              ],
+              "why": "Vitesse."
+            },
+            {
+              "id": "m2q32",
+              "q": "UART relie typiquement :",
+              "ok": "deux appareils",
+              "no": [
+                "127 capteurs par adresses",
+                "une seule LED sans fil"
+              ],
+              "why": "Point à point."
+            },
+            {
+              "id": "m2q33",
+              "q": "Outil pour décoder des trames :",
+              "ok": "un analyseur logique",
+              "no": [
+                "un tournevis",
+                "un fusible"
+              ],
+              "why": "Décodage."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "UART est :",
+          "ok": "asynchrone",
+          "no": [
+            "synchrone avec SCK",
+            "un bus à adresses"
+          ],
+          "why": "Sans horloge."
+        },
+        {
+          "id": "m2e2",
+          "q": "Les bits UART partent :",
+          "ok": "poids faible en premier",
+          "no": [
+            "poids fort en premier",
+            "au hasard"
+          ],
+          "why": "LSB first."
+        },
+        {
+          "id": "m2e3",
+          "q": "L’horloge SPI vient :",
+          "ok": "du maître",
+          "no": [
+            "de l’esclave",
+            "du secteur"
+          ],
+          "why": "SCK."
+        },
+        {
+          "id": "m2e4",
+          "q": "3 esclaves SPI demandent :",
+          "ok": "3 lignes CS",
+          "no": [
+            "1 adresse",
+            "aucune sélection"
+          ],
+          "why": "Une chacun."
+        },
+        {
+          "id": "m2e5",
+          "q": "RS-485 se distingue par :",
+          "ok": "une transmission différentielle longue distance",
+          "no": [
+            "l’absence de fils",
+            "230 V"
+          ],
+          "why": "Robustesse."
+        },
+        {
+          "id": "m2e6",
+          "q": "Niveaux RS-232 et TTL :",
+          "ok": "incompatibles sans convertisseur",
+          "no": [
+            "identiques",
+            "interchangeables à volonté"
+          ],
+          "why": "Tensions."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Basse consommation",
       "summary": "Modes de veille et budget d’énergie.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Où part l’énergie",
+          "duration": 7,
+          "essentiel": [
+            "## Le budget",
+            "Sur pile, on raisonne en **courant moyen**.",
+            "**I moyen = (I actif × t actif + I veille × t veille) / période**",
+            "## Exemple",
+            "Actif 20 mA pendant 1 s, veille 10 µA pendant 59 s :",
+            "(20 × 1 + 0,01 × 59) / 60 ≈ **0,343 mA**.",
+            "## Autonomie",
+            "**durée ≈ capacité / courant moyen**. 2000 mAh / 0,343 mA ≈ 5800 h, environ **8 mois**, avant pertes et autodécharge.",
+            "## Leviers",
+            "| Levier | Effet |",
+            "|---|---|",
+            "| dormir le plus possible | le plus important |",
+            "| raccourcir le temps actif | fort |",
+            "| baisser la fréquence et la tension | moyen |",
+            "| couper les capteurs entre mesures | fort |",
+            "## Les consommateurs cachés",
+            "LED d’alimentation, régulateur à fort **courant de repos**, pont diviseur permanent, convertisseur USB. Une carte Arduino complète consomme des dizaines de mA même en veille : pour le sur-pile, on choisit une carte adaptée.",
+            "## Radio",
+            "L’émission domine : grouper les données et transmettre rarement.",
+            "## Méthode",
+            "Listez chaque élément, son courant et sa durée d’activité, puis attaquez le plus gros terme du total."
+          ],
+          "approfondi": [
+            "## Mesurer",
+            "Un multimètre rate les pics : utilisez un analyseur de consommation."
+          ],
+          "keyPoints": [
+            "Raisonner en courant moyen.",
+            "Dormir et abréger.",
+            "Chasser les fuites."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le cycle",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "😴",
+                    "label": "Veille"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⏰",
+                    "label": "Réveil"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📡",
+                    "label": "Mesure et envoi"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "timer",
+                    "text": "Le minuteur réveille."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "actif",
+                    "text": "Courte période gourmande."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n1",
+                    "message": "dormir",
+                    "text": "Retour en veille."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "1000 mAh à 1 mA moyen :",
+              "ok": "environ 1000 heures",
+              "no": [
+                "1 heure",
+                "10 000 heures"
+              ],
+              "why": "Division."
+            },
+            {
+              "id": "m3q12",
+              "q": "Le levier principal est :",
+              "ok": "passer le plus de temps en veille",
+              "no": [
+                "grossir le boîtier",
+                "ajouter des LED"
+              ],
+              "why": "Courant moyen."
+            },
+            {
+              "id": "m3q13",
+              "q": "Un consommateur caché :",
+              "ok": "la LED d’alimentation",
+              "no": [
+                "le fil de masse",
+                "la sérigraphie"
+              ],
+              "why": "Toujours allumée."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les modes de sommeil",
+          "duration": 8,
+          "essentiel": [
+            "## Endormir le processeur",
+            "Un microcontrôleur propose plusieurs profondeurs : plus on coupe, moins il consomme, plus le réveil est limité ou long.",
+            "| Mode | Ce qui reste | Consommation |",
+            "|---|---|---|",
+            "| veille légère (*idle*) | périphériques | modérée |",
+            "| veille profonde | minuteur ou interruption externe | très faible |",
+            "| arrêt | quelques broches | minimale |",
+            "## Les sources de réveil",
+            "- **Minuteur** ou chien de garde (*watchdog*) : périodique.",
+            "- **Interruption externe** : bouton, capteur d’ouverture.",
+            "- Réception sur certains bus.",
+            "## Ce qui est conservé",
+            "En veille profonde sur certaines puces (ESP32 *deep sleep*), la **mémoire vive est perdue** et le programme redémarre : on garde les valeurs en mémoire **RTC** ou non volatile.",
+            "## Avant de dormir",
+            "Couper le CAN, la radio et les capteurs ; fixer les broches inutilisées pour éviter les entrées flottantes.",
+            "## Delay n’est pas dormir",
+            "**delay()** laisse le processeur actif : il consomme autant.",
+            "## Usure",
+            "Ne pas écrire en flash ou EEPROM à chaque réveil : le nombre de cycles est limité."
+          ],
+          "approfondi": [
+            "## AVR",
+            "La bibliothèque *LowPower* ou *avr/sleep.h* gère les modes."
+          ],
+          "keyPoints": [
+            "Réveil par minuteur ou interruption.",
+            "delay() n’économise rien.",
+            "Sauver les données avant un sommeil profond."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Dormir puis se réveiller",
+              "params": {
+                "code": [
+                  "configurerReveil();",
+                  "couperPeripheriques();",
+                  "dormir();",
+                  "mesurerEtEnvoyer();"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "On choisit la source de réveil."
+                  },
+                  {
+                    "line": 2,
+                    "text": "ADC et capteurs sont coupés."
+                  },
+                  {
+                    "line": 3,
+                    "text": "Le processeur s’arrête ici."
+                  },
+                  {
+                    "line": 4,
+                    "text": "Au réveil, l’exécution continue."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "*delay(60000)* :",
+              "ok": "laisse le processeur consommer",
+              "no": [
+                "met en veille profonde",
+                "coupe l’alimentation"
+              ],
+              "why": "Attente active."
+            },
+            {
+              "id": "m3q22",
+              "q": "Un capteur d’ouverture peut réveiller par :",
+              "ok": "interruption externe",
+              "no": [
+                "delay",
+                "PWM"
+              ],
+              "why": "Événement."
+            },
+            {
+              "id": "m3q23",
+              "q": "Après un deep sleep d’ESP32 :",
+              "ok": "le programme redémarre",
+              "no": [
+                "il reprend exactement à la ligne suivante avec toute la RAM",
+                "la puce est détruite"
+              ],
+              "why": "RAM perdue."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Alimenter sur pile",
+          "duration": 8,
+          "essentiel": [
+            "## Les sources",
+            "| Source | Tension | Remarque |",
+            "|---|---|---|",
+            "| 2 piles AA | 3 V | simple |",
+            "| Li-ion / LiPo | 3,0 à 4,2 V | rechargeable, protection obligatoire |",
+            "| pile bouton CR2032 | 3 V | très faible courant de pointe |",
+            "| LiFePO4 | ≈ 3,2 V | stable et plus sûre |",
+            "## La tension varie",
+            "Elle baisse avec la décharge. Il faut que le circuit fonctionne jusqu’à la **tension de fin**.",
+            "## Le régulateur",
+            "Choisir un **LDO à faible courant de repos** (quelques µA), ou alimenter directement si la plage le permet.",
+            "## Les pointes de courant",
+            "Une radio demande des pointes élevées : un **gros condensateur** près du module aide, surtout avec une pile bouton.",
+            "## Surveiller la batterie",
+            "Un pont diviseur mesure la tension ; des résistances élevées, ou un transistor qui le coupe, limitent la fuite.",
+            "## Sécurité lithium",
+            "Jamais sous la tension minimale, ni en surcharge, ni perforé. Utilisez un **module de charge et de protection** ; une batterie gonflée se retire et se recycle."
+          ],
+          "approfondi": [
+            "## Solaire",
+            "Il faut un chargeur adapté et un dimensionnement pour l’hiver."
+          ],
+          "keyPoints": [
+            "LDO à faible repos.",
+            "Condensateur pour les pointes.",
+            "Lithium protégé."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La chaîne",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔋",
+                    "label": "Pile"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📏",
+                    "label": "Régulateur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🧠",
+                    "label": "Circuit"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "tension qui baisse",
+                    "text": "La pile se vide."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "3,3 V",
+                    "text": "Le régulateur stabilise."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Un bon LDO sur pile a :",
+              "ok": "un faible courant de repos",
+              "no": [
+                "une forte consommation à vide",
+                "besoin de 12 V"
+              ],
+              "why": "Fuite minimale."
+            },
+            {
+              "id": "m3q32",
+              "q": "Pour les pointes radio :",
+              "ok": "un condensateur proche",
+              "no": [
+                "une résistance série élevée",
+                "un fil plus long"
+              ],
+              "why": "Réserve."
+            },
+            {
+              "id": "m3q33",
+              "q": "Une LiPo gonflée :",
+              "ok": "se retire et se recycle",
+              "no": [
+                "se perce pour la dégonfler",
+                "se charge plus fort"
+              ],
+              "why": "Danger d’incendie."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Actif 10 mA 1 s sur 10 s, veille négligeable : moyenne :",
+          "ok": "1 mA",
+          "no": [
+            "10 mA",
+            "0,1 mA"
+          ],
+          "why": "1/10."
+        },
+        {
+          "id": "m3e2",
+          "q": "Réveil périodique par :",
+          "ok": "minuteur",
+          "no": [
+            "CAN",
+            "LED"
+          ],
+          "why": "Timer."
+        },
+        {
+          "id": "m3e3",
+          "q": "La radio :",
+          "ok": "consomme beaucoup à l’émission",
+          "no": [
+            "ne consomme rien",
+            "recharge la pile"
+          ],
+          "why": "Pics."
+        },
+        {
+          "id": "m3e4",
+          "q": "Écrire en EEPROM sans cesse :",
+          "ok": "l’use",
+          "no": [
+            "la renforce",
+            "n’a aucun effet"
+          ],
+          "why": "Cycles limités."
+        },
+        {
+          "id": "m3e5",
+          "q": "CR2032 :",
+          "ok": "3 V, faible courant",
+          "no": [
+            "12 V, fort courant",
+            "rechargeable à volonté"
+          ],
+          "why": "Pile bouton."
+        },
+        {
+          "id": "m3e6",
+          "q": "Une entrée laissée flottante :",
+          "ok": "peut augmenter la consommation",
+          "no": [
+            "économise",
+            "réveille toujours"
+          ],
+          "why": "Commutations parasites."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Temps réel",
       "summary": "Tâches, priorités, FreeRTOS.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Ne plus bloquer",
+          "duration": 7,
+          "essentiel": [
+            "## Le problème de delay()",
+            "Pendant **delay()**, rien d’autre ne s’exécute : un appui peut passer inaperçu.",
+            "## La solution avec millis()",
+            "**millis()** donne le temps écoulé depuis le démarrage. On teste si l’échéance est atteinte et on continue sinon.",
+            "## La bonne soustraction",
+            "Écrire **millis() − dernier >= intervalle**, avec des **unsigned long**. Le résultat reste juste même quand le compteur **déborde** (après environ 49 jours).",
+            "*millis() >= dernier + intervalle* échoue à ce moment.",
+            "## Plusieurs tâches",
+            "Une variable « dernier » par tâche : l’ensemble semble simultané.",
+            "## Temps réel",
+            "Un système **temps réel** doit répondre **avant une échéance** : ce qui compte est la garantie, pas la vitesse moyenne.",
+            "| Type | Échéance manquée |",
+            "|---|---|",
+            "| strict (*hard*) | défaillance grave (airbag) |",
+            "| souple (*soft*) | gêne (vidéo) |",
+            "## Latence et gigue",
+            "La **latence** est le délai de réaction ; la **gigue** (*jitter*) sa variation."
+          ],
+          "approfondi": [
+            "## micros()",
+            "Pour des durées fines, en microsecondes."
+          ],
+          "keyPoints": [
+            "millis() au lieu de delay().",
+            "Soustraire en non signé.",
+            "Temps réel = échéances garanties."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Clignoter sans delay",
+              "params": {
+                "code": [
+                  "unsigned long dernier = 0;",
+                  "void loop() {",
+                  "  if (millis() - dernier >= 500) {",
+                  "    dernier += 500;",
+                  "    basculerLed();",
+                  "  }",
+                  "  lireBouton();",
+                  "}"
+                ],
+                "steps": [
+                  {
+                    "line": 3,
+                    "text": "On vérifie si 500 ms se sont écoulées."
+                  },
+                  {
+                    "line": 4,
+                    "text": "On mémorise l’échéance."
+                  },
+                  {
+                    "line": 5,
+                    "text": "La LED change d’état."
+                  },
+                  {
+                    "line": 7,
+                    "text": "Le bouton est lu à chaque tour."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "La forme sûre au débordement :",
+              "ok": "millis() - dernier >= t",
+              "no": [
+                "millis() >= dernier + t",
+                "millis() == t"
+              ],
+              "why": "Arithmétique modulaire."
+            },
+            {
+              "id": "m4q12",
+              "q": "Temps réel signifie :",
+              "ok": "respecter des échéances",
+              "no": [
+                "être le plus rapide possible en moyenne",
+                "afficher l’heure"
+              ],
+              "why": "Garantie."
+            },
+            {
+              "id": "m4q13",
+              "q": "La gigue est :",
+              "ok": "la variation du délai",
+              "no": [
+                "la tension",
+                "la mémoire"
+              ],
+              "why": "Jitter."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Machines à états",
+          "duration": 7,
+          "essentiel": [
+            "## L’idée",
+            "Une **machine à états** décrit le programme par des **états** et des **transitions** déclenchées par des événements ou le temps. À chaque instant, un seul état est actif.",
+            "## En code",
+            "```",
+            "enum Etat { VERT, ORANGE, ROUGE };",
+            "Etat etat = VERT;",
+            "switch (etat) {",
+            "  case VERT:",
+            "    if (millis() - debut > 30000) { etat = ORANGE; debut = millis(); }",
+            "    break;",
+            "  // autres cas",
+            "}",
+            "```",
+            "## Avantages",
+            "- **Non bloquant** : chaque passage est court.",
+            "- Lisible : le schéma et le code correspondent.",
+            "- Les cas imprévus se voient.",
+            "## Concevoir",
+            "1. Lister les états.",
+            "2. Pour chacun : que fait-on ? quand en sort-on ?",
+            "3. Dessiner les flèches.",
+            "4. Définir l’état initial et un état **d’erreur sûr**.",
+            "## Exemple",
+            "Une porte : fermée, en ouverture, ouverte, en fermeture, obstacle détecté.",
+            "## Sûreté",
+            "En cas d’anomalie, revenir à un état qui ne met personne en danger : moteur arrêté, chauffage coupé."
+          ],
+          "approfondi": [
+            "## Actions d’entrée",
+            "Effectuées une seule fois au moment de la transition."
+          ],
+          "keyPoints": [
+            "États + transitions.",
+            "enum et switch.",
+            "Prévoir un état sûr."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un feu",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🟢",
+                    "label": "Vert"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🟠",
+                    "label": "Orange"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔴",
+                    "label": "Rouge"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "30 s",
+                    "text": "Passage à l’orange."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "3 s",
+                    "text": "Passage au rouge."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n1",
+                    "message": "30 s",
+                    "text": "Retour au vert."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Dans une machine à états :",
+              "ok": "un état est actif à la fois",
+              "no": [
+                "tous sont actifs",
+                "aucun n’est mémorisé"
+              ],
+              "why": "Exclusivité."
+            },
+            {
+              "id": "m4q22",
+              "q": "En C++, on implémente avec :",
+              "ok": "enum et switch",
+              "no": [
+                "delay seulement",
+                "goto aléatoire"
+              ],
+              "why": "Structure."
+            },
+            {
+              "id": "m4q23",
+              "q": "En cas d’erreur, on va vers :",
+              "ok": "un état sûr",
+              "no": [
+                "la puissance maximale",
+                "un état inconnu"
+              ],
+              "why": "Sûreté."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "RTOS et fiabilité",
+          "duration": 7,
+          "essentiel": [
+            "## Un système temps réel",
+            "Un **RTOS** (FreeRTOS, présent sur ESP32) fait tourner plusieurs **tâches**, chacune avec sa boucle et sa **priorité**. L’**ordonnanceur préemptif** donne le processeur à la tâche prête la plus prioritaire.",
+            "## Communiquer",
+            "| Outil | Usage |",
+            "|---|---|",
+            "| file (*queue*) | passer des données |",
+            "| sémaphore | signaler un événement |",
+            "| mutex | protéger une ressource partagée |",
+            "## Les pièges",
+            "- **Accès concurrent** sans protection : données incohérentes.",
+            "- **Interblocage** (*deadlock*) : deux tâches s’attendent mutuellement.",
+            "- **Famine** : une tâche prioritaire qui ne s’endort jamais bloque les autres.",
+            "- **Débordement de pile** d’une tâche.",
+            "Une tâche doit **attendre en se bloquant** (vTaskDelay), pas en boucle vide.",
+            "## Le chien de garde",
+            "Le **watchdog** redémarre le système si le programme ne le « nourrit » plus : filet contre les blocages. On le nourrit depuis la boucle principale, jamais à l’aveugle depuis une interruption.",
+            "## Faut-il un RTOS ?",
+            "Pour quelques tâches simples, une boucle non bloquante suffit."
+          ],
+          "approfondi": [
+            "## Inversion de priorité",
+            "Les mutex avec héritage de priorité la limitent."
+          ],
+          "keyPoints": [
+            "Tâches, priorités, préemption.",
+            "Mutex pour le partage.",
+            "Watchdog contre les blocages."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un ordonnanceur",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📋",
+                    "label": "Tâches"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧭",
+                    "label": "Ordonnanceur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🧠",
+                    "label": "Processeur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "priorités",
+                    "text": "Les tâches prêtes attendent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "la plus prioritaire",
+                    "text": "Elle s’exécute."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Un mutex sert à :",
+              "ok": "protéger une ressource partagée",
+              "no": [
+                "alimenter la carte",
+                "mesurer une tension"
+              ],
+              "why": "Exclusion."
+            },
+            {
+              "id": "m4q32",
+              "q": "Deux tâches qui s’attendent :",
+              "ok": "un interblocage",
+              "no": [
+                "un débordement secteur",
+                "une PWM"
+              ],
+              "why": "Deadlock."
+            },
+            {
+              "id": "m4q33",
+              "q": "Le watchdog :",
+              "ok": "redémarre un système bloqué",
+              "no": [
+                "surveille la maison",
+                "augmente la fréquence"
+              ],
+              "why": "Filet."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "delay() dans un programme réactif :",
+          "ok": "à éviter",
+          "no": [
+            "indispensable partout",
+            "plus précis qu’un timer"
+          ],
+          "why": "Bloquant."
+        },
+        {
+          "id": "m4e2",
+          "q": "millis() déborde après environ :",
+          "ok": "49 jours",
+          "no": [
+            "1 heure",
+            "10 ans"
+          ],
+          "why": "32 bits."
+        },
+        {
+          "id": "m4e3",
+          "q": "Échéance stricte :",
+          "ok": "airbag",
+          "no": [
+            "fond d’écran",
+            "journal de bord"
+          ],
+          "why": "Hard real-time."
+        },
+        {
+          "id": "m4e4",
+          "q": "*queue* sert à :",
+          "ok": "transmettre des données entre tâches",
+          "no": [
+            "couper le courant",
+            "trier des LED"
+          ],
+          "why": "File."
+        },
+        {
+          "id": "m4e5",
+          "q": "Préemptif signifie :",
+          "ok": "une tâche prioritaire peut interrompre",
+          "no": [
+            "les tâches ne s’interrompent jamais",
+            "tout est aléatoire"
+          ],
+          "why": "Ordonnanceur."
+        },
+        {
+          "id": "m4e6",
+          "q": "Transition d’une machine à états :",
+          "ok": "passage d’un état à un autre",
+          "no": [
+            "une soudure",
+            "une tension"
+          ],
+          "why": "Événement."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Conception de carte",
       "summary": "Plans de masse, CEM, tests.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Alimentation et découplage",
+          "duration": 7,
+          "essentiel": [
+            "## Protéger l’entrée",
+            "| Menace | Parade |",
+            "|---|---|",
+            "| inversion de polarité | diode Schottky ou MOSFET |",
+            "| surintensité | fusible, fusible réarmable |",
+            "| surtension, ESD | diode TVS |",
+            "## Découpler",
+            "- **100 nF céramique** par broche d’alimentation, au plus près.",
+            "- Un condensateur **réservoir** (10 µF et plus) près de chaque zone.",
+            "## Boucles de courant",
+            "Le courant revient toujours par la masse : une **petite boucle** rayonne et capte moins. Un **plan de masse continu** sous les signaux offre le chemin le plus court. Évitez de le couper.",
+            "## Analogique et numérique",
+            "Éloigner les signaux de mesure des commutations ; filtrer l’alimentation analogique (ferrite ou RC).",
+            "## Budget de puissance",
+            "Additionner les courants maximaux, ajouter une marge, vérifier l’échauffement du régulateur.",
+            "## Quartz",
+            "Le placer contre les broches, pistes courtes.",
+            "## Vérifier",
+            "Suivez du doigt le retour de chaque courant : s’il doit faire un long détour, revoyez le placement."
+          ],
+          "approfondi": [
+            "## Empilage",
+            "Quatre couches offrent des plans dédiés."
+          ],
+          "keyPoints": [
+            "Protéger l’entrée.",
+            "100 nF par broche.",
+            "Plan de masse continu."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Distribution",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔌",
+                    "label": "Entrée"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🛡️",
+                    "label": "Protection"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📏",
+                    "label": "Régulateur"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "🧠",
+                    "label": "Circuits"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "entrée",
+                    "text": "Fusible et inversion."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "sûr",
+                    "text": "La tension est régulée."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "découplé",
+                    "text": "Condensateurs au plus près."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Contre l’ESD et les surtensions :",
+              "ok": "une diode TVS",
+              "no": [
+                "une LED rouge",
+                "un potentiomètre"
+              ],
+              "why": "Écrêtage."
+            },
+            {
+              "id": "m5q12",
+              "q": "Couper le plan de masse sous un signal :",
+              "ok": "allonge la boucle de retour",
+              "no": [
+                "améliore tout",
+                "n’a aucun effet"
+              ],
+              "why": "Rayonnement."
+            },
+            {
+              "id": "m5q13",
+              "q": "Découplage typique par broche :",
+              "ok": "100 nF",
+              "no": [
+                "1 F",
+                "1 pF"
+              ],
+              "why": "Céramique."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Signaux et fiabilité",
+          "duration": 7,
+          "essentiel": [
+            "## Quand la piste compte",
+            "Avec des fronts rapides, une piste longue se comporte comme une **ligne de transmission** : réflexions et dépassements. Une **résistance série** (22 à 100 Ω) près de l’émetteur amortit.",
+            "## Paires différentielles",
+            "USB, CAN, RS-485 : router **les deux pistes ensemble**, de même longueur.",
+            "## Diaphonie",
+            "Deux pistes longues et proches se perturbent : les espacer, intercaler de la masse.",
+            "## Connecteurs",
+            "Protéger ceux qui sortent du boîtier (ESD), détromper pour éviter les branchements inversés, étiqueter.",
+            "## Programmation et test",
+            "Prévoir un connecteur de programmation, des **points de test** sur les alimentations et les bus, une LED d’état débrayable.",
+            "## Radio",
+            "Laisser la zone de l’antenne **sans cuivre**, en bord de carte, comme l’indique le fabricant du module.",
+            "## CEM et normes",
+            "Un produit vendu doit respecter des exigences de compatibilité électromagnétique et de sécurité. Un module radio **certifié** simplifie beaucoup."
+          ],
+          "approfondi": [
+            "## Simulation",
+            "Des calculateurs d’impédance aident pour l’USB rapide."
+          ],
+          "keyPoints": [
+            "Résistance série sur les fronts.",
+            "Paires différentielles ensemble.",
+            "Antenne dégagée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un front rapide",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📤",
+                    "label": "Émetteur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "〰️",
+                    "label": "Piste"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📥",
+                    "label": "Récepteur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "front",
+                    "text": "Le signal part."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "réflexion possible",
+                    "text": "Une piste longue se comporte comme une ligne."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Une paire différentielle se route :",
+              "ok": "ensemble et de même longueur",
+              "no": [
+                "aux deux bouts opposés",
+                "avec une seule piste"
+              ],
+              "why": "Symétrie."
+            },
+            {
+              "id": "m5q22",
+              "q": "Sous une antenne :",
+              "ok": "pas de cuivre",
+              "no": [
+                "un plan de masse plein",
+                "un gros condensateur"
+              ],
+              "why": "Rayonnement."
+            },
+            {
+              "id": "m5q23",
+              "q": "Une résistance série sur une horloge :",
+              "ok": "amortit les réflexions",
+              "no": [
+                "double la fréquence",
+                "alimente la puce"
+              ],
+              "why": "Adaptation."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Fabriquer et valider",
+          "duration": 7,
+          "essentiel": [
+            "## Préparer la fabrication",
+            "- Passer le **DRC** avec les règles du fabricant (largeur, espacement, perçage minimal).",
+            "- Exporter Gerber, perçages, **BOM** et fichier de placement si assemblage.",
+            "- Choisir des composants **disponibles**, avec des alternatives.",
+            "## Revue",
+            "Relire le schéma contre les fiches techniques : brochage, tensions, broches de démarrage du microcontrôleur.",
+            "## Mettre en service",
+            "1. Inspection.",
+            "2. Court-circuit entre alimentation et masse.",
+            "3. Alimentation de laboratoire avec **limite de courant**.",
+            "4. Tensions de chaque rail.",
+            "5. Programmation puis tests un à un.",
+            "## Errata",
+            "Noter chaque défaut et la correction pour la **révision suivante** ; marquer la version sur la carte.",
+            "## Conception pour le test",
+            "Des points accessibles et un firmware de test accélèrent les séries.",
+            "## Coût",
+            "Moins de références différentes simplifie l’achat et l’assemblage.",
+            "## Avant de commander",
+            "Commandez quelques exemplaires seulement pour la première version."
+          ],
+          "approfondi": [
+            "## Température",
+            "Vérifier les composants chauds après une longue marche."
+          ],
+          "keyPoints": [
+            "DRC et BOM.",
+            "Limite de courant au premier allumage.",
+            "Versionner la carte."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Mise en service",
+              "params": {
+                "code": [
+                  "1. Inspecter",
+                  "2. Vérifier les courts-circuits",
+                  "3. Alimenter avec limite",
+                  "4. Programmer",
+                  "5. Tester chaque fonction"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Soudures et orientations."
+                  },
+                  {
+                    "line": 2,
+                    "text": "Résistance entre alim et masse."
+                  },
+                  {
+                    "line": 3,
+                    "text": "On surveille le courant."
+                  },
+                  {
+                    "line": 4,
+                    "text": "Un programme simple d’abord."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Un module à la fois."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Au premier allumage :",
+              "ok": "limiter le courant",
+              "no": [
+                "pleine puissance sans surveiller",
+                "brancher au secteur"
+              ],
+              "why": "Sécurité du circuit."
+            },
+            {
+              "id": "m5q32",
+              "q": "La BOM est :",
+              "ok": "la liste des composants",
+              "no": [
+                "un test radio",
+                "un alliage"
+              ],
+              "why": "Nomenclature."
+            },
+            {
+              "id": "m5q33",
+              "q": "Les errata servent à :",
+              "ok": "corriger la révision suivante",
+              "no": [
+                "décorer",
+                "augmenter la tension"
+              ],
+              "why": "Suivi."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "Contre l’inversion de polarité :",
+          "ok": "diode Schottky ou MOSFET",
+          "no": [
+            "quartz",
+            "antenne"
+          ],
+          "why": "Protection."
+        },
+        {
+          "id": "m5e2",
+          "q": "Un fusible réarmable protège contre :",
+          "ok": "la surintensité",
+          "no": [
+            "le bruit logiciel",
+            "la lumière"
+          ],
+          "why": "Courant."
+        },
+        {
+          "id": "m5e3",
+          "q": "La diaphonie vient :",
+          "ok": "de pistes proches et longues",
+          "no": [
+            "d’une LED",
+            "du vernis"
+          ],
+          "why": "Couplage."
+        },
+        {
+          "id": "m5e4",
+          "q": "Points de test :",
+          "ok": "facilitent la mise au point",
+          "no": [
+            "remplacent le schéma",
+            "chauffent la carte"
+          ],
+          "why": "Accès."
+        },
+        {
+          "id": "m5e5",
+          "q": "Module radio certifié :",
+          "ok": "simplifie la conformité",
+          "no": [
+            "est interdit",
+            "supprime l’antenne"
+          ],
+          "why": "Normes."
+        },
+        {
+          "id": "m5e6",
+          "q": "DRC :",
+          "ok": "contrôle des règles de conception",
+          "no": [
+            "un type de diode",
+            "un bus"
+          ],
+          "why": "Vérification."
+        }
+      ]
     }
   ]
 }

@@ -380,25 +380,1485 @@
       "id": "m2",
       "title": "Alimentations",
       "summary": "Régulateurs linéaires et à découpage.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Du secteur au continu",
+          "duration": 7,
+          "essentiel": [
+            "> Sécurité : le secteur **230 V tue**. Ne fabriquez pas et n’ouvrez pas d’alimentation secteur. Pour vos montages, utilisez un **bloc certifié** (USB, 12 V) et travaillez côté basse tension.",
+            "## Les quatre étages",
+            "| Étage | Rôle |",
+            "|---|---|",
+            "| transformation | abaisser et **isoler** du secteur |",
+            "| redressement | rendre la tension toujours positive |",
+            "| filtrage | lisser avec un condensateur |",
+            "| régulation | tenir une tension stable |",
+            "## Redressement",
+            "Un **pont de 4 diodes** utilise les deux alternances : à 50 Hz, on obtient **100 Hz** d’ondulation. Deux diodes conduisent à la fois : on perd environ 1,4 V.",
+            "## Tension efficace et crête",
+            "Une tension alternative de 12 V efficaces atteint en crête 12 × √2 ≈ **17 V**.",
+            "## Ondulation",
+            "ΔU ≈ I / (f × C). Pour 100 mA, 100 Hz et 1000 µF : 0,1 / (100 × 0,001) = **1 V**.",
+            "## Blocs modernes",
+            "Les chargeurs sont des **alimentations à découpage** : ils commutent à haute fréquence, d’où un transformateur minuscule et un bon rendement."
+          ],
+          "approfondi": [
+            "## Décharge",
+            "Les condensateurs internes restent dangereux après débranchement."
+          ],
+          "keyPoints": [
+            "Transformer, redresser, filtrer, réguler.",
+            "Crête = efficace × √2.",
+            "Utiliser des blocs certifiés."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Les étages d’une alimentation",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔌",
+                    "label": "Transformer"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔺",
+                    "label": "Redresser"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🪣",
+                    "label": "Filtrer"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "📏",
+                    "label": "Réguler"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "alternatif",
+                    "text": "La tension est abaissée et isolée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "ondulé",
+                    "text": "Les diodes redressent."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "lissé",
+                    "text": "Le condensateur comble les creux."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Un pont de diodes sert à :",
+              "ok": "redresser",
+              "no": [
+                "réguler",
+                "isoler"
+              ],
+              "why": "Sens unique."
+            },
+            {
+              "id": "m2q12",
+              "q": "Crête d’une tension de 12 V efficaces :",
+              "ok": "environ 17 V",
+              "no": [
+                "12 V",
+                "24 V"
+              ],
+              "why": "× √2."
+            },
+            {
+              "id": "m2q13",
+              "q": "Pour alimenter un montage sans risque :",
+              "ok": "un bloc secteur certifié",
+              "no": [
+                "un fil sur la prise",
+                "un transformateur récupéré nu"
+              ],
+              "why": "Isolation garantie."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Les régulateurs linéaires",
+          "duration": 7,
+          "essentiel": [
+            "## Principe",
+            "Un régulateur **linéaire** maintient une tension de sortie fixe en dissipant l’excédent en chaleur.",
+            "## Le 7805",
+            "Trois pattes : **entrée, masse, sortie** (5 V). On ajoute des condensateurs en entrée et en sortie, au plus près.",
+            "## La tension de chute",
+            "Il lui faut une entrée d’au moins **7 V** environ pour sortir 5 V (*dropout* de 2 V). Un régulateur **LDO** se contente de quelques centaines de mV.",
+            "## La chaleur",
+            "**P = (Ventrée − Vsortie) × I**",
+            "Avec 12 V en entrée, 5 V en sortie et 0,5 A : 7 × 0,5 = **3,5 W**. Il faut un **dissipateur**.",
+            "## Rendement",
+            "Environ Vsortie / Ventrée : 5/12 ≈ 42 %.",
+            "## Protections",
+            "La plupart limitent le courant et se coupent en cas de surchauffe.",
+            "## Réglable",
+            "Le **LM317** donne une sortie ajustable avec deux résistances : Vs ≈ 1,25 × (1 + R2/R1).",
+            "## Quand le choisir",
+            "Faible courant, peu d’écart de tension, besoin d’une sortie peu bruitée."
+          ],
+          "approfondi": [
+            "## Résistance thermique",
+            "En °C/W : elle relie la puissance à l’échauffement."
+          ],
+          "keyPoints": [
+            "Excédent dissipé en chaleur.",
+            "P = (Ve − Vs) × I.",
+            "LDO : faible chute."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "7805",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔋",
+                    "label": "9 à 12 V"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⬛",
+                    "label": "7805"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💡",
+                    "label": "5 V"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "entrée",
+                    "text": "La tension d’entrée varie."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "5 V stable",
+                    "text": "L’excédent part en chaleur."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "9 V → 5 V à 0,2 A dissipe :",
+              "ok": "0,8 W",
+              "no": [
+                "1,8 W",
+                "0,2 W"
+              ],
+              "why": "4 × 0,2."
+            },
+            {
+              "id": "m2q22",
+              "q": "Le 7805 délivre :",
+              "ok": "5 V",
+              "no": [
+                "7 V",
+                "8,05 V"
+              ],
+              "why": "Les deux derniers chiffres."
+            },
+            {
+              "id": "m2q23",
+              "q": "Un LDO :",
+              "ok": "accepte une faible différence entrée-sortie",
+              "no": [
+                "élève la tension",
+                "redresse le secteur"
+              ],
+              "why": "Low dropout."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Les convertisseurs à découpage",
+          "duration": 8,
+          "essentiel": [
+            "## Commuter au lieu de brûler",
+            "Un convertisseur **à découpage** ouvre et ferme un transistor très vite, stocke l’énergie dans une **bobine** et un condensateur, puis la restitue. Rendement souvent de **80 à 95 %**.",
+            "## Les familles",
+            "| Nom | Effet |",
+            "|---|---|",
+            "| **buck** | abaisse la tension |",
+            "| **boost** | **élève** la tension |",
+            "| buck-boost | les deux |",
+            "## Conservation de la puissance",
+            "La puissance de sortie ne dépasse jamais celle d’entrée. Un boost de 3,7 V vers 5 V à 1 A demande plus de 1,35 A en entrée (5 W / 3,7 V), davantage avec les pertes.",
+            "## Modules prêts à l’emploi",
+            "On trouve des modules réglables : on règle la sortie **au multimètre avant** de brancher la charge.",
+            "## Inconvénients",
+            "Bruit et ondulation à haute fréquence : ajouter des condensateurs, garder des fils courts.",
+            "## Choisir",
+            "| Besoin | Solution |",
+            "|---|---|",
+            "| fort écart, fort courant | découpage |",
+            "| petit courant, signal sensible | linéaire |",
+            "## Batteries",
+            "Les accumulateurs lithium exigent un **circuit de charge et de protection** dédié : mal chargés, ils peuvent s’enflammer."
+          ],
+          "approfondi": [
+            "## Enchaîner",
+            "Découpage puis LDO combine rendement et calme."
+          ],
+          "keyPoints": [
+            "*buck* abaisse, *boost* élève.",
+            "Bon rendement, plus de bruit.",
+            "Lithium : circuit de charge dédié."
+          ],
+          "visuals": [
+            {
+              "type": "signal",
+              "title": "Le découpage",
+              "params": {
+                "mode": "pwm"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Un convertisseur *boost* :",
+              "ok": "élève la tension",
+              "no": [
+                "abaisse la tension",
+                "redresse"
+              ],
+              "why": "Survolteur."
+            },
+            {
+              "id": "m2q32",
+              "q": "Avantage principal du découpage :",
+              "ok": "le rendement",
+              "no": [
+                "l’absence de bruit",
+                "la simplicité absolue"
+              ],
+              "why": "Peu de pertes."
+            },
+            {
+              "id": "m2q33",
+              "q": "Avant de brancher la charge à un module réglable :",
+              "ok": "régler et mesurer la sortie",
+              "no": [
+                "tout brancher et voir",
+                "retirer la masse"
+              ],
+              "why": "Protection."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "Étage qui lisse :",
+          "ok": "le filtrage",
+          "no": [
+            "la transformation",
+            "la commutation de phase"
+          ],
+          "why": "Condensateur."
+        },
+        {
+          "id": "m2e2",
+          "q": "50 Hz redressé en double alternance :",
+          "ok": "100 Hz",
+          "no": [
+            "50 Hz",
+            "25 Hz"
+          ],
+          "why": "Deux bosses."
+        },
+        {
+          "id": "m2e3",
+          "q": "12 V → 5 V linéaire à 1 A dissipe :",
+          "ok": "7 W",
+          "no": [
+            "5 W",
+            "12 W"
+          ],
+          "why": "7 × 1."
+        },
+        {
+          "id": "m2e4",
+          "q": "*buck* signifie :",
+          "ok": "abaisseur",
+          "no": [
+            "élévateur",
+            "redresseur"
+          ],
+          "why": "Step-down."
+        },
+        {
+          "id": "m2e5",
+          "q": "Rendement d’un linéaire 12 → 6 V :",
+          "ok": "environ 50 %",
+          "no": [
+            "95 %",
+            "100 %"
+          ],
+          "why": "Vs/Ve."
+        },
+        {
+          "id": "m2e6",
+          "q": "Le secteur 230 V :",
+          "ok": "est mortel, ne pas y toucher",
+          "no": [
+            "se manipule à mains nues",
+            "est une basse tension"
+          ],
+          "why": "Sécurité."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Amplificateurs opérationnels",
       "summary": "Comparateur, suiveur, gain.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Le principe",
+          "duration": 7,
+          "essentiel": [
+            "## Un amplificateur différentiel",
+            "L’**AOP** a deux entrées, **non inverseuse (+)** et **inverseuse (−)**, une sortie et une alimentation. Il amplifie la **différence** V+ − V− avec un gain énorme (100 000 et plus).",
+            "## Le modèle idéal",
+            "- Gain infini.",
+            "- Les entrées **n’absorbent aucun courant**.",
+            "- La sortie fournit la tension voulue (dans ses limites).",
+            "## La saturation",
+            "La sortie ne peut dépasser les tensions d’**alimentation**. Sans réaction, la moindre différence la fait saturer en haut ou en bas.",
+            "## Le comparateur",
+            "C’est ce mode sans réaction : V+ > V− donne la sortie haute, sinon basse.",
+            "## La contre-réaction",
+            "En renvoyant une partie de la sortie vers l’entrée **−**, on stabilise le montage. Règle pratique alors : **V+ ≈ V−**, tant que la sortie n’est pas saturée.",
+            "## Alimentation",
+            "Symétrique (+12 / −12 V) ou simple (0 / 5 V). Un modèle *rail-to-rail* approche les deux bornes. Le LM358 est courant et fonctionne en alimentation simple."
+          ],
+          "approfondi": [
+            "## Limites réelles",
+            "Décalage d’entrée, bande passante, courant de sortie limité."
+          ],
+          "keyPoints": [
+            "Amplifie V+ − V−.",
+            "Pas de courant dans les entrées.",
+            "Avec contre-réaction : V+ ≈ V−."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "L’amplificateur opérationnel",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "➕",
+                    "label": "Entrée +"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔺",
+                    "label": "AOP"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📤",
+                    "label": "Sortie"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "V+ − V−",
+                    "text": "La différence est amplifiée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Vs",
+                    "text": "La sortie réagit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Un AOP amplifie :",
+              "ok": "la différence entre ses entrées",
+              "no": [
+                "la somme des alimentations",
+                "le courant du secteur"
+              ],
+              "why": "Différentiel."
+            },
+            {
+              "id": "m3q12",
+              "q": "Sans contre-réaction, il fonctionne en :",
+              "ok": "comparateur",
+              "no": [
+                "suiveur",
+                "filtre"
+              ],
+              "why": "Saturation."
+            },
+            {
+              "id": "m3q13",
+              "q": "La sortie est limitée par :",
+              "ok": "les tensions d’alimentation",
+              "no": [
+                "la couleur du boîtier",
+                "rien"
+              ],
+              "why": "Saturation."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les montages amplificateurs",
+          "duration": 7,
+          "essentiel": [
+            "## Non inverseur",
+            "Signal sur **+**, diviseur R1/R2 entre sortie, **−** et masse.",
+            "**Gain = 1 + R2 / R1**",
+            "Avec R1 = 1 kΩ et R2 = 9 kΩ : gain 10. La sortie garde le même signe.",
+            "## Inverseur",
+            "Signal via R1 sur **−**, R2 entre sortie et **−**, **+** à la référence.",
+            "**Gain = − R2 / R1**",
+            "R1 = 1 kΩ, R2 = 10 kΩ : gain −10.",
+            "## Suiveur",
+            "Sortie reliée directement à **−** : **gain 1**. Il ne consomme presque rien sur la source et peut alimenter la charge : c’est un **adaptateur d’impédance**.",
+            "## Exemple",
+            "Un capteur fournit 0 à 0,5 V ; avec un gain de 10, on obtient 0 à 5 V, toute la plage du CAN.",
+            "## Vérifier",
+            "La sortie calculée doit rester **entre les alimentations**, sinon le signal est **écrêté**.",
+            "## Choix des résistances",
+            "Entre 1 kΩ et 100 kΩ en général.",
+            "## En résumé",
+            "Choisissez le montage selon le besoin : amplifier sans inverser, inverser, ou simplement recopier la tension sans charger la source."
+          ],
+          "approfondi": [
+            "## Sommateur",
+            "Plusieurs résistances d’entrée sur un inverseur additionnent les signaux."
+          ],
+          "keyPoints": [
+            "Non inverseur : 1 + R2/R1.",
+            "Inverseur : −R2/R1.",
+            "Suiveur : gain 1."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Contre-réaction",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📥",
+                    "label": "Entrée"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔺",
+                    "label": "AOP"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📤",
+                    "label": "Sortie"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "↩️",
+                    "label": "Retour"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "signal",
+                    "text": "L’entrée attaque l’AOP."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "amplifié",
+                    "text": "La sortie suit."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "fraction",
+                    "text": "Deux résistances renvoient une partie."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Gain non inverseur, R1 = 1 kΩ, R2 = 4 kΩ :",
+              "ok": "5",
+              "no": [
+                "4",
+                "0,25"
+              ],
+              "why": "1 + 4."
+            },
+            {
+              "id": "m3q22",
+              "q": "Gain d’un suiveur :",
+              "ok": "1",
+              "no": [
+                "0",
+                "infini"
+              ],
+              "why": "Copie."
+            },
+            {
+              "id": "m3q23",
+              "q": "Gain inverseur, R1 = 2 kΩ, R2 = 20 kΩ :",
+              "ok": "−10",
+              "no": [
+                "10",
+                "−0,1"
+              ],
+              "why": "−R2/R1."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Comparateur et hystérésis",
+          "duration": 7,
+          "essentiel": [
+            "## Comparer à un seuil",
+            "On applique une tension de **référence** (un diviseur) à une entrée et le capteur à l’autre. La sortie bascule quand le capteur dépasse le seuil.",
+            "## Le problème du bruit",
+            "Près du seuil, le bruit fait basculer la sortie **de nombreuses fois**.",
+            "## L’hystérésis",
+            "Une résistance entre la sortie et l’entrée **+** (**réaction positive**) crée **deux seuils** : un pour monter, un autre, plus bas, pour descendre. C’est la **bascule de Schmitt**.",
+            "| Signal | Sortie |",
+            "|---|---|",
+            "| dépasse le seuil haut | bascule |",
+            "| entre les deux | inchangée |",
+            "| sous le seuil bas | rebascule |",
+            "## Réaction positive ou négative",
+            "| Vers l’entrée | Effet |",
+            "|---|---|",
+            "| − | amplification stable |",
+            "| + | basculement franc, mémoire |",
+            "## Comparateurs dédiés",
+            "Le **LM393** est plus rapide qu’un AOP employé en comparateur. Sa sortie à **collecteur ouvert** exige une résistance de tirage.",
+            "## Usages",
+            "Thermostat, détecteur d’obscurité, seuil de batterie faible."
+          ],
+          "approfondi": [
+            "## Largeur",
+            "Elle doit dépasser l’amplitude du bruit."
+          ],
+          "keyPoints": [
+            "Seuil fixé par un diviseur.",
+            "Hystérésis = deux seuils.",
+            "LM393 : tirage nécessaire."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Détecteur de chaleur",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "t",
+                    "label": "Tension du capteur",
+                    "type": "range",
+                    "min": 0,
+                    "max": 50,
+                    "value": 20,
+                    "unit": " (×0,1 V)"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "icon": "🚨",
+                    "label": "Alerte",
+                    "when": [
+                      {
+                        "input": "t",
+                        "op": ">",
+                        "value": 25
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "L’hystérésis sert à :",
+              "ok": "éviter les basculements répétés",
+              "no": [
+                "amplifier mille fois",
+                "alimenter le circuit"
+              ],
+              "why": "Deux seuils."
+            },
+            {
+              "id": "m3q32",
+              "q": "Elle s’obtient par une réaction :",
+              "ok": "positive",
+              "no": [
+                "négative",
+                "nulle"
+              ],
+              "why": "Vers l’entrée +."
+            },
+            {
+              "id": "m3q33",
+              "q": "La sortie du LM393 demande :",
+              "ok": "une résistance de tirage",
+              "no": [
+                "une bobine",
+                "rien en aucun cas"
+              ],
+              "why": "Collecteur ouvert."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Entrées d’un AOP idéal :",
+          "ok": "ne consomment pas de courant",
+          "no": [
+            "consomment 1 A",
+            "sont reliées à la masse"
+          ],
+          "why": "Impédance infinie."
+        },
+        {
+          "id": "m3e2",
+          "q": "Sortie saturée signifie :",
+          "ok": "elle bute sur l’alimentation",
+          "no": [
+            "elle vaut zéro toujours",
+            "le circuit est éteint"
+          ],
+          "why": "Limite."
+        },
+        {
+          "id": "m3e3",
+          "q": "Montage qui inverse le signe :",
+          "ok": "l’inverseur",
+          "no": [
+            "le suiveur",
+            "le non inverseur"
+          ],
+          "why": "Gain négatif."
+        },
+        {
+          "id": "m3e4",
+          "q": "Gain non inverseur avec R2 = R1 :",
+          "ok": "2",
+          "no": [
+            "1",
+            "0"
+          ],
+          "why": "1 + 1."
+        },
+        {
+          "id": "m3e5",
+          "q": "La bascule de Schmitt possède :",
+          "ok": "deux seuils",
+          "no": [
+            "un seul seuil",
+            "aucun seuil"
+          ],
+          "why": "Hystérésis."
+        },
+        {
+          "id": "m3e6",
+          "q": "Un suiveur est utile pour :",
+          "ok": "ne pas charger la source",
+          "no": [
+            "doubler la tension",
+            "redresser"
+          ],
+          "why": "Adaptation."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Capteurs",
       "summary": "Température, lumière, distance.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Capteurs de température et de lumière",
+          "duration": 7,
+          "essentiel": [
+            "## Le principe",
+            "Un **capteur** transforme une grandeur physique en signal électrique.",
+            "| Capteur | Sortie | Remarque |",
+            "|---|---|---|",
+            "| CTN | résistance | bon marché, non linéaire |",
+            "| LM35 | 10 mV/°C | analogique, linéaire |",
+            "| DS18B20 | numérique (1-Wire) | précis, câble long |",
+            "| DHT22 | numérique | température et humidité |",
+            "| LDR | résistance | lumière |",
+            "## Lire une résistance",
+            "On forme un **pont diviseur** avec une résistance fixe, puis on mesure la tension.",
+            "## Exemple LM35",
+            "À 25 °C, il sort 250 mV. Avec un CAN 10 bits sous 5 V : 0,25 / 5 × 1024 ≈ **51**. Température = tension × 100.",
+            "## Précision, résolution",
+            "La **résolution** est le plus petit écart distingué ; la **précision** (justesse) est la proximité avec la vraie valeur. Un capteur peut afficher des centièmes et se tromper de 1 °C.",
+            "## Étalonner",
+            "Comparer à une référence : glace fondante (0 °C), thermomètre de confiance.",
+            "## Auto-échauffement",
+            "Le courant de mesure chauffe une CTN : garder ce courant faible."
+          ],
+          "approfondi": [
+            "## Moyenner",
+            "Plusieurs lectures réduisent le bruit."
+          ],
+          "keyPoints": [
+            "Diviseur pour les capteurs résistifs.",
+            "LM35 : 10 mV/°C.",
+            "Résolution ≠ précision."
+          ],
+          "visuals": [
+            {
+              "type": "signal",
+              "title": "Du signal au nombre",
+              "params": {
+                "mode": "adc"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "LM35 à 300 mV :",
+              "ok": "30 °C",
+              "no": [
+                "3 °C",
+                "300 °C"
+              ],
+              "why": "10 mV/°C."
+            },
+            {
+              "id": "m4q12",
+              "q": "La résolution est :",
+              "ok": "le plus petit écart distingué",
+              "no": [
+                "la justesse garantie",
+                "le prix"
+              ],
+              "why": "Finesse."
+            },
+            {
+              "id": "m4q13",
+              "q": "Pour lire une CTN :",
+              "ok": "un pont diviseur",
+              "no": [
+                "un relais",
+                "un transformateur"
+              ],
+              "why": "Résistance → tension."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Distance, mouvement et présence",
+          "duration": 7,
+          "essentiel": [
+            "## Ultrasons (HC-SR04)",
+            "Il émet un son et mesure le temps de l’écho.",
+            "**distance = temps × vitesse du son / 2**",
+            "Le son parcourt environ **340 m/s** et fait l’aller-retour. Un écho de 2 ms correspond à 0,34 m, soit **34 cm**.",
+            "## Infrarouge passif (PIR)",
+            "Il détecte les **variations** de chaleur en mouvement. Une personne immobile peut ne pas être détectée.",
+            "## Radar (micro-ondes)",
+            "Détecte de petits mouvements, même la respiration, et traverse certaines cloisons.",
+            "## Autres",
+            "| Capteur | Détecte |",
+            "|---|---|",
+            "| contact reed + aimant | ouverture d’une porte |",
+            "| fin de course | butée mécanique |",
+            "| effet Hall | champ magnétique |",
+            "| accéléromètre | mouvement, inclinaison |",
+            "## Limites des ultrasons",
+            "Surfaces molles ou inclinées, angle large, variation avec la température.",
+            "## Câblage",
+            "Le HC-SR04 sort en 5 V : avec une carte 3,3 V, ajoutez un diviseur sur la broche *Echo*.",
+            "## Choisir",
+            "Pour une distance, ultrasons ; pour un passage, PIR ; pour une ouverture, contact magnétique."
+          ],
+          "approfondi": [
+            "## Temps de vol optique",
+            "Des capteurs laser mesurent de courtes distances avec un faisceau étroit."
+          ],
+          "keyPoints": [
+            "Diviser par 2 (aller-retour).",
+            "PIR : mouvement seulement.",
+            "Reed : ouverture."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Ultrasons",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📤",
+                    "label": "Émetteur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧱",
+                    "label": "Obstacle"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📥",
+                    "label": "Récepteur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "impulsion",
+                    "text": "Le son part."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "écho",
+                    "text": "Il revient ; on chronomètre."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Écho de 4 ms : distance environ :",
+              "ok": "68 cm",
+              "no": [
+                "136 cm",
+                "4 cm"
+              ],
+              "why": "0,004×340/2."
+            },
+            {
+              "id": "m4q22",
+              "q": "Un PIR détecte :",
+              "ok": "les variations infrarouges en mouvement",
+              "no": [
+                "la distance exacte",
+                "l’humidité"
+              ],
+              "why": "Passif."
+            },
+            {
+              "id": "m4q23",
+              "q": "Pour une porte ouverte :",
+              "ok": "un contact reed et un aimant",
+              "no": [
+                "un LM35",
+                "une LDR enterrée"
+              ],
+              "why": "Magnétique."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Conditionner le signal",
+          "duration": 7,
+          "essentiel": [
+            "## Pourquoi adapter",
+            "Le signal d’un capteur est souvent **trop faible**, **bruité** ou dans une **mauvaise plage**.",
+            "## Les outils",
+            "| Problème | Solution |",
+            "|---|---|",
+            "| trop faible | amplifier (AOP) |",
+            "| bruit rapide | filtre passe-bas RC |",
+            "| source fragile | suiveur |",
+            "| trop haute tension | diviseur |",
+            "| perturbations dangereuses | isolation (optocoupleur) |",
+            "## Protéger l’entrée",
+            "Une entrée de microcontrôleur ne doit pas dépasser son alimentation. Résistance série et diodes de protection limitent les accidents.",
+            "## Le filtre RC",
+            "Fréquence de coupure **f = 1 / (2πRC)**. 10 kΩ et 1 µF : environ **16 Hz**, convenable pour une température.",
+            "## Filtrer par logiciel",
+            "```",
+            "somme = 0;",
+            "for (int i = 0; i < 16; i++) somme += analogRead(A0);",
+            "moyenne = somme / 16;",
+            "```",
+            "La **médiane** élimine les valeurs aberrantes.",
+            "## Longs câbles",
+            "Préférer une sortie numérique ou différentielle, des fils torsadés, et une masse soignée.",
+            "## L’optocoupleur",
+            "Une LED et un phototransistor dans un boîtier : le signal passe par la lumière, sans liaison électrique."
+          ],
+          "approfondi": [
+            "## Boucle 4-20 mA",
+            "Standard industriel : un courant ne s’atténue pas avec la longueur."
+          ],
+          "keyPoints": [
+            "Passe-bas contre le bruit.",
+            "Diviseur pour réduire.",
+            "Optocoupleur pour isoler."
+          ],
+          "visuals": [
+            {
+              "type": "signal",
+              "title": "Filtrer",
+              "params": {
+                "mode": "rc"
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Contre un bruit rapide :",
+              "ok": "un filtre passe-bas",
+              "no": [
+                "un passe-haut",
+                "un boost"
+              ],
+              "why": "Lissage."
+            },
+            {
+              "id": "m4q32",
+              "q": "Isoler deux circuits :",
+              "ok": "un optocoupleur",
+              "no": [
+                "un fil direct",
+                "une résistance seule"
+              ],
+              "why": "Lumière."
+            },
+            {
+              "id": "m4q33",
+              "q": "La médiane sert à :",
+              "ok": "éliminer les valeurs aberrantes",
+              "no": [
+                "amplifier",
+                "alimenter"
+              ],
+              "why": "Robuste."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Un DS18B20 sort :",
+          "ok": "un signal numérique",
+          "no": [
+            "10 mV/°C",
+            "une résistance"
+          ],
+          "why": "1-Wire."
+        },
+        {
+          "id": "m4e2",
+          "q": "Le HC-SR04 mesure :",
+          "ok": "une distance",
+          "no": [
+            "une température",
+            "un courant"
+          ],
+          "why": "Ultrasons."
+        },
+        {
+          "id": "m4e3",
+          "q": "5 V vers une entrée 3,3 V :",
+          "ok": "utiliser un diviseur",
+          "no": [
+            "brancher directement",
+            "ajouter une bobine en série seule"
+          ],
+          "why": "Protection."
+        },
+        {
+          "id": "m4e4",
+          "q": "Une personne immobile face à un PIR :",
+          "ok": "peut ne pas être détectée",
+          "no": [
+            "est toujours détectée",
+            "fait sonner sans fin"
+          ],
+          "why": "Variation requise."
+        },
+        {
+          "id": "m4e5",
+          "q": "Étalonner c’est :",
+          "ok": "comparer à une référence",
+          "no": [
+            "peindre le capteur",
+            "augmenter la tension"
+          ],
+          "why": "Correction."
+        },
+        {
+          "id": "m4e6",
+          "q": "10 kΩ et 1 µF coupent vers :",
+          "ok": "16 Hz",
+          "no": [
+            "16 kHz",
+            "1 MHz"
+          ],
+          "why": "1/(2πRC)."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Du montage au circuit imprimé",
       "summary": "Schéma et routage avec KiCad.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Du prototype au circuit imprimé",
+          "duration": 7,
+          "essentiel": [
+            "## Pourquoi un PCB",
+            "Un **circuit imprimé** remplace la plaque d’essai par des pistes de cuivre : fiable, compact, reproductible.",
+            "## Les étapes",
+            "1. **Prototype** validé sur plaque d’essai.",
+            "2. **Schéma** dans un logiciel (KiCad, libre et gratuit).",
+            "3. **Empreintes** : la forme physique de chaque composant.",
+            "4. **Placement** puis **routage**.",
+            "5. **Vérifications** (ERC pour le schéma, DRC pour la carte).",
+            "6. Export des fichiers **Gerber** et de perçage.",
+            "## Vocabulaire",
+            "| Terme | Sens |",
+            "|---|---|",
+            "| piste | conducteur en cuivre |",
+            "| pastille | zone de soudure |",
+            "| via | trou métallisé reliant deux couches |",
+            "| sérigraphie | texte imprimé |",
+            "| vernis épargne | couche protectrice |",
+            "| CMS | composant monté en surface |",
+            "## Vérifier avant d’envoyer",
+            "Imprimez la carte à l’échelle 1 et posez les vrais composants dessus : les empreintes fausses se voient.",
+            "## Premier projet",
+            "Deux couches, composants traversants, grandes marges.",
+            "## Commander",
+            "Les fabricants en ligne produisent de petites séries à prix modique : comptez le délai de fabrication et de livraison."
+          ],
+          "approfondi": [
+            "## Nomenclature",
+            "La *BOM* liste les composants à commander."
+          ],
+          "keyPoints": [
+            "Schéma, empreintes, routage, Gerber.",
+            "ERC et DRC.",
+            "Vérifier à l’échelle 1."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Les étapes",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "✏️",
+                    "label": "Schéma"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🗺️",
+                    "label": "Routage"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏭",
+                    "label": "Fabrication"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "🔧",
+                    "label": "Assemblage"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "netlist",
+                    "text": "Les liaisons passent au routage."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Gerber",
+                    "text": "Les fichiers partent chez le fabricant."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "carte",
+                    "text": "On soude."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Les fichiers envoyés au fabricant :",
+              "ok": "Gerber",
+              "no": [
+                "JPEG",
+                "le code Arduino"
+              ],
+              "why": "Standard."
+            },
+            {
+              "id": "m5q12",
+              "q": "Un *via* :",
+              "ok": "relie deux couches",
+              "no": [
+                "est un composant",
+                "est un logiciel"
+              ],
+              "why": "Trou métallisé."
+            },
+            {
+              "id": "m5q13",
+              "q": "Le DRC vérifie :",
+              "ok": "les règles de la carte",
+              "no": [
+                "l’orthographe",
+                "le prix"
+              ],
+              "why": "Design rules check."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Router correctement",
+          "duration": 7,
+          "essentiel": [
+            "## Largeur des pistes",
+            "Elle dépend du courant. Ordres de grandeur avec 35 µm de cuivre :",
+            "| Courant | Largeur prudente |",
+            "|---|---|",
+            "| signal | 0,25 mm |",
+            "| 0,5 A | 0,5 mm |",
+            "| 1 à 2 A | 1 à 2 mm |",
+            "Un calculateur donne la valeur précise.",
+            "## Le plan de masse",
+            "Une grande surface de cuivre reliée à GND réduit le bruit et simplifie le routage.",
+            "## Règles d’or",
+            "- Condensateurs de **découplage au plus près** des broches d’alimentation.",
+            "- Pistes **courtes**, angles à 45°.",
+            "- Éloigner les signaux sensibles des parties de puissance.",
+            "- Connecteurs au bord, trous de fixation prévus.",
+            "## Isolement",
+            "Plus la tension est haute, plus l’écart entre pistes doit être grand. **Ne concevez pas de carte 230 V** sans formation : les distances et normes de sécurité sont strictes.",
+            "## Repères",
+            "Indiquez la polarité, la broche 1 et le nom des connecteurs sur la sérigraphie."
+          ],
+          "approfondi": [
+            "## Points de test",
+            "De petites pastilles facilitent la mise au point."
+          ],
+          "keyPoints": [
+            "Largeur selon le courant.",
+            "Plan de masse.",
+            "Découplage au plus près."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un découplage bien placé",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔋",
+                    "label": "Alim"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🟫",
+                    "label": "Condensateur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⬛",
+                    "label": "Circuit"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "piste",
+                    "text": "L’alimentation arrive."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "très court",
+                    "text": "Le condensateur est collé au circuit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Une piste transportant plus de courant doit être :",
+              "ok": "plus large",
+              "no": [
+                "plus fine",
+                "plus longue"
+              ],
+              "why": "Échauffement."
+            },
+            {
+              "id": "m5q22",
+              "q": "Le plan de masse :",
+              "ok": "réduit le bruit",
+              "no": [
+                "augmente la tension",
+                "remplace les composants"
+              ],
+              "why": "Retour de courant."
+            },
+            {
+              "id": "m5q23",
+              "q": "Le découplage se place :",
+              "ok": "au plus près du circuit",
+              "no": [
+                "au bord opposé",
+                "n’importe où"
+              ],
+              "why": "Boucle courte."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Souder et mettre au point",
+          "duration": 7,
+          "essentiel": [
+            "## Le matériel",
+            "Fer à température réglable (vers 320 à 350 °C), étain avec **flux**, support, éponge ou laine métallique, pompe ou tresse à dessouder.",
+            "## La bonne soudure",
+            "Brillante ou satinée, en forme de **petit cône**, qui mouille la patte et la pastille.",
+            "| Défaut | Cause |",
+            "|---|---|",
+            "| boule terne (soudure froide) | pièces pas assez chaudes |",
+            "| pont entre pastilles | trop d’étain |",
+            "| pastille décollée | chauffe trop longue |",
+            "## Ordre de montage",
+            "Des composants les plus **bas** aux plus hauts.",
+            "## Sécurité",
+            "Le fer brûle ; aérez, ne respirez pas les fumées, lavez-vous les mains après l’étain, portez des lunettes en coupant les pattes.",
+            "## Première mise sous tension",
+            "1. Inspection visuelle.",
+            "2. Test de **court-circuit** entre alimentation et masse.",
+            "3. Alimentation avec **limitation de courant**.",
+            "4. Mesure des tensions avant d’insérer les circuits sensibles.",
+            "## Corriger",
+            "Pour reprendre une soudure, ajoutez un peu d’étain neuf puis retirez l’excès à la tresse."
+          ],
+          "approfondi": [
+            "## ESD",
+            "L’électricité statique abîme certains circuits : touchez une masse avant de manipuler."
+          ],
+          "keyPoints": [
+            "Chauffer les pièces, pas l’étain.",
+            "Du plus bas au plus haut.",
+            "Tester le court-circuit avant d’alimenter."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Une soudure",
+              "params": {
+                "code": [
+                  "1. Chauffer pastille et patte",
+                  "2. Apporter l’étain",
+                  "3. Retirer l’étain",
+                  "4. Retirer le fer"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Le fer touche les deux pièces."
+                  },
+                  {
+                    "line": 2,
+                    "text": "L’étain fond sur les pièces, pas sur le fer."
+                  },
+                  {
+                    "line": 3,
+                    "text": "La quantité suffit."
+                  },
+                  {
+                    "line": 4,
+                    "text": "On laisse refroidir sans bouger."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "L’étain s’applique :",
+              "ok": "sur la pastille et la patte chaudes",
+              "no": [
+                "sur le fer seul",
+                "à froid"
+              ],
+              "why": "Mouillage."
+            },
+            {
+              "id": "m5q32",
+              "q": "Une soudure froide est :",
+              "ok": "terne et en boule",
+              "no": [
+                "brillante et conique",
+                "invisible"
+              ],
+              "why": "Manque de chaleur."
+            },
+            {
+              "id": "m5q33",
+              "q": "Avant d’alimenter :",
+              "ok": "chercher un court-circuit",
+              "no": [
+                "augmenter la tension",
+                "retirer la masse"
+              ],
+              "why": "Vérification."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "KiCad est :",
+          "ok": "un logiciel de conception de PCB",
+          "no": [
+            "un composant",
+            "un alliage"
+          ],
+          "why": "Libre."
+        },
+        {
+          "id": "m5e2",
+          "q": "Une *empreinte* est :",
+          "ok": "la forme physique du composant sur la carte",
+          "no": [
+            "une signature",
+            "un fusible"
+          ],
+          "why": "Footprint."
+        },
+        {
+          "id": "m5e3",
+          "q": "CMS signifie :",
+          "ok": "composant monté en surface",
+          "no": [
+            "circuit à masse séparée",
+            "courant maximal sûr"
+          ],
+          "why": "SMD."
+        },
+        {
+          "id": "m5e4",
+          "q": "Un pont de soudure crée :",
+          "ok": "un court-circuit",
+          "no": [
+            "un condensateur utile",
+            "une isolation"
+          ],
+          "why": "Trop d’étain."
+        },
+        {
+          "id": "m5e5",
+          "q": "Carte en 230 V pour un débutant :",
+          "ok": "à éviter",
+          "no": [
+            "bon premier projet",
+            "sans risque"
+          ],
+          "why": "Sécurité."
+        },
+        {
+          "id": "m5e6",
+          "q": "On soude d’abord :",
+          "ok": "les composants les plus bas",
+          "no": [
+            "les plus hauts",
+            "les connecteurs hauts puis les résistances"
+          ],
+          "why": "Stabilité."
+        }
+      ]
     }
   ]
 }
