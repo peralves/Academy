@@ -509,25 +509,1742 @@
       "id": "m2",
       "title": "Modaux et degrés de certitude",
       "summary": "must have, might well, bound to.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "La déduction au présent",
+          "duration": 7,
+          "essentiel": [
+            "## Modaux de probabilité",
+            "Pour juger de la vraisemblance d’un fait, l’anglais dispose d’une échelle.",
+            "| Degré | Modal | Exemple |",
+            "|---|---|---|",
+            "| quasi certain (oui) | **must** | He must be tired. |",
+            "| probable | should | She should be there by now. |",
+            "| possible | may, might, could | It might be true. |",
+            "| quasi certain (non) | **can’t** | That can’t be right. |",
+            "## Le piège",
+            "Le contraire de *must* (déduction) n’est pas *mustn’t* mais **can’t**.",
+            "- *She’s just eaten. She **can’t** be hungry.*",
+            "*mustn’t* exprime seulement une interdiction.",
+            "## Action en cours",
+            "**modal + be + -ing** : *He’s not answering. He must be driving.* (Il doit être au volant.)",
+            "## Nuances",
+            "*might* est un peu plus incertain que *may*. *could* présente une possibilité parmi d’autres.",
+            "*may well* renforce : *It **may well** rain.* (Il y a de fortes chances.)",
+            "Négation d’une éventualité : *might not* / *may not* (peut-être pas) ; *couldn’t* ou *can’t* (impossible)."
+          ],
+          "approfondi": [
+            "## Adverbes et tournures",
+            "*He’s bound to win* (il va forcément gagner). *She’s likely to agree* (elle acceptera probablement). *It’s unlikely.*"
+          ],
+          "keyPoints": [
+            "*must* / *can’t* : certitude.",
+            "*might, may, could* : possibilité.",
+            "*must be -ing* : action probable en cours."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Du soupçon à la certitude",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "❓",
+                    "label": "might"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🤔",
+                    "label": "may"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "✅",
+                    "label": "must"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "indice",
+                    "text": "Un indice rend l’idée plausible."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "preuve",
+                    "text": "La preuve conduit à la certitude."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "*He’s just woken up. He ___ be tired.*",
+              "ok": "can’t",
+              "no": [
+                "mustn’t",
+                "shouldn’t to"
+              ],
+              "why": "Déduction négative."
+            },
+            {
+              "id": "m2q12",
+              "q": "*The lights are on. They ___ be home.*",
+              "ok": "must",
+              "no": [
+                "can’t",
+                "mustn’t"
+              ],
+              "why": "Certitude."
+            },
+            {
+              "id": "m2q13",
+              "q": "*She’s ___ to pass.* (très probable)",
+              "ok": "likely",
+              "no": [
+                "probably",
+                "may"
+              ],
+              "why": "likely to."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "La déduction au passé",
+          "duration": 8,
+          "essentiel": [
+            "## modal + have + participe passé",
+            "| Forme | Sens | Exemple |",
+            "|---|---|---|",
+            "| must have + pp | a sûrement | It must have rained. |",
+            "| might / may / could have + pp | a peut-être | He might have missed the train. |",
+            "| can’t / couldn’t have + pp | n’a sûrement pas | She can’t have said that. |",
+            "- *The ground is wet. It **must have rained**.*",
+            "## En cours dans le passé",
+            "*must have been + -ing* : *You must have been sleeping.*",
+            "## Reproches et regrets",
+            "| Forme | Sens |",
+            "|---|---|",
+            "| should have + pp | il aurait fallu (et ce n’est pas fait) |",
+            "| shouldn’t have + pp | il n’aurait pas fallu (mais c’est fait) |",
+            "| needn’t have + pp | ce n’était pas la peine (mais on l’a fait) |",
+            "- *You **should have** told me.*",
+            "- *You **needn’t have** cooked: we’ve eaten.*",
+            "## needn’t have ou didn’t need to",
+            "*I needn’t have gone* : j’y suis allé pour rien. *I didn’t need to go* : ce n’était pas nécessaire, sans dire si j’y suis allé.",
+            "## Prononciation",
+            "*must have* se réduit en « musta » : ne jamais écrire *must of*."
+          ],
+          "approfondi": [
+            "## could have",
+            "*You could have asked!* peut exprimer l’agacement : « tu aurais pu demander »."
+          ],
+          "keyPoints": [
+            "*must have* + pp : déduction.",
+            "*should have* + pp : reproche.",
+            "*needn’t have* + pp : fait inutilement."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Juger un fait passé",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Certitude",
+                    "at": 30,
+                    "example": "He must have forgotten.",
+                    "translation": "Il a dû oublier."
+                  },
+                  {
+                    "label": "Possibilité",
+                    "at": 22,
+                    "example": "She might have left.",
+                    "translation": "Elle est peut-être partie."
+                  },
+                  {
+                    "label": "Impossibilité",
+                    "at": 38,
+                    "example": "They can’t have seen us.",
+                    "translation": "Ils n’ont pas pu nous voir."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "*The window is broken. Someone ___ it.*",
+              "ok": "must have broken",
+              "no": [
+                "must break",
+                "should break"
+              ],
+              "why": "Déduction passée."
+            },
+            {
+              "id": "m2q22",
+              "q": "Fait mais inutile :",
+              "ok": "You needn’t have come.",
+              "no": [
+                "You mustn’t have come.",
+                "You can’t come."
+              ],
+              "why": "needn’t have."
+            },
+            {
+              "id": "m2q23",
+              "q": "Reproche :",
+              "ok": "You should have called.",
+              "no": [
+                "You must have called.",
+                "You may call."
+              ],
+              "why": "should have."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Atténuer ses affirmations",
+          "duration": 7,
+          "essentiel": [
+            "## Pourquoi atténuer",
+            "En anglais, surtout britannique et professionnel, une affirmation brute paraît agressive. On parle de **hedging**.",
+            "## Les outils",
+            "| Outil | Exemple |",
+            "|---|---|",
+            "| modal | This **might** be a problem. |",
+            "| verbe | It **seems** that… / It **appears** that… |",
+            "| *tend to* | Prices **tend to** rise. |",
+            "| adverbe | **arguably**, **presumably**, **apparently** |",
+            "| quantité | **somewhat**, **fairly**, **rather** |",
+            "## Sens des adverbes",
+            "- **arguably** : on peut soutenir que.",
+            "- **presumably** : je suppose que.",
+            "- **apparently** : à ce qu’il paraît (information entendue).",
+            "## Demandes et critiques",
+            "- *I was wondering if you could…*",
+            "- *I’m not sure that’s entirely accurate.* (= c’est faux)",
+            "- *It might be worth checking.* (= vérifiez)",
+            "- *With respect, …* annonce un désaccord.",
+            "## Comprendre l’implicite",
+            "Un Britannique qui dit *That’s an interesting idea* peut ne pas être convaincu. Le contexte compte.",
+            "## En pratique",
+            "Au lieu de *You’re late with the report*, on dira *It seems the report might be a bit late*."
+          ],
+          "approfondi": [
+            "## À l’écrit académique",
+            "*These results suggest that…* est préférable à *These results prove that…*."
+          ],
+          "keyPoints": [
+            "*seem, appear, tend to*.",
+            "*apparently* = à ce qu’on dit.",
+            "Atténuer une critique avec un modal."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Du direct au nuancé",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Direct",
+                    "translation": "Tu as tort.",
+                    "tokens": [
+                      {
+                        "id": "you1",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "are1",
+                        "text": "are",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "wrong1",
+                        "text": "wrong.",
+                        "role": "jugement"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Nuancé",
+                    "translation": "Il se peut que vous fassiez erreur.",
+                    "tokens": [
+                      {
+                        "id": "you1",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "might1",
+                        "text": "might",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "be1",
+                        "text": "be",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "mistaken1",
+                        "text": "mistaken.",
+                        "role": "jugement"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "*apparently* signifie :",
+              "ok": "à ce qu’il paraît",
+              "no": [
+                "évidemment",
+                "apparemment jamais"
+              ],
+              "why": "Information rapportée."
+            },
+            {
+              "id": "m2q32",
+              "q": "La critique la plus diplomate :",
+              "ok": "It might be worth checking.",
+              "no": [
+                "This is wrong.",
+                "Check it."
+              ],
+              "why": "Modal atténuant."
+            },
+            {
+              "id": "m2q33",
+              "q": "*Prices ___ to rise in summer.*",
+              "ok": "tend",
+              "no": [
+                "seem of",
+                "might"
+              ],
+              "why": "tend to."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "*She isn’t here. She ___ have left.* (peut-être)",
+          "ok": "might",
+          "no": [
+            "can’t",
+            "mustn’t"
+          ],
+          "why": "Possibilité."
+        },
+        {
+          "id": "m2e2",
+          "q": "Contraire de *must be* (déduction) :",
+          "ok": "can’t be",
+          "no": [
+            "mustn’t be",
+            "needn’t be"
+          ],
+          "why": "Impossibilité."
+        },
+        {
+          "id": "m2e3",
+          "q": "*I ___ have locked the door: I’m not sure.*",
+          "ok": "may",
+          "no": [
+            "should",
+            "needn’t"
+          ],
+          "why": "Incertitude."
+        },
+        {
+          "id": "m2e4",
+          "q": "*He ___ have seen it: he was abroad.*",
+          "ok": "can’t",
+          "no": [
+            "must",
+            "should"
+          ],
+          "why": "Impossible."
+        },
+        {
+          "id": "m2e5",
+          "q": "*arguably* :",
+          "ok": "on peut soutenir que",
+          "no": [
+            "avec colère",
+            "sans aucun doute"
+          ],
+          "why": "Atténuation."
+        },
+        {
+          "id": "m2e6",
+          "q": "*It’s bound to happen* :",
+          "ok": "cela arrivera forcément",
+          "no": [
+            "cela n’arrivera pas",
+            "c’est interdit"
+          ],
+          "why": "be bound to."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Verbes à particule",
       "summary": "Sens figurés et registres.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Comment ils fonctionnent",
+          "duration": 7,
+          "essentiel": [
+            "## Verbe + particule",
+            "Un **phrasal verb** associe un verbe à une particule (*up, off, out, on*) qui en change le sens : *give* (donner), *give up* (abandonner).",
+            "## Quatre familles",
+            "| Type | Objet | Exemple |",
+            "|---|---|---|",
+            "| intransitif | aucun | The car **broke down**. |",
+            "| transitif séparable | peut s’intercaler | turn **the light** off |",
+            "| transitif inséparable | après la particule | look **after** the children |",
+            "| à trois éléments | après les deux particules | look **forward to** it |",
+            "## La règle du pronom",
+            "Avec un verbe **séparable**, le pronom se place **obligatoirement au milieu** :",
+            "- ✔ *Turn it off.* ✘ *Turn off it.*",
+            "- ✔ *I’ll pick you up.*",
+            "Avec un verbe **inséparable**, il reste à la fin : *I’ll look after them.*",
+            "## Le rôle de la particule",
+            "| Particule | Idée fréquente | Exemple |",
+            "|---|---|---|",
+            "| up | achèvement, augmentation | eat up, speed up |",
+            "| down | diminution | slow down |",
+            "| on | continuation | carry on |",
+            "| off | départ, arrêt | set off, call off |",
+            "| out | jusqu’au bout, découverte | find out |"
+          ],
+          "approfondi": [
+            "## Registre",
+            "Les phrasal verbs sont souvent plus familiers qu’un verbe latin : *put off / postpone*, *find out / discover*.",
+            "## Méthode",
+            "Apprenez-les dans une phrase, avec leur type."
+          ],
+          "keyPoints": [
+            "Pronom au milieu si séparable.",
+            "Inséparable : *look after it*.",
+            "*on* = continuer, *off* = arrêter ou partir."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "La place du pronom",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Avec un nom",
+                    "translation": "Éteins la lumière.",
+                    "tokens": [
+                      {
+                        "id": "turn1",
+                        "text": "Turn",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "off1",
+                        "text": "off",
+                        "role": "particule"
+                      },
+                      {
+                        "id": "thelight1",
+                        "text": "the light.",
+                        "role": "objet"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Nom au milieu",
+                    "translation": "Éteins la lumière.",
+                    "tokens": [
+                      {
+                        "id": "turn1",
+                        "text": "Turn",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "thelight1",
+                        "text": "the light",
+                        "role": "objet"
+                      },
+                      {
+                        "id": "off1",
+                        "text": "off.",
+                        "role": "particule"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Avec un pronom",
+                    "translation": "Éteins-la.",
+                    "tokens": [
+                      {
+                        "id": "turn1",
+                        "text": "Turn",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "it1",
+                        "text": "it",
+                        "role": "pronom"
+                      },
+                      {
+                        "id": "off1",
+                        "text": "off.",
+                        "role": "particule"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Correct :",
+              "ok": "Turn it off.",
+              "no": [
+                "Turn off it.",
+                "It turn off."
+              ],
+              "why": "Pronom au milieu."
+            },
+            {
+              "id": "m3q12",
+              "q": "*The car broke ___.*",
+              "ok": "down",
+              "no": [
+                "after",
+                "up to"
+              ],
+              "why": "tomber en panne."
+            },
+            {
+              "id": "m3q13",
+              "q": "La particule *on* indique souvent :",
+              "ok": "la continuation",
+              "no": [
+                "l’arrêt",
+                "la diminution"
+              ],
+              "why": "carry on."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Le travail et les projets",
+          "duration": 7,
+          "essentiel": [
+            "## Les indispensables",
+            "| Phrasal verb | Sens | Équivalent formel |",
+            "|---|---|---|",
+            "| put off | reporter | postpone |",
+            "| call off | annuler | cancel |",
+            "| carry out | réaliser | conduct |",
+            "| come up with | trouver (une idée) | devise |",
+            "| look into | examiner | investigate |",
+            "| set up | créer, mettre en place | establish |",
+            "| take on | accepter, embaucher | undertake, hire |",
+            "| run out of | manquer de | exhaust |",
+            "| work out | résoudre, calculer | solve |",
+            "| fill in | remplir (un formulaire) | complete |",
+            "## En contexte",
+            "- *The meeting has been **called off**.*",
+            "- *We’ve **run out of** time.*",
+            "- *She **came up with** a great idea.*",
+            "- *I’ll **look into** it.*",
+            "## Séparables ou non",
+            "*put off, call off, set up, fill in* se séparent : *call **it** off*. *look into, run out of, come up with* ne se séparent pas : *look into **it***.",
+            "## Passif",
+            "La particule reste avec le verbe : *The study was carried out in 2024.*"
+          ],
+          "approfondi": [
+            "## Noms dérivés",
+            "*a setback* (revers), *a breakthrough* (percée), *a follow-up* (suivi), *the outcome* (résultat)."
+          ],
+          "keyPoints": [
+            "*put off* = reporter, *call off* = annuler.",
+            "*come up with* = trouver une idée.",
+            "*run out of* = manquer de."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Au bureau",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "⏳",
+                    "word": "put off",
+                    "translation": "reporter"
+                  },
+                  {
+                    "icon": "❌",
+                    "word": "call off",
+                    "translation": "annuler"
+                  },
+                  {
+                    "icon": "🧩",
+                    "word": "work out",
+                    "translation": "résoudre"
+                  },
+                  {
+                    "icon": "▶️",
+                    "word": "carry on",
+                    "translation": "continuer"
+                  },
+                  {
+                    "icon": "🏳️",
+                    "word": "give up",
+                    "translation": "abandonner"
+                  },
+                  {
+                    "icon": "📝",
+                    "word": "fill in",
+                    "translation": "remplir"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "*call off* :",
+              "ok": "annuler",
+              "no": [
+                "appeler",
+                "reporter"
+              ],
+              "why": "Annuler."
+            },
+            {
+              "id": "m3q22",
+              "q": "*We’ve run out ___ paper.*",
+              "ok": "of",
+              "no": [
+                "from",
+                "off to"
+              ],
+              "why": "run out of."
+            },
+            {
+              "id": "m3q23",
+              "q": "*She came up with a plan* :",
+              "ok": "elle a trouvé un plan",
+              "no": [
+                "elle a refusé un plan",
+                "elle a reporté un plan"
+              ],
+              "why": "Trouver une idée."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Les relations et la vie",
+          "duration": 7,
+          "essentiel": [
+            "## Les relations",
+            "| Expression | Sens |",
+            "|---|---|",
+            "| get on with | s’entendre avec |",
+            "| fall out with | se brouiller avec |",
+            "| make up | se réconcilier |",
+            "| put up with | supporter, tolérer |",
+            "| look up to | admirer |",
+            "| look down on | mépriser |",
+            "| let down | décevoir |",
+            "| bring up | élever (un enfant), aborder un sujet |",
+            "| take after | ressembler à (un parent) |",
+            "| break up | rompre |",
+            "## Exemples",
+            "- *I don’t **get on with** my neighbour.*",
+            "- *How can you **put up with** that noise?*",
+            "- *She **takes after** her mother.*",
+            "- *He was **brought up** by his grandparents.*",
+            "## Plusieurs sens",
+            "| Verbe | Sens 1 | Sens 2 |",
+            "|---|---|---|",
+            "| take off | décoller | enlever (un vêtement) |",
+            "| pick up | ramasser, passer prendre | apprendre sur le tas |",
+            "| make up | se réconcilier | inventer |",
+            "Seul le contexte tranche.",
+            "## En pratique",
+            "Ces expressions sont courantes à l’oral pour parler de ses proches et de ses collègues."
+          ],
+          "approfondi": [
+            "## Ne pas confondre",
+            "*to grow up* (grandir, pour soi) et *to bring up* (élever quelqu’un)."
+          ],
+          "keyPoints": [
+            "*put up with* = supporter.",
+            "*take after* = ressembler à.",
+            "*look up to* = admirer."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une amitié",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🤝",
+                    "label": "get to know"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "😄",
+                    "label": "get on"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "😠",
+                    "label": "fall out"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "🫂",
+                    "label": "make up"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "ensuite",
+                    "text": "On se découvre et on s’entend bien."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "dispute",
+                    "text": "On se brouille."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "paix",
+                    "text": "On se réconcilie."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "*put up with* :",
+              "ok": "supporter",
+              "no": [
+                "héberger de force",
+                "augmenter"
+              ],
+              "why": "Tolérer."
+            },
+            {
+              "id": "m3q32",
+              "q": "*He takes after his dad* :",
+              "ok": "il ressemble à son père",
+              "no": [
+                "il suit son père dans la rue",
+                "il s’occupe de son père"
+              ],
+              "why": "Ressemblance."
+            },
+            {
+              "id": "m3q33",
+              "q": "Admirer quelqu’un :",
+              "ok": "look up to",
+              "no": [
+                "look down on",
+                "look after"
+              ],
+              "why": "Lever les yeux vers."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Correct :",
+          "ok": "I’ll pick you up.",
+          "no": [
+            "I’ll pick up you.",
+            "I you pick up."
+          ],
+          "why": "Pronom au milieu."
+        },
+        {
+          "id": "m3e2",
+          "q": "*look after* + *them* :",
+          "ok": "look after them",
+          "no": [
+            "look them after",
+            "them look after"
+          ],
+          "why": "Inséparable."
+        },
+        {
+          "id": "m3e3",
+          "q": "*put off* :",
+          "ok": "postpone",
+          "no": [
+            "cancel",
+            "solve"
+          ],
+          "why": "Reporter."
+        },
+        {
+          "id": "m3e4",
+          "q": "*I’ll look ___ the complaint.* (examiner)",
+          "ok": "into",
+          "no": [
+            "up to",
+            "down"
+          ],
+          "why": "look into."
+        },
+        {
+          "id": "m3e5",
+          "q": "*take off* (avion) :",
+          "ok": "décoller",
+          "no": [
+            "atterrir",
+            "rompre"
+          ],
+          "why": "Décollage."
+        },
+        {
+          "id": "m3e6",
+          "q": "*fall out with* :",
+          "ok": "se brouiller avec",
+          "no": [
+            "tomber de",
+            "s’entendre avec"
+          ],
+          "why": "Dispute."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Argumenter à l’écrit",
       "summary": "Connecteurs, concession, prudence académique.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Structurer un essai",
+          "duration": 7,
+          "essentiel": [
+            "## Le plan attendu",
+            "1. **Introduction** : contexte et thèse (*thesis statement*).",
+            "2. **Paragraphes** : un argument chacun.",
+            "3. **Contre-argument** et réponse.",
+            "4. **Conclusion** : bilan, sans argument neuf.",
+            "## Le paragraphe",
+            "Il commence par une **phrase d’annonce** (*topic sentence*), puis explication, exemple, et lien avec la thèse.",
+            "## Formules d’introduction",
+            "- *It is often argued that…*",
+            "- *This essay examines whether…*",
+            "- *I will argue that…*",
+            "## Ordonner",
+            "| But | Connecteur |",
+            "|---|---|",
+            "| premier point | Firstly, / To begin with, |",
+            "| ajouter | Furthermore, Moreover, In addition, |",
+            "| illustrer | For instance, |",
+            "| conclure | In conclusion, / Overall, |",
+            "## Registre",
+            "On évite les contractions (*don’t*), les formes familières (*a lot of* → *a great deal of*, *many*) et *etc.* à répétition.",
+            "## Ponctuation",
+            "Un connecteur en tête de phrase est suivi d’une **virgule** : *Moreover, the cost is high.*",
+            "## Avant d’écrire",
+            "Notez votre thèse en une phrase, puis deux ou trois arguments avec un exemple chacun."
+          ],
+          "approfondi": [
+            "## Impersonnel",
+            "*It could be argued that…* évite de répéter *I think*."
+          ],
+          "keyPoints": [
+            "Une idée par paragraphe.",
+            "*Furthermore, Moreover* pour ajouter.",
+            "Pas de contractions."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le plan",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🚪",
+                    "label": "Introduction"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚖️",
+                    "label": "Arguments"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔁",
+                    "label": "Contre-argument"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "🏁",
+                    "label": "Conclusion"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "thèse",
+                    "text": "On annonce sa position."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "however",
+                    "text": "On examine l’objection."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "overall",
+                    "text": "On conclut."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "La *thesis statement* se trouve :",
+              "ok": "dans l’introduction",
+              "no": [
+                "après la conclusion",
+                "dans chaque exemple"
+              ],
+              "why": "Elle annonce la position."
+            },
+            {
+              "id": "m4q12",
+              "q": "Ajouter un argument :",
+              "ok": "Moreover",
+              "no": [
+                "However",
+                "Instead"
+              ],
+              "why": "Addition."
+            },
+            {
+              "id": "m4q13",
+              "q": "En conclusion, on évite :",
+              "ok": "un argument nouveau",
+              "no": [
+                "un bilan",
+                "de reformuler la thèse"
+              ],
+              "why": "La conclusion synthétise."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Concéder et opposer",
+          "duration": 8,
+          "essentiel": [
+            "## La nature du mot qui suit",
+            "| Connecteur | Suivi de | Exemple |",
+            "|---|---|---|",
+            "| although, even though | **une proposition** | Although it was late, we stayed. |",
+            "| despite, in spite of | **un nom ou -ing** | Despite being late, we stayed. |",
+            "| however, nevertheless | nouvelle phrase | It was late. However, we stayed. |",
+            "| whereas, while | contraste | He is calm, whereas she is lively. |",
+            "> Piège : on écrit *despite* **sans** *of*, et *in spite* **of**.",
+            "Pour mettre une proposition après *despite* : *despite **the fact that** it was late*.",
+            "## however",
+            "Il relie deux phrases, séparées par un point ou un point-virgule, et non par une simple virgule.",
+            "- ✔ *Sales rose; however, profits fell.*",
+            "## Concéder avant de répondre",
+            "- *Admittedly, this is expensive. Nevertheless, it works.*",
+            "- *While it is true that…, …*",
+            "- *Granted, …, but…*",
+            "## On the other hand",
+            "Présente l’autre côté, idéalement après *On the one hand*. *On the contrary* **contredit** : les deux ne sont pas synonymes."
+          ],
+          "approfondi": [
+            "## Tournure soutenue",
+            "*Much as I admire him, I disagree.* (Malgré toute mon admiration…)",
+            "## Yet",
+            "*Small yet powerful.* : « et pourtant »."
+          ],
+          "keyPoints": [
+            "*although* + phrase ; *despite* + nom.",
+            "*however* après un point.",
+            "*on the contrary* ≠ *on the other hand*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Trois constructions",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Although + phrase",
+                    "translation": "Bien qu’il ait plu, nous sommes partis.",
+                    "tokens": [
+                      {
+                        "id": "although1",
+                        "text": "Although",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "it1",
+                        "text": "it",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "rained1",
+                        "text": "rained,"
+                      },
+                      {
+                        "id": "we1",
+                        "text": "we",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "left1",
+                        "text": "left."
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Despite + nom",
+                    "translation": "Malgré la pluie, nous sommes partis.",
+                    "tokens": [
+                      {
+                        "id": "despite1",
+                        "text": "Despite",
+                        "role": "préposition"
+                      },
+                      {
+                        "id": "therain1",
+                        "text": "the rain,"
+                      },
+                      {
+                        "id": "we1",
+                        "text": "we",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "left1",
+                        "text": "left."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "*___ the rain, we walked.*",
+              "ok": "Despite",
+              "no": [
+                "Although",
+                "However"
+              ],
+              "why": "Suivi d’un nom."
+            },
+            {
+              "id": "m4q22",
+              "q": "*___ he was ill, he came.*",
+              "ok": "Although",
+              "no": [
+                "Despite",
+                "In spite"
+              ],
+              "why": "Suivi d’une proposition."
+            },
+            {
+              "id": "m4q23",
+              "q": "Correct :",
+              "ok": "in spite of",
+              "no": [
+                "despite of",
+                "in spite from"
+              ],
+              "why": "Locution."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Cause, conséquence et cohésion",
+          "duration": 7,
+          "essentiel": [
+            "## La cause",
+            "| Connecteur | Suivi de |",
+            "|---|---|",
+            "| because, since, as | proposition |",
+            "| because of, due to, owing to | nom |",
+            "*The match was cancelled **due to** the storm.*",
+            "## La conséquence",
+            "*therefore, consequently, as a result, thus, hence*",
+            "- *Demand fell; **therefore**, prices dropped.*",
+            "*hence* est souvent suivi d’un nom : *…, hence the delay.*",
+            "## Le but",
+            "*to*, *in order to*, *so as to* + base ; *so that* + proposition (souvent avec *can / will*).",
+            "*We left early **in order to** avoid traffic.*",
+            "## La cohésion",
+            "Reprenez une idée avec **this / these + nom** : *Prices rose sharply. **This increase** hurt families.* C’est plus clair qu’un *this* seul.",
+            "## Lead to",
+            "*lead to*, *result in* + nom = entraîner. *result from* = provenir de.",
+            "- *Stress can lead to illness.*",
+            "- *Illness can result from stress.*",
+            "## Relire",
+            "Vérifiez à chaque connecteur que le lien annoncé existe vraiment entre les deux idées."
+          ],
+          "approfondi": [
+            "## Éviter l’excès",
+            "Un connecteur par phrase alourdit le texte. La logique doit d’abord être dans les idées."
+          ],
+          "keyPoints": [
+            "*due to* + nom ; *because* + phrase.",
+            "*therefore* = par conséquent.",
+            "*result in* ≠ *result from*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Enchaîner la logique",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌱",
+                    "label": "Cause"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "➡️",
+                    "label": "Effet"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📌",
+                    "label": "Bilan"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "therefore",
+                    "text": "La cause produit un effet."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "thus",
+                    "text": "On tire la leçon."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*Flights were delayed ___ fog.*",
+              "ok": "due to",
+              "no": [
+                "because",
+                "therefore"
+              ],
+              "why": "Suivi d’un nom."
+            },
+            {
+              "id": "m4q32",
+              "q": "*therefore* :",
+              "ok": "par conséquent",
+              "no": [
+                "pourtant",
+                "cependant"
+              ],
+              "why": "Conséquence."
+            },
+            {
+              "id": "m4q33",
+              "q": "*result in* signifie :",
+              "ok": "entraîner",
+              "no": [
+                "provenir de",
+                "éviter"
+              ],
+              "why": "Vers l’effet."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*___ being tired, she worked on.*",
+          "ok": "In spite of",
+          "no": [
+            "Although",
+            "Whereas"
+          ],
+          "why": "+ -ing."
+        },
+        {
+          "id": "m4e2",
+          "q": "Connecteur d’illustration :",
+          "ok": "For instance",
+          "no": [
+            "Nevertheless",
+            "Hence"
+          ],
+          "why": "Exemple."
+        },
+        {
+          "id": "m4e3",
+          "q": "*We spoke quietly so ___ not to wake him.*",
+          "ok": "as",
+          "no": [
+            "that",
+            "for"
+          ],
+          "why": "so as not to."
+        },
+        {
+          "id": "m4e4",
+          "q": "Correct :",
+          "ok": "It was cheap; however, it broke.",
+          "no": [
+            "It was cheap however, it broke,",
+            "It however cheap broke."
+          ],
+          "why": "Point-virgule."
+        },
+        {
+          "id": "m4e5",
+          "q": "*___ it was Sunday, the shop was shut.*",
+          "ok": "As",
+          "no": [
+            "Due to",
+            "Despite"
+          ],
+          "why": "Cause + phrase."
+        },
+        {
+          "id": "m4e6",
+          "q": "La *topic sentence* :",
+          "ok": "annonce l’idée du paragraphe",
+          "no": [
+            "clôt l’essai",
+            "cite une source"
+          ],
+          "why": "Phrase d’annonce."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Idiomes et registre",
       "summary": "Adapter son langage à la situation.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Les idiomes courants",
+          "duration": 8,
+          "essentiel": [
+            "## Ce qu’est un idiome",
+            "Une expression dont le sens ne se déduit pas des mots. On la reconnaît avant de l’employer.",
+            "| Idiome | Sens |",
+            "|---|---|",
+            "| a piece of cake | très facile |",
+            "| under the weather | un peu souffrant |",
+            "| break the ice | détendre l’atmosphère |",
+            "| spill the beans | révéler un secret |",
+            "| once in a blue moon | très rarement |",
+            "| hit the nail on the head | tomber juste |",
+            "| cost an arm and a leg | coûter très cher |",
+            "| be on the same page | être d’accord |",
+            "| call it a day | arrêter pour aujourd’hui |",
+            "| get cold feet | se dégonfler |",
+            "## Figement",
+            "La forme est fixe : on dit *a piece of cake*, pas *a slice of cake*.",
+            "## Exemples",
+            "- *Let’s **call it a day**.*",
+            "- *It **cost an arm and a leg**.*",
+            "- *She **got cold feet** before the wedding.*",
+            "## Conseil",
+            "Un idiome mal placé s’entend plus qu’un idiome absent : utilisez-en peu, dans un cadre détendu."
+          ],
+          "approfondi": [
+            "## Faux équivalents",
+            "« Il pleut des cordes » : *it’s pouring*. *It’s raining cats and dogs* est connu mais daté."
+          ],
+          "keyPoints": [
+            "Sens non littéral, forme figée.",
+            "*call it a day* = s’arrêter.",
+            "À doser."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Images à retenir",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "🍰",
+                    "word": "a piece of cake",
+                    "translation": "très facile"
+                  },
+                  {
+                    "icon": "🌧️",
+                    "word": "under the weather",
+                    "translation": "un peu malade"
+                  },
+                  {
+                    "icon": "🧊",
+                    "word": "break the ice",
+                    "translation": "briser la glace"
+                  },
+                  {
+                    "icon": "🫘",
+                    "word": "spill the beans",
+                    "translation": "vendre la mèche"
+                  },
+                  {
+                    "icon": "🌕",
+                    "word": "once in a blue moon",
+                    "translation": "très rarement"
+                  },
+                  {
+                    "icon": "💪",
+                    "word": "pull your weight",
+                    "translation": "faire sa part"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*under the weather* :",
+              "ok": "un peu malade",
+              "no": [
+                "dehors sous la pluie",
+                "déprimé par la météo"
+              ],
+              "why": "Idiome de santé."
+            },
+            {
+              "id": "m5q12",
+              "q": "*spill the beans* :",
+              "ok": "révéler un secret",
+              "no": [
+                "cuisiner",
+                "gaspiller"
+              ],
+              "why": "Vendre la mèche."
+            },
+            {
+              "id": "m5q13",
+              "q": "*Let’s call it a day* :",
+              "ok": "arrêtons-nous là",
+              "no": [
+                "donnons-lui un nom",
+                "à demain matin seulement"
+              ],
+              "why": "Fin de travail."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Les collocations",
+          "duration": 7,
+          "essentiel": [
+            "## Des mots qui vont ensemble",
+            "Une **collocation** est une association habituelle. Elle rend l’anglais naturel.",
+            "## make ou do",
+            "| make (produire) | do (accomplir une tâche) |",
+            "|---|---|",
+            "| make a decision | do homework |",
+            "| make a mistake | do the housework |",
+            "| make an effort | do business |",
+            "| make money | do your best |",
+            "| make progress | do someone a favour |",
+            "## take, have, pay",
+            "| Collocation | Sens |",
+            "|---|---|",
+            "| take a photo | prendre une photo |",
+            "| take part | participer |",
+            "| have a break | faire une pause |",
+            "| pay attention | faire attention |",
+            "| pay a compliment | faire un compliment |",
+            "## Adjectifs intensifs",
+            "| Nom | Adjectif naturel |",
+            "|---|---|",
+            "| rain | **heavy** rain |",
+            "| wind | **strong** wind |",
+            "| smoker | **heavy** smoker |",
+            "| difference | **big / major** difference |",
+            "## Adverbes",
+            "*highly unlikely*, *deeply concerned*, *fully aware*, *bitterly disappointed*.",
+            "## Pourquoi c’est important",
+            "*do a mistake* se comprend mais signale tout de suite un apprenant."
+          ],
+          "approfondi": [
+            "## S’entraîner",
+            "Notez le verbe avec le nom (*meet a deadline*, respecter une échéance ; *raise a question*, soulever une question)."
+          ],
+          "keyPoints": [
+            "*make a mistake*, *do homework*.",
+            "*pay attention*.",
+            "*heavy rain*, *strong wind*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "make ou do",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Créer",
+                    "translation": "prendre une décision",
+                    "tokens": [
+                      {
+                        "id": "make1",
+                        "text": "make",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "adecision1",
+                        "text": "a decision"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Effectuer",
+                    "translation": "faire le ménage",
+                    "tokens": [
+                      {
+                        "id": "do1",
+                        "text": "do",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "thehousework1",
+                        "text": "the housework"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "*___ a mistake*",
+              "ok": "make",
+              "no": [
+                "do",
+                "take"
+              ],
+              "why": "make a mistake."
+            },
+            {
+              "id": "m5q22",
+              "q": "*___ attention*",
+              "ok": "pay",
+              "no": [
+                "make",
+                "give to"
+              ],
+              "why": "pay attention."
+            },
+            {
+              "id": "m5q23",
+              "q": "Une forte pluie :",
+              "ok": "heavy rain",
+              "no": [
+                "strong rain",
+                "big water"
+              ],
+              "why": "Collocation."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Adapter son registre",
+          "duration": 7,
+          "essentiel": [
+            "## Trois niveaux",
+            "| Familier | Neutre | Formel |",
+            "|---|---|---|",
+            "| kids | children | children |",
+            "| get | receive | obtain |",
+            "| ask for | ask | request |",
+            "| buy | buy | purchase |",
+            "| help | help | assist |",
+            "| start | begin | commence |",
+            "| sort out | solve | resolve |",
+            "## Indices du familier",
+            "Contractions, phrasal verbs, mots comme *stuff* (trucs), *cheers* (merci, salut), *mate* (pote), *gonna*.",
+            "## Indices du formel",
+            "Verbes d’origine latine, passif, absence de contractions, formules : *I would like to enquire*, *Please do not hesitate to contact us*.",
+            "## Choisir",
+            "Le destinataire et le support décident. Trop formel avec un ami paraît froid ; trop familier avec un client paraît désinvolte.",
+            "## Argot et prudence",
+            "L’argot vieillit vite et varie selon les pays : comprenez-le avant de l’utiliser.",
+            "## Britannique et américain",
+            "*flat / apartment*, *lift / elevator*, *holiday / vacation*.",
+            "## Un exemple",
+            "À un ami : *Can you help me out?* À un client : *We would be happy to assist you.*"
+          ],
+          "approfondi": [
+            "## Euphémismes",
+            "*to pass away* (mourir), *between jobs* (au chômage)."
+          ],
+          "keyPoints": [
+            "*purchase, request, assist* : formel.",
+            "*stuff, cheers, mate* : familier.",
+            "Adapter au destinataire."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le même message, trois registres",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Familier",
+                    "translation": "Tu peux l’envoyer ?",
+                    "tokens": [
+                      {
+                        "id": "can1",
+                        "text": "Can",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "you1",
+                        "text": "you",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "send1",
+                        "text": "send",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "it1",
+                        "text": "it"
+                      },
+                      {
+                        "id": "over1",
+                        "text": "over?"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Neutre",
+                    "translation": "Pourriez-vous l’envoyer ?",
+                    "tokens": [
+                      {
+                        "id": "could1",
+                        "text": "Could",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "you1",
+                        "text": "you",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "send1",
+                        "text": "send",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "it1",
+                        "text": "it?"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Formel",
+                    "translation": "Je vous serais reconnaissant de l’envoyer.",
+                    "tokens": [
+                      {
+                        "id": "iwouldbegrateful1",
+                        "text": "I would be grateful",
+                        "role": "formule"
+                      },
+                      {
+                        "id": "ifyoucould1",
+                        "text": "if you could",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "send1",
+                        "text": "send",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "it1",
+                        "text": "it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Le plus formel :",
+              "ok": "purchase",
+              "no": [
+                "buy stuff",
+                "grab"
+              ],
+              "why": "Latinisme."
+            },
+            {
+              "id": "m5q32",
+              "q": "*cheers* est :",
+              "ok": "familier",
+              "no": [
+                "très formel",
+                "juridique"
+              ],
+              "why": "Merci informel."
+            },
+            {
+              "id": "m5q33",
+              "q": "*lift* (britannique) en américain :",
+              "ok": "elevator",
+              "no": [
+                "apartment",
+                "vacation"
+              ],
+              "why": "Ascenseur."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*once in a blue moon* :",
+          "ok": "très rarement",
+          "no": [
+            "chaque nuit",
+            "une fois par mois"
+          ],
+          "why": "Rareté."
+        },
+        {
+          "id": "m5e2",
+          "q": "*hit the nail on the head* :",
+          "ok": "tomber juste",
+          "no": [
+            "se blesser",
+            "travailler dur"
+          ],
+          "why": "Viser juste."
+        },
+        {
+          "id": "m5e3",
+          "q": "*___ homework*",
+          "ok": "do",
+          "no": [
+            "make",
+            "take"
+          ],
+          "why": "do homework."
+        },
+        {
+          "id": "m5e4",
+          "q": "*___ part* (participer)",
+          "ok": "take",
+          "no": [
+            "make",
+            "do"
+          ],
+          "why": "take part."
+        },
+        {
+          "id": "m5e5",
+          "q": "Équivalent formel de *ask for* :",
+          "ok": "request",
+          "no": [
+            "get",
+            "sort out"
+          ],
+          "why": "request."
+        },
+        {
+          "id": "m5e6",
+          "q": "*a piece of cake* :",
+          "ok": "très facile",
+          "no": [
+            "très cher",
+            "très rare"
+          ],
+          "why": "Facilité."
+        }
+      ]
     }
   ]
 }

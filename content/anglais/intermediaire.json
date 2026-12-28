@@ -479,25 +479,1674 @@
       "id": "m2",
       "title": "Se projeter",
       "summary": "will, going to, présent continu à valeur future.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "will et going to",
+          "duration": 7,
+          "essentiel": [
+            "## L’anglais n’a pas un seul futur",
+            "Le choix dépend du **moment de la décision** et de ce qui fonde la prévision.",
+            "## will + base verbale",
+            "- Décision prise en parlant : *It’s hot. I’ll open the window.*",
+            "- Promesse, offre : *I’ll help you.*",
+            "- Prévision d’opinion, souvent avec *I think, probably* : *I think she’ll pass.*",
+            "## be going to + base verbale",
+            "- Intention déjà formée : *I’m going to study medicine.*",
+            "- Prévision fondée sur un indice présent : *Watch out, you’re going to fall!*",
+            "## Comparer",
+            "| Phrase | Sens |",
+            "|---|---|",
+            "| I’ll call him. | je le décide maintenant |",
+            "| I’m going to call him. | je l’avais prévu |",
+            "## Formes",
+            "*will not* → **won’t**. Question : *Will you be there?*",
+            "*going to* : *Are you going to stay?*",
+            "## shall",
+            "Avec *I* et *we*, **shall** sert à proposer : *Shall I carry that?* (Voulez-vous que je porte ça ?) *Shall we start?*"
+          ],
+          "approfondi": [
+            "## Nuancer",
+            "*may* et *might* indiquent une éventualité : *It might snow.*",
+            "## À l’oral",
+            "*going to* se prononce souvent « gonna », à éviter à l’écrit."
+          ],
+          "keyPoints": [
+            "*will* : décision immédiate, promesse, opinion.",
+            "*going to* : intention, indice visible.",
+            "*Shall I…?* pour proposer."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Deux façons de dire le futur",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Décision à l’instant",
+                    "at": 62,
+                    "example": "I’ll take this one.",
+                    "translation": "Je prends celui-ci."
+                  },
+                  {
+                    "label": "Projet déjà décidé",
+                    "at": 78,
+                    "example": "I’m going to move house.",
+                    "translation": "Je vais déménager."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "*— The bag is heavy. — I ___ carry it.*",
+              "ok": "’ll",
+              "no": [
+                "am going",
+                "shall to"
+              ],
+              "why": "Offre spontanée."
+            },
+            {
+              "id": "m2q12",
+              "q": "*Look at him! He ___ fall.*",
+              "ok": "is going to",
+              "no": [
+                "will to",
+                "shall"
+              ],
+              "why": "Indice présent."
+            },
+            {
+              "id": "m2q13",
+              "q": "Proposer son aide :",
+              "ok": "Shall I help?",
+              "no": [
+                "Do I help?",
+                "Am I help?"
+              ],
+              "why": "shall sert à offrir."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Le présent à valeur de futur",
+          "duration": 7,
+          "essentiel": [
+            "## Après when, if, as soon as",
+            "Dans la subordonnée de temps ou de condition, on met le **présent**, même si le sens est futur. Le **will** reste dans la proposition principale.",
+            "| Liaison | Sens |",
+            "|---|---|",
+            "| when | quand |",
+            "| as soon as | dès que |",
+            "| before / after | avant que / après que |",
+            "| until | jusqu’à ce que |",
+            "| unless | à moins que |",
+            "| if | si |",
+            "- *When I **arrive**, I**’ll** call you.* (Quand j’arriverai…)",
+            "- *I’ll wait until he **comes**.*",
+            "- *As soon as we **know**, we’ll tell you.*",
+            "> Le français dit « quand j’arriverai », l’anglais dit *when I arrive*.",
+            "## Arrangements et horaires",
+            "- Présent continu : rendez-vous personnel. *I’m having lunch with Ann tomorrow.*",
+            "- Présent simple : horaire officiel. *The flight leaves at 6.40.* *The course starts on Monday.*",
+            "## Le present perfect",
+            "Pour insister sur l’achèvement : *I’ll go when I**’ve finished**.*"
+          ],
+          "approfondi": [
+            "## when interrogatif",
+            "Dans une question, *when* peut être suivi de *will* : *When will you arrive?*",
+            "## unless",
+            "*unless you hurry* = *if you don’t hurry*."
+          ],
+          "keyPoints": [
+            "Après *when, if, until* : présent.",
+            "Horaire officiel : présent simple.",
+            "Rendez-vous : présent continu."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Après when, pas de will",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Faux",
+                    "translation": "Ne pas dire",
+                    "tokens": [
+                      {
+                        "id": "when1",
+                        "text": "When",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "will1",
+                        "text": "will",
+                        "role": "✘"
+                      },
+                      {
+                        "id": "arrive1",
+                        "text": "arrive",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Juste",
+                    "translation": "Quand j’arriverai, j’appellerai.",
+                    "tokens": [
+                      {
+                        "id": "when1",
+                        "text": "When",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "arrive1",
+                        "text": "arrive,",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "ill1",
+                        "text": "I’ll",
+                        "role": "futur"
+                      },
+                      {
+                        "id": "call1",
+                        "text": "call",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "*I’ll phone when I ___ home.*",
+              "ok": "get",
+              "no": [
+                "will get",
+                "am get"
+              ],
+              "why": "Présent après when."
+            },
+            {
+              "id": "m2q22",
+              "q": "*The train ___ at 8.15.*",
+              "ok": "leaves",
+              "no": [
+                "leave",
+                "is leave"
+              ],
+              "why": "Horaire officiel."
+            },
+            {
+              "id": "m2q23",
+              "q": "*unless* signifie :",
+              "ok": "à moins que",
+              "no": [
+                "dès que",
+                "jusqu’à ce que"
+              ],
+              "why": "unless = if not."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Futur continu et futur antérieur",
+          "duration": 8,
+          "essentiel": [
+            "## Le futur continu : will be + -ing",
+            "Une action **en cours** à un moment futur.",
+            "- *This time tomorrow I’ll be lying on the beach.* (Demain à cette heure-ci, je serai allongé sur la plage.)",
+            "- Il sert aussi à demander poliment les projets : *Will you be using the car?*",
+            "## Le futur antérieur : will have + participe passé",
+            "Une action **achevée avant** un moment futur.",
+            "- *By Friday, I’ll have finished the report.* (D’ici vendredi, j’aurai terminé.)",
+            "- *They’ll have left by the time we arrive.*",
+            "## by ou until",
+            "| Mot | Sens | Exemple |",
+            "|---|---|---|",
+            "| **by** | au plus tard à | Send it by Monday. |",
+            "| **until** | jusqu’à (durée) | Wait until Monday. |",
+            "## Comparer",
+            "| Phrase | Situation à 8 h |",
+            "|---|---|",
+            "| I’ll eat at 8. | je commence à 8 h |",
+            "| I’ll be eating at 8. | je suis en train de manger |",
+            "| I’ll have eaten by 8. | j’ai déjà fini |",
+            "## Marqueurs",
+            "*this time next week*, *by the end of the year*, *by the time*, *in two years’ time* (dans deux ans)."
+          ],
+          "approfondi": [
+            "## Forme longue",
+            "*I’ll have been working here for ten years in May.* : durée atteinte à une date."
+          ],
+          "keyPoints": [
+            "*will be -ing* : en cours.",
+            "*will have* + pp : terminé avant.",
+            "*by* = au plus tard ; *until* = jusqu’à."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Se situer dans le futur",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "En cours",
+                    "at": 70,
+                    "example": "I’ll be flying at noon.",
+                    "translation": "Je serai dans l’avion à midi."
+                  },
+                  {
+                    "label": "Terminé avant",
+                    "at": 60,
+                    "to": 85,
+                    "example": "I’ll have finished by June.",
+                    "translation": "J’aurai fini d’ici juin."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "*This time tomorrow, I ___ on the beach.*",
+              "ok": "will be lying",
+              "no": [
+                "will have lain",
+                "lie"
+              ],
+              "why": "Action en cours."
+            },
+            {
+              "id": "m2q32",
+              "q": "*By June she ___ her studies.*",
+              "ok": "will have finished",
+              "no": [
+                "will be finishing",
+                "finishes"
+              ],
+              "why": "Achevé avant."
+            },
+            {
+              "id": "m2q33",
+              "q": "*Send it ___ Friday at the latest.*",
+              "ok": "by",
+              "no": [
+                "until",
+                "since"
+              ],
+              "why": "Échéance."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "*I think it ___ sunny.*",
+          "ok": "will be",
+          "no": [
+            "is being",
+            "be"
+          ],
+          "why": "Opinion sur l’avenir."
+        },
+        {
+          "id": "m2e2",
+          "q": "*If it ___, we’ll stay.*",
+          "ok": "rains",
+          "no": [
+            "will rain",
+            "rain"
+          ],
+          "why": "Présent après if."
+        },
+        {
+          "id": "m2e3",
+          "q": "*won’t* =",
+          "ok": "will not",
+          "no": [
+            "would not",
+            "want not"
+          ],
+          "why": "Contraction."
+        },
+        {
+          "id": "m2e4",
+          "q": "*I’ll wait ___ you come back.*",
+          "ok": "until",
+          "no": [
+            "by",
+            "during"
+          ],
+          "why": "Durée jusqu’à un terme."
+        },
+        {
+          "id": "m2e5",
+          "q": "*At 10 pm I ___ (dormir).*",
+          "ok": "will be sleeping",
+          "no": [
+            "will have slept",
+            "sleep"
+          ],
+          "why": "En cours."
+        },
+        {
+          "id": "m2e6",
+          "q": "*___ we start?* (proposition)",
+          "ok": "Shall",
+          "no": [
+            "Do",
+            "Are"
+          ],
+          "why": "Shall propose."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Hypothèses",
       "summary": "Conditionnels 0, 1 et 2.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Conditions réelles",
+          "duration": 7,
+          "essentiel": [
+            "## Le conditionnel zéro : une vérité",
+            "**If + présent, présent**",
+            "- *If you heat ice, it melts.* (La glace fond quand on la chauffe.)",
+            "Ici *if* vaut presque *when*.",
+            "## Le premier conditionnel : une possibilité future",
+            "**If + présent, will + base**",
+            "- *If it rains, we’ll stay in.*",
+            "- *If you don’t hurry, you’ll miss the bus.*",
+            "Jamais *will* après *if* dans la condition.",
+            "## Ordre des propositions",
+            "*We’ll stay in if it rains.* La virgule ne s’emploie que si *if* vient en tête.",
+            "## Autres résultats",
+            "On peut remplacer *will* par un modal ou un impératif.",
+            "- *If you’re tired, go to bed.*",
+            "- *If you finish, you can leave.*",
+            "- *If it’s late, you should call.*",
+            "## unless, in case, as long as",
+            "| Mot | Sens |",
+            "|---|---|",
+            "| unless | à moins que |",
+            "| in case | au cas où |",
+            "| as long as | tant que, pourvu que |",
+            "*Take an umbrella **in case** it rains.* (par précaution)"
+          ],
+          "approfondi": [
+            "## in case et if",
+            "*I’ll buy food in case they come* : j’achète avant de savoir. *…if they come* : seulement s’ils viennent."
+          ],
+          "keyPoints": [
+            "Vérité : présent + présent.",
+            "Possible : présent + *will*.",
+            "*in case* = précaution."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Condition puis conséquence",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌧️",
+                    "label": "If it rains"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "☂️",
+                    "label": "I’ll take"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "alors",
+                    "text": "La condition déclenche le résultat."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "*If you heat ice, it ___.*",
+              "ok": "melts",
+              "no": [
+                "would melt",
+                "melted"
+              ],
+              "why": "Vérité générale."
+            },
+            {
+              "id": "m3q12",
+              "q": "*If she ___, tell me.*",
+              "ok": "calls",
+              "no": [
+                "will call",
+                "would call"
+              ],
+              "why": "Présent après if."
+            },
+            {
+              "id": "m3q13",
+              "q": "*Take a map ___ you get lost.*",
+              "ok": "in case",
+              "no": [
+                "unless",
+                "as long as"
+              ],
+              "why": "Précaution."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Hypothèses imaginaires",
+          "duration": 8,
+          "essentiel": [
+            "## Le deuxième conditionnel",
+            "Il imagine une situation **irréelle ou très improbable**, au présent ou au futur.",
+            "**If + prétérit, would + base**",
+            "- *If I had more money, I would travel.* (Si j’avais plus d’argent, je voyagerais.)",
+            "- *If she lived here, we would see her every day.*",
+            "Le prétérit n’a **pas** un sens passé : il marque l’irréel.",
+            "## were à toutes les personnes",
+            "*If I **were** you, I would accept.* (À ta place, j’accepterais.) C’est la formule classique du conseil.",
+            "## could et might",
+            "*If I spoke German, I **could** work in Berlin.*",
+            "## Réel ou imaginaire ?",
+            "| Phrase | Le locuteur pense que… |",
+            "|---|---|",
+            "| If I win, I’ll buy a car. | c’est possible |",
+            "| If I won, I’d buy a car. | c’est peu probable |",
+            "## Questions",
+            "*What would you do if you lost your job?*",
+            "**’d** = would : *I’d love to.*",
+            "> On ne met pas *would* après *if* : *If I had*, et non *If I would have*."
+          ],
+          "approfondi": [
+            "## Demande polie",
+            "*Would you mind if I opened the window?* (Cela vous dérange si j’ouvre ?) : le prétérit adoucit."
+          ],
+          "keyPoints": [
+            "*If* + prétérit, *would* + base.",
+            "*If I were you…* pour conseiller.",
+            "Pas de *would* après *if*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le deuxième conditionnel",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Réel",
+                    "translation": "Si j’ai le temps, j’aiderai.",
+                    "tokens": [
+                      {
+                        "id": "if1",
+                        "text": "If",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "have1",
+                        "text": "have",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "time1",
+                        "text": "time,"
+                      },
+                      {
+                        "id": "ill1",
+                        "text": "I’ll",
+                        "role": "futur"
+                      },
+                      {
+                        "id": "help1",
+                        "text": "help",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Imaginaire",
+                    "translation": "Si j’avais le temps, j’aiderais.",
+                    "tokens": [
+                      {
+                        "id": "if1",
+                        "text": "If",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "had1",
+                        "text": "had",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "time1",
+                        "text": "time,"
+                      },
+                      {
+                        "id": "id1",
+                        "text": "I’d",
+                        "role": "conditionnel"
+                      },
+                      {
+                        "id": "help1",
+                        "text": "help",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "*If I ___ rich, I’d retire.*",
+              "ok": "were",
+              "no": [
+                "would be",
+                "am being"
+              ],
+              "why": "Irréel."
+            },
+            {
+              "id": "m3q22",
+              "q": "Conseiller :",
+              "ok": "If I were you, I’d wait.",
+              "no": [
+                "If I am you, I wait.",
+                "If I be you, I’ll wait."
+              ],
+              "why": "Formule figée."
+            },
+            {
+              "id": "m3q23",
+              "q": "*What would you do if you ___ a ghost?*",
+              "ok": "saw",
+              "no": [
+                "will see",
+                "would see"
+              ],
+              "why": "Prétérit après if."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "I wish et les regrets présents",
+          "duration": 7,
+          "essentiel": [
+            "## Souhaiter que les choses soient autres",
+            "**I wish + prétérit** exprime un regret sur le **présent**.",
+            "- *I wish I **had** more time.* (Si seulement j’avais plus de temps.)",
+            "- *I wish I **were** taller.*",
+            "- *I wish it **wasn’t** raining.*",
+            "## I wish + could",
+            "Une capacité absente : *I wish I **could** swim.*",
+            "## I wish + would",
+            "Une plainte sur le comportement d’autrui : *I wish you **would** listen!* (J’aimerais que tu écoutes !) On ne l’emploie pas avec *I wish I would*.",
+            "## Résumé",
+            "| Forme | Emploi |",
+            "|---|---|",
+            "| wish + prétérit | regret sur une situation |",
+            "| wish + could | incapacité |",
+            "| wish + would | agacement envers quelqu’un |",
+            "## If only",
+            "Plus fort : *If only I knew!*",
+            "## hope n’est pas wish",
+            "Pour un souhait **réalisable**, on dit **hope** : *I hope you’re well.* *I hope it won’t rain.*"
+          ],
+          "approfondi": [
+            "## Vœux",
+            "*I wish you a happy birthday.* : avec deux compléments, *wish* garde le sens de « souhaiter ».",
+            "## Il est temps",
+            "*It’s time we went.* (Il est temps de partir.) : prétérit à sens présent."
+          ],
+          "keyPoints": [
+            "*wish* + prétérit : regret présent.",
+            "*wish … would* : reproche.",
+            "*hope* : souhait possible."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Regretter une situation",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Fait",
+                    "translation": "Je n’ai pas de voiture.",
+                    "tokens": [
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "dont1",
+                        "text": "don’t",
+                        "role": "neg"
+                      },
+                      {
+                        "id": "have1",
+                        "text": "have",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "acar1",
+                        "text": "a car"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Souhait",
+                    "translation": "J’aimerais avoir une voiture.",
+                    "tokens": [
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "wish1",
+                        "text": "wish",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "i2",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "had1",
+                        "text": "had",
+                        "role": "prétérit"
+                      },
+                      {
+                        "id": "acar1",
+                        "text": "a car"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "*I wish I ___ a bigger flat.*",
+              "ok": "had",
+              "no": [
+                "have",
+                "will have"
+              ],
+              "why": "Prétérit après wish."
+            },
+            {
+              "id": "m3q32",
+              "q": "Se plaindre d’un voisin :",
+              "ok": "I wish he would be quiet.",
+              "no": [
+                "I wish he is quiet.",
+                "I hope he was quiet."
+              ],
+              "why": "wish + would."
+            },
+            {
+              "id": "m3q33",
+              "q": "*I ___ you have a good trip.*",
+              "ok": "hope",
+              "no": [
+                "wish",
+                "want to"
+              ],
+              "why": "Souhait réalisable."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "*If you press this, the light ___ (toujours).*",
+          "ok": "comes on",
+          "no": [
+            "would come on",
+            "came on"
+          ],
+          "why": "Zéro."
+        },
+        {
+          "id": "m3e2",
+          "q": "*If I ___ his number, I’d call.*",
+          "ok": "knew",
+          "no": [
+            "know",
+            "will know"
+          ],
+          "why": "Irréel."
+        },
+        {
+          "id": "m3e3",
+          "q": "*We’ll be late ___ we leave now.*",
+          "ok": "unless",
+          "no": [
+            "if",
+            "in case"
+          ],
+          "why": "à moins que."
+        },
+        {
+          "id": "m3e4",
+          "q": "*I wish I ___ play the piano.*",
+          "ok": "could",
+          "no": [
+            "can",
+            "will"
+          ],
+          "why": "Incapacité."
+        },
+        {
+          "id": "m3e5",
+          "q": "*If I were you, I ___ a doctor.*",
+          "ok": "would see",
+          "no": [
+            "will see",
+            "saw"
+          ],
+          "why": "would après la condition."
+        },
+        {
+          "id": "m3e6",
+          "q": "*If only she ___ here!*",
+          "ok": "were",
+          "no": [
+            "is",
+            "will be"
+          ],
+          "why": "Regret."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Au travail",
       "summary": "Réunions, courriels, appels.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Se présenter au travail",
+          "duration": 7,
+          "essentiel": [
+            "## Parler de son poste",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| I work **as** a developer. | Je travaille comme développeur. |",
+            "| I work **for** a bank. | Je travaille pour une banque. |",
+            "| I work **in** marketing. | Je travaille dans le marketing. |",
+            "| I’m responsible **for** sales. | Je suis responsable des ventes. |",
+            "| I’m in charge **of** the team. | Je dirige l’équipe. |",
+            "| I deal **with** customers. | Je m’occupe des clients. |",
+            "## job ou work",
+            "**job** est comptable : *a job*. **work** ne l’est pas : *I have a lot of work*, jamais *a work*.",
+            "## L’expérience",
+            "*I’ve worked here **for** three years.* *I’ve been in this job **since** 2022.* : present perfect.",
+            "## En entretien",
+            "- *Could you tell me about yourself?*",
+            "- *What are your strengths?* (vos points forts)",
+            "- *I’m reliable and good **at** solving problems.*",
+            "- *I’m looking forward **to** hearing from you.* (verbe en **-ing** après *looking forward to*)"
+          ],
+          "approfondi": [
+            "## Faux amis",
+            "*actually* = en fait (pas « actuellement » : *currently*). *a training course* = une formation. *to apply for* = postuler à."
+          ],
+          "keyPoints": [
+            "*as* un métier, *for* une entreprise, *in* un domaine.",
+            "*work* est non comptable.",
+            "*look forward to* + -ing."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Le bureau",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "💼",
+                    "word": "a job",
+                    "translation": "un emploi"
+                  },
+                  {
+                    "icon": "🧑‍💼",
+                    "word": "a manager",
+                    "translation": "un responsable"
+                  },
+                  {
+                    "icon": "🤝",
+                    "word": "a meeting",
+                    "translation": "une réunion"
+                  },
+                  {
+                    "icon": "📅",
+                    "word": "a deadline",
+                    "translation": "une échéance"
+                  },
+                  {
+                    "icon": "💰",
+                    "word": "a salary",
+                    "translation": "un salaire"
+                  },
+                  {
+                    "icon": "📄",
+                    "word": "a CV",
+                    "translation": "un CV"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*I work ___ a nurse.*",
+              "ok": "as",
+              "no": [
+                "like of",
+                "for to"
+              ],
+              "why": "as + métier."
+            },
+            {
+              "id": "m4q12",
+              "q": "Correct :",
+              "ok": "I have a lot of work.",
+              "no": [
+                "I have a lot of works to do.",
+                "I have a work."
+              ],
+              "why": "work non comptable."
+            },
+            {
+              "id": "m4q13",
+              "q": "*I look forward to ___ you.*",
+              "ok": "seeing",
+              "no": [
+                "see",
+                "saw"
+              ],
+              "why": "-ing après to."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Écrire un e-mail professionnel",
+          "duration": 7,
+          "essentiel": [
+            "## Ouvrir et conclure",
+            "| Registre | Ouverture | Clôture |",
+            "|---|---|---|",
+            "| Formel, nom inconnu | Dear Sir or Madam, | Yours faithfully, |",
+            "| Formel, nom connu | Dear Ms Brown, | Yours sincerely, |",
+            "| Courant | Hi Tom, | Best regards, / Kind regards, |",
+            "## Les formules",
+            "| But | Formule |",
+            "|---|---|",
+            "| Dire pourquoi | I am writing to enquire about… |",
+            "| Demander | Could you please send me…? |",
+            "| Joindre | Please find attached… |",
+            "| Remercier | Thank you for your email. |",
+            "| S’excuser | I apologise for the delay. |",
+            "| Conclure | I look forward to hearing from you. |",
+            "## Registre",
+            "Dans un message formel, on évite les contractions : *I am*, *do not*.",
+            "Une demande avec *Could you please…?* ou *I would be grateful if you could…* est plus courtoise qu’un impératif.",
+            "## Structure",
+            "Un objet clair, une idée par paragraphe, une action attendue avec sa date : *Could you reply by Friday?*"
+          ],
+          "approfondi": [
+            "## Ms, Mr, Dr",
+            "*Ms* convient à une femme sans préciser sa situation. On met le nom de famille, pas le prénom, après le titre."
+          ],
+          "keyPoints": [
+            "*Dear Sir or Madam … Yours faithfully*.",
+            "*Please find attached*.",
+            "Pas de contractions en formel."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La structure d’un e-mail",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👋",
+                    "label": "Ouverture"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📝",
+                    "label": "Objet"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "✅",
+                    "label": "Action"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "✍️",
+                    "label": "Signature"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Dear…",
+                    "text": "On salue puis on explique pourquoi on écrit."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Could you…?",
+                    "text": "On formule la demande."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "Kind regards",
+                    "text": "On conclut."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Avec *Dear Sir or Madam*, on conclut :",
+              "ok": "Yours faithfully",
+              "no": [
+                "Cheers",
+                "Love"
+              ],
+              "why": "Destinataire inconnu."
+            },
+            {
+              "id": "m4q22",
+              "q": "Annoncer une pièce jointe :",
+              "ok": "Please find attached",
+              "no": [
+                "Please find joined",
+                "I join you"
+              ],
+              "why": "attached."
+            },
+            {
+              "id": "m4q23",
+              "q": "La demande la plus polie :",
+              "ok": "Could you please reply?",
+              "no": [
+                "Reply now.",
+                "You reply."
+              ],
+              "why": "Could adoucit."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "En réunion",
+          "duration": 7,
+          "essentiel": [
+            "## Donner son avis",
+            "*In my opinion…*, *I think that…*, *As far as I’m concerned…*",
+            "## Être d’accord ou non",
+            "| Degré | Formule |",
+            "|---|---|",
+            "| accord | I agree. / That’s a good point. |",
+            "| réserve | I see what you mean, but… |",
+            "| désaccord poli | I’m afraid I don’t agree. |",
+            "On dit **I agree**, jamais *I am agree*.",
+            "## Proposer",
+            "| Structure | Suivie de |",
+            "|---|---|",
+            "| Let’s | base : *Let’s start.* |",
+            "| Why don’t we | base : *Why don’t we wait?* |",
+            "| How about / What about | **-ing** : *How about meeting on Monday?* |",
+            "| I suggest | **-ing** ou *that* : *I suggest postponing it.* |",
+            "## Interrompre et vérifier",
+            "- *Sorry to interrupt, but…*",
+            "- *Could you clarify that?*",
+            "- *So, to sum up…* (pour résumer)",
+            "## Verbes de réunion",
+            "*to postpone* (reporter), *to cancel* (annuler), *to set a deadline* (fixer une échéance), *to take minutes* (rédiger le compte rendu)."
+          ],
+          "approfondi": [
+            "## En visioconférence",
+            "*You’re on mute.* (Votre micro est coupé.) *Can you see my screen?*"
+          ],
+          "keyPoints": [
+            "*I agree*, sans *am*.",
+            "*How about* + -ing.",
+            "*to postpone* = reporter."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Prendre la parole",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🗣️",
+                    "label": "Proposer"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🤔",
+                    "label": "Discuter"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🤝",
+                    "label": "Décider"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "What about…?",
+                    "text": "On avance une idée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Let’s…",
+                    "text": "On conclut."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Correct :",
+              "ok": "I agree.",
+              "no": [
+                "I am agree.",
+                "I’m agreeing with yes."
+              ],
+              "why": "agree est un verbe."
+            },
+            {
+              "id": "m4q32",
+              "q": "*How about ___ tomorrow?*",
+              "ok": "meeting",
+              "no": [
+                "meet",
+                "to meet"
+              ],
+              "why": "-ing après about."
+            },
+            {
+              "id": "m4q33",
+              "q": "*to postpone* :",
+              "ok": "reporter",
+              "no": [
+                "annuler",
+                "résumer"
+              ],
+              "why": "Remettre à plus tard."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*She works ___ Google.*",
+          "ok": "for",
+          "no": [
+            "as",
+            "at to"
+          ],
+          "why": "for + employeur."
+        },
+        {
+          "id": "m4e2",
+          "q": "*actually* signifie :",
+          "ok": "en fait",
+          "no": [
+            "actuellement",
+            "activement"
+          ],
+          "why": "Faux ami."
+        },
+        {
+          "id": "m4e3",
+          "q": "*I’m responsible ___ training.*",
+          "ok": "for",
+          "no": [
+            "of",
+            "at"
+          ],
+          "why": "responsible for."
+        },
+        {
+          "id": "m4e4",
+          "q": "Clôture avec *Dear Ms Lee* :",
+          "ok": "Yours sincerely",
+          "no": [
+            "Bye bye",
+            "Yours faithfully only"
+          ],
+          "why": "Nom connu."
+        },
+        {
+          "id": "m4e5",
+          "q": "*I suggest ___ the meeting.*",
+          "ok": "postponing",
+          "no": [
+            "to postpone",
+            "postponed"
+          ],
+          "why": "suggest + -ing."
+        },
+        {
+          "id": "m4e6",
+          "q": "*minutes* (réunion) :",
+          "ok": "le compte rendu",
+          "no": [
+            "le retard",
+            "l’ordre"
+          ],
+          "why": "take minutes."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Rapporter des paroles",
       "summary": "Discours indirect.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "say et tell",
+          "duration": 8,
+          "essentiel": [
+            "## La différence",
+            "| Verbe | Construction | Exemple |",
+            "|---|---|---|",
+            "| say | say **something** (to somebody) | He said (to me) that… |",
+            "| tell | tell **somebody** something | He **told me** that… |",
+            "*tell* exige une personne ; *say* ne la met pas directement : on dit *he said to me*, jamais *he said me*.",
+            "Expressions figées avec *tell* : *tell a lie, tell the truth, tell a story, tell the time*.",
+            "## Le recul des temps",
+            "Après *said* au passé, le temps recule d’un cran.",
+            "| Paroles | Rapport |",
+            "|---|---|",
+            "| I **am** tired. | She said she **was** tired. |",
+            "| I **work** here. | She said she **worked** here. |",
+            "| I **have** finished. | She said she **had** finished. |",
+            "| I **saw** it. | She said she **had seen** it. |",
+            "| I **will** come. | She said she **would** come. |",
+            "| I **can** help. | She said she **could** help. |",
+            "## Les repères changent",
+            "*today → that day*, *tomorrow → the next day*, *yesterday → the day before*, *here → there*, *now → then*."
+          ],
+          "approfondi": [
+            "## Quand ne pas reculer",
+            "Si c’est toujours vrai, on peut garder le présent : *He said Paris is in France.*"
+          ],
+          "keyPoints": [
+            "*tell* + personne ; *say* + chose.",
+            "Le temps recule : *will → would*.",
+            "*tomorrow → the next day*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Rapporter un message",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Tom"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧑",
+                    "label": "Vous"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🧑",
+                    "label": "Ann"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "I’m busy.",
+                    "text": "Tom vous parle."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "He said he was busy.",
+                    "text": "Vous rapportez à Ann."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*He ___ me the news.*",
+              "ok": "told",
+              "no": [
+                "said",
+                "spoke"
+              ],
+              "why": "tell + personne."
+            },
+            {
+              "id": "m5q12",
+              "q": "*“I will help.” → She said she ___ help.*",
+              "ok": "would",
+              "no": [
+                "will have",
+                "can"
+              ],
+              "why": "will → would."
+            },
+            {
+              "id": "m5q13",
+              "q": "*tomorrow* rapporté :",
+              "ok": "the next day",
+              "no": [
+                "the day before",
+                "that day"
+              ],
+              "why": "Décalage."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Rapporter des questions",
+          "duration": 7,
+          "essentiel": [
+            "## Plus d’inversion",
+            "Dans une question rapportée, l’ordre est celui d’une **affirmation** : sujet puis verbe, sans *do*, sans point d’interrogation.",
+            "| Directe | Rapportée |",
+            "|---|---|",
+            "| “Where do you live?” | He asked where I lived. |",
+            "| “What time is it?” | She asked what time it was. |",
+            "| “Why did you leave?” | They asked why I had left. |",
+            "## Questions oui / non",
+            "On introduit avec **if** ou **whether**.",
+            "- “Are you ready?” → *She asked **if** I was ready.*",
+            "- “Can you swim?” → *He asked **whether** I could swim.*",
+            "## Questions polies",
+            "Même règle après une formule de politesse :",
+            "- *Could you tell me where the station **is**?* (et non *where is the station*)",
+            "- *Do you know if the shop **opens** on Sunday?*",
+            "## ask",
+            "On peut dire *he asked **me** where…* ou *he asked where…*.",
+            "> Piège : *He asked me where did I live* est faux."
+          ],
+          "approfondi": [
+            "## Verbes voisins",
+            "*to wonder* (se demander) : *I wonder where she is.* *to enquire* : se renseigner (formel)."
+          ],
+          "keyPoints": [
+            "Ordre sujet-verbe.",
+            "*if / whether* pour oui/non.",
+            "*Could you tell me where it is?*"
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "L’ordre redevient affirmatif",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Question directe",
+                    "translation": "Où habites-tu ?",
+                    "tokens": [
+                      {
+                        "id": "where1",
+                        "text": "Where",
+                        "role": "mot"
+                      },
+                      {
+                        "id": "do1",
+                        "text": "do",
+                        "role": "aux"
+                      },
+                      {
+                        "id": "you1",
+                        "text": "you",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "live1",
+                        "text": "live?",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Rapportée",
+                    "translation": "Il a demandé où j’habitais.",
+                    "tokens": [
+                      {
+                        "id": "heasked1",
+                        "text": "He asked",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "where1",
+                        "text": "where",
+                        "role": "mot"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "lived1",
+                        "text": "lived.",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Correct :",
+              "ok": "He asked where I lived.",
+              "no": [
+                "He asked where did I live.",
+                "He asked where lived I."
+              ],
+              "why": "Ordre affirmatif."
+            },
+            {
+              "id": "m5q22",
+              "q": "*“Are you OK?” → She asked ___ I was OK.*",
+              "ok": "if",
+              "no": [
+                "that",
+                "what"
+              ],
+              "why": "oui/non → if."
+            },
+            {
+              "id": "m5q23",
+              "q": "Correct :",
+              "ok": "Do you know where the bank is?",
+              "no": [
+                "Do you know where is the bank?",
+                "Know you where the bank?"
+              ],
+              "why": "Pas d’inversion."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Ordres, demandes et autres verbes",
+          "duration": 7,
+          "essentiel": [
+            "## Ordres et demandes",
+            "**tell / ask + personne + to + base**",
+            "- “Close the door.” → *He **told me to close** the door.*",
+            "- “Please wait.” → *She **asked us to wait**.*",
+            "Négation : **not to** : *He told me **not to** worry.*",
+            "## Des verbes plus précis",
+            "| Verbe | Construction | Exemple |",
+            "|---|---|---|",
+            "| advise | + personne + to | She advised me to rest. |",
+            "| warn | + personne + not to | He warned us not to swim. |",
+            "| promise | + to | I promised to call. |",
+            "| offer | + to | She offered to help. |",
+            "| refuse | + to | He refused to pay. |",
+            "| suggest | + -ing | He suggested leaving. |",
+            "| admit | + -ing | She admitted taking it. |",
+            "| deny | + -ing | He denied stealing. |",
+            "| apologise for | + -ing | I apologised for being late. |",
+            "> *suggest* ne prend jamais *to* : *He suggested going*, pas *suggested to go*.",
+            "## En pratique",
+            "Choisissez le verbe qui dit l’intention : un conseil, une mise en garde ou un refus sont plus précis qu’un simple *said*."
+          ],
+          "approfondi": [
+            "## accuse, insist",
+            "*They accused him **of** lying.* *She insisted **on** paying.* : préposition + -ing."
+          ],
+          "keyPoints": [
+            "*told me (not) to* + base.",
+            "*suggest, deny, admit* + -ing.",
+            "*offer, refuse, promise* + *to*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "tell someone to",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Paroles",
+                    "translation": "Asseyez-vous.",
+                    "tokens": [
+                      {
+                        "id": "sit1",
+                        "text": "“Sit",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "down1",
+                        "text": "down.”"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Rapport",
+                    "translation": "Elle nous a dit de nous asseoir.",
+                    "tokens": [
+                      {
+                        "id": "she1",
+                        "text": "She",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "told1",
+                        "text": "told",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "us1",
+                        "text": "us",
+                        "role": "personne"
+                      },
+                      {
+                        "id": "tosit1",
+                        "text": "to sit",
+                        "role": "infinitif"
+                      },
+                      {
+                        "id": "down1",
+                        "text": "down"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "*“Don’t touch.” → She told me ___ touch.*",
+              "ok": "not to",
+              "no": [
+                "to not can",
+                "don’t"
+              ],
+              "why": "not to + base."
+            },
+            {
+              "id": "m5q32",
+              "q": "*He suggested ___ a taxi.*",
+              "ok": "taking",
+              "no": [
+                "to take",
+                "take"
+              ],
+              "why": "-ing."
+            },
+            {
+              "id": "m5q33",
+              "q": "*She refused ___.*",
+              "ok": "to answer",
+              "no": [
+                "answering to",
+                "answered"
+              ],
+              "why": "refuse to."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*She said ___ me that she was ill.*",
+          "ok": "to",
+          "no": [
+            "at",
+            "rien"
+          ],
+          "why": "say to somebody."
+        },
+        {
+          "id": "m5e2",
+          "q": "*“I have eaten.” → He said he ___.*",
+          "ok": "had eaten",
+          "no": [
+            "has ate",
+            "eats"
+          ],
+          "why": "Recul."
+        },
+        {
+          "id": "m5e3",
+          "q": "*He asked what time it ___.*",
+          "ok": "was",
+          "no": [
+            "is it",
+            "did be"
+          ],
+          "why": "Ordre affirmatif."
+        },
+        {
+          "id": "m5e4",
+          "q": "*I asked him ___ help.*",
+          "ok": "to",
+          "no": [
+            "for that",
+            "of"
+          ],
+          "why": "ask sb to."
+        },
+        {
+          "id": "m5e5",
+          "q": "*He denied ___ the money.*",
+          "ok": "taking",
+          "no": [
+            "to take",
+            "take"
+          ],
+          "why": "deny + -ing."
+        },
+        {
+          "id": "m5e6",
+          "q": "*yesterday* rapporté :",
+          "ok": "the day before",
+          "no": [
+            "the next day",
+            "now"
+          ],
+          "why": "Décalage."
+        }
+      ]
     }
   ]
 }

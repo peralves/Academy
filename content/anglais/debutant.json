@@ -534,25 +534,1718 @@
       "id": "m2",
       "title": "La vie quotidienne",
       "summary": "Heure, journée type, courses et prix.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Dire l’heure",
+          "duration": 7,
+          "essentiel": [
+            "## Demander l’heure",
+            "*What time is it?* (Quelle heure est-il ?) On répond avec **It’s** : *It’s three o’clock.* (Il est trois heures.)",
+            "**o’clock** ne s’emploie que pour les heures pleines.",
+            "## Les minutes",
+            "| Heure | Anglais |",
+            "|---|---|",
+            "| 3:00 | three o’clock |",
+            "| 3:15 | quarter **past** three |",
+            "| 3:30 | **half past** three |",
+            "| 3:45 | quarter **to** four |",
+            "| 3:10 | ten past three |",
+            "| 3:50 | ten to four |",
+            "**past** signifie « après » l’heure, **to** « avant » l’heure suivante.",
+            "> Piège : *half past three* = 3 h 30. En anglais on ajoute la demie à l’heure passée.",
+            "## Matin ou après-midi",
+            "**a.m.** désigne minuit à midi, **p.m.** midi à minuit : 7 p.m. = 19 h.",
+            "**noon** = midi, **midnight** = minuit.",
+            "## Les prépositions de temps",
+            "| Préposition | Emploi | Exemple |",
+            "|---|---|---|",
+            "| at | heure précise, night | at six, at night |",
+            "| on | jour, date | on Monday |",
+            "| in | mois, année, moment | in May, in the morning |",
+            "## Les jours",
+            "*Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.* Ils prennent une majuscule."
+          ],
+          "approfondi": [
+            "## La forme numérique",
+            "On peut lire simplement les chiffres : 3:45 = *three forty-five*. C’est courant et toujours compris.",
+            "## Horaires",
+            "*The shop opens at nine and closes at half past five.*"
+          ],
+          "keyPoints": [
+            "*past* après l’heure, *to* avant la suivante.",
+            "*half past three* = 3 h 30.",
+            "*at* une heure, *on* un jour, *in* un mois."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Les moments de la journée",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "🌅",
+                    "word": "morning",
+                    "translation": "le matin"
+                  },
+                  {
+                    "icon": "🌞",
+                    "word": "afternoon",
+                    "translation": "l’après-midi"
+                  },
+                  {
+                    "icon": "🌆",
+                    "word": "evening",
+                    "translation": "le soir"
+                  },
+                  {
+                    "icon": "🌙",
+                    "word": "night",
+                    "translation": "la nuit"
+                  },
+                  {
+                    "icon": "🕛",
+                    "word": "noon",
+                    "translation": "midi"
+                  },
+                  {
+                    "icon": "⏰",
+                    "word": "alarm clock",
+                    "translation": "réveil"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "3:45 se dit :",
+              "ok": "quarter to four",
+              "no": [
+                "quarter past three",
+                "quarter to three"
+              ],
+              "why": "Un quart d’heure avant quatre heures."
+            },
+            {
+              "id": "m2q12",
+              "q": "*half past six* signifie :",
+              "ok": "6 h 30",
+              "no": [
+                "5 h 30",
+                "6 h 15"
+              ],
+              "why": "La demie s’ajoute à six."
+            },
+            {
+              "id": "m2q13",
+              "q": "*___ Monday*",
+              "ok": "on",
+              "no": [
+                "at",
+                "in"
+              ],
+              "why": "On emploie on devant un jour."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Une journée type",
+          "duration": 8,
+          "essentiel": [
+            "## Les activités",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| wake up | se réveiller |",
+            "| get up | se lever |",
+            "| have a shower | prendre une douche |",
+            "| get dressed | s’habiller |",
+            "| have breakfast | prendre le petit-déjeuner |",
+            "| go to work | aller au travail |",
+            "| have lunch | déjeuner |",
+            "| get home | rentrer |",
+            "| have dinner | dîner |",
+            "| go to bed | se coucher |",
+            "Beaucoup de verbes pronominaux français n’ont pas de pronom en anglais : *I get up* (je me lève).",
+            "Pour les repas, on dit **have** : *I have breakfast*, sans article.",
+            "## Enchaîner",
+            "| Mot | Sens |",
+            "|---|---|",
+            "| first | d’abord |",
+            "| then | ensuite |",
+            "| after that | après cela |",
+            "| finally | enfin |",
+            "*First I have a shower, then I get dressed.*",
+            "## Demander",
+            "*What time do you get up?* (À quelle heure te lèves-tu ?) *When does she start work?*",
+            "À la 3e personne : *He gets up at six*, *she goes to work*, *he has breakfast*.",
+            "## Depuis et jusqu’à",
+            "*I work **from** nine **to** five.* (de 9 h à 17 h)"
+          ],
+          "approfondi": [
+            "## Exemple",
+            "*On weekdays I wake up at seven. I have coffee, then I take the bus. I get home at six. At the weekend I get up late.*",
+            "*on weekdays* = en semaine ; *at the weekend* = le week-end."
+          ],
+          "keyPoints": [
+            "*get up* = se lever, sans pronom.",
+            "*have breakfast / lunch / dinner*, sans article.",
+            "*first, then, finally*."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La journée au présent simple",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Matin",
+                    "at": 15,
+                    "example": "I wake up at seven.",
+                    "translation": "Je me réveille à sept heures."
+                  },
+                  {
+                    "label": "Midi",
+                    "at": 45,
+                    "example": "I have lunch at noon.",
+                    "translation": "Je déjeune à midi."
+                  },
+                  {
+                    "label": "Soir",
+                    "at": 80,
+                    "example": "I go to bed at eleven.",
+                    "translation": "Je me couche à onze heures."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "« Je me lève » :",
+              "ok": "I get up",
+              "no": [
+                "I get me up",
+                "I up me"
+              ],
+              "why": "Pas de pronom réfléchi."
+            },
+            {
+              "id": "m2q22",
+              "q": "« Je déjeune » :",
+              "ok": "I have lunch",
+              "no": [
+                "I do the lunch",
+                "I make a lunch"
+              ],
+              "why": "Les repas se disent avec have."
+            },
+            {
+              "id": "m2q23",
+              "q": "*She ___ to work at eight.*",
+              "ok": "goes",
+              "no": [
+                "go",
+                "going"
+              ],
+              "why": "3e personne : -es."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Courses et prix",
+          "duration": 7,
+          "essentiel": [
+            "## Demander le prix",
+            "| Question | Emploi |",
+            "|---|---|",
+            "| How much **is** it? | un objet |",
+            "| How much **are** they? | plusieurs |",
+            "*How much is this T-shirt?* — *It’s twelve pounds.*",
+            "## Lire un prix",
+            "£3.50 se dit *three pounds fifty*. $1.99 : *one dollar ninety-nine*.",
+            "## Commander",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| Can I have a coffee, please? | Puis-je avoir un café ? |",
+            "| I’d like two apples. | Je voudrais deux pommes. |",
+            "| Here you are. | Tenez. |",
+            "| Can I pay by card? | Puis-je payer par carte ? |",
+            "| change | la monnaie |",
+            "**I’d like** (= I would like) est plus poli que *I want*.",
+            "## Comptable ou non",
+            "On compte les objets : *an apple, two apples*. Certains noms ne se comptent pas : *water, bread, money, rice*.",
+            "| | Comptable | Non comptable |",
+            "|---|---|---|",
+            "| question | How many apples? | How much bread? |",
+            "| phrases affirmatives | some apples | some bread |",
+            "| questions, négations | any apples | any bread |",
+            "Pour compter un non comptable : *a bottle of water*, *a loaf of bread*."
+          ],
+          "approfondi": [
+            "## Les grands nombres",
+            "*thirteen* (13) a l’accent à la fin ; *thirty* (30) au début. La confusion est fréquente dans les prix.",
+            "## Dans un magasin",
+            "*Can I help you?* — *I’m just looking, thanks.*"
+          ],
+          "keyPoints": [
+            "*How much is it / are they?*",
+            "*I’d like…* pour demander poliment.",
+            "*How many* (comptable), *How much* (non comptable)."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Acheter un sandwich",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Client"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧑‍🍳",
+                    "label": "Vendeur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "A sandwich, please.",
+                    "text": "Le client demande poliment."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "That’s £3.50.",
+                    "text": "Le vendeur annonce le prix."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Here you are.",
+                    "text": "Le client paie."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Here’s your change.",
+                    "text": "Le vendeur rend la monnaie."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Demander poliment :",
+              "ok": "I’d like a tea, please.",
+              "no": [
+                "Give me a tea.",
+                "I want tea now."
+              ],
+              "why": "I’d like est la formule polie."
+            },
+            {
+              "id": "m2q32",
+              "q": "*How ___ apples do you want?*",
+              "ok": "many",
+              "no": [
+                "much",
+                "long"
+              ],
+              "why": "Les pommes se comptent."
+            },
+            {
+              "id": "m2q33",
+              "q": "£3.50 se dit :",
+              "ok": "three pounds fifty",
+              "no": [
+                "fifty pounds three",
+                "three fifty pound"
+              ],
+              "why": "La livre puis les pence."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "3:15 se dit :",
+          "ok": "quarter past three",
+          "no": [
+            "quarter to three",
+            "half past three"
+          ],
+          "why": "past = après."
+        },
+        {
+          "id": "m2e2",
+          "q": "*I go to bed ___ eleven.*",
+          "ok": "at",
+          "no": [
+            "on",
+            "in"
+          ],
+          "why": "Heure précise."
+        },
+        {
+          "id": "m2e3",
+          "q": "« Se coucher » :",
+          "ok": "go to bed",
+          "no": [
+            "get up",
+            "wake up"
+          ],
+          "why": "go to bed = aller au lit."
+        },
+        {
+          "id": "m2e4",
+          "q": "*How much ___ these shoes?*",
+          "ok": "are",
+          "no": [
+            "is",
+            "be"
+          ],
+          "why": "Sujet pluriel."
+        },
+        {
+          "id": "m2e5",
+          "q": "Nom non comptable :",
+          "ok": "bread",
+          "no": [
+            "apple",
+            "key"
+          ],
+          "why": "On dit some bread."
+        },
+        {
+          "id": "m2e6",
+          "q": "*___ May*",
+          "ok": "in",
+          "no": [
+            "on",
+            "at"
+          ],
+          "why": "in devant un mois."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Se déplacer",
       "summary": "Demander son chemin, transports, prépositions de lieu.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Demander son chemin",
+          "duration": 8,
+          "essentiel": [
+            "## Aborder quelqu’un",
+            "*Excuse me, how do I get to the station?* (Excusez-moi, comment aller à la gare ?)",
+            "*Where is the nearest bank?* (Où est la banque la plus proche ?)",
+            "*Is there a pharmacy near here?*",
+            "## Comprendre la réponse",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| Go straight on. | Allez tout droit. |",
+            "| Turn left / right. | Tournez à gauche / droite. |",
+            "| Take the second left. | Prenez la deuxième à gauche. |",
+            "| Cross the road. | Traversez la rue. |",
+            "| Go past the church. | Passez devant l’église. |",
+            "| It’s on your right. | C’est sur votre droite. |",
+            "## L’impératif",
+            "Pour donner une consigne, on utilise le verbe **seul**, sans sujet : *Turn right.* La négation : *Don’t turn here.*",
+            "## Situer",
+            "| Préposition | Sens |",
+            "|---|---|",
+            "| opposite | en face de |",
+            "| next to | à côté de |",
+            "| between | entre |",
+            "| behind | derrière |",
+            "| in front of | devant |",
+            "| at the corner | au coin |",
+            "*The museum is **opposite** the park.*",
+            "## Faire répéter",
+            "*Sorry, could you repeat that, please?* *Could you speak more slowly?*"
+          ],
+          "approfondi": [
+            "## Distances",
+            "*It’s about five minutes on foot.* = environ cinq minutes à pied. Au Royaume-Uni, les distances routières sont en miles (1 mile ≈ 1,6 km).",
+            "## Sécurité",
+            "Au Royaume-Uni on roule à gauche : regardez à droite avant de traverser."
+          ],
+          "keyPoints": [
+            "*How do I get to…?*",
+            "Consigne : verbe seul.",
+            "*opposite* = en face."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Trouver la gare",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧍",
+                    "label": "Vous"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "👮",
+                    "label": "Passant"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🚉",
+                    "label": "Gare"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Excuse me?",
+                    "text": "On aborde poliment."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Turn left.",
+                    "text": "La personne indique la direction."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n3",
+                    "message": "Thank you!",
+                    "text": "Vous rejoignez la gare."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "« Tournez à gauche » :",
+              "ok": "Turn left.",
+              "no": [
+                "You turning left.",
+                "Turns left."
+              ],
+              "why": "Impératif : verbe seul."
+            },
+            {
+              "id": "m3q12",
+              "q": "*opposite* signifie :",
+              "ok": "en face de",
+              "no": [
+                "derrière",
+                "entre"
+              ],
+              "why": "The museum is opposite the park."
+            },
+            {
+              "id": "m3q13",
+              "q": "*Go straight on* :",
+              "ok": "allez tout droit",
+              "no": [
+                "faites demi-tour",
+                "tournez à droite"
+              ],
+              "why": "straight = droit."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Prendre les transports",
+          "duration": 7,
+          "essentiel": [
+            "## Au guichet",
+            "*A ticket to Oxford, please.* (Un billet pour Oxford.)",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| single (UK) / one-way | aller simple |",
+            "| return (UK) / round trip | aller-retour |",
+            "| platform | le quai |",
+            "| delayed | en retard |",
+            "| cancelled | annulé |",
+            "| change | changer, correspondance |",
+            "## Les questions utiles",
+            "- *What time does the next train leave?* (À quelle heure part le prochain train ?)",
+            "- *Which platform is it?* (Quel quai ?)",
+            "- *Does this bus go to the centre?*",
+            "- *Where do I change?*",
+            "## by et on",
+            "Pour le moyen de transport : **by** sans article : *by train, by bus, by car*. Mais à pied : **on foot**.",
+            "## Monter et descendre",
+            "| Transport | Monter | Descendre |",
+            "|---|---|---|",
+            "| bus, train, avion | get on | get off |",
+            "| voiture, taxi | get in | get out of |",
+            "*Get off at the third stop.* (Descendez au troisième arrêt.)",
+            "## Combien de temps",
+            "*How long does it take?* — *It takes twenty minutes.*"
+          ],
+          "approfondi": [
+            "## Au Royaume-Uni et aux États-Unis",
+            "Le métro est *the underground* ou *the Tube* à Londres, *the subway* à New York.",
+            "## Annonces",
+            "*Mind the gap* = attention à l’espace entre le train et le quai."
+          ],
+          "keyPoints": [
+            "*single* / *return*.",
+            "*by train*, *on foot*.",
+            "*get on/off* (bus), *get in/out* (voiture)."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Les transports",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "🚆",
+                    "word": "a train",
+                    "translation": "un train"
+                  },
+                  {
+                    "icon": "🚌",
+                    "word": "a bus",
+                    "translation": "un bus"
+                  },
+                  {
+                    "icon": "🚇",
+                    "word": "the underground",
+                    "translation": "le métro"
+                  },
+                  {
+                    "icon": "✈️",
+                    "word": "a plane",
+                    "translation": "un avion"
+                  },
+                  {
+                    "icon": "🚲",
+                    "word": "a bike",
+                    "translation": "un vélo"
+                  },
+                  {
+                    "icon": "🚕",
+                    "word": "a taxi",
+                    "translation": "un taxi"
+                  },
+                  {
+                    "icon": "🎫",
+                    "word": "a ticket",
+                    "translation": "un billet"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Un aller-retour britannique :",
+              "ok": "a return",
+              "no": [
+                "a single",
+                "a platform"
+              ],
+              "why": "return = aller-retour."
+            },
+            {
+              "id": "m3q22",
+              "q": "« À pied » :",
+              "ok": "on foot",
+              "no": [
+                "by foot",
+                "in feet"
+              ],
+              "why": "Exception à by."
+            },
+            {
+              "id": "m3q23",
+              "q": "Descendre du bus :",
+              "ok": "get off",
+              "no": [
+                "get out",
+                "get down"
+              ],
+              "why": "get off pour bus et train."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Pouvoir et devoir en voyage",
+          "duration": 7,
+          "essentiel": [
+            "## Les modaux",
+            "**can, must, should** sont suivis du verbe **sans to** et ne prennent **pas de -s**.",
+            "| Modal | Sens | Exemple |",
+            "|---|---|---|",
+            "| can | pouvoir, savoir | I can swim. |",
+            "| can’t | ne pas pouvoir | I can’t find it. |",
+            "| must | obligation | You must show your passport. |",
+            "| mustn’t | **interdiction** | You mustn’t smoke here. |",
+            "| should | conseil | You should book early. |",
+            "| have to | obligation extérieure | I have to leave. |",
+            "| don’t have to | **ce n’est pas nécessaire** | You don’t have to pay. |",
+            "> Piège majeur : *mustn’t* interdit ; *don’t have to* dispense seulement.",
+            "## Questions",
+            "Le modal passe devant : *Can I sit here?* *Should we wait?*",
+            "## Demander",
+            "*Can you help me?* est courant ; **Could you** help me? est plus poli.",
+            "## À l’aéroport",
+            "*passport* (passeport), *boarding pass* (carte d’embarquement), *luggage* (bagages, non comptable), *gate* (porte d’embarquement)."
+          ],
+          "approfondi": [
+            "## Permission",
+            "*May I…?* est très poli : *May I see your ticket?*",
+            "## Passé",
+            "*can* devient *could* ; *must* devient *had to*."
+          ],
+          "keyPoints": [
+            "Modal + verbe sans *to*, sans -s.",
+            "*mustn’t* = interdit ; *don’t have to* = pas obligé.",
+            "*Could you…?* poli."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Avec can, le verbe reste nu",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Affirmation",
+                    "translation": "Vous pouvez vous garer ici.",
+                    "tokens": [
+                      {
+                        "id": "you1",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "can1",
+                        "text": "can",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "park1",
+                        "text": "park",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "here1",
+                        "text": "here",
+                        "role": "lieu"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Question",
+                    "translation": "Puis-je me garer ici ?",
+                    "tokens": [
+                      {
+                        "id": "can1",
+                        "text": "Can",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "park1",
+                        "text": "park",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "here1",
+                        "text": "here?",
+                        "role": "lieu"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Interdiction",
+                    "translation": "Il est interdit de se garer ici.",
+                    "tokens": [
+                      {
+                        "id": "you1",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "mustnt1",
+                        "text": "mustn’t",
+                        "role": "modal"
+                      },
+                      {
+                        "id": "park1",
+                        "text": "park",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "here1",
+                        "text": "here",
+                        "role": "lieu"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "*She can ___ French.*",
+              "ok": "speak",
+              "no": [
+                "speaks",
+                "to speak"
+              ],
+              "why": "Verbe nu après un modal."
+            },
+            {
+              "id": "m3q32",
+              "q": "*You don’t have to pay* signifie :",
+              "ok": "ce n’est pas obligé de payer",
+              "no": [
+                "il est interdit de payer",
+                "vous devez payer"
+              ],
+              "why": "Absence d’obligation."
+            },
+            {
+              "id": "m3q33",
+              "q": "Une interdiction :",
+              "ok": "You mustn’t smoke.",
+              "no": [
+                "You should smoke.",
+                "You can smoke."
+              ],
+              "why": "mustn’t interdit."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "*Excuse me, how do I ___ to the museum?*",
+          "ok": "get",
+          "no": [
+            "go on",
+            "arrive"
+          ],
+          "why": "get to = se rendre à."
+        },
+        {
+          "id": "m3e2",
+          "q": "« Entre » :",
+          "ok": "between",
+          "no": [
+            "behind",
+            "opposite"
+          ],
+          "why": "between = entre."
+        },
+        {
+          "id": "m3e3",
+          "q": "Le quai :",
+          "ok": "platform",
+          "no": [
+            "gate",
+            "ticket"
+          ],
+          "why": "platform = quai."
+        },
+        {
+          "id": "m3e4",
+          "q": "*I go to work ___ bus.*",
+          "ok": "by",
+          "no": [
+            "on",
+            "with"
+          ],
+          "why": "by + transport."
+        },
+        {
+          "id": "m3e5",
+          "q": "Demande polie :",
+          "ok": "Could you help me?",
+          "no": [
+            "Help me now.",
+            "You help me?"
+          ],
+          "why": "Could adoucit."
+        },
+        {
+          "id": "m3e6",
+          "q": "*boarding pass* :",
+          "ok": "carte d’embarquement",
+          "no": [
+            "passeport",
+            "bagage"
+          ],
+          "why": "Document pour monter dans l’avion."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "En train de…",
       "summary": "Présent continu, météo, vêtements.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Le présent continu",
+          "duration": 7,
+          "essentiel": [
+            "## Ce qui se passe maintenant",
+            "Le **présent continu** décrit une action **en cours** au moment où l’on parle, ou une situation **temporaire**.",
+            "**am / is / are + verbe en -ing**",
+            "| Sujet | Exemple |",
+            "|---|---|",
+            "| I | I am working. |",
+            "| he, she, it | She is sleeping. |",
+            "| you, we, they | They are playing. |",
+            "## Question et négation",
+            "- *Are you listening?* (Tu écoutes ?)",
+            "- *What are you doing?* (Que fais-tu ?)",
+            "- *He isn’t working today.*",
+            "Pas de *do* : c’est **be** qui sert d’auxiliaire.",
+            "## Orthographe",
+            "| Base | -ing |",
+            "|---|---|",
+            "| work | working |",
+            "| make | making (le e tombe) |",
+            "| sit | sitting (consonne doublée) |",
+            "## Les mots indices",
+            "*now, right now, at the moment, today, Look!, Listen!*",
+            "*Look! It’s raining.* (Regarde ! Il pleut.)",
+            "## Une situation temporaire",
+            "*I’m staying with friends this week.* (Je loge chez des amis cette semaine.)"
+          ],
+          "approfondi": [
+            "## Décrire une image",
+            "*In this picture, a man is reading and two children are playing.*",
+            "## Vêtements",
+            "*She’s wearing a red coat.* (Elle porte un manteau rouge.)"
+          ],
+          "keyPoints": [
+            "be + -ing.",
+            "Question : *be* devant le sujet.",
+            "*now, at the moment, Look!*"
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "be + -ing",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Affirmation",
+                    "translation": "Elle est en train de lire.",
+                    "tokens": [
+                      {
+                        "id": "she1",
+                        "text": "She",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "is1",
+                        "text": "is",
+                        "role": "auxiliaire"
+                      },
+                      {
+                        "id": "reading1",
+                        "text": "reading",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Question",
+                    "translation": "Est-elle en train de lire ?",
+                    "tokens": [
+                      {
+                        "id": "is1",
+                        "text": "Is",
+                        "role": "auxiliaire"
+                      },
+                      {
+                        "id": "she1",
+                        "text": "she",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "reading1",
+                        "text": "reading?",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Négation",
+                    "translation": "Elle ne lit pas en ce moment.",
+                    "tokens": [
+                      {
+                        "id": "she1",
+                        "text": "She",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "isnt1",
+                        "text": "isn’t",
+                        "role": "auxiliaire"
+                      },
+                      {
+                        "id": "reading1",
+                        "text": "reading",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*They ___ playing.*",
+              "ok": "are",
+              "no": [
+                "is",
+                "do"
+              ],
+              "why": "they → are."
+            },
+            {
+              "id": "m4q12",
+              "q": "La forme en -ing de *make* :",
+              "ok": "making",
+              "no": [
+                "makeing",
+                "makking"
+              ],
+              "why": "Le e tombe."
+            },
+            {
+              "id": "m4q13",
+              "q": "*___ you listening?*",
+              "ok": "Are",
+              "no": [
+                "Do",
+                "Is"
+              ],
+              "why": "Auxiliaire be."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Simple ou continu ?",
+          "duration": 7,
+          "essentiel": [
+            "## Deux présents, deux sens",
+            "| Présent simple | Présent continu |",
+            "|---|---|",
+            "| habitude, vérité | action en cours, temporaire |",
+            "| *I work in a bank.* | *I’m working from home this week.* |",
+            "| *It rains a lot here.* | *It’s raining.* |",
+            "| *What do you do?* | *What are you doing?* |",
+            "> *What do you do?* demande le **métier**. *What are you doing?* demande l’activité du moment.",
+            "## Les mots indices",
+            "- Simple : *always, usually, often, every day, on Sundays*.",
+            "- Continu : *now, at the moment, today, this week*.",
+            "## Les verbes d’état",
+            "**like, love, want, know, understand, need** restent au présent simple, même pour maintenant :",
+            "- *I want a coffee now.*",
+            "- *I don’t understand.*",
+            "## Comparer",
+            "*She usually takes the bus, but today she is walking.*",
+            "(D’habitude elle prend le bus, mais aujourd’hui elle marche.)",
+            "## Une méthode",
+            "Demandez-vous : est-ce vrai en général, ou seulement en ce moment ? En général, présent simple ; en ce moment, présent continu."
+          ],
+          "approfondi": [
+            "## always + continu",
+            "*He’s always losing his keys!* exprime l’agacement : « il n’arrête pas de… ».",
+            "## think",
+            "*I think it’s good* (opinion) ; *I’m thinking about it* (réflexion en cours)."
+          ],
+          "keyPoints": [
+            "Habitude → simple.",
+            "En cours → continu.",
+            "*want, know, understand* → simple."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Habitude contre maintenant",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Habitude",
+                    "at": 10,
+                    "to": 90,
+                    "example": "I usually drink tea.",
+                    "translation": "D’habitude je bois du thé."
+                  },
+                  {
+                    "label": "En ce moment",
+                    "at": 45,
+                    "to": 55,
+                    "example": "I’m drinking coffee now.",
+                    "translation": "Là, je bois un café."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "« Quel est votre métier ? » :",
+              "ok": "What do you do?",
+              "no": [
+                "What are you doing?",
+                "What you work?"
+              ],
+              "why": "Question d’habitude."
+            },
+            {
+              "id": "m4q22",
+              "q": "*Look! The baby ___.*",
+              "ok": "is walking",
+              "no": [
+                "walks",
+                "walk"
+              ],
+              "why": "Action sous les yeux."
+            },
+            {
+              "id": "m4q23",
+              "q": "*I ___ this word.*",
+              "ok": "don’t understand",
+              "no": [
+                "am not understanding",
+                "not understand"
+              ],
+              "why": "Verbe d’état."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Faire des projets proches",
+          "duration": 7,
+          "essentiel": [
+            "## Le continu pour un rendez-vous",
+            "Le présent continu exprime aussi un **arrangement prévu**, avec une date ou une heure : *I’m meeting Sam on Friday.* *We’re flying to Rome tomorrow.*",
+            "## be going to",
+            "**am / is / are going to + base verbale** : une **intention** ou une prévision visible.",
+            "- *I’m going to learn Italian.*",
+            "- *Look at those clouds. It’s going to rain.*",
+            "## will",
+            "**will + base** : une **décision prise à l’instant**, une promesse ou une offre.",
+            "- *The phone’s ringing. I’ll answer it.*",
+            "- *I will call you, I promise.*",
+            "## Résumé",
+            "| Situation | Forme | Exemple |",
+            "|---|---|---|",
+            "| rendez-vous fixé | présent continu | I’m seeing the doctor at 3. |",
+            "| intention | going to | I’m going to cook. |",
+            "| décision spontanée | will | I’ll open the window. |",
+            "## Proposer",
+            "*Are you free on Saturday?* — *Yes, what shall we do?* — *Let’s go to the cinema.*",
+            "**Let’s + base** = « allons, faisons »."
+          ],
+          "approfondi": [
+            "## Négation de will",
+            "*will not* se contracte en **won’t** : *I won’t forget.*",
+            "## Expressions",
+            "*tonight* (ce soir), *next week* (la semaine prochaine), *the day after tomorrow* (après-demain)."
+          ],
+          "keyPoints": [
+            "Arrangement → présent continu.",
+            "Intention → *going to*.",
+            "Décision sur le moment → *will*."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Parler du futur",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Rendez-vous fixé",
+                    "at": 70,
+                    "example": "I’m meeting Sam tonight.",
+                    "translation": "Je vois Sam ce soir."
+                  },
+                  {
+                    "label": "Intention",
+                    "at": 82,
+                    "example": "I’m going to study.",
+                    "translation": "Je vais étudier."
+                  },
+                  {
+                    "label": "Décision immédiate",
+                    "at": 65,
+                    "example": "I’ll help you.",
+                    "translation": "Je vais t’aider."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*The phone is ringing. I ___ it.*",
+              "ok": "’ll answer",
+              "no": [
+                "answer",
+                "answering"
+              ],
+              "why": "Décision spontanée."
+            },
+            {
+              "id": "m4q32",
+              "q": "*Look at the clouds. It ___ rain.*",
+              "ok": "is going to",
+              "no": [
+                "will to",
+                "goes to"
+              ],
+              "why": "Prévision visible."
+            },
+            {
+              "id": "m4q33",
+              "q": "*Let’s* est suivi :",
+              "ok": "de la base verbale",
+              "no": [
+                "de to + verbe",
+                "du verbe en -ed"
+              ],
+              "why": "Let’s go."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*He ___ TV now.*",
+          "ok": "is watching",
+          "no": [
+            "watches",
+            "watch"
+          ],
+          "why": "now → continu."
+        },
+        {
+          "id": "m4e2",
+          "q": "*She always ___ the bus.*",
+          "ok": "takes",
+          "no": [
+            "is taking",
+            "take"
+          ],
+          "why": "Habitude."
+        },
+        {
+          "id": "m4e3",
+          "q": "La forme en -ing de *sit* :",
+          "ok": "sitting",
+          "no": [
+            "siting",
+            "sitteing"
+          ],
+          "why": "Consonne doublée."
+        },
+        {
+          "id": "m4e4",
+          "q": "*We ___ to Paris tomorrow (billets achetés).*",
+          "ok": "are flying",
+          "no": [
+            "fly yesterday",
+            "flew"
+          ],
+          "why": "Arrangement fixé."
+        },
+        {
+          "id": "m4e5",
+          "q": "*won’t* =",
+          "ok": "will not",
+          "no": [
+            "want not",
+            "would not"
+          ],
+          "why": "Contraction irrégulière."
+        },
+        {
+          "id": "m4e6",
+          "q": "*I ___ a glass of water now.*",
+          "ok": "want",
+          "no": [
+            "am wanting",
+            "wants"
+          ],
+          "why": "Verbe d’état."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Raconter simplement",
       "summary": "Premier contact avec le prétérit.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "was et were",
+          "duration": 7,
+          "essentiel": [
+            "## Le passé de to be",
+            "| Sujet | Forme | Négation |",
+            "|---|---|---|",
+            "| I, he, she, it | **was** | wasn’t |",
+            "| you, we, they | **were** | weren’t |",
+            "- *I was at home yesterday.* (J’étais chez moi hier.)",
+            "- *They were very happy.*",
+            "- *It was cold.*",
+            "## Questions",
+            "Le verbe passe devant : *Was she there?* *Where were you?*",
+            "Réponses courtes : *Yes, she was.* / *No, she wasn’t.*",
+            "## there was, there were",
+            "Passé de *there is / there are* : *There was a problem.* *There were many people.*",
+            "## Naître",
+            "*I **was born** in 1995.* (Je suis né en 1995.) On utilise toujours le passé.",
+            "*Where were you born?*",
+            "## Les années",
+            "1995 se lit *nineteen ninety-five* ; 2020 : *twenty twenty*.",
+            "## Quand",
+            "*yesterday* (hier), *last night* (hier soir), *last week*, *two days ago* (il y a deux jours).",
+            "## Un exemple complet",
+            "*Where were you last night? — I was at the cinema with my sister. The film was long, but we weren’t bored.*"
+          ],
+          "approfondi": [
+            "## Exemple",
+            "*Last weekend was great. The weather was warm and we were in the garden all day.*",
+            "## Dates",
+            "*on the third of May* ou *on May the third*."
+          ],
+          "keyPoints": [
+            "*was* : I, he, she, it ; *were* : les autres.",
+            "*I was born in…*",
+            "*ago* après la durée."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le passé de be",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Présent",
+                    "translation": "Je suis fatigué.",
+                    "tokens": [
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "am1",
+                        "text": "am",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "tired1",
+                        "text": "tired",
+                        "role": "attribut"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Passé",
+                    "translation": "J’étais fatigué.",
+                    "tokens": [
+                      {
+                        "id": "i1",
+                        "text": "I",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "was1",
+                        "text": "was",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "tired1",
+                        "text": "tired",
+                        "role": "attribut"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Question",
+                    "translation": "Étais-tu fatigué ?",
+                    "tokens": [
+                      {
+                        "id": "were1",
+                        "text": "Were",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "you1",
+                        "text": "you",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "tired1",
+                        "text": "tired?",
+                        "role": "attribut"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*We ___ at home.*",
+              "ok": "were",
+              "no": [
+                "was",
+                "are yesterday"
+              ],
+              "why": "we → were."
+            },
+            {
+              "id": "m5q12",
+              "q": "« Je suis né » :",
+              "ok": "I was born",
+              "no": [
+                "I am born",
+                "I born"
+              ],
+              "why": "Toujours au passé."
+            },
+            {
+              "id": "m5q13",
+              "q": "*There ___ many people.*",
+              "ok": "were",
+              "no": [
+                "was",
+                "is"
+              ],
+              "why": "Pluriel."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Le prétérit des actions",
+          "duration": 7,
+          "essentiel": [
+            "## Une action finie",
+            "Le **prétérit** raconte une action terminée à un moment passé.",
+            "## Verbes réguliers : -ed",
+            "| Base | Prétérit |",
+            "|---|---|",
+            "| work | worked |",
+            "| play | played |",
+            "| like | liked |",
+            "| study | studied |",
+            "La forme est la même pour toutes les personnes : *I worked, she worked*.",
+            "## Quelques irréguliers",
+            "| Base | Prétérit | Sens |",
+            "|---|---|---|",
+            "| go | went | aller |",
+            "| have | had | avoir |",
+            "| see | saw | voir |",
+            "| eat | ate | manger |",
+            "| get | got | obtenir |",
+            "| make | made | faire, fabriquer |",
+            "## Question et négation",
+            "On utilise **did** / **didn’t**, et le verbe revient à sa **base**.",
+            "- *Did you see it?* (et non *did you saw*)",
+            "- *I didn’t go.* (et non *I didn’t went*)",
+            "- *What did you do?*",
+            "## Réponses courtes",
+            "*Yes, I did.* / *No, I didn’t.*",
+            "## Un exemple complet",
+            "*Yesterday I got up early, made a coffee and went to work. In the evening I watched a film.*"
+          ],
+          "approfondi": [
+            "## Question sur le sujet",
+            "*Who made this cake?* : sans *did*.",
+            "## Conseil",
+            "Apprenez les irréguliers par petits groupes, en phrases."
+          ],
+          "keyPoints": [
+            "Régulier : + -ed.",
+            "Question et négation : *did* + base.",
+            "*go → went*, *see → saw*."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Actions terminées",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Hier",
+                    "at": 28,
+                    "example": "I watched a film.",
+                    "translation": "J’ai regardé un film."
+                  },
+                  {
+                    "label": "La semaine dernière",
+                    "at": 15,
+                    "example": "We went to the beach.",
+                    "translation": "Nous sommes allés à la plage."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Le prétérit de *go* :",
+              "ok": "went",
+              "no": [
+                "goed",
+                "gone"
+              ],
+              "why": "Irrégulier."
+            },
+            {
+              "id": "m5q22",
+              "q": "*I didn’t ___ him.*",
+              "ok": "see",
+              "no": [
+                "saw",
+                "seen"
+              ],
+              "why": "Base après didn’t."
+            },
+            {
+              "id": "m5q23",
+              "q": "Le prétérit de *study* :",
+              "ok": "studied",
+              "no": [
+                "studyed",
+                "studed"
+              ],
+              "why": "y → ied."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Construire un récit",
+          "duration": 7,
+          "essentiel": [
+            "## Organiser",
+            "| Mot | Sens |",
+            "|---|---|",
+            "| first | d’abord |",
+            "| then | puis |",
+            "| after that | après cela |",
+            "| suddenly | soudain |",
+            "| in the end | à la fin |",
+            "| finally | enfin |",
+            "## Lier les idées",
+            "| Mot | Sens | Exemple |",
+            "|---|---|---|",
+            "| and | et | We ate and talked. |",
+            "| but | mais | I ran but I was late. |",
+            "| so | donc | It rained, so we stayed in. |",
+            "| because | parce que | I left because I was tired. |",
+            "**so** annonce la conséquence, **because** la cause.",
+            "## Un modèle",
+            "*Last Saturday I went to the market. First, I bought some fruit. Then I met a friend and we had a coffee. Suddenly it started to rain, so we ran home. In the end, it was a good day.*",
+            "## Donner son impression",
+            "*It was great / boring / funny / tiring.* (C’était génial / ennuyeux / drôle / fatigant.)",
+            "## Relancer",
+            "*What happened next?* (Que s’est-il passé ensuite ?) *How was it?* (C’était comment ?)"
+          ],
+          "approfondi": [
+            "## -ed ou -ing",
+            "*I was **bored*** (j’éprouvais de l’ennui) ; *the film was **boring*** (il ennuyait)."
+          ],
+          "keyPoints": [
+            "*first, then, finally*.",
+            "*so* = donc ; *because* = parce que.",
+            "*How was it?*"
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Les étapes d’une histoire",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "1️⃣",
+                    "label": "First"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "2️⃣",
+                    "label": "Then"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "3️⃣",
+                    "label": "Finally"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "then",
+                    "text": "On passe à l’événement suivant."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "finally",
+                    "text": "On termine le récit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "*It was late, ___ we left.*",
+              "ok": "so",
+              "no": [
+                "because",
+                "but"
+              ],
+              "why": "Conséquence."
+            },
+            {
+              "id": "m5q32",
+              "q": "*suddenly* :",
+              "ok": "soudain",
+              "no": [
+                "enfin",
+                "d’abord"
+              ],
+              "why": "Événement inattendu."
+            },
+            {
+              "id": "m5q33",
+              "q": "« C’était ennuyeux » :",
+              "ok": "It was boring.",
+              "no": [
+                "It was bored.",
+                "I was boring."
+              ],
+              "why": "-ing pour la cause."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*She ___ tired yesterday.*",
+          "ok": "was",
+          "no": [
+            "were",
+            "is"
+          ],
+          "why": "she → was."
+        },
+        {
+          "id": "m5e2",
+          "q": "*Where ___ you born?*",
+          "ok": "were",
+          "no": [
+            "did",
+            "are"
+          ],
+          "why": "be born."
+        },
+        {
+          "id": "m5e3",
+          "q": "Le prétérit de *eat* :",
+          "ok": "ate",
+          "no": [
+            "eated",
+            "eaten"
+          ],
+          "why": "Irrégulier."
+        },
+        {
+          "id": "m5e4",
+          "q": "*Did she ___ the film?*",
+          "ok": "like",
+          "no": [
+            "liked",
+            "likes"
+          ],
+          "why": "Base après did."
+        },
+        {
+          "id": "m5e5",
+          "q": "*I stayed in ___ it was cold.*",
+          "ok": "because",
+          "no": [
+            "so",
+            "but"
+          ],
+          "why": "Cause."
+        },
+        {
+          "id": "m5e6",
+          "q": "*two days ___*",
+          "ok": "ago",
+          "no": [
+            "since",
+            "for"
+          ],
+          "why": "il y a."
+        }
+      ]
     }
   ]
 }
