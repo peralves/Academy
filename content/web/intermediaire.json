@@ -463,25 +463,1557 @@
       "id": "m2",
       "title": "Modules et outils",
       "summary": "import, export, npm.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Les modules ES",
+          "duration": 8,
+          "essentiel": [
+            "## Découper le code",
+            "Un **module** est un fichier avec sa propre portée : ses variables ne polluent pas les autres.",
+            "## Exporter",
+            "```",
+            "// math.js",
+            "export const TVA = 0.2;",
+            "export function ttc(ht) { return ht * (1 + TVA); }",
+            "export default function arrondir(x) { return Math.round(x); }",
+            "```",
+            "## Importer",
+            "```",
+            "import arrondir, { ttc, TVA } from './math.js';",
+            "```",
+            "Les accolades pour les exports **nommés** ; sans accolades pour l’export **par défaut**. Le chemin relatif commence par **./** et garde l’extension.",
+            "## Dans la page",
+            "```",
+            "<script type=\"module\" src=\"app.js\"></script>",
+            "```",
+            "Un module est **différé**, en mode strict, et demande un **serveur** (pas *file://*).",
+            "## Import dynamique",
+            "```",
+            "const { dessiner } = await import('./graphiques.js');",
+            "```",
+            "Le code n’est chargé que si nécessaire.",
+            "## Organiser",
+            "Un module, une responsabilité : accès aux données, affichage, calculs. La logique pure se teste facilement.",
+            "## Les erreurs fréquentes",
+            "Oublier *./* ou l’extension *.js*, ouvrir la page en *file://*, ou appeler depuis le HTML une fonction d’un module, qui n’est pas globale : on attache l’événement dans le module avec *addEventListener*."
+          ],
+          "approfondi": [
+            "## Cycles",
+            "Deux modules qui s’importent mutuellement compliquent tout."
+          ],
+          "keyPoints": [
+            "export / import.",
+            "type=\"module\".",
+            "Serveur nécessaire."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Importer",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📄",
+                    "label": "math.js"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📄",
+                    "label": "app.js"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌐",
+                    "label": "Navigateur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "export",
+                    "text": "La fonction est partagée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "script module",
+                    "text": "Le navigateur charge les dépendances."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Importer un export nommé :",
+              "ok": "import { ttc } from './math.js'",
+              "no": [
+                "import ttc from math",
+                "include ttc"
+              ],
+              "why": "Accolades."
+            },
+            {
+              "id": "m2q12",
+              "q": "Les variables d’un module sont :",
+              "ok": "locales au module",
+              "no": [
+                "globales",
+                "supprimées"
+              ],
+              "why": "Portée."
+            },
+            {
+              "id": "m2q13",
+              "q": "Charger à la demande :",
+              "ok": "import()",
+              "no": [
+                "require.later",
+                "load.module"
+              ],
+              "why": "Dynamique."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "npm et les dépendances",
+          "duration": 8,
+          "essentiel": [
+            "## Node et npm",
+            "**Node.js** exécute JavaScript hors du navigateur. **npm** installe des bibliothèques.",
+            "```",
+            "npm init -y",
+            "npm install dayjs",
+            "npm install --save-dev vite",
+            "```",
+            "## Les fichiers",
+            "| Fichier | Rôle | Dans Git ? |",
+            "|---|---|---|",
+            "| package.json | dépendances, scripts | oui |",
+            "| package-lock.json | versions exactes | oui |",
+            "| node_modules/ | le code installé | **non** |",
+            "*npm ci* réinstalle exactement d’après le verrou.",
+            "## Versions",
+            "**2.4.1** = majeure.mineure.correctif. *^2.4.1* accepte les mineures et correctifs, pas la majeure 3.",
+            "## Scripts",
+            "```",
+            "\"scripts\": { \"dev\": \"vite\", \"test\": \"node --test\" }",
+            "```",
+            "puis *npm run dev*.",
+            "## Prudence",
+            "Chaque dépendance est du code tiers : vérifier son nom (les imitations existent), son entretien, lancer *npm audit*.",
+            "## En a-t-on besoin ?",
+            "Le navigateur sait déjà beaucoup de choses.",
+            "## Récupérer un projet",
+            "Après avoir cloné un dépôt, on lance *npm ci* : le dossier *node_modules* est reconstruit d’après le fichier de verrou. Mettre à jour se fait ensuite de façon volontaire, avec *npm outdated* pour voir ce qui est ancien, puis les tests pour vérifier que rien n’est cassé."
+          ],
+          "approfondi": [
+            "## dev et production",
+            "Les *devDependencies* ne servent qu’à construire et tester."
+          ],
+          "keyPoints": [
+            "node_modules hors de Git.",
+            "Verrou versionné.",
+            "Vérifier les paquets."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Un projet npm",
+              "params": {
+                "root": {
+                  "tag": "projet/",
+                  "info": "Le dossier.",
+                  "children": [
+                    {
+                      "tag": "package.json",
+                      "info": "Liste des dépendances et scripts."
+                    },
+                    {
+                      "tag": "package-lock.json",
+                      "info": "Versions exactes installées."
+                    },
+                    {
+                      "tag": "node_modules/",
+                      "info": "Le code téléchargé, non versionné."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "On ne versionne pas :",
+              "ok": "node_modules",
+              "no": [
+                "package.json",
+                "le fichier de verrou"
+              ],
+              "why": "Réinstallable."
+            },
+            {
+              "id": "m2q22",
+              "q": "*^2.4.1* accepte :",
+              "ok": "2.5.0",
+              "no": [
+                "3.0.0",
+                "1.9.0"
+              ],
+              "why": "Même majeure."
+            },
+            {
+              "id": "m2q23",
+              "q": "Lancer un script :",
+              "ok": "npm run dev",
+              "no": [
+                "npm dev.html",
+                "node install dev"
+              ],
+              "why": "Commande."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Outils de construction et de qualité",
+          "duration": 8,
+          "essentiel": [
+            "## Pourquoi un build",
+            "Pour regrouper les modules, réduire la taille, convertir TypeScript et ajouter une empreinte aux noms de fichiers.",
+            "| Outil | Rôle |",
+            "|---|---|",
+            "| Vite | serveur de développement et build |",
+            "| ESLint | repérer les erreurs probables |",
+            "| Prettier | formater |",
+            "| TypeScript | vérifier les types |",
+            "## Le serveur de développement",
+            "Il recharge la page à chaque enregistrement.",
+            "## Minification",
+            "Espaces et noms longs sont réduits ; une **source map** permet de déboguer le code original. Elle révèle aussi les sources si on la publie.",
+            "## Variables d’environnement",
+            "Tout ce qui est intégré au code du navigateur est **public** : pas de secret.",
+            "## TypeScript",
+            "```",
+            "function ttc(ht: number): number { return ht * 1.2; }",
+            "```",
+            "Les erreurs de type apparaissent avant l’exécution.",
+            "## Sans build",
+            "Un petit site en HTML, CSS et modules ES fonctionne très bien.",
+            "## Une chaîne typique",
+            "Pendant le travail : le serveur de développement. Avant chaque commit : formateur, linter et tests. Pour publier : *npm run build*, qui produit le dossier *dist* à mettre en ligne."
+          ],
+          "approfondi": [
+            "## Arbre secoué",
+            "Le *tree shaking* retire le code inutilisé."
+          ],
+          "keyPoints": [
+            "Build : assembler et réduire.",
+            "Linter et formateur.",
+            "Rien de secret côté client."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Du code au site",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📝",
+                    "label": "Sources"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚙️",
+                    "label": "Build"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📦",
+                    "label": "dist/"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "assemble",
+                    "text": "Les modules sont regroupés."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "minifie",
+                    "text": "Les fichiers optimisés sont produits."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "ESLint sert à :",
+              "ok": "repérer des erreurs probables",
+              "no": [
+                "héberger",
+                "compresser des images"
+              ],
+              "why": "Analyse."
+            },
+            {
+              "id": "m2q32",
+              "q": "Une variable intégrée au code navigateur est :",
+              "ok": "publique",
+              "no": [
+                "secrète",
+                "chiffrée"
+              ],
+              "why": "Lisible."
+            },
+            {
+              "id": "m2q33",
+              "q": "La minification :",
+              "ok": "réduit la taille des fichiers",
+              "no": [
+                "traduit en anglais",
+                "ajoute des bugs exprès"
+              ],
+              "why": "Performance."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "*export default* s’importe :",
+          "ok": "sans accolades",
+          "no": [
+            "avec accolades obligatoires",
+            "jamais"
+          ],
+          "why": "Par défaut."
+        },
+        {
+          "id": "m2e2",
+          "q": "Un module demande :",
+          "ok": "un serveur HTTP",
+          "no": [
+            "une base de données",
+            "Java"
+          ],
+          "why": "Sécurité."
+        },
+        {
+          "id": "m2e3",
+          "q": "*npm install* :",
+          "ok": "installe des dépendances",
+          "no": [
+            "publie le site",
+            "efface le disque"
+          ],
+          "why": "Gestionnaire."
+        },
+        {
+          "id": "m2e4",
+          "q": "*npm audit* :",
+          "ok": "signale des vulnérabilités connues",
+          "no": [
+            "paie une licence",
+            "formate"
+          ],
+          "why": "Sécurité."
+        },
+        {
+          "id": "m2e5",
+          "q": "TypeScript ajoute :",
+          "ok": "des types",
+          "no": [
+            "un serveur",
+            "du CSS"
+          ],
+          "why": "Vérification."
+        },
+        {
+          "id": "m2e6",
+          "q": "Une source map :",
+          "ok": "relie le code réduit aux sources",
+          "no": [
+            "est une carte géographique",
+            "remplace le HTML"
+          ],
+          "why": "Débogage."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Stockage",
       "summary": "localStorage et IndexedDB.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "localStorage",
+          "duration": 8,
+          "essentiel": [
+            "## Un stockage simple",
+            "**localStorage** garde des paires clé/valeur dans le navigateur, **après fermeture**. **sessionStorage** s’efface avec l’onglet.",
+            "## L’API",
+            "```",
+            "localStorage.setItem('cle', 'valeur');",
+            "localStorage.getItem('cle');    // null si absente",
+            "localStorage.removeItem('cle');",
+            "localStorage.clear();",
+            "```",
+            "## Du texte uniquement",
+            "Pour un objet : **JSON.stringify** à l’écriture, **JSON.parse** à la lecture. Sinon on obtient *[object Object]*.",
+            "## Limites",
+            "Environ 5 Mo par origine, accès **synchrone**.",
+            "## Robustesse",
+            "La lecture peut échouer (donnée abîmée) et l’écriture aussi (quota, navigation privée) : **try/catch** et valeurs par défaut.",
+            "## Sécurité",
+            "Tout script de la page peut le lire : **pas de mot de passe ni de jeton sensible**.",
+            "## Versions",
+            "Ajouter un champ *version* pour faire évoluer le format.",
+            "## Effacement",
+            "L’utilisateur peut vider les données : prévoir un export.",
+            "## Un exemple complet",
+            "Pour garder une liste de tâches : on lit la liste au chargement avec une valeur de secours *[]*, on la modifie en mémoire, puis on la réécrit entière à chaque changement. Pour des milliers d’éléments, on passera à IndexedDB."
+          ],
+          "approfondi": [
+            "## storage",
+            "L’événement *storage* prévient les autres onglets."
+          ],
+          "keyPoints": [
+            "Texte : JSON.",
+            "try/catch.",
+            "Rien de sensible."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Enregistrer et relire",
+              "params": {
+                "code": [
+                  "const data = { theme: 'sombre' };",
+                  "localStorage.setItem('prefs', JSON.stringify(data));",
+                  "const lu = JSON.parse(localStorage.getItem('prefs') ?? '{}');"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Un objet à garder."
+                  },
+                  {
+                    "line": 2,
+                    "text": "On le convertit en texte."
+                  },
+                  {
+                    "line": 3,
+                    "text": "On le relit avec une valeur de secours."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Pour stocker un objet :",
+              "ok": "JSON.stringify",
+              "no": [
+                "toString simple",
+                "innerHTML"
+              ],
+              "why": "Sérialiser."
+            },
+            {
+              "id": "m3q12",
+              "q": "Clé absente, *getItem* renvoie :",
+              "ok": "null",
+              "no": [
+                "0",
+                "une erreur"
+              ],
+              "why": "Absence."
+            },
+            {
+              "id": "m3q13",
+              "q": "*sessionStorage* dure :",
+              "ok": "le temps de l’onglet",
+              "no": [
+                "toujours",
+                "un an"
+              ],
+              "why": "Session."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "IndexedDB et le cache",
+          "duration": 7,
+          "essentiel": [
+            "## Choisir",
+            "| Stockage | Pour |",
+            "|---|---|",
+            "| localStorage | petites préférences |",
+            "| IndexedDB | beaucoup de données structurées, fichiers |",
+            "| Cache API | réponses réseau |",
+            "| cookies | ce que le serveur doit recevoir |",
+            "## IndexedDB",
+            "Base **asynchrone** du navigateur, avec objets, index et **transactions**. Son API est verbeuse : la bibliothèque *idb* la simplifie avec des promesses.",
+            "## Service worker",
+            "Un script en arrière-plan qui intercepte les requêtes et permet le **hors ligne**. Il exige **HTTPS** (ou localhost).",
+            "## Stratégies",
+            "| Stratégie | Principe |",
+            "|---|---|",
+            "| cache d’abord | rapide, fichiers versionnés |",
+            "| réseau d’abord | données fraîches |",
+            "| périmé puis rafraîchi | affiche et met à jour |",
+            "## Attention",
+            "Un cache mal géré sert d’**anciennes versions** : versionner les caches et supprimer les anciens.",
+            "## Quota",
+            "Le navigateur peut évincer des données ; *navigator.storage.persist()* demande à les conserver.",
+            "## Un exemple",
+            "Une application de notes peut servir son interface depuis le cache, garder les notes dans IndexedDB et les synchroniser quand le réseau revient."
+          ],
+          "approfondi": [
+            "## PWA",
+            "Un manifeste et un service worker rendent le site installable."
+          ],
+          "keyPoints": [
+            "IndexedDB : gros volumes, asynchrone.",
+            "Service worker : hors ligne, HTTPS.",
+            "Versionner les caches."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une application hors ligne",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌐",
+                    "label": "Réseau"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚙️",
+                    "label": "Service worker"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💾",
+                    "label": "Cache"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "requête",
+                    "text": "Le worker intercepte."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "copie",
+                    "text": "La réponse est mise de côté."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n2",
+                    "message": "hors ligne",
+                    "text": "Le cache répond."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Pour des milliers d’enregistrements :",
+              "ok": "IndexedDB",
+              "no": [
+                "un cookie",
+                "l’URL"
+              ],
+              "why": "Volume."
+            },
+            {
+              "id": "m3q22",
+              "q": "Un service worker exige :",
+              "ok": "HTTPS ou localhost",
+              "no": [
+                "une carte bancaire",
+                "Flash"
+              ],
+              "why": "Sécurité."
+            },
+            {
+              "id": "m3q23",
+              "q": "Risque d’un cache mal géré :",
+              "ok": "servir une ancienne version",
+              "no": [
+                "brûler l’écran",
+                "changer la langue"
+              ],
+              "why": "Péremption."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Les cookies",
+          "duration": 8,
+          "essentiel": [
+            "## Principe",
+            "Un **cookie** est une petite donnée que le navigateur **renvoie automatiquement** au serveur à chaque requête concernée.",
+            "```",
+            "Set-Cookie: session=abc; HttpOnly; Secure; SameSite=Lax; Max-Age=3600",
+            "```",
+            "## Les attributs",
+            "| Attribut | Effet |",
+            "|---|---|",
+            "| HttpOnly | illisible par JavaScript |",
+            "| Secure | envoyé seulement en HTTPS |",
+            "| SameSite | limite l’envoi depuis un autre site |",
+            "| Max-Age / Expires | durée |",
+            "| Path, Domain | portée |",
+            "Sans durée, c’est un cookie de **session**.",
+            "## Usages",
+            "Connexion, préférences côté serveur, mesure d’audience.",
+            "## Consentement",
+            "En Europe, les cookies **non nécessaires** (publicité, suivi) demandent un **consentement** préalable, aussi facile à refuser qu’à donner.",
+            "## Limites",
+            "Environ 4 Ko chacun ; ils alourdissent les requêtes.",
+            "## Ne pas faire",
+            "Stocker des informations sensibles en clair, ou faire confiance à un cookie que l’utilisateur peut modifier.",
+            "## Voir les cookies",
+            "Les outils de développement, onglet *Application* ou *Stockage*, listent les cookies du site avec leurs attributs. C’est le moyen le plus simple de vérifier qu’un cookie de session est bien *HttpOnly* et *Secure*."
+          ],
+          "approfondi": [
+            "## Cookies tiers",
+            "Les navigateurs les restreignent de plus en plus."
+          ],
+          "keyPoints": [
+            "Envoyé automatiquement.",
+            "HttpOnly, Secure, SameSite.",
+            "Consentement pour le suivi."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un cookie de session",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌐",
+                    "label": "Navigateur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Serveur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Set-Cookie",
+                    "text": "Le serveur pose le cookie."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Cookie",
+                    "text": "Le navigateur le renvoie ensuite."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Un cookie est envoyé :",
+              "ok": "automatiquement au serveur",
+              "no": [
+                "jamais",
+                "par courrier"
+              ],
+              "why": "Requêtes."
+            },
+            {
+              "id": "m3q32",
+              "q": "Contre l’envoi en HTTP clair :",
+              "ok": "Secure",
+              "no": [
+                "Path",
+                "Max-Age"
+              ],
+              "why": "Attribut."
+            },
+            {
+              "id": "m3q33",
+              "q": "Les cookies publicitaires exigent :",
+              "ok": "le consentement",
+              "no": [
+                "rien",
+                "un mot de passe"
+              ],
+              "why": "Loi."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Données après fermeture du navigateur :",
+          "ok": "localStorage",
+          "no": [
+            "sessionStorage",
+            "variable JS"
+          ],
+          "why": "Persistance."
+        },
+        {
+          "id": "m3e2",
+          "q": "Relire un JSON abîmé :",
+          "ok": "entourer de try/catch",
+          "no": [
+            "ignorer les erreurs sans valeur",
+            "redémarrer l’ordinateur"
+          ],
+          "why": "Exception."
+        },
+        {
+          "id": "m3e3",
+          "q": "Base asynchrone du navigateur :",
+          "ok": "IndexedDB",
+          "no": [
+            "MySQL",
+            "Excel"
+          ],
+          "why": "Intégrée."
+        },
+        {
+          "id": "m3e4",
+          "q": "*SameSite* aide contre :",
+          "ok": "les requêtes forgées depuis un autre site",
+          "no": [
+            "la surchauffe",
+            "les virus USB"
+          ],
+          "why": "CSRF."
+        },
+        {
+          "id": "m3e5",
+          "q": "Un jeton sensible dans localStorage :",
+          "ok": "est lisible par tout script de la page",
+          "no": [
+            "est invisible",
+            "est chiffré d’office"
+          ],
+          "why": "XSS."
+        },
+        {
+          "id": "m3e6",
+          "q": "Mode hors ligne :",
+          "ok": "service worker",
+          "no": [
+            "balise meta seule",
+            "FTP"
+          ],
+          "why": "Interception."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Accessibilité",
       "summary": "Clavier, lecteurs d’écran, contrastes.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Les bases : sémantique et alternatives",
+          "duration": 7,
+          "essentiel": [
+            "## L’objectif",
+            "Un site **accessible** s’utilise avec un lecteur d’écran, au clavier, avec une vue faible. Il profite à tous.",
+            "Les **WCAG** en sont la référence : perceptible, utilisable, compréhensible, robuste.",
+            "## La sémantique d’abord",
+            "| Au lieu de | Utiliser |",
+            "|---|---|",
+            "| div cliquable | **button** |",
+            "| texte souligné cliquable | **a href** |",
+            "| div titre | h1 à h6 |",
+            "| div de page | header, nav, main, footer |",
+            "Un *button* est focalisable et réagit à Entrée et Espace **sans code**.",
+            "## Les images",
+            "*alt* décrit la fonction ; *alt=\"\"* pour une décoration.",
+            "## Les titres",
+            "Une hiérarchie sans saut : les lecteurs d’écran s’en servent pour naviguer.",
+            "## La langue",
+            "*<html lang=\"fr\">* pour la bonne prononciation.",
+            "## Les liens",
+            "Un texte explicite : « Voir les tarifs », pas « cliquez ici ».",
+            "## Médias",
+            "Sous-titres pour les vidéos, transcription pour l’audio.",
+            "## Un test rapide",
+            "Désactivez le CSS : la page doit rester lisible et dans un ordre logique."
+          ],
+          "approfondi": [
+            "## Lien d’évitement",
+            "« Aller au contenu » pour passer le menu."
+          ],
+          "keyPoints": [
+            "Les bons éléments HTML.",
+            "alt, titres, lang.",
+            "Liens explicites."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Une page bien structurée",
+              "params": {
+                "root": {
+                  "tag": "body",
+                  "children": [
+                    {
+                      "tag": "header",
+                      "info": "En-tête."
+                    },
+                    {
+                      "tag": "nav",
+                      "info": "Navigation."
+                    },
+                    {
+                      "tag": "main",
+                      "info": "Contenu principal, unique."
+                    },
+                    {
+                      "tag": "footer",
+                      "info": "Pied de page."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Pour une action, utiliser :",
+              "ok": "button",
+              "no": [
+                "div avec onclick",
+                "span"
+              ],
+              "why": "Clavier inclus."
+            },
+            {
+              "id": "m4q12",
+              "q": "Une image décorative a :",
+              "ok": "alt=\"\"",
+              "no": [
+                "aucun attribut alt",
+                "alt=\"image\""
+              ],
+              "why": "Ignorée."
+            },
+            {
+              "id": "m4q13",
+              "q": "Un bon texte de lien :",
+              "ok": "« Voir les tarifs »",
+              "no": [
+                "« ici »",
+                "« cliquez »"
+              ],
+              "why": "Hors contexte."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Clavier, contraste et couleurs",
+          "duration": 7,
+          "essentiel": [
+            "## Au clavier",
+            "Tout ce qui se fait à la souris doit se faire au clavier : **Tab**, *Maj+Tab*, **Entrée**, **Espace**, **Échap**.",
+            "## Le focus",
+            "Visible avec *:focus-visible*. Ne pas écrire *outline: none* sans remplacement. L’ordre suit le HTML ; éviter *tabindex* positif.",
+            "## Le contraste",
+            "| Texte | Rapport minimal (AA) |",
+            "|---|---|",
+            "| normal | **4,5 : 1** |",
+            "| grand | 3 : 1 |",
+            "Les outils de développement le mesurent.",
+            "## La couleur ne suffit pas",
+            "Ajouter une icône, un texte ou un motif : environ un homme sur douze est daltonien.",
+            "## Zoom et taille",
+            "La page doit rester utilisable à **200 %** ; unités *rem* ; ne pas bloquer le zoom.",
+            "## Mouvement",
+            "```",
+            "@media (prefers-reduced-motion: reduce) {",
+            "  * { animation: none; }",
+            "}",
+            "```",
+            "## Cibles tactiles",
+            "Assez grandes et espacées.",
+            "## Un test rapide",
+            "Rangez la souris et parcourez une page entière : on doit toujours voir où l’on est, ouvrir les menus, les refermer avec Échap et envoyer les formulaires."
+          ],
+          "approfondi": [
+            "## Fenêtres modales",
+            "*dialog* avec *showModal()* gère le focus."
+          ],
+          "keyPoints": [
+            "Tout au clavier, focus visible.",
+            "Contraste 4,5:1.",
+            "Jamais la couleur seule."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Focus visible",
+              "params": {
+                "html": [
+                  "<a href=\"#\">Lien</a> <button>Bouton</button> <input placeholder=\"champ\">"
+                ],
+                "css": [
+                  ":focus-visible { outline: 3px solid orange; outline-offset: 2px; }"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Contraste minimal d’un texte normal (AA) :",
+              "ok": "4,5 : 1",
+              "no": [
+                "1 : 1",
+                "2 : 1"
+              ],
+              "why": "WCAG."
+            },
+            {
+              "id": "m4q22",
+              "q": "*outline: none* sans remplacement :",
+              "ok": "nuit à la navigation clavier",
+              "no": [
+                "améliore tout",
+                "est obligatoire"
+              ],
+              "why": "Focus perdu."
+            },
+            {
+              "id": "m4q23",
+              "q": "*prefers-reduced-motion* :",
+              "ok": "réduit les animations si demandé",
+              "no": [
+                "accélère",
+                "coupe le son"
+              ],
+              "why": "Confort."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "ARIA et vérification",
+          "duration": 8,
+          "essentiel": [
+            "## ARIA avec parcimonie",
+            "ARIA ajoute des informations quand HTML ne suffit pas. **Première règle : ne pas l’utiliser si un élément natif existe.** Un mauvais ARIA est pire que rien.",
+            "| Attribut | Rôle |",
+            "|---|---|",
+            "| aria-label | nommer un bouton à icône |",
+            "| aria-expanded | menu ouvert ou fermé |",
+            "| aria-describedby | relier une aide, une erreur |",
+            "| aria-live=\"polite\" | annoncer un changement |",
+            "| aria-hidden=\"true\" | masquer une décoration |",
+            "*role=\"button\"* ne donne pas le comportement clavier : il faut le coder.",
+            "## Vérifier",
+            "1. Parcourir au **clavier** seul.",
+            "2. **Lighthouse** ou *axe* pour les problèmes détectables.",
+            "3. Essayer un lecteur d’écran (NVDA, VoiceOver).",
+            "4. Zoomer à 200 %.",
+            "## Limites des outils",
+            "Un score de 100 ne garantit pas l’accessibilité : les outils ne voient qu’une partie des problèmes.",
+            "## Obligations",
+            "Certains sites y sont tenus par la loi.",
+            "## Un exemple",
+            "Pour un panier : une zone *aria-live=\"polite\"* déjà présente dans la page reçoit le texte « Article ajouté ». La personne est informée sans que le focus se déplace."
+          ],
+          "approfondi": [
+            "## Utilisateurs",
+            "Rien ne remplace un test avec les personnes concernées."
+          ],
+          "keyPoints": [
+            "HTML natif avant ARIA.",
+            "aria-live pour les annonces.",
+            "Tester au clavier."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Annoncer un changement",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "⚙️",
+                    "label": "Script"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📣",
+                    "label": "Zone live"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👂",
+                    "label": "Lecteur d’écran"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "texte",
+                    "text": "Le message est inséré."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "annonce",
+                    "text": "Il est lu à voix haute."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Première règle d’ARIA :",
+              "ok": "préférer l’élément natif",
+              "no": [
+                "en mettre partout",
+                "remplacer tout HTML"
+              ],
+              "why": "Simplicité."
+            },
+            {
+              "id": "m4q32",
+              "q": "Un bouton avec seulement une icône reçoit :",
+              "ok": "aria-label",
+              "no": [
+                "aria-hidden sur le bouton",
+                "rien"
+              ],
+              "why": "Nom accessible."
+            },
+            {
+              "id": "m4q33",
+              "q": "Un score automatique parfait :",
+              "ok": "ne garantit pas tout",
+              "no": [
+                "garantit tout",
+                "est impossible"
+              ],
+              "why": "Test humain."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "L’élément du contenu principal :",
+          "ok": "main",
+          "no": [
+            "content",
+            "body2"
+          ],
+          "why": "Repère."
+        },
+        {
+          "id": "m4e2",
+          "q": "*lang=\"fr\"* sert :",
+          "ok": "à la bonne prononciation",
+          "no": [
+            "à traduire",
+            "au référencement du CSS"
+          ],
+          "why": "Voix."
+        },
+        {
+          "id": "m4e3",
+          "q": "La touche pour avancer le focus :",
+          "ok": "Tab",
+          "no": [
+            "Alt Gr",
+            "Origine"
+          ],
+          "why": "Navigation."
+        },
+        {
+          "id": "m4e4",
+          "q": "*role=\"button\"* sur un div :",
+          "ok": "n’ajoute pas le clavier",
+          "no": [
+            "suffit à tout",
+            "crée un formulaire"
+          ],
+          "why": "Comportement."
+        },
+        {
+          "id": "m4e5",
+          "q": "Vidéo parlée :",
+          "ok": "prévoir des sous-titres",
+          "no": [
+            "couper le son",
+            "rien"
+          ],
+          "why": "Surdité."
+        },
+        {
+          "id": "m4e6",
+          "q": "Zoom à 200 % :",
+          "ok": "la page reste utilisable",
+          "no": [
+            "doit être bloqué",
+            "affiche une erreur"
+          ],
+          "why": "Exigence."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Un premier serveur",
       "summary": "Node.js et une API.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Créer un serveur HTTP",
+          "duration": 8,
+          "essentiel": [
+            "## Le rôle du serveur",
+            "Il reçoit des **requêtes** et renvoie des **réponses**. Il garde les données et les secrets, et **vérifie** tout.",
+            "## Une requête",
+            "| Partie | Exemple |",
+            "|---|---|",
+            "| méthode | GET |",
+            "| chemin | /livres/3 |",
+            "| en-têtes | Accept |",
+            "| corps | des données (POST) |",
+            "## Les codes",
+            "| Code | Sens |",
+            "|---|---|",
+            "| 200 | succès |",
+            "| 201 | créé |",
+            "| 400 | requête invalide |",
+            "| 401 / 403 | non identifié / interdit |",
+            "| 404 | introuvable |",
+            "| 500 | erreur du serveur |",
+            "## Les frameworks",
+            "**Express** ou **Fastify** simplifient les routes.",
+            "```",
+            "app.get('/livres', (req, res) => res.json(livres));",
+            "```",
+            "## Port",
+            "*localhost:3000* n’est accessible que depuis la machine si le serveur écoute sur *127.0.0.1*.",
+            "## Essayer son serveur",
+            "On lance le fichier avec *node serveur.js*, puis on ouvre *http://localhost:3000* dans le navigateur. La commande *curl -i* affiche aussi le code d’état et les en-têtes, ce qui aide à comprendre ce que le serveur renvoie réellement. On arrête le serveur avec Ctrl+C.",
+            "## Routes",
+            "Une **route** associe une méthode et un chemin à une fonction. Si aucune route ne correspond, le serveur répond 404. Une erreur non prévue doit donner un 500 sans arrêter tout le programme."
+          ],
+          "approfondi": [
+            "## Redémarrage",
+            "*node --watch* relance à chaque modification."
+          ],
+          "keyPoints": [
+            "Requête → réponse.",
+            "Codes d’état.",
+            "Le serveur vérifie tout."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un serveur Node",
+              "params": {
+                "code": [
+                  "import { createServer } from 'node:http';",
+                  "const serveur = createServer((req, res) => {",
+                  "  res.writeHead(200, { 'Content-Type': 'text/plain' });",
+                  "  res.end('Bonjour');",
+                  "});",
+                  "serveur.listen(3000);"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Le module HTTP intégré."
+                  },
+                  {
+                    "line": 2,
+                    "text": "Une fonction traite chaque requête."
+                  },
+                  {
+                    "line": 3,
+                    "text": "Code 200 et type."
+                  },
+                  {
+                    "line": 4,
+                    "text": "On envoie la réponse."
+                  },
+                  {
+                    "line": 6,
+                    "text": "Le serveur écoute le port 3000."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Ressource absente :",
+              "ok": "404",
+              "no": [
+                "200",
+                "201"
+              ],
+              "why": "Introuvable."
+            },
+            {
+              "id": "m5q12",
+              "q": "Création réussie :",
+              "ok": "201",
+              "no": [
+                "500",
+                "401"
+              ],
+              "why": "Created."
+            },
+            {
+              "id": "m5q13",
+              "q": "Un secret d’API se garde :",
+              "ok": "côté serveur",
+              "no": [
+                "dans le HTML",
+                "dans l’URL"
+              ],
+              "why": "Confidentialité."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Une API REST",
+          "duration": 7,
+          "essentiel": [
+            "## Des ressources et des méthodes",
+            "| Méthode | Chemin | Action |",
+            "|---|---|---|",
+            "| GET | /livres | lister |",
+            "| GET | /livres/3 | lire un |",
+            "| POST | /livres | **créer** |",
+            "| PUT / PATCH | /livres/3 | remplacer / modifier |",
+            "| DELETE | /livres/3 | supprimer |",
+            "**GET** ne doit rien modifier.",
+            "## Les paramètres",
+            "- de chemin : */livres/:id* → *req.params.id*",
+            "- de requête : *?page=2* → *req.query.page*",
+            "- corps : *req.body*, avec *express.json()*.",
+            "## Valider",
+            "Vérifier types, longueurs et champs autorisés ; répondre **400** avec un message clair.",
+            "## Format",
+            "Du **JSON**, avec *Content-Type: application/json*. Une erreur cohérente : *{ \"error\": \"titre requis\" }*.",
+            "## CORS",
+            "Autoriser uniquement les origines nécessaires.",
+            "## Limiter",
+            "Pagination et limite de requêtes protègent le serveur.",
+            "## Un échange complet",
+            "Le client envoie *POST /livres* avec *{ \"titre\": \"Dune\" }*. L’API vérifie que le titre est un texte non vide, l’enregistre, puis répond 201 avec le livre créé et son identifiant. Si le titre manque, elle répond 400 sans rien enregistrer. On teste ces deux cas avant d’écrire l’interface."
+          ],
+          "approfondi": [
+            "## Versionner",
+            "*/v1/* permet d’évoluer sans casser."
+          ],
+          "keyPoints": [
+            "Méthodes et ressources.",
+            "Valider, répondre 400.",
+            "JSON."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Créer un livre",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌐",
+                    "label": "Client"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "API"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "Base"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "POST /livres",
+                    "text": "Le client envoie du JSON."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "insert",
+                    "text": "L’API valide puis enregistre."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "201",
+                    "text": "La ressource est créée."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Créer une ressource :",
+              "ok": "POST",
+              "no": [
+                "GET",
+                "DELETE"
+              ],
+              "why": "Convention."
+            },
+            {
+              "id": "m5q22",
+              "q": "*/livres/:id* : *id* se lit dans :",
+              "ok": "req.params",
+              "no": [
+                "req.body",
+                "req.cookie"
+              ],
+              "why": "Chemin."
+            },
+            {
+              "id": "m5q23",
+              "q": "Une donnée invalide :",
+              "ok": "400",
+              "no": [
+                "200",
+                "301"
+              ],
+              "why": "Erreur client."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Base de données et configuration",
+          "duration": 8,
+          "essentiel": [
+            "## Persister",
+            "Les variables du serveur disparaissent au redémarrage. Il faut une **base** : SQLite (un fichier), PostgreSQL (serveur).",
+            "## Le SQL de base",
+            "```",
+            "SELECT titre FROM livres WHERE id = ?;",
+            "INSERT INTO livres (titre) VALUES (?);",
+            "UPDATE livres SET titre = ? WHERE id = ?;",
+            "DELETE FROM livres WHERE id = ?;",
+            "```",
+            "## L’injection SQL",
+            "Ne **jamais** coller une saisie dans la requête. On utilise des **requêtes paramétrées** : le *?* reçoit la valeur séparément.",
+            "```",
+            "db.prepare('SELECT * FROM livres WHERE titre = ?').all(titre);",
+            "```",
+            "## La configuration",
+            "Ports, adresses et mots de passe dans des **variables d’environnement** (*process.env*), avec un fichier *.env* **hors de Git**.",
+            "## Les erreurs",
+            "Journaliser côté serveur ; au client, un message **sans détails internes**.",
+            "## Sauvegarder",
+            "Une base sans sauvegarde testée est fragile.",
+            "## Tables et clés",
+            "Une base relationnelle range les données dans des **tables**. Chaque ligne a une **clé primaire** unique, et une **clé étrangère** relie par exemple un livre à son auteur. Les contraintes *NOT NULL* ou *UNIQUE* empêchent les données incohérentes, même si le code contient un oubli."
+          ],
+          "approfondi": [
+            "## ORM",
+            "Prisma ou Drizzle génèrent les requêtes."
+          ],
+          "keyPoints": [
+            "Base pour persister.",
+            "Requêtes paramétrées.",
+            "Secrets dans l’environnement."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Requête paramétrée",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖥️",
+                    "label": "API"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔒",
+                    "label": "Requête préparée"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "SQLite"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "valeurs à part",
+                    "text": "Les données ne sont pas mêlées au code."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "exécution",
+                    "text": "La base traite sans risque d’injection."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Contre l’injection SQL :",
+              "ok": "requêtes paramétrées",
+              "no": [
+                "concaténer la saisie",
+                "cacher le formulaire"
+              ],
+              "why": "Séparation."
+            },
+            {
+              "id": "m5q32",
+              "q": "Un mot de passe de base se place :",
+              "ok": "dans une variable d’environnement",
+              "no": [
+                "dans le code public",
+                "dans l’URL du site"
+              ],
+              "why": "Secret."
+            },
+            {
+              "id": "m5q33",
+              "q": "Sans base, au redémarrage :",
+              "ok": "les données en mémoire sont perdues",
+              "no": [
+                "elles restent",
+                "elles doublent"
+              ],
+              "why": "Volatile."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "GET doit :",
+          "ok": "ne rien modifier",
+          "no": [
+            "supprimer",
+            "créer"
+          ],
+          "why": "Lecture seule."
+        },
+        {
+          "id": "m5e2",
+          "q": "401 signifie :",
+          "ok": "authentification requise",
+          "no": [
+            "succès",
+            "serveur en feu"
+          ],
+          "why": "Identité."
+        },
+        {
+          "id": "m5e3",
+          "q": "*res.json(x)* :",
+          "ok": "envoie du JSON",
+          "no": [
+            "lit le corps",
+            "ferme la base"
+          ],
+          "why": "Réponse."
+        },
+        {
+          "id": "m5e4",
+          "q": "Message d’erreur au client :",
+          "ok": "sans détails internes",
+          "no": [
+            "avec la pile complète",
+            "avec le mot de passe"
+          ],
+          "why": "Fuite."
+        },
+        {
+          "id": "m5e5",
+          "q": "SQLite :",
+          "ok": "base dans un fichier",
+          "no": [
+            "langage de style",
+            "navigateur"
+          ],
+          "why": "Embarquée."
+        },
+        {
+          "id": "m5e6",
+          "q": "*process.env* :",
+          "ok": "variables d’environnement",
+          "no": [
+            "base de données",
+            "DOM"
+          ],
+          "why": "Configuration."
+        }
+      ]
     }
   ]
 }

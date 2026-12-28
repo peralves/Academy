@@ -439,25 +439,1472 @@
       "id": "m2",
       "title": "Mise en page",
       "summary": "Flexbox, Grid, responsive.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Flexbox",
+          "duration": 8,
+          "essentiel": [
+            "## Aligner sur un axe",
+            "**Flexbox** dispose les enfants d’un conteneur sur une ligne ou une colonne.",
+            "```",
+            ".ligne {",
+            "  display: flex;",
+            "  gap: 1rem;",
+            "}",
+            "```",
+            "La propriété se met sur le **parent**.",
+            "## Les axes",
+            "| Propriété | Agit sur |",
+            "|---|---|",
+            "| flex-direction | row (défaut) ou column |",
+            "| justify-content | l’axe **principal** |",
+            "| align-items | l’axe **perpendiculaire** |",
+            "| flex-wrap | retour à la ligne |",
+            "| gap | espace entre éléments |",
+            "Valeurs de *justify-content* : *flex-start, center, flex-end, space-between, space-around*.",
+            "## Centrer",
+            "```",
+            "display: flex;",
+            "justify-content: center;",
+            "align-items: center;",
+            "```",
+            "## Répartir la place",
+            "**flex: 1** fait grandir un élément pour occuper l’espace libre ; deux éléments en *flex: 1* se partagent à égalité.",
+            "## Piège",
+            "En colonne, l’axe principal devient vertical : *justify-content* agit alors de haut en bas.",
+            "## Un cas courant",
+            "Pour une barre de navigation, le logo va à gauche et les liens à droite : le conteneur est en *display: flex* avec *justify-content: space-between* et *align-items: center*. Quand la place manque, *flex-wrap: wrap* envoie les éléments à la ligne au lieu de les écraser."
+          ],
+          "approfondi": [
+            "## order",
+            "Change l’ordre visuel, mais pas l’ordre de lecture : à éviter."
+          ],
+          "keyPoints": [
+            "display: flex sur le parent.",
+            "justify-content : axe principal.",
+            "flex: 1 pour partager."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Trois boîtes en ligne",
+              "params": {
+                "html": [
+                  "<div class=\"ligne\"><div>A</div><div>B</div><div>C</div></div>"
+                ],
+                "css": [
+                  ".ligne { display: flex; gap: 8px; justify-content: center; }",
+                  ".ligne div { background: #cde; padding: 16px; }"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "*display: flex* se place sur :",
+              "ok": "le conteneur parent",
+              "no": [
+                "chaque enfant",
+                "la balise title"
+              ],
+              "why": "Il organise ses enfants."
+            },
+            {
+              "id": "m2q12",
+              "q": "En ligne, *justify-content* agit :",
+              "ok": "horizontalement",
+              "no": [
+                "verticalement",
+                "en profondeur"
+              ],
+              "why": "Axe principal."
+            },
+            {
+              "id": "m2q13",
+              "q": "*gap* définit :",
+              "ok": "l’espace entre éléments",
+              "no": [
+                "la marge de la page",
+                "la couleur"
+              ],
+              "why": "Écart."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Grid",
+          "duration": 7,
+          "essentiel": [
+            "## Deux dimensions",
+            "**Grid** organise en **lignes et colonnes** à la fois.",
+            "```",
+            ".galerie {",
+            "  display: grid;",
+            "  grid-template-columns: 1fr 1fr 1fr;",
+            "  gap: 1rem;",
+            "}",
+            "```",
+            "**fr** est une fraction de l’espace disponible. *repeat(3, 1fr)* équivaut à trois colonnes égales.",
+            "## Des colonnes automatiques",
+            "```",
+            "grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));",
+            "```",
+            "Le navigateur place autant de colonnes d’au moins 200 px que possible : adaptable sans règle supplémentaire.",
+            "## Placer un élément",
+            "*grid-column: span 2;* le fait occuper deux colonnes.",
+            "## Flex ou Grid ?",
+            "| Flexbox | Grid |",
+            "|---|---|",
+            "| une direction (barre de menu) | deux dimensions (mise en page, galerie) |",
+            "| la taille suit le contenu | la structure est fixée par le conteneur |",
+            "On les combine : grille pour la page, flex dans chaque carte.",
+            "## Zones nommées",
+            "*grid-template-areas* dessine la page avec des noms : en-tête, menu, contenu.",
+            "## Inspecter",
+            "Les outils de développement affichent les lignes de la grille."
+          ],
+          "approfondi": [
+            "## Alignement",
+            "*place-items: center* centre dans les cellules."
+          ],
+          "keyPoints": [
+            "Grid : lignes et colonnes.",
+            "fr = fraction libre.",
+            "repeat(auto-fit, minmax())."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Une grille de cartes",
+              "params": {
+                "html": [
+                  "<div class=\"g\"><div>1</div><div>2</div><div>3</div><div>4</div></div>"
+                ],
+                "css": [
+                  ".g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }",
+                  ".g div { background: #dec; padding: 14px; }"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Trois colonnes égales :",
+              "ok": "repeat(3, 1fr)",
+              "no": [
+                "3px",
+                "flex: 3"
+              ],
+              "why": "fr."
+            },
+            {
+              "id": "m2q22",
+              "q": "Pour une barre de menu simple :",
+              "ok": "Flexbox",
+              "no": [
+                "un tableau HTML",
+                "des espaces"
+              ],
+              "why": "Une direction."
+            },
+            {
+              "id": "m2q23",
+              "q": "*grid-column: span 2* :",
+              "ok": "occupe deux colonnes",
+              "no": [
+                "crée deux grilles",
+                "masque"
+              ],
+              "why": "Étendre."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "S’adapter aux écrans",
+          "duration": 8,
+          "essentiel": [
+            "## La balise viewport",
+            "Dans le **head**, indispensable sur mobile :",
+            "```",
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "```",
+            "Sans elle, le téléphone affiche une page « bureau » minuscule.",
+            "## Les requêtes média",
+            "```",
+            ".cartes { grid-template-columns: 1fr; }",
+            "@media (min-width: 700px) {",
+            "  .cartes { grid-template-columns: 1fr 1fr; }",
+            "}",
+            "```",
+            "## Mobile d’abord",
+            "On écrit le style des petits écrans par défaut, puis on **enrichit** avec *min-width*.",
+            "## Unités souples",
+            "| Unité | Référence |",
+            "|---|---|",
+            "| % | le parent |",
+            "| rem | la taille de police racine |",
+            "| vw / vh | la fenêtre |",
+            "## Images",
+            "```",
+            "img { max-width: 100%; height: auto; }",
+            "```",
+            "Elles ne débordent plus.",
+            "## Tester",
+            "Le mode appareil des outils de développement (F12) simule des tailles.",
+            "## Préférences",
+            "*@media (prefers-color-scheme: dark)* suit le thème du système.",
+            "## Choisir les points de rupture",
+            "On ne vise pas un modèle de téléphone précis : on élargit la fenêtre et on ajoute une requête média au moment où la mise en page devient mal proportionnée. Deux ou trois points de rupture suffisent à la plupart des sites."
+          ],
+          "approfondi": [
+            "## Largeurs fixes",
+            "Évitez *width: 800px* : préférez *max-width*."
+          ],
+          "keyPoints": [
+            "Balise viewport.",
+            "Mobile d’abord avec min-width.",
+            "img : max-width 100 %."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Une requête média",
+              "params": {
+                "html": [
+                  "<p class=\"t\">Réduisez la fenêtre</p>"
+                ],
+                "css": [
+                  ".t { background: #fcc; padding: 12px; }",
+                  "@media (min-width: 400px) { .t { background: #cfc; } }"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Sans balise viewport, sur mobile :",
+              "ok": "la page paraît minuscule",
+              "no": [
+                "rien ne change",
+                "le site s’éteint"
+              ],
+              "why": "Largeur simulée."
+            },
+            {
+              "id": "m2q32",
+              "q": "*Mobile d’abord* utilise surtout :",
+              "ok": "min-width",
+              "no": [
+                "des tableaux",
+                "width fixe"
+              ],
+              "why": "Enrichir en montant."
+            },
+            {
+              "id": "m2q33",
+              "q": "Pour qu’une image ne déborde pas :",
+              "ok": "max-width: 100%",
+              "no": [
+                "width: 5000px",
+                "float"
+              ],
+              "why": "Limiter."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "En colonne flex, l’axe principal est :",
+          "ok": "vertical",
+          "no": [
+            "horizontal",
+            "diagonal"
+          ],
+          "why": "flex-direction."
+        },
+        {
+          "id": "m2e2",
+          "q": "*align-items* agit sur l’axe :",
+          "ok": "perpendiculaire",
+          "no": [
+            "principal",
+            "aucun"
+          ],
+          "why": "Secondaire."
+        },
+        {
+          "id": "m2e3",
+          "q": "*fr* signifie :",
+          "ok": "fraction",
+          "no": [
+            "France",
+            "frame"
+          ],
+          "why": "Partage."
+        },
+        {
+          "id": "m2e4",
+          "q": "Requête au-delà de 700 px :",
+          "ok": "@media (min-width: 700px)",
+          "no": [
+            "@big 700",
+            "if (700px)"
+          ],
+          "why": "Syntaxe."
+        },
+        {
+          "id": "m2e5",
+          "q": "*flex: 1* sur deux éléments :",
+          "ok": "ils se partagent la place",
+          "no": [
+            "un seul s’affiche",
+            "ils disparaissent"
+          ],
+          "why": "Égalité."
+        },
+        {
+          "id": "m2e6",
+          "q": "*rem* dépend de :",
+          "ok": "la taille de police racine",
+          "no": [
+            "la largeur d’écran",
+            "la couleur"
+          ],
+          "why": "Accessibilité."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Formulaires",
       "summary": "Champs, libellés, validation.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Les champs",
+          "duration": 8,
+          "essentiel": [
+            "## La structure",
+            "```",
+            "<form action=\"/inscription\" method=\"post\">",
+            "  <label for=\"nom\">Nom</label>",
+            "  <input id=\"nom\" name=\"nom\" type=\"text\">",
+            "  <button>Envoyer</button>",
+            "</form>",
+            "```",
+            "## Étiquettes",
+            "**label** associé par **for** = **id**, ou englobant le champ. Cliquer dessus active le champ et les lecteurs d’écran l’annoncent. Un *placeholder* ne remplace pas une étiquette.",
+            "## L’attribut name",
+            "Seuls les champs avec **name** sont envoyés.",
+            "## Les types",
+            "| type | Usage |",
+            "|---|---|",
+            "| text | texte court |",
+            "| email | adresse |",
+            "| password | masqué |",
+            "| number | nombre |",
+            "| date | calendrier |",
+            "| checkbox | oui / non |",
+            "| radio | un choix parmi plusieurs (même *name*) |",
+            "*textarea* pour un texte long, *select* avec *option* pour une liste.",
+            "## Méthodes",
+            "| GET | POST |",
+            "|---|---|",
+            "| données dans l’URL | dans le corps |",
+            "| recherche | envoi, création |",
+            "Jamais de mot de passe en GET.",
+            "## Regrouper",
+            "*fieldset* et *legend*.",
+            "## Cases et boutons radio",
+            "Des boutons radio qui partagent le même *name* forment un groupe où un seul choix est possible ; des cases *checkbox* permettent d’en cocher plusieurs. L’attribut *value* indique ce qui sera envoyé."
+          ],
+          "approfondi": [
+            "## autocomplete",
+            "Il aide les navigateurs à remplir : *autocomplete=\"email\"*."
+          ],
+          "keyPoints": [
+            "label relié au champ.",
+            "name pour envoyer.",
+            "POST pour les données sensibles."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Un formulaire",
+              "params": {
+                "html": [
+                  "<form><label for=\"nom\">Nom</label> <input id=\"nom\" name=\"nom\" required><br><label>E-mail <input type=\"email\" name=\"mail\"></label><br><button>Envoyer</button></form>"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "*label for=\"x\"* vise :",
+              "ok": "le champ d’id x",
+              "no": [
+                "la classe x",
+                "le formulaire"
+              ],
+              "why": "Association."
+            },
+            {
+              "id": "m3q12",
+              "q": "Un champ sans *name* :",
+              "ok": "n’est pas envoyé",
+              "no": [
+                "est envoyé deux fois",
+                "bloque la page"
+              ],
+              "why": "Clé manquante."
+            },
+            {
+              "id": "m3q13",
+              "q": "Un mot de passe s’envoie en :",
+              "ok": "POST",
+              "no": [
+                "GET",
+                "dans le titre"
+              ],
+              "why": "Pas dans l’URL."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "La validation",
+          "duration": 7,
+          "essentiel": [
+            "## Sans JavaScript",
+            "Le navigateur vérifie avec des attributs.",
+            "| Attribut | Contrainte |",
+            "|---|---|",
+            "| required | obligatoire |",
+            "| type=\"email\" | format d’adresse |",
+            "| minlength / maxlength | longueur |",
+            "| min / max | bornes |",
+            "| pattern | expression régulière |",
+            "L’envoi est bloqué et un message s’affiche.",
+            "## Le style",
+            "```",
+            "input:user-invalid { border-color: red; }",
+            "```",
+            "## Avec JavaScript",
+            "```",
+            "form.addEventListener('submit', e => {",
+            "  if (mdp.value !== confirmation.value) {",
+            "    e.preventDefault();",
+            "    erreur.textContent = 'Les mots de passe diffèrent.';",
+            "  }",
+            "});",
+            "```",
+            "## La règle essentielle",
+            "La validation côté navigateur aide la personne ; elle **ne protège pas**. Le **serveur doit tout revérifier**, car une requête peut être forgée.",
+            "## De bons messages",
+            "Dire ce qui ne va pas et comment corriger, près du champ, sans effacer la saisie.",
+            "## Éviter l’excès",
+            "Demander le strict nécessaire.",
+            "## Un exemple",
+            "Pour un âge, *type=\"number\"* avec *min=\"18\"* bloque une valeur trop basse avant l’envoi. Pour un code postal, l’attribut *pattern* décrit le format attendu, et le texte d’aide près du champ l’explique en mots simples."
+          ],
+          "approfondi": [
+            "## setCustomValidity",
+            "Il permet un message natif personnalisé."
+          ],
+          "keyPoints": [
+            "required, min, pattern.",
+            "Le serveur revérifie.",
+            "Messages utiles."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Validation native",
+              "params": {
+                "html": [
+                  "<form><input type=\"email\" required placeholder=\"e-mail\"> <input type=\"number\" min=\"18\" required placeholder=\"âge\"> <button>OK</button></form>"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "L’attribut qui rend un champ obligatoire :",
+              "ok": "required",
+              "no": [
+                "needed",
+                "must"
+              ],
+              "why": "HTML."
+            },
+            {
+              "id": "m3q22",
+              "q": "La validation du navigateur :",
+              "ok": "ne remplace pas celle du serveur",
+              "no": [
+                "rend le serveur inutile",
+                "chiffre les données"
+              ],
+              "why": "Contournable."
+            },
+            {
+              "id": "m3q23",
+              "q": "Pour annuler un envoi en JS :",
+              "ok": "preventDefault()",
+              "no": [
+                "stopPage()",
+                "cancel = true"
+              ],
+              "why": "Événement submit."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Un formulaire accessible et agréable",
+          "duration": 7,
+          "essentiel": [
+            "## Utilisable au clavier",
+            "On doit pouvoir tout faire avec **Tab**, **Espace** et **Entrée**. Ne supprimez jamais le contour de focus sans le remplacer.",
+            "## Des boutons explicites",
+            "*Créer mon compte* plutôt que *OK*. Dans un formulaire, un *button* sans type **soumet** : mettre *type=\"button\"* pour les autres actions.",
+            "## Le bon clavier",
+            "*type=\"email\"*, *tel*, *number* ou l’attribut *inputmode* affichent le clavier adapté sur mobile.",
+            "## Les erreurs",
+            "- Texte, pas seulement la couleur.",
+            "- Liées au champ avec *aria-describedby*.",
+            "- Focus placé sur la première erreur.",
+            "## Ordre et largeur",
+            "Une colonne se lit mieux ; la largeur du champ suggère la longueur attendue.",
+            "## Confirmer",
+            "Indiquer que l’envoi a réussi, et désactiver le bouton pendant l’envoi pour éviter les doublons.",
+            "## Données personnelles",
+            "Expliquer à quoi elles servent ; en Europe, le RGPD s’applique."
+          ],
+          "approfondi": [
+            "## Autocomplétion",
+            "Laissez le gestionnaire de mots de passe fonctionner."
+          ],
+          "keyPoints": [
+            "Tout au clavier.",
+            "Bouton explicite.",
+            "Erreurs en texte."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Structure d’un formulaire",
+              "params": {
+                "root": {
+                  "tag": "form",
+                  "info": "Regroupe les champs.",
+                  "children": [
+                    {
+                      "tag": "fieldset",
+                      "info": "Un groupe logique.",
+                      "children": [
+                        {
+                          "tag": "legend",
+                          "text": "Contact",
+                          "info": "Titre du groupe."
+                        },
+                        {
+                          "tag": "label",
+                          "text": "E-mail",
+                          "info": "Nomme le champ."
+                        },
+                        {
+                          "tag": "input",
+                          "info": "La saisie."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "button",
+                      "text": "Envoyer",
+                      "info": "Soumet le formulaire."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Un *button* sans type dans un formulaire :",
+              "ok": "le soumet",
+              "no": [
+                "ne fait rien",
+                "le réinitialise"
+              ],
+              "why": "submit par défaut."
+            },
+            {
+              "id": "m3q32",
+              "q": "Signaler une erreur uniquement en rouge :",
+              "ok": "est insuffisant",
+              "no": [
+                "est parfait",
+                "est obligatoire"
+              ],
+              "why": "Daltonisme."
+            },
+            {
+              "id": "m3q33",
+              "q": "Le contour de focus :",
+              "ok": "doit rester visible",
+              "no": [
+                "se supprime toujours",
+                "sert à la publicité"
+              ],
+              "why": "Clavier."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Choix unique parmi plusieurs :",
+          "ok": "radio avec même name",
+          "no": [
+            "checkbox",
+            "password"
+          ],
+          "why": "Groupe."
+        },
+        {
+          "id": "m3e2",
+          "q": "Texte long :",
+          "ok": "textarea",
+          "no": [
+            "input type=\"long\"",
+            "select"
+          ],
+          "why": "Multiligne."
+        },
+        {
+          "id": "m3e3",
+          "q": "GET met les données :",
+          "ok": "dans l’URL",
+          "no": [
+            "dans un fichier",
+            "nulle part"
+          ],
+          "why": "Visible."
+        },
+        {
+          "id": "m3e4",
+          "q": "Longueur minimale :",
+          "ok": "minlength",
+          "no": [
+            "min-text",
+            "size-min"
+          ],
+          "why": "Attribut."
+        },
+        {
+          "id": "m3e5",
+          "q": "*legend* donne :",
+          "ok": "le titre d’un groupe de champs",
+          "no": [
+            "une aide audio",
+            "une couleur"
+          ],
+          "why": "fieldset."
+        },
+        {
+          "id": "m3e6",
+          "q": "Une requête forgée :",
+          "ok": "contourne la validation du navigateur",
+          "no": [
+            "est impossible",
+            "corrige les erreurs"
+          ],
+          "why": "Vérifier côté serveur."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Bases de JavaScript",
       "summary": "Conditions, boucles, fonctions.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Conditions et boucles",
+          "duration": 7,
+          "essentiel": [
+            "## Les conditions",
+            "```",
+            "if (age >= 18) {",
+            "  statut = 'majeur';",
+            "} else if (age >= 13) {",
+            "  statut = 'ado';",
+            "} else {",
+            "  statut = 'enfant';",
+            "}",
+            "```",
+            "## Comparer",
+            "| Opérateur | Sens |",
+            "|---|---|",
+            "| === | égal (sans conversion) |",
+            "| !== | différent |",
+            "| > >= < <= | ordre |",
+            "| && | et |",
+            "| \\|\\| | ou |",
+            "| ! | non |",
+            "Préférez **===** à ==, qui convertit les types : *0 == ''* est vrai.",
+            "## Valeurs « fausses »",
+            "*false, 0, '', null, undefined, NaN* sont considérées comme fausses.",
+            "## Les boucles",
+            "```",
+            "for (let i = 0; i < 3; i++) { }",
+            "for (const fruit of fruits) { }",
+            "while (reste > 0) { reste--; }",
+            "```",
+            "*for…of* parcourt les valeurs d’un tableau.",
+            "## Sortir",
+            "*break* arrête la boucle, *continue* passe au tour suivant.",
+            "## Boucle infinie",
+            "Une condition toujours vraie fige la page.",
+            "## Lire une boucle",
+            "La boucle *for* classique se lit en trois temps : on initialise le compteur, on teste la condition avant chaque tour, puis on augmente le compteur après le tour. Avec *i* de 0 à 2, le bloc s’exécute trois fois. Une boucle *while* convient quand on ne connaît pas à l’avance le nombre de tours."
+          ],
+          "approfondi": [
+            "## Ternaire",
+            "*const x = a > 0 ? 'oui' : 'non';*"
+          ],
+          "keyPoints": [
+            "=== sans conversion.",
+            "for…of sur un tableau.",
+            "Attention aux boucles infinies."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Parcourir une liste",
+              "params": {
+                "code": [
+                  "const notes = [12, 8, 15];",
+                  "for (const n of notes) {",
+                  "  if (n >= 10) {",
+                  "    console.log(n);",
+                  "  }",
+                  "}"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Un tableau de trois nombres."
+                  },
+                  {
+                    "line": 2,
+                    "text": "On prend chaque valeur."
+                  },
+                  {
+                    "line": 3,
+                    "text": "On teste la condition."
+                  },
+                  {
+                    "line": 4,
+                    "text": "12 et 15 s’affichent."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*0 === ''* vaut :",
+              "ok": "false",
+              "no": [
+                "true",
+                "une erreur"
+              ],
+              "why": "Types différents."
+            },
+            {
+              "id": "m4q12",
+              "q": "Pour parcourir les valeurs :",
+              "ok": "for…of",
+              "no": [
+                "for…up",
+                "each…in"
+              ],
+              "why": "Itération."
+            },
+            {
+              "id": "m4q13",
+              "q": "Est considérée fausse :",
+              "ok": "0",
+              "no": [
+                "'non'",
+                "[]"
+              ],
+              "why": "Valeur falsy."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Fonctions, tableaux, objets",
+          "duration": 7,
+          "essentiel": [
+            "## Les fonctions",
+            "```",
+            "function additionner(a, b) {",
+            "  return a + b;",
+            "}",
+            "const doubler = x => x * 2;",
+            "```",
+            "**return** renvoie la valeur ; sans lui, le résultat est *undefined*.",
+            "## La portée",
+            "Une variable *let* ou *const* n’existe que dans son **bloc** { }.",
+            "## Les tableaux",
+            "```",
+            "const fruits = ['pomme', 'kiwi'];",
+            "fruits[0];        // 'pomme'",
+            "fruits.length;    // 2",
+            "fruits.push('figue');",
+            "```",
+            "Les indices commencent à **0**.",
+            "## Les objets",
+            "```",
+            "const livre = { titre: 'Dune', pages: 600 };",
+            "livre.titre;",
+            "livre.lu = true;",
+            "```",
+            "## Constantes et contenu",
+            "*const* interdit de réaffecter la variable, mais on peut **modifier** le contenu d’un tableau ou d’un objet.",
+            "## Liste d’objets",
+            "*const livres = [{ titre: 'Dune' }, { titre: 'Ubik' }];*",
+            "## Transformer une liste",
+            "Les tableaux offrent des méthodes qui reçoivent une fonction : *map* transforme chaque élément, *filter* garde ceux qui passent un test, *find* renvoie le premier qui convient. Par exemple *fruits.filter(f => f.length > 4)* garde les noms longs sans modifier le tableau d’origine."
+          ],
+          "approfondi": [
+            "## Déstructuration",
+            "*const { titre } = livre;*"
+          ],
+          "keyPoints": [
+            "return renvoie le résultat.",
+            "Indices à partir de 0.",
+            "const : référence fixe, contenu modifiable."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Une fonction",
+              "params": {
+                "code": [
+                  "function carre(x) {",
+                  "  return x * x;",
+                  "}",
+                  "const r = carre(4);"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "On définit la fonction."
+                  },
+                  {
+                    "line": 2,
+                    "text": "Elle renvoie un résultat."
+                  },
+                  {
+                    "line": 4,
+                    "text": "On l’appelle : r vaut 16."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Premier élément d’un tableau :",
+              "ok": "t[0]",
+              "no": [
+                "t[1]",
+                "t.first() obligatoirement"
+              ],
+              "why": "Indice zéro."
+            },
+            {
+              "id": "m4q22",
+              "q": "Une fonction sans return donne :",
+              "ok": "undefined",
+              "no": [
+                "0",
+                "une chaîne vide"
+              ],
+              "why": "Pas de valeur."
+            },
+            {
+              "id": "m4q23",
+              "q": "*const t = []; t.push(1)* :",
+              "ok": "est permis",
+              "no": [
+                "est une erreur",
+                "recrée t"
+              ],
+              "why": "Contenu modifiable."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Modifier la page",
+          "duration": 7,
+          "essentiel": [
+            "## Sélectionner",
+            "```",
+            "const titre = document.querySelector('h1');",
+            "const items = document.querySelectorAll('li');",
+            "```",
+            "## Modifier",
+            "| Code | Effet |",
+            "|---|---|",
+            "| titre.textContent = 'Salut' | change le texte |",
+            "| titre.classList.add('actif') | ajoute une classe |",
+            "| titre.classList.toggle('actif') | bascule |",
+            "| img.alt = '…' | change un attribut |",
+            "| titre.style.color = 'red' | style direct |",
+            "Préférez les **classes** au style direct : le CSS reste au même endroit.",
+            "## Lire une saisie",
+            "*champ.value* est toujours du **texte** : convertir avec *Number(champ.value)*.",
+            "## Événements",
+            "*click, input, change, submit, keydown*.",
+            "## Quand le script s’exécute",
+            "Avec *type=\"module\"* ou *defer*, le code attend que la page soit lue. Sinon *querySelector* peut renvoyer **null**.",
+            "## Déboguer",
+            "*console.log*, et les messages d’erreur avec le numéro de ligne dans la console.",
+            "## La recette",
+            "Presque toute interaction suit les mêmes étapes : sélectionner les éléments, écouter un événement, calculer un nouvel état, puis mettre la page à jour. Garder l’état dans une variable, et non dans le texte affiché, rend le code plus simple à corriger."
+          ],
+          "approfondi": [
+            "## Ajouter un élément",
+            "*createElement* puis *append*."
+          ],
+          "keyPoints": [
+            "textContent, classList.",
+            "value est du texte.",
+            "defer ou module."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Un compteur",
+              "params": {
+                "html": [
+                  "<button id=\"b\">+1</button> <span id=\"n\">0</span>"
+                ],
+                "js": [
+                  "let total = 0;",
+                  "document.querySelector('#b').addEventListener('click', () => {",
+                  "  total++;",
+                  "  document.querySelector('#n').textContent = total;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*champ.value* est :",
+              "ok": "une chaîne",
+              "no": [
+                "toujours un nombre",
+                "un booléen"
+              ],
+              "why": "Convertir."
+            },
+            {
+              "id": "m4q32",
+              "q": "*querySelector* renvoie *null* quand :",
+              "ok": "aucun élément ne correspond",
+              "no": [
+                "il y en a deux",
+                "la page est bleue"
+              ],
+              "why": "Absence."
+            },
+            {
+              "id": "m4q33",
+              "q": "Basculer une classe :",
+              "ok": "classList.toggle",
+              "no": [
+                "class.flip",
+                "style.swap"
+              ],
+              "why": "API."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*&&* signifie :",
+          "ok": "et",
+          "no": [
+            "ou",
+            "non"
+          ],
+          "why": "Logique."
+        },
+        {
+          "id": "m4e2",
+          "q": "*break* :",
+          "ok": "quitte la boucle",
+          "no": [
+            "saute un tour",
+            "casse la page"
+          ],
+          "why": "Sortie."
+        },
+        {
+          "id": "m4e3",
+          "q": "*'2' + 3* vaut :",
+          "ok": "'23'",
+          "no": [
+            "5",
+            "une erreur"
+          ],
+          "why": "Concaténation."
+        },
+        {
+          "id": "m4e4",
+          "q": "*fruits.length* :",
+          "ok": "le nombre d’éléments",
+          "no": [
+            "le dernier indice",
+            "la taille en octets"
+          ],
+          "why": "Longueur."
+        },
+        {
+          "id": "m4e5",
+          "q": "*() => 5* est :",
+          "ok": "une fonction fléchée",
+          "no": [
+            "une comparaison",
+            "une boucle"
+          ],
+          "why": "Syntaxe."
+        },
+        {
+          "id": "m4e6",
+          "q": "L’événement d’une frappe dans un champ :",
+          "ok": "input",
+          "no": [
+            "load",
+            "resize"
+          ],
+          "why": "Saisie."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Publier son site",
       "summary": "Git et GitHub Pages.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Organiser son projet",
+          "duration": 8,
+          "essentiel": [
+            "## La structure",
+            "La page d’accueil s’appelle **index.html** : les serveurs la servent par défaut.",
+            "## Les chemins",
+            "| Chemin | Sens |",
+            "|---|---|",
+            "| css/style.css | relatif au dossier courant |",
+            "| ../img/a.jpg | remonter d’un dossier |",
+            "| /a.css | depuis la racine du site |",
+            "Préférez les chemins **relatifs** : le site fonctionne même dans un sous-dossier.",
+            "## Les noms",
+            "Minuscules, sans espaces ni accents : *ma-photo.jpg*. Les serveurs distinguent **majuscules et minuscules**.",
+            "## Les images",
+            "Compresser et dimensionner avant de publier ; formats *WebP* ou *AVIF* pour les photos, *SVG* pour les dessins.",
+            "## Un serveur local",
+            "Ouvrir le fichier directement suffit pour du HTML simple, mais les modules JavaScript demandent un serveur :",
+            "```",
+            "python -m http.server",
+            "```",
+            "## Vérifier",
+            "Titre, favicon, liens, affichage mobile, console sans erreur.",
+            "## Liens entre fichiers",
+            "La page relie les autres fichiers avec *link* pour le style et *script* pour le code. Si un fichier ne se charge pas, l’onglet Réseau des outils de développement montre une erreur 404 et le chemin demandé."
+          ],
+          "approfondi": [
+            "## README",
+            "Quelques lignes sur le projet aident à s’y retrouver."
+          ],
+          "keyPoints": [
+            "index.html.",
+            "Chemins relatifs, noms simples.",
+            "Serveur local."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Les fichiers",
+              "params": {
+                "root": {
+                  "tag": "mon-site/",
+                  "info": "Le dossier du projet.",
+                  "children": [
+                    {
+                      "tag": "index.html",
+                      "info": "La page d’accueil."
+                    },
+                    {
+                      "tag": "css/",
+                      "text": "style.css",
+                      "info": "Les styles."
+                    },
+                    {
+                      "tag": "js/",
+                      "text": "app.js",
+                      "info": "Les scripts."
+                    },
+                    {
+                      "tag": "img/",
+                      "info": "Les images."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "La page servie par défaut :",
+              "ok": "index.html",
+              "no": [
+                "home.doc",
+                "main.css"
+              ],
+              "why": "Convention."
+            },
+            {
+              "id": "m5q12",
+              "q": "*../* signifie :",
+              "ok": "remonter d’un dossier",
+              "no": [
+                "descendre",
+                "la racine"
+              ],
+              "why": "Parent."
+            },
+            {
+              "id": "m5q13",
+              "q": "*Photo.JPG* et *photo.jpg* sur un serveur :",
+              "ok": "peuvent être deux fichiers différents",
+              "no": [
+                "sont toujours identiques",
+                "sont interdits"
+              ],
+              "why": "Casse."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Git et GitHub",
+          "duration": 8,
+          "essentiel": [
+            "## Pourquoi Git",
+            "Il garde l’**historique** : on peut revenir à une version qui marchait.",
+            "## Les commandes de base",
+            "| Commande | Rôle |",
+            "|---|---|",
+            "| git init | créer un dépôt |",
+            "| git status | voir les changements |",
+            "| git add . | préparer les fichiers |",
+            "| git commit -m \"message\" | enregistrer |",
+            "| git push | envoyer |",
+            "| git pull | récupérer |",
+            "## Un bon message",
+            "Court et précis : *Ajoute la page contact*.",
+            "## GitHub",
+            "Il héberge le dépôt. Un dépôt **public** est lisible par tous.",
+            "## Ne jamais publier",
+            "Mots de passe, clés d’API, données personnelles. Un secret publié reste dans l’historique : il faut le **changer**.",
+            "## .gitignore",
+            "Il liste les fichiers à exclure.",
+            "## Adresse e-mail",
+            "Git l’inscrit dans chaque commit : GitHub propose une adresse *noreply*.",
+            "## La routine",
+            "Après chaque petite étape qui fonctionne : *git status*, *git add .*, *git commit*, puis *git push*. De petits commits fréquents sont bien plus faciles à relire et à annuler qu’un gros envoi en fin de semaine."
+          ],
+          "approfondi": [
+            "## Branches",
+            "Elles permettent d’essayer sans casser la version principale."
+          ],
+          "keyPoints": [
+            "add, commit, push.",
+            "Pas de secrets.",
+            "Messages clairs."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Envoyer son travail",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📝",
+                    "label": "Fichiers"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📦",
+                    "label": "Commit"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "☁️",
+                    "label": "GitHub"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "add + commit",
+                    "text": "On enregistre un instantané."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "push",
+                    "text": "On l’envoie en ligne."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Pour envoyer les commits :",
+              "ok": "git push",
+              "no": [
+                "git add",
+                "git init"
+              ],
+              "why": "Envoi."
+            },
+            {
+              "id": "m5q22",
+              "q": "Une clé publiée par erreur :",
+              "ok": "doit être changée",
+              "no": [
+                "suffit d’être effacée",
+                "est sans risque"
+              ],
+              "why": "Historique."
+            },
+            {
+              "id": "m5q23",
+              "q": "*.gitignore* sert à :",
+              "ok": "exclure des fichiers",
+              "no": [
+                "supprimer le dépôt",
+                "publier"
+              ],
+              "why": "Exclusion."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Mettre en ligne",
+          "duration": 8,
+          "essentiel": [
+            "## GitHub Pages",
+            "Hébergement **gratuit** de sites **statiques** (HTML, CSS, JavaScript).",
+            "## Les étapes",
+            "1. Créer le dépôt et envoyer les fichiers.",
+            "2. *Settings → Pages*.",
+            "3. Choisir la branche **main** et le dossier racine.",
+            "4. Attendre une à quelques minutes.",
+            "L’adresse : *utilisateur.github.io/depot/*.",
+            "## Statique, donc",
+            "Pas de code serveur ni de base de données : les formulaires ont besoin d’un service externe.",
+            "## HTTPS",
+            "Activé automatiquement : la connexion est chiffrée.",
+            "## Après une mise à jour",
+            "Le navigateur peut garder l’ancienne version : **Ctrl + F5** force le rechargement.",
+            "## Tout est public",
+            "Le code et les fichiers du site sont visibles.",
+            "## Nom de domaine",
+            "On peut en associer un, acheté auprès d’un bureau d’enregistrement, avec une configuration DNS.",
+            "## Si la page reste vide",
+            "Vérifiez que le fichier s’appelle bien *index.html*, qu’il est à la racine choisie et que les chemins sont relatifs. La console du navigateur indique les fichiers introuvables, souvent à cause d’une majuscule différente."
+          ],
+          "approfondi": [
+            "## Autres hébergeurs",
+            "Netlify ou Cloudflare Pages fonctionnent de façon proche."
+          ],
+          "keyPoints": [
+            "Statique uniquement.",
+            "Branche main, racine.",
+            "Ctrl + F5 après mise à jour."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Publication",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "💻",
+                    "label": "Ordinateur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📦",
+                    "label": "Dépôt"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌍",
+                    "label": "GitHub Pages"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "push",
+                    "text": "Le code arrive."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "déploiement",
+                    "text": "Le site est publié."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "GitHub Pages héberge :",
+              "ok": "des sites statiques",
+              "no": [
+                "des bases de données",
+                "des serveurs de jeux"
+              ],
+              "why": "Fichiers."
+            },
+            {
+              "id": "m5q32",
+              "q": "Voir la nouvelle version :",
+              "ok": "Ctrl + F5",
+              "no": [
+                "supprimer le dépôt",
+                "éteindre la box"
+              ],
+              "why": "Cache."
+            },
+            {
+              "id": "m5q33",
+              "q": "Les fichiers d’un site publié sont :",
+              "ok": "visibles par les visiteurs",
+              "no": [
+                "secrets",
+                "chiffrés pour tous"
+              ],
+              "why": "Public."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*git commit* :",
+          "ok": "enregistre un instantané local",
+          "no": [
+            "envoie en ligne",
+            "supprime"
+          ],
+          "why": "Local."
+        },
+        {
+          "id": "m5e2",
+          "q": "*/style.css* part :",
+          "ok": "de la racine du site",
+          "no": [
+            "du dossier courant",
+            "du bureau"
+          ],
+          "why": "Absolu."
+        },
+        {
+          "id": "m5e3",
+          "q": "Format adapté à un dessin :",
+          "ok": "SVG",
+          "no": [
+            "BMP géant",
+            "DOC"
+          ],
+          "why": "Vectoriel."
+        },
+        {
+          "id": "m5e4",
+          "q": "*git status* :",
+          "ok": "montre les changements",
+          "no": [
+            "publie",
+            "installe"
+          ],
+          "why": "État."
+        },
+        {
+          "id": "m5e5",
+          "q": "Un formulaire sur un site statique :",
+          "ok": "demande un service externe pour être traité",
+          "no": [
+            "marche avec une base intégrée",
+            "est interdit"
+          ],
+          "why": "Pas de serveur."
+        },
+        {
+          "id": "m5e6",
+          "q": "HTTPS :",
+          "ok": "chiffre la connexion",
+          "no": [
+            "compresse les images",
+            "est un langage"
+          ],
+          "why": "Sécurité."
+        }
+      ]
     }
   ]
 }

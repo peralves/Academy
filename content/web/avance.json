@@ -474,25 +474,1585 @@
       "id": "m2",
       "title": "Mesurer la performance",
       "summary": "Core Web Vitals et profilage.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Les indicateurs essentiels",
+          "duration": 7,
+          "essentiel": [
+            "## Les Core Web Vitals",
+            "| Indicateur | Mesure | Bon |",
+            "|---|---|---|",
+            "| **LCP** | affichage du plus grand élément | ≤ 2,5 s |",
+            "| **INP** | réactivité aux interactions | ≤ 200 ms |",
+            "| **CLS** | stabilité visuelle | ≤ 0,1 |",
+            "On regarde le **75e centile** des visites : la majorité doit être bien servie.",
+            "## Autres repères",
+            "**TTFB** : premier octet du serveur. **FCP** : premier contenu affiché.",
+            "## Laboratoire et terrain",
+            "| Laboratoire (Lighthouse) | Terrain (utilisateurs réels) |",
+            "|---|---|",
+            "| reproductible, pour déboguer | reflète la réalité |",
+            "Un bon score en local ne garantit pas le terrain : réseaux lents, téléphones modestes.",
+            "## Mesurer en conditions réelles",
+            "La bibliothèque *web-vitals* ou *PerformanceObserver* envoient les valeurs.",
+            "## La méthode",
+            "Mesurer, trouver le **plus gros** problème, corriger, **mesurer à nouveau**.",
+            "## Budget",
+            "Fixer des limites (poids, temps) et les surveiller.",
+            "## Un exemple",
+            "Une grande photo d’accueil non compressée dégrade le LCP ; une bannière insérée tardivement au-dessus du texte dégrade le CLS ; un gros calcul au clic dégrade l’INP."
+          ],
+          "approfondi": [
+            "## Médiane et centiles",
+            "Une moyenne masque les cas lents."
+          ],
+          "keyPoints": [
+            "LCP, INP, CLS.",
+            "Terrain et laboratoire.",
+            "Mesurer avant d’optimiser."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le chargement vécu",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "⬜",
+                    "label": "Écran blanc"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖼️",
+                    "label": "Contenu"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👆",
+                    "label": "Interaction"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "LCP",
+                    "text": "Le plus grand élément apparaît."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "INP",
+                    "text": "La page répond aux gestes."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Le CLS mesure :",
+              "ok": "la stabilité visuelle",
+              "no": [
+                "le prix",
+                "le chiffrement"
+              ],
+              "why": "Sauts."
+            },
+            {
+              "id": "m2q12",
+              "q": "Un bon LCP :",
+              "ok": "au plus 2,5 s",
+              "no": [
+                "25 s",
+                "2,5 minutes"
+              ],
+              "why": "Seuil."
+            },
+            {
+              "id": "m2q13",
+              "q": "La première étape d’une optimisation :",
+              "ok": "mesurer",
+              "no": [
+                "réécrire tout",
+                "ajouter des bibliothèques"
+              ],
+              "why": "Diagnostic."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Lire les outils",
+          "duration": 7,
+          "essentiel": [
+            "## Les outils du navigateur",
+            "| Onglet | Montre |",
+            "|---|---|",
+            "| Réseau | requêtes, tailles, cascade, cache |",
+            "| Performance | tâches, rendu, calculs |",
+            "| Lighthouse | rapport et conseils |",
+            "| Couverture | CSS et JS inutilisés |",
+            "## La cascade",
+            "Chaque barre est une requête. Une longue **chaîne** (HTML → CSS → police) retarde l’affichage.",
+            "## Conditions réalistes",
+            "Activer le **bridage** réseau et processeur ; désactiver le cache pour simuler une première visite ; utiliser une fenêtre sans extensions.",
+            "## Les tâches longues",
+            "Toute tâche de plus de **50 ms** bloque le fil principal et dégrade la réactivité.",
+            "## Mesurer son code",
+            "```",
+            "performance.mark('debut');",
+            "// travail",
+            "performance.measure('tri', 'debut');",
+            "```",
+            "## Variabilité",
+            "Lancer plusieurs fois et comparer la médiane.",
+            "## Ne pas sur-optimiser",
+            "Le score n’est qu’un indicateur ; le ressenti compte.",
+            "## Une démarche",
+            "Commencez par le rapport Lighthouse, ouvrez l’onglet Réseau pour trouver les fichiers les plus lourds, puis enregistrez une interaction lente dans l’onglet Performance pour voir quelle fonction occupe le temps."
+          ],
+          "approfondi": [
+            "## Graphe en flammes",
+            "La largeur d’un bloc indique sa durée."
+          ],
+          "keyPoints": [
+            "Cascade réseau.",
+            "Tâche longue > 50 ms.",
+            "Brider réseau et processeur."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Diagnostiquer",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔍",
+                    "label": "Lighthouse"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌐",
+                    "label": "Réseau"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📈",
+                    "label": "Performance"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "piste",
+                    "text": "Le rapport signale un problème."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "cause",
+                    "text": "On analyse la chronologie."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Une tâche longue dépasse :",
+              "ok": "50 ms",
+              "no": [
+                "5 s",
+                "1 µs"
+              ],
+              "why": "Fil bloqué."
+            },
+            {
+              "id": "m2q22",
+              "q": "Simuler un réseau lent :",
+              "ok": "bridage dans les outils",
+              "no": [
+                "débrancher l’écran",
+                "changer de CSS"
+              ],
+              "why": "Throttling."
+            },
+            {
+              "id": "m2q23",
+              "q": "L’onglet Couverture révèle :",
+              "ok": "le code inutilisé",
+              "no": [
+                "les mots de passe",
+                "la météo"
+              ],
+              "why": "Poids."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Les corrections qui comptent",
+          "duration": 7,
+          "essentiel": [
+            "## Les images",
+            "- Bon format (**WebP**, **AVIF**).",
+            "- Bonne taille avec *srcset*.",
+            "- **loading=\"lazy\"** sous la ligne de flottaison, **pas** sur l’image principale.",
+            "- **width** et **height** déclarées : évite les décalages (CLS).",
+            "## Le JavaScript",
+            "Envoyer moins : découpage par route, import dynamique, suppression des bibliothèques inutiles. *defer* ou *module* pour ne pas bloquer.",
+            "## Le CSS et les polices",
+            "CSS bloque le rendu : le garder léger. Polices : *font-display: swap*, peu de variantes.",
+            "## Le réseau",
+            "Compression **gzip** ou **Brotli**, cache long pour les fichiers à empreinte, CDN, *preload* pour une ressource critique (avec parcimonie).",
+            "## La réactivité",
+            "Découper les longues tâches, Web Worker pour les calculs, *debounce* sur la saisie.",
+            "## Le DOM",
+            "Listes énormes : n’afficher que la partie visible.",
+            "## Tiers",
+            "Chaque script externe coûte : en limiter le nombre."
+          ],
+          "approfondi": [
+            "## Rendu serveur",
+            "Il montre du contenu plus tôt."
+          ],
+          "keyPoints": [
+            "Images d’abord.",
+            "Moins de JavaScript.",
+            "width/height contre les sauts."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Alléger",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖼️",
+                    "label": "Images"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📦",
+                    "label": "Code"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "Cache"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "puis",
+                    "text": "Les images pèsent souvent le plus."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "puis",
+                    "text": "On évite de retélécharger."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "*loading=\"lazy\"* convient :",
+              "ok": "aux images hors écran",
+              "no": [
+                "à l’image principale",
+                "au CSS critique"
+              ],
+              "why": "Différer."
+            },
+            {
+              "id": "m2q32",
+              "q": "Déclarer width et height :",
+              "ok": "réduit les décalages",
+              "no": [
+                "grossit l’image",
+                "bloque le site"
+              ],
+              "why": "CLS."
+            },
+            {
+              "id": "m2q33",
+              "q": "Compression serveur efficace :",
+              "ok": "Brotli",
+              "no": [
+                "FTP",
+                "Zigbee"
+              ],
+              "why": "Transfert."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "INP mesure :",
+          "ok": "la réactivité",
+          "no": [
+            "le poids des images",
+            "la couleur"
+          ],
+          "why": "Interaction."
+        },
+        {
+          "id": "m2e2",
+          "q": "On évalue souvent au :",
+          "ok": "75e centile",
+          "no": [
+            "minimum",
+            "premier visiteur"
+          ],
+          "why": "Représentativité."
+        },
+        {
+          "id": "m2e3",
+          "q": "Lighthouse est un test :",
+          "ok": "de laboratoire",
+          "no": [
+            "de terrain",
+            "de charge serveur"
+          ],
+          "why": "Simulé."
+        },
+        {
+          "id": "m2e4",
+          "q": "*srcset* permet :",
+          "ok": "des images adaptées à l’écran",
+          "no": [
+            "de chiffrer",
+            "de valider"
+          ],
+          "why": "Responsive."
+        },
+        {
+          "id": "m2e5",
+          "q": "*debounce* :",
+          "ok": "attend une pause avant d’agir",
+          "no": [
+            "accélère le réseau",
+            "supprime le DOM"
+          ],
+          "why": "Saisie."
+        },
+        {
+          "id": "m2e6",
+          "q": "*font-display: swap* :",
+          "ok": "affiche du texte en attendant la police",
+          "no": [
+            "supprime le texte",
+            "interdit les polices"
+          ],
+          "why": "Lisibilité."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Authentification",
       "summary": "Sessions, OAuth, passkeys.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Les mots de passe",
+          "duration": 8,
+          "essentiel": [
+            "## Authentifier et autoriser",
+            "**Authentification** : qui êtes-vous ? **Autorisation** : qu’avez-vous le droit de faire ? Les deux sont nécessaires.",
+            "## Ne jamais stocker en clair",
+            "On enregistre une **empreinte** par une fonction **lente** conçue pour cela : **Argon2id**, **scrypt** ou **bcrypt**.",
+            "| Méthode | Verdict |",
+            "|---|---|",
+            "| texte clair | inacceptable |",
+            "| chiffrement réversible | à éviter |",
+            "| SHA-256 seul | trop rapide |",
+            "| Argon2id, scrypt, bcrypt | adaptées |",
+            "## Le sel",
+            "Une valeur aléatoire **unique par compte** : deux mots de passe identiques donnent des empreintes différentes.",
+            "## Protections",
+            "- Longueur minimale, pas de règles absurdes.",
+            "- Refuser les mots de passe compromis.",
+            "- **Limiter les tentatives**.",
+            "- Message identique : « identifiants incorrects ».",
+            "## Réinitialisation",
+            "Un lien à usage unique, à durée courte.",
+            "## Le plus sûr",
+            "Ajouter un second facteur, ou utiliser des **passkeys**, ou déléguer à un fournisseur d’identité éprouvé.",
+            "## En pratique",
+            "Utilisez la fonction prévue par une bibliothèque reconnue : elle produit le sel, calcule l’empreinte et compare sans que vous ayez à l’écrire."
+          ],
+          "approfondi": [
+            "## TOTP",
+            "Codes temporaires d’une application, meilleurs que le SMS."
+          ],
+          "keyPoints": [
+            "Hacher avec sel et fonction lente.",
+            "Limiter les essais.",
+            "Message neutre."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Vérifier une connexion",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Saisie"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧂",
+                    "label": "Hachage"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "Empreinte"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "mot de passe",
+                    "text": "Il est haché avec le sel."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "comparaison",
+                    "text": "On compare les empreintes."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Pour stocker un mot de passe :",
+              "ok": "Argon2id ou bcrypt",
+              "no": [
+                "texte clair",
+                "base64"
+              ],
+              "why": "Fonction lente."
+            },
+            {
+              "id": "m3q12",
+              "q": "Le sel sert à :",
+              "ok": "différencier les empreintes identiques",
+              "no": [
+                "accélérer l’attaque",
+                "afficher le mot de passe"
+              ],
+              "why": "Unicité."
+            },
+            {
+              "id": "m3q13",
+              "q": "Autorisation signifie :",
+              "ok": "ce que l’on a le droit de faire",
+              "no": [
+                "qui l’on est",
+                "la couleur"
+              ],
+              "why": "Droits."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Sessions et jetons",
+          "duration": 7,
+          "essentiel": [
+            "## La session",
+            "Le serveur crée un identifiant **aléatoire**, garde les données de son côté et envoie l’identifiant dans un **cookie HttpOnly, Secure, SameSite**.",
+            "## Le jeton JWT",
+            "Données **signées** contenant des informations. La signature empêche la modification, mais le contenu est **lisible** : n’y mettre aucun secret.",
+            "## Comparer",
+            "| | Session | JWT |",
+            "|---|---|---|",
+            "| état serveur | oui | non |",
+            "| révocation | immédiate | difficile |",
+            "| usage | sites classiques | échanges entre services |",
+            "Pour un site web ordinaire, la session est souvent le meilleur choix.",
+            "## Durées",
+            "Expiration courte, renouvellement, déconnexion qui **détruit** la session.",
+            "## Fixation de session",
+            "**Changer l’identifiant** à la connexion.",
+            "## CSRF",
+            "Un autre site peut déclencher des requêtes avec vos cookies : *SameSite* et un **jeton anti-CSRF** protègent.",
+            "## HTTPS",
+            "Obligatoire, sinon le cookie peut être intercepté.",
+            "## Se déconnecter",
+            "La déconnexion supprime la session côté serveur et efface le cookie : un identifiant copié auparavant ne doit plus fonctionner."
+          ],
+          "approfondi": [
+            "## Vérifier le JWT",
+            "Imposer l’algorithme et contrôler l’expiration."
+          ],
+          "keyPoints": [
+            "Cookie HttpOnly Secure SameSite.",
+            "JWT signé mais lisible.",
+            "Protéger contre le CSRF."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Après la connexion",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌐",
+                    "label": "Navigateur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Serveur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "Sessions"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "identifiants",
+                    "text": "On se connecte."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "crée",
+                    "text": "Une session est enregistrée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "cookie",
+                    "text": "Le navigateur garde l’identifiant."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Le contenu d’un JWT signé est :",
+              "ok": "lisible",
+              "no": [
+                "chiffré d’office",
+                "invisible"
+              ],
+              "why": "Signature ≠ chiffrement."
+            },
+            {
+              "id": "m3q22",
+              "q": "À la connexion, il faut :",
+              "ok": "renouveler l’identifiant de session",
+              "no": [
+                "garder celui d’avant",
+                "l’écrire dans l’URL"
+              ],
+              "why": "Fixation."
+            },
+            {
+              "id": "m3q23",
+              "q": "CSRF exploite :",
+              "ok": "l’envoi automatique des cookies",
+              "no": [
+                "une faille électrique",
+                "le CSS"
+              ],
+              "why": "Requête forgée."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Contrôler les accès et déléguer",
+          "duration": 7,
+          "essentiel": [
+            "## Vérifier à chaque requête",
+            "Cacher un bouton ne protège rien : le **serveur** vérifie les droits sur **chaque** requête.",
+            "## La faille classique",
+            "*GET /factures/42* : vérifier que la facture 42 **appartient** à la personne connectée. Sinon, changer le numéro donne accès à autrui (**IDOR**, contrôle d’accès défaillant).",
+            "## Rôles",
+            "*lecteur, éditeur, administrateur* ; refuser par défaut, moindre privilège.",
+            "## OAuth 2.0 et OpenID Connect",
+            "**OAuth** délègue une **autorisation** ; **OpenID Connect** ajoute l’**identité**. Pour un site web : flux *authorization code* avec **PKCE**.",
+            "## Bien faire",
+            "Utiliser une bibliothèque reconnue, vérifier *state*, déclarer des URL de retour exactes.",
+            "## Journaliser",
+            "Connexions, échecs, changements de droits, sans enregistrer de secrets.",
+            "## Tester",
+            "Essayer d’accéder aux données d’un autre compte **de test**, sur sa propre application uniquement.",
+            "## Un exemple",
+            "La requête à la base inclut le propriétaire : chercher la facture par son numéro **et** par l’identifiant de la personne connectée."
+          ],
+          "approfondi": [
+            "## Identifiants imprévisibles",
+            "Ils compliquent la devinette mais ne remplacent pas le contrôle."
+          ],
+          "keyPoints": [
+            "Vérifier côté serveur.",
+            "Propriété de chaque ressource.",
+            "OIDC pour l’identité."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Se connecter avec un fournisseur",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌐",
+                    "label": "Application"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔐",
+                    "label": "Fournisseur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👤",
+                    "label": "Compte"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "redirection",
+                    "text": "L’utilisateur s’authentifie chez lui."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "consentement",
+                    "text": "Il autorise."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "code",
+                    "text": "L’application l’échange côté serveur."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Masquer le bouton « supprimer » :",
+              "ok": "ne protège pas l’API",
+              "no": [
+                "suffit",
+                "chiffre"
+              ],
+              "why": "Serveur."
+            },
+            {
+              "id": "m3q32",
+              "q": "Lire la facture d’autrui en changeant l’id révèle :",
+              "ok": "un contrôle d’accès manquant",
+              "no": [
+                "un bug CSS",
+                "un cache normal"
+              ],
+              "why": "IDOR."
+            },
+            {
+              "id": "m3q33",
+              "q": "OpenID Connect apporte :",
+              "ok": "l’identité",
+              "no": [
+                "la compression",
+                "le style"
+              ],
+              "why": "Au-dessus d’OAuth."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Message d’échec de connexion :",
+          "ok": "neutre",
+          "no": [
+            "« cet e-mail n’existe pas »",
+            "avec le mot de passe"
+          ],
+          "why": "Énumération."
+        },
+        {
+          "id": "m3e2",
+          "q": "SHA-256 seul pour un mot de passe :",
+          "ok": "est trop rapide",
+          "no": [
+            "est idéal",
+            "est réversible à la main"
+          ],
+          "why": "Force brute."
+        },
+        {
+          "id": "m3e3",
+          "q": "Cookie illisible par script :",
+          "ok": "HttpOnly",
+          "no": [
+            "Path",
+            "Domain"
+          ],
+          "why": "Protection XSS."
+        },
+        {
+          "id": "m3e4",
+          "q": "Contre les essais en rafale :",
+          "ok": "limiter les tentatives",
+          "no": [
+            "réponses plus rapides",
+            "retirer HTTPS"
+          ],
+          "why": "Frein."
+        },
+        {
+          "id": "m3e5",
+          "q": "Principe des droits :",
+          "ok": "refuser par défaut",
+          "no": [
+            "tout autoriser",
+            "au hasard"
+          ],
+          "why": "Moindre privilège."
+        },
+        {
+          "id": "m3e6",
+          "q": "PKCE protège :",
+          "ok": "le flux d’autorisation",
+          "no": [
+            "les images",
+            "la base"
+          ],
+          "why": "OAuth."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Tests et intégration continue",
       "summary": "Tests unitaires et de bout en bout.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Les tests unitaires",
+          "duration": 8,
+          "essentiel": [
+            "## Pourquoi tester",
+            "Pour vérifier le comportement et **oser modifier** sans casser.",
+            "## Les niveaux",
+            "| Niveau | Vérifie | Vitesse |",
+            "|---|---|---|",
+            "| unitaire | une fonction | très rapide |",
+            "| intégration | plusieurs éléments ensemble | moyenne |",
+            "| bout en bout | un parcours complet | lente |",
+            "On en écrit beaucoup d’unitaires, moins de bout en bout.",
+            "## La structure",
+            "**Préparer, agir, vérifier**.",
+            "## Lancer",
+            "*node --test*, sans dépendance ; Vitest et Jest existent aussi.",
+            "## Quels cas",
+            "Le cas normal, les **limites** (0, vide, négatif), les **erreurs**.",
+            "## Qualités",
+            "Indépendant, déterministe (pas de dépendance à l’heure ou au réseau), nom qui décrit le comportement.",
+            "## Doublures",
+            "Remplacer un service externe par une **fausse** version.",
+            "## Un bug",
+            "Écrire d’abord un test qui **échoue**, puis corriger.",
+            "## Un exemple de limites",
+            "Pour une fonction de remise : un montant ordinaire, zéro, un montant exactement au seuil, une valeur négative qui doit déclencher une erreur. La plupart des bugs se cachent à ces frontières. La commande affiche pour chaque échec la valeur attendue et la valeur obtenue."
+          ],
+          "approfondi": [
+            "## Couverture",
+            "Un fort pourcentage ne prouve pas la qualité des assertions."
+          ],
+          "keyPoints": [
+            "Préparer, agir, vérifier.",
+            "Tester les limites.",
+            "Déterminisme."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un test Node",
+              "params": {
+                "code": [
+                  "import test from 'node:test';",
+                  "import assert from 'node:assert';",
+                  "import { ttc } from './prix.js';",
+                  "test('ajoute la TVA', () => {",
+                  "  assert.strictEqual(ttc(100), 120);",
+                  "});"
+                ],
+                "steps": [
+                  {
+                    "line": 3,
+                    "text": "La fonction à tester."
+                  },
+                  {
+                    "line": 4,
+                    "text": "Un cas nommé."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Le résultat attendu."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Un test unitaire vérifie :",
+              "ok": "une petite unité isolée",
+              "no": [
+                "toute la production",
+                "le design"
+              ],
+              "why": "Portée."
+            },
+            {
+              "id": "m4q12",
+              "q": "Un test qui dépend de l’heure réelle :",
+              "ok": "risque d’être instable",
+              "no": [
+                "est idéal",
+                "est plus rapide"
+              ],
+              "why": "Déterminisme."
+            },
+            {
+              "id": "m4q13",
+              "q": "Face à un bug :",
+              "ok": "écrire un test qui échoue puis corriger",
+              "no": [
+                "supprimer les tests",
+                "ignorer"
+              ],
+              "why": "Non-régression."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Tests de bout en bout",
+          "duration": 7,
+          "essentiel": [
+            "## Le principe",
+            "Un outil pilote un vrai navigateur : **Playwright**, Cypress.",
+            "```",
+            "await page.goto('/connexion');",
+            "await page.getByLabel('E-mail').fill('test@example.com');",
+            "await page.getByRole('button', { name: 'Se connecter' }).click();",
+            "await expect(page.getByText('Bienvenue')).toBeVisible();",
+            "```",
+            "## Bien sélectionner",
+            "Par **rôle** et **libellé**, comme une personne, plutôt que par classes CSS fragiles. Cela encourage aussi l’accessibilité.",
+            "## Attendre",
+            "Attendre un **état** visible, jamais une pause fixe.",
+            "## Les données",
+            "Comptes et données de **test**, réinitialisés ; jamais la production ni de vrais identifiants.",
+            "## Choisir les parcours",
+            "Les plus importants : inscription, connexion, paiement de test.",
+            "## Instabilité",
+            "Un test aléatoire érode la confiance : corriger la cause.",
+            "## Diagnostiquer",
+            "Captures, traces et vidéo en cas d’échec.",
+            "## Peu mais solides",
+            "Ces tests sont lents et demandent de l’entretien : on en garde quelques-uns, sur les parcours dont la panne coûterait le plus cher. Les détails de calcul se vérifient plutôt avec des tests unitaires, plus rapides et plus précis sur la cause."
+          ],
+          "approfondi": [
+            "## Plusieurs navigateurs",
+            "Playwright couvre Chromium, Firefox et WebKit."
+          ],
+          "keyPoints": [
+            "Comme un utilisateur.",
+            "Attendre un état.",
+            "Données de test."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un parcours",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🤖",
+                    "label": "Robot"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌐",
+                    "label": "Page"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "✅",
+                    "label": "Vérification"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "clic",
+                    "text": "Il agit comme un utilisateur."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "résultat",
+                    "text": "On vérifie ce qui s’affiche."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Sélecteur robuste :",
+              "ok": "rôle et libellé",
+              "no": [
+                "position en pixels",
+                "classe générée aléatoire"
+              ],
+              "why": "Stabilité."
+            },
+            {
+              "id": "m4q22",
+              "q": "Au lieu d’une pause fixe :",
+              "ok": "attendre un élément visible",
+              "no": [
+                "attendre dix minutes",
+                "ne rien attendre"
+              ],
+              "why": "Fiabilité."
+            },
+            {
+              "id": "m4q23",
+              "q": "Les tests utilisent :",
+              "ok": "des comptes de test",
+              "no": [
+                "les vrais comptes clients",
+                "le mot de passe de l’équipe"
+              ],
+              "why": "Isolation."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Intégration continue",
+          "duration": 7,
+          "essentiel": [
+            "## Le principe",
+            "À chaque envoi, une machine **installe, vérifie et teste** automatiquement. Les problèmes se voient tôt.",
+            "## GitHub Actions",
+            "Fichier *.github/workflows/ci.yml* :",
+            "```",
+            "name: CI",
+            "on: [push, pull_request]",
+            "jobs:",
+            "  test:",
+            "    runs-on: ubuntu-latest",
+            "    steps:",
+            "      - uses: actions/checkout@v4",
+            "      - uses: actions/setup-node@v4",
+            "        with: { node-version: 22 }",
+            "      - run: npm ci",
+            "      - run: npm test",
+            "```",
+            "## Déploiement continu",
+            "Publier automatiquement **si les tests passent**.",
+            "## Secrets",
+            "Dans le coffre de la plateforme, jamais dans le fichier ; droits minimaux pour les jetons.",
+            "## Protéger la branche",
+            "Exiger des contrôles réussis et une relecture avant fusion.",
+            "## Vitesse",
+            "Mettre en cache les dépendances ; les tests rapides d’abord.",
+            "## Actions tierces",
+            "Ce sont du code externe : choisir des sources fiables et fixer les versions.",
+            "## Lire un échec",
+            "Ouvrez l’exécution en rouge, repérez la première étape en échec et lisez son message. Reproduisez la commande sur votre machine, corrigez, puis poussez à nouveau."
+          ],
+          "approfondi": [
+            "## Retour arrière",
+            "Prévoir de republier la version précédente."
+          ],
+          "keyPoints": [
+            "Tests automatiques à chaque push.",
+            "Secrets hors du dépôt.",
+            "Branche protégée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "À chaque push",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📤",
+                    "label": "Push"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🤖",
+                    "label": "CI"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🚀",
+                    "label": "Déploiement"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "déclenche",
+                    "text": "Les tests s’exécutent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "vert",
+                    "text": "Si tout passe, on publie."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "La CI s’exécute :",
+              "ok": "automatiquement à chaque envoi",
+              "no": [
+                "une fois par an",
+                "à la main seulement"
+              ],
+              "why": "Automatisation."
+            },
+            {
+              "id": "m4q32",
+              "q": "*npm ci* :",
+              "ok": "installe d’après le verrou",
+              "no": [
+                "publie",
+                "supprime les tests"
+              ],
+              "why": "Reproductible."
+            },
+            {
+              "id": "m4q33",
+              "q": "Un jeton de déploiement se met :",
+              "ok": "dans les secrets de la plateforme",
+              "no": [
+                "dans le YAML en clair",
+                "dans le README"
+              ],
+              "why": "Protection."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Test le plus rapide :",
+          "ok": "unitaire",
+          "no": [
+            "bout en bout",
+            "manuel"
+          ],
+          "why": "Pyramide."
+        },
+        {
+          "id": "m4e2",
+          "q": "*assert.strictEqual* :",
+          "ok": "compare sans conversion",
+          "no": [
+            "lance le serveur",
+            "publie"
+          ],
+          "why": "Assertion."
+        },
+        {
+          "id": "m4e3",
+          "q": "Playwright :",
+          "ok": "pilote un navigateur",
+          "no": [
+            "compile du CSS",
+            "héberge"
+          ],
+          "why": "E2E."
+        },
+        {
+          "id": "m4e4",
+          "q": "Une doublure remplace :",
+          "ok": "un service externe",
+          "no": [
+            "le code testé",
+            "le test"
+          ],
+          "why": "Isolation."
+        },
+        {
+          "id": "m4e5",
+          "q": "Déployer quand les tests échouent :",
+          "ok": "à empêcher",
+          "no": [
+            "à préférer",
+            "sans effet"
+          ],
+          "why": "Garde-fou."
+        },
+        {
+          "id": "m4e6",
+          "q": "Couverture à 100 % :",
+          "ok": "ne prouve pas l’absence de bugs",
+          "no": [
+            "prouve tout",
+            "est obligatoire"
+          ],
+          "why": "Limite."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Architectures",
       "summary": "Rendu serveur, statique, côté client.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Où le HTML est produit",
+          "duration": 7,
+          "essentiel": [
+            "## Les approches",
+            "| Sigle | Le HTML est produit… | Adapté à |",
+            "|---|---|---|",
+            "| **statique (SSG)** | à la construction | blog, documentation |",
+            "| **SSR** | à chaque requête, sur le serveur | contenu dynamique, référencement |",
+            "| **CSR / SPA** | dans le navigateur | application très interactive |",
+            "## SPA",
+            "Une seule page ; le JavaScript gère la navigation. Premier affichage plus lent, gestion soignée de l’historique, du focus et des titres.",
+            "## Hydratation",
+            "Après un rendu serveur, le JavaScript « réveille » la page : avant cela, elle paraît prête mais ne répond pas.",
+            "## Îlots",
+            "N’activer le JavaScript que sur les parties interactives (Astro).",
+            "## Choisir",
+            "Partir de la **plus simple** solution qui répond au besoin. Un site de contenu n’a pas besoin d’une SPA.",
+            "## Frameworks",
+            "React, Vue, Svelte ; Next, Nuxt, SvelteKit pour le rendu serveur.",
+            "## Composants",
+            "Des blocs réutilisables dont l’affichage découle de l’**état**."
+          ],
+          "approfondi": [
+            "## ISR",
+            "Des pages statiques régénérées périodiquement."
+          ],
+          "keyPoints": [
+            "SSG, SSR, CSR.",
+            "Hydratation.",
+            "Simplicité d’abord."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Rendu côté serveur",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖥️",
+                    "label": "Serveur"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌐",
+                    "label": "Navigateur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⚙️",
+                    "label": "JavaScript"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "HTML prêt",
+                    "text": "Le contenu s’affiche vite."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "hydratation",
+                    "text": "La page devient interactive."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Un blog rarement modifié :",
+              "ok": "génération statique",
+              "no": [
+                "SPA obligatoire",
+                "serveur de jeu"
+              ],
+              "why": "Simplicité."
+            },
+            {
+              "id": "m5q12",
+              "q": "L’hydratation :",
+              "ok": "rend interactif un HTML déjà affiché",
+              "no": [
+                "compresse",
+                "sauvegarde"
+              ],
+              "why": "SSR."
+            },
+            {
+              "id": "m5q13",
+              "q": "En CSR, le HTML est surtout construit :",
+              "ok": "dans le navigateur",
+              "no": [
+                "à la compilation",
+                "dans la base"
+              ],
+              "why": "Client."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Découper l’application",
+          "duration": 7,
+          "essentiel": [
+            "## Séparer les responsabilités",
+            "| Couche | Rôle |",
+            "|---|---|",
+            "| présentation | afficher, recevoir |",
+            "| métier | les règles |",
+            "| données | stocker, retrouver |",
+            "Les règles ne dépendent ni de l’écran ni de la base : elles se **testent** seules.",
+            "## Monolithe ou microservices",
+            "| Monolithe | Microservices |",
+            "|---|---|",
+            "| un seul déploiement | services indépendants |",
+            "| simple à exploiter | réseau, observabilité, données réparties |",
+            "Commencer par un **monolithe bien découpé** ; ne séparer qu’avec une raison précise.",
+            "## Couplage et cohésion",
+            "Viser un **faible couplage** et une **forte cohésion**.",
+            "## Sans serveur",
+            "Des fonctions exécutées à la demande : pratique, avec démarrage à froid et dépendance au fournisseur.",
+            "## Files de messages",
+            "Un travail lent (e-mail, vidéo) se place dans une **file** traitée en arrière-plan.",
+            "## Décider",
+            "Écrire la décision et ses raisons (ADR).",
+            "## Un exemple",
+            "La règle « un adhérent emprunte au plus trois livres » vit dans la couche métier : l’interface et la base peuvent changer sans la réécrire."
+          ],
+          "approfondi": [
+            "## API d’abord",
+            "Un contrat clair permet de travailler en parallèle."
+          ],
+          "keyPoints": [
+            "Interface, métier, données.",
+            "Monolithe d’abord.",
+            "Files pour le lent."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Les couches",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖼️",
+                    "label": "Interface"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚙️",
+                    "label": "Métier"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗄️",
+                    "label": "Données"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "appel",
+                    "text": "L’interface demande une action."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "requête",
+                    "text": "Le métier lit ou écrit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Pour débuter un projet, souvent :",
+              "ok": "un monolithe bien découpé",
+              "no": [
+                "cinquante microservices",
+                "aucune structure"
+              ],
+              "why": "Simplicité."
+            },
+            {
+              "id": "m5q22",
+              "q": "Un envoi d’e-mail lent se place :",
+              "ok": "dans une file de messages",
+              "no": [
+                "dans le CSS",
+                "dans le navigateur uniquement"
+              ],
+              "why": "Asynchrone."
+            },
+            {
+              "id": "m5q23",
+              "q": "On vise :",
+              "ok": "un faible couplage",
+              "no": [
+                "un couplage maximal",
+                "du code dupliqué"
+              ],
+              "why": "Maintenabilité."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Tenir la charge et les pannes",
+          "duration": 7,
+          "essentiel": [
+            "## Monter en charge",
+            "| Verticale | Horizontale |",
+            "|---|---|",
+            "| machine plus puissante | plus de machines |",
+            "| limite physique | exige un répartiteur et des serveurs **sans état** |",
+            "**Sans état** : la session est dans un stockage partagé, n’importe quel serveur peut répondre.",
+            "## Le cache",
+            "À plusieurs niveaux : navigateur, CDN, serveur. La difficulté est l’**invalidation**.",
+            "## La base",
+            "Ajouter des **index**, paginer, éviter les requêtes en boucle (*N+1*), puis des réplicas de lecture.",
+            "## Résister aux pannes",
+            "| Technique | Effet |",
+            "|---|---|",
+            "| délai d’expiration | ne pas attendre sans fin |",
+            "| nouvel essai avec attente croissante | absorber un incident bref |",
+            "| disjoncteur logiciel | cesser d’appeler un service en panne |",
+            "| dégradation | continuer avec moins |",
+            "Une opération réessayée doit être **idempotente** : la répéter n’a pas d’effet en double.",
+            "## Observer",
+            "Journaux, métriques, traces et alertes.",
+            "## Ne pas anticiper à l’excès",
+            "Mesurer avant de complexifier."
+          ],
+          "approfondi": [
+            "## Limitation de débit",
+            "Elle protège contre les abus."
+          ],
+          "keyPoints": [
+            "Serveurs sans état.",
+            "Index et pagination.",
+            "Délais, reprises, idempotence."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Répartir",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👥",
+                    "label": "Visiteurs"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚖️",
+                    "label": "Répartiteur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🖥️",
+                    "label": "Serveurs"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "requêtes",
+                    "text": "Le trafic arrive."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "réparti",
+                    "text": "Chaque serveur en prend une part."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "La montée horizontale :",
+              "ok": "ajoute des machines",
+              "no": [
+                "ajoute de la mémoire à une seule",
+                "change la couleur"
+              ],
+              "why": "Répartition."
+            },
+            {
+              "id": "m5q32",
+              "q": "Une opération idempotente :",
+              "ok": "peut être répétée sans double effet",
+              "no": [
+                "échoue toujours",
+                "ne fait rien"
+              ],
+              "why": "Reprises."
+            },
+            {
+              "id": "m5q33",
+              "q": "Le problème *N+1* :",
+              "ok": "une requête par élément d’une liste",
+              "no": [
+                "un serveur de trop",
+                "une erreur CSS"
+              ],
+              "why": "Base."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "Contenu personnalisé à chaque requête avec bon référencement :",
+          "ok": "SSR",
+          "no": [
+            "fichier PDF",
+            "SSG figé"
+          ],
+          "why": "Dynamique."
+        },
+        {
+          "id": "m5e2",
+          "q": "Avec une SPA, soigner :",
+          "ok": "historique et focus",
+          "no": [
+            "rien",
+            "l’impression seulement"
+          ],
+          "why": "Navigation."
+        },
+        {
+          "id": "m5e3",
+          "q": "La couche métier contient :",
+          "ok": "les règles",
+          "no": [
+            "les couleurs",
+            "les câbles"
+          ],
+          "why": "Logique."
+        },
+        {
+          "id": "m5e4",
+          "q": "Un appel externe sans délai d’expiration :",
+          "ok": "peut bloquer longtemps",
+          "no": [
+            "est plus sûr",
+            "est instantané"
+          ],
+          "why": "Timeout."
+        },
+        {
+          "id": "m5e5",
+          "q": "Un index en base :",
+          "ok": "accélère les recherches",
+          "no": [
+            "chiffre",
+            "remplace la sauvegarde"
+          ],
+          "why": "Performance."
+        },
+        {
+          "id": "m5e6",
+          "q": "Un CDN :",
+          "ok": "rapproche les fichiers des visiteurs",
+          "no": [
+            "compile",
+            "authentifie seul"
+          ],
+          "why": "Distribution."
+        }
+      ]
     }
   ]
 }
