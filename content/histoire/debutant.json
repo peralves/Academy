@@ -1,0 +1,1870 @@
+{
+  "title": "Histoire de France — les grands repères",
+  "description": "Parcourir deux mille ans dans l’ordre.",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Des Gaulois à Charlemagne",
+      "summary": "La Gaule, Rome et les Francs.",
+      "lessons": [
+        {
+          "id": "m1l1",
+          "title": "La Gaule avant et après Rome",
+          "duration": 9,
+          "essentiel": [
+            "## Qui étaient les Gaulois ?",
+            "Les **Gaulois** étaient des peuples **celtes**. Ils ne formaient pas un seul État : des dizaines de peuples (Arvernes, Éduens, Parisii…) avaient chacun leurs chefs et s’alliaient ou se combattaient. Contrairement à l’image d’une forêt sauvage, la Gaule était cultivée, traversée de routes, avec des villes fortifiées appelées **oppida** et des artisans habiles, notamment pour le métal et le tonneau.",
+            "## La conquête",
+            "Le général romain **Jules César** mène la **guerre des Gaules** de 58 à 51 av. J.-C. En 52 av. J.-C., le chef arverne **Vercingétorix** réunit plusieurs peuples. Il l’emporte à Gergovie, puis s’enferme à **Alésia**, où César l’assiège. Il doit se rendre.",
+            "## La Gaule romaine",
+            "Pendant environ cinq siècles, la Gaule appartient à Rome. Les élites adoptent le **latin**, dont le français est issu. Les Romains construisent routes, aqueducs (le **pont du Gard**), arènes (Nîmes, Arles) et développent les villes. **Lyon** (*Lugdunum*) devient la capitale des Gaules. Le **christianisme** s’y diffuse peu à peu à partir du IIe siècle.",
+            "## Une prudence",
+            "Nous connaissons beaucoup la conquête par César lui-même, qui avait intérêt à se mettre en valeur. L’archéologie permet de vérifier et de nuancer son récit.",
+            "## Repère",
+            "On écrit « av. J.-C. » pour les années avant Jésus-Christ : elles se comptent à rebours, et 52 av. J.-C. est donc plus ancien que 51 av. J.-C."
+          ],
+          "approfondi": [
+            "## D’autres présences",
+            "Avant Rome, des Grecs avaient fondé **Massalia** (Marseille) vers 600 av. J.-C. Le sud de la Gaule devient romain dès la fin du IIe siècle av. J.-C., bien avant la guerre des Gaules."
+          ],
+          "keyPoints": [
+            "Peuples celtes divisés.",
+            "52 av. J.-C. : Alésia.",
+            "Rome laisse le latin, des villes et des routes."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "De la Gaule indépendante à la Gaule romaine",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Gaule des peuples",
+                    "at": 10,
+                    "example": "Des dizaines de peuples gaulois se partagent le territoire.",
+                    "translation": "Avant 58 av. J.-C."
+                  },
+                  {
+                    "label": "Conquête de César",
+                    "at": 35,
+                    "to": 45,
+                    "example": "Jules César mène la guerre des Gaules.",
+                    "translation": "58 à 51 av. J.-C."
+                  },
+                  {
+                    "label": "Alésia",
+                    "at": 45,
+                    "example": "Vercingétorix se rend à César.",
+                    "translation": "52 av. J.-C."
+                  },
+                  {
+                    "label": "Paix romaine",
+                    "at": 50,
+                    "to": 90,
+                    "example": "La Gaule devient gallo-romaine.",
+                    "translation": "Ier au Ve siècle"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q11",
+              "q": "Qui conquiert la Gaule ?",
+              "ok": "Jules César",
+              "no": [
+                "Charlemagne",
+                "Clovis"
+              ],
+              "why": "Guerre des Gaules, 58 à 51 av. J.-C."
+            },
+            {
+              "id": "m1q12",
+              "q": "Où Vercingétorix se rend-il ?",
+              "ok": "À Alésia",
+              "no": [
+                "À Gergovie",
+                "À Lyon"
+              ],
+              "why": "Siège de 52 av. J.-C."
+            },
+            {
+              "id": "m1q13",
+              "q": "Quelle langue apportée par Rome est à l’origine du français ?",
+              "ok": "Le latin",
+              "no": [
+                "Le grec",
+                "Le celte"
+              ],
+              "why": "Langue des élites puis de tous."
+            }
+          ]
+        },
+        {
+          "id": "m1l2",
+          "title": "Les Francs et Clovis",
+          "duration": 9,
+          "essentiel": [
+            "## La fin de l’Empire d’Occident",
+            "Au **Ve siècle**, l’Empire romain d’Occident s’affaiblit. Des peuples venus de l’extérieur, que les Romains appelaient **barbares**, s’installent : Wisigoths au sud-ouest, Burgondes à l’est, **Francs** au nord. En **476**, le dernier empereur d’Occident est déposé : on retient souvent cette date pour la fin de l’Antiquité et le début du **Moyen Âge**.",
+            "## Clovis",
+            "**Clovis**, roi des Francs à partir de 481 environ, agrandit fortement son royaume par la guerre. Vers 486 il bat Syagrius, dernier chef romain du nord de la Gaule, puis en 507 les Wisigoths à **Vouillé**.",
+            "## Le baptême",
+            "Clovis se fait **baptiser à Reims** par l’évêque **Remi**, à une date discutée autour de 496 ou de l’an 500. En choisissant le christianisme catholique, il gagne l’appui des évêques et des populations gallo-romaines. Plus tard, les rois de France seront sacrés à Reims en souvenir de ce baptême.",
+            "## Les Mérovingiens",
+            "Clovis fonde la dynastie **mérovingienne**, du nom de son ancêtre Mérovée. À sa mort en 511, le royaume est partagé entre ses fils, selon la coutume franque : cela provoque de longues rivalités. Peu à peu, le pouvoir réel passe aux **maires du palais**, comme **Charles Martel**, vainqueur près de Poitiers en 732.",
+            "## Le mot France",
+            "Il vient du nom des **Francs**. Leur royaume ne correspondait pas aux frontières actuelles : il couvrait aussi des parties de la Belgique et de l’Allemagne."
+          ],
+          "approfondi": [
+            "## Comment le sait-on ?",
+            "Le principal récit est celui de l’évêque **Grégoire de Tours**, écrit environ un siècle après Clovis. C’est pourquoi plusieurs dates du règne restent discutées."
+          ],
+          "keyPoints": [
+            "476 : fin de l’Empire d’Occident.",
+            "Clovis, baptisé à Reims.",
+            "Dynastie mérovingienne."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "De Rome aux Francs",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🏛️",
+                    "label": "Empire romain"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚔️",
+                    "label": "Francs"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👑",
+                    "label": "Clovis"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "affaiblissement",
+                    "text": "Au Ve siècle, l’Empire d’Occident s’effondre."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "unification",
+                    "text": "Clovis réunit les Francs et conquiert la Gaule."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q21",
+              "q": "Où Clovis est-il baptisé ?",
+              "ok": "À Reims",
+              "no": [
+                "À Paris",
+                "À Aix-la-Chapelle"
+              ],
+              "why": "Par l’évêque Remi."
+            },
+            {
+              "id": "m1q22",
+              "q": "Quelle dynastie Clovis fonde-t-il ?",
+              "ok": "Les Mérovingiens",
+              "no": [
+                "Les Capétiens",
+                "Les Bourbons"
+              ],
+              "why": "Du nom de Mérovée."
+            },
+            {
+              "id": "m1q23",
+              "q": "D’où vient le mot « France » ?",
+              "ok": "Du nom des Francs",
+              "no": [
+                "Des Gaulois",
+                "D’une ville romaine"
+              ],
+              "why": "Peuple de Clovis."
+            }
+          ]
+        },
+        {
+          "id": "m1l3",
+          "title": "Charlemagne et son héritage",
+          "duration": 9,
+          "essentiel": [
+            "## Une nouvelle dynastie",
+            "En **751**, **Pépin le Bref**, fils de Charles Martel, écarte le dernier Mérovingien et devient roi. Avec le soutien du pape, il fonde la dynastie **carolingienne**.",
+            "## Charlemagne",
+            "Son fils **Charles**, roi en **768**, mène de nombreuses campagnes en Italie, en Saxe et au nord de l’Espagne. Il réunit une grande partie de l’Europe occidentale. Le jour de Noël de l’an **800**, le pape Léon III le couronne **empereur** à Rome. Sa capitale préférée est **Aix-la-Chapelle**.",
+            "## Gouverner un grand empire",
+            "Des **comtes** administrent les régions, contrôlés par des envoyés, les *missi dominici*. Des textes appelés **capitulaires** fixent les règles. Charlemagne encourage les écoles dans les monastères et les évêchés, et une écriture plus lisible se répand, la **minuscule caroline**. La légende lui attribue l’invention de l’école : en réalité elle existait déjà, il l’a soutenue.",
+            "## Le partage",
+            "Après son fils Louis le Pieux, les petits-fils se disputent l’héritage. Le **traité de Verdun** en **843** partage l’empire en trois. La partie occidentale, confiée à **Charles le Chauve**, est à l’origine du royaume de France ; la partie orientale préfigure l’Allemagne.",
+            "## Les Vikings",
+            "Aux IXe et Xe siècles, des raids venus de Scandinavie frappent les côtes et les fleuves. En 911, le roi concède à leur chef **Rollon** la région qui deviendra la **Normandie**. Affaiblis, les rois laissent les grands seigneurs gagner en puissance."
+          ],
+          "approfondi": [
+            "## Une figure revendiquée",
+            "La France et l’Allemagne se réclament toutes deux de Charlemagne (*Karl der Grosse*). Il parlait une langue germanique et son empire ignorait ces deux nations."
+          ],
+          "keyPoints": [
+            "800 : Charlemagne empereur.",
+            "843 : traité de Verdun.",
+            "911 : Normandie."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Les Carolingiens",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Pépin le Bref",
+                    "at": 10,
+                    "example": "Pépin devient roi des Francs.",
+                    "translation": "751"
+                  },
+                  {
+                    "label": "Charlemagne roi",
+                    "at": 30,
+                    "example": "Charles commence à régner.",
+                    "translation": "768"
+                  },
+                  {
+                    "label": "Empereur",
+                    "at": 55,
+                    "example": "Le pape couronne Charlemagne à Rome.",
+                    "translation": "800"
+                  },
+                  {
+                    "label": "Partage",
+                    "at": 85,
+                    "example": "Le traité de Verdun divise l’empire.",
+                    "translation": "843"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q31",
+              "q": "En quelle année Charlemagne est-il couronné empereur ?",
+              "ok": "800",
+              "no": [
+                "751",
+                "987"
+              ],
+              "why": "Couronnement à Rome."
+            },
+            {
+              "id": "m1q32",
+              "q": "Que fait le traité de Verdun ?",
+              "ok": "Il partage l’empire en trois",
+              "no": [
+                "Il termine la guerre des Gaules",
+                "Il crée la République"
+              ],
+              "why": "En 843."
+            },
+            {
+              "id": "m1q33",
+              "q": "Quelle région naît de la concession à Rollon ?",
+              "ok": "La Normandie",
+              "no": [
+                "La Bretagne",
+                "La Provence"
+              ],
+              "why": "En 911."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m1e1",
+          "q": "Les Gaulois formaient :",
+          "ok": "de nombreux peuples distincts",
+          "no": [
+            "un seul empire",
+            "une république"
+          ],
+          "why": "Divisions."
+        },
+        {
+          "id": "m1e2",
+          "q": "Capitale des Gaules romaines :",
+          "ok": "Lyon",
+          "no": [
+            "Reims",
+            "Aix-la-Chapelle"
+          ],
+          "why": "Lugdunum."
+        },
+        {
+          "id": "m1e3",
+          "q": "Date souvent retenue pour le début du Moyen Âge :",
+          "ok": "476",
+          "no": [
+            "52 av. J.-C.",
+            "1492"
+          ],
+          "why": "Dernier empereur d’Occident déposé."
+        },
+        {
+          "id": "m1e4",
+          "q": "Clovis est roi des :",
+          "ok": "Francs",
+          "no": [
+            "Wisigoths",
+            "Vikings"
+          ],
+          "why": "Son peuple."
+        },
+        {
+          "id": "m1e5",
+          "q": "Pépin le Bref fonde la dynastie :",
+          "ok": "carolingienne",
+          "no": [
+            "mérovingienne",
+            "capétienne"
+          ],
+          "why": "En 751."
+        },
+        {
+          "id": "m1e6",
+          "q": "Les envoyés qui contrôlent les comtes :",
+          "ok": "les missi dominici",
+          "no": [
+            "les oppida",
+            "les capitulaires"
+          ],
+          "why": "Envoyés du souverain."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Le Moyen Âge des Capétiens",
+      "summary": "Rois, seigneurs et guerre de Cent Ans.",
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Les premiers Capétiens et la féodalité",
+          "duration": 9,
+          "essentiel": [
+            "## Hugues Capet",
+            "En **987**, les grands du royaume élisent **Hugues Capet** roi. Il fonde la dynastie **capétienne**, qui règne, par ses branches successives, pendant des siècles. Au début, le roi ne contrôle directement qu’un petit **domaine royal** autour de Paris et d’Orléans. Certains ducs et comtes sont plus puissants que lui.",
+            "## Assurer la succession",
+            "Les premiers Capétiens font **sacrer leur fils de leur vivant** : la couronne devient peu à peu héréditaire. Le **sacre** à Reims donne au roi un caractère religieux que les seigneurs n’ont pas.",
+            "## La féodalité",
+            "Un **suzerain** confie une terre, le **fief**, à un **vassal**. En échange, celui-ci jure fidélité lors de l’**hommage** et doit une aide militaire et des conseils. Les châteaux, d’abord en bois sur une motte puis en pierre, dominent les campagnes.",
+            "## La société",
+            "On la décrit souvent en trois ordres : ceux qui **prient** (clergé), ceux qui **combattent** (nobles) et ceux qui **travaillent**. Ces derniers, surtout des paysans, forment l’immense majorité. Ils versent des redevances au seigneur ; certains, les **serfs**, ne sont pas libres de partir.",
+            "## Une période dynamique",
+            "Du XIe au XIIIe siècle, la population augmente, les terres sont défrichées, les villes et les foires se développent, et l’on bâtit les **cathédrales gothiques**. En 1066, le duc de Normandie **Guillaume le Conquérant** devient roi d’Angleterre : ce lien causera de longs conflits."
+          ],
+          "approfondi": [
+            "## La paix de Dieu",
+            "À partir de la fin du Xe siècle, l’Église cherche à limiter la violence des guerriers, en protégeant les non-combattants et certains jours de la semaine."
+          ],
+          "keyPoints": [
+            "987 : Hugues Capet.",
+            "Fief, hommage, vassal.",
+            "Trois ordres."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le lien féodal",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👑",
+                    "label": "Roi"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🛡️",
+                    "label": "Seigneur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⚔️",
+                    "label": "Vassal"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "fief",
+                    "text": "Le roi confie une terre."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "fief",
+                    "text": "Le seigneur fait de même."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n2",
+                    "message": "fidélité",
+                    "text": "Le vassal doit aide et conseil."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Qui devient roi en 987 ?",
+              "ok": "Hugues Capet",
+              "no": [
+                "Charlemagne",
+                "Louis IX"
+              ],
+              "why": "Début des Capétiens."
+            },
+            {
+              "id": "m2q12",
+              "q": "La terre confiée à un vassal est :",
+              "ok": "un fief",
+              "no": [
+                "une foire",
+                "un capitulaire"
+              ],
+              "why": "En échange de fidélité."
+            },
+            {
+              "id": "m2q13",
+              "q": "Quel groupe est le plus nombreux ?",
+              "ok": "Les paysans",
+              "no": [
+                "Les nobles",
+                "Le clergé"
+              ],
+              "why": "Ceux qui travaillent."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Le roi devient puissant",
+          "duration": 9,
+          "essentiel": [
+            "## Philippe Auguste",
+            "Roi de **1180 à 1223**, il reprend au roi d’Angleterre la **Normandie** et d’autres terres, et remporte en **1214** la bataille de **Bouvines** contre une coalition menée par l’empereur germanique. Le domaine royal s’agrandit énormément. À Paris, il fait paver des rues, construire une enceinte et la forteresse du Louvre. Il envoie dans les provinces des officiers payés, les **baillis** et sénéchaux.",
+            "## Saint Louis",
+            "**Louis IX** règne de **1226 à 1270**. Il est réputé pour son sens de la **justice** : il développe la possibilité de faire appel au tribunal royal et lutte contre les abus de ses agents. Très pieux, il fait bâtir la **Sainte-Chapelle** et participe à deux croisades ; il meurt à Tunis. L’Église le déclare saint en 1297. Son règne comporte aussi des mesures dures contre les juifs.",
+            "## Philippe le Bel",
+            "Roi de **1285 à 1314**, il renforce l’administration et cherche de l’argent. Il entre en conflit avec le pape Boniface VIII et réunit en **1302** les premiers **états généraux** (clergé, noblesse, villes) pour obtenir leur appui. Il fait supprimer l’ordre des **Templiers**.",
+            "## Ce qu’il faut retenir",
+            "En un siècle et demi, le roi passe d’un seigneur parmi d’autres à un souverain qui juge, lève des impôts et commande dans une grande partie du royaume."
+          ],
+          "approfondi": [
+            "## Les moyens d’un roi",
+            "Ces souverains s’appuient sur des archives, des juristes et des agents salariés. L’écrit devient un instrument de gouvernement aussi important que l’épée."
+          ],
+          "keyPoints": [
+            "1214 : Bouvines.",
+            "Saint Louis : la justice.",
+            "1302 : premiers états généraux."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Trois grands règnes",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Philippe Auguste",
+                    "at": 20,
+                    "example": "Le domaine royal s’agrandit fortement.",
+                    "translation": "1180 à 1223"
+                  },
+                  {
+                    "label": "Saint Louis",
+                    "at": 50,
+                    "example": "Louis IX rend la justice et part en croisade.",
+                    "translation": "1226 à 1270"
+                  },
+                  {
+                    "label": "Philippe le Bel",
+                    "at": 80,
+                    "example": "Le roi s’oppose au pape.",
+                    "translation": "1285 à 1314"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Quelle victoire Philippe Auguste remporte-t-il en 1214 ?",
+              "ok": "Bouvines",
+              "no": [
+                "Poitiers",
+                "Azincourt"
+              ],
+              "why": "Contre une coalition."
+            },
+            {
+              "id": "m2q22",
+              "q": "Louis IX est surtout réputé pour :",
+              "ok": "son sens de la justice",
+              "no": [
+                "la découverte de l’Amérique",
+                "la Révolution"
+              ],
+              "why": "Appel au roi."
+            },
+            {
+              "id": "m2q23",
+              "q": "Qui réunit les états généraux en 1302 ?",
+              "ok": "Philippe le Bel",
+              "no": [
+                "Saint Louis",
+                "Clovis"
+              ],
+              "why": "Pour soutenir son conflit avec le pape."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "La guerre de Cent Ans",
+          "duration": 9,
+          "essentiel": [
+            "## Les causes",
+            "En 1328, les Capétiens directs s’éteignent. La couronne passe aux **Valois**. Le roi d’Angleterre **Édouard III**, petit-fils de Philippe le Bel par sa mère, réclame aussi le trône. S’y ajoutent des disputes sur la Guyenne. La guerre commence en **1337** et dure, avec de longues trêves, jusqu’en **1453**.",
+            "## Les malheurs",
+            "Les Anglais l’emportent à **Crécy** (1346) et à Poitiers (1356) grâce notamment à leurs archers. La **peste noire**, à partir de 1348, tue environ un tiers de la population, parfois davantage. Des révoltes éclatent, comme la **Jacquerie** de 1358.",
+            "## La crise",
+            "Le roi **Charles VI** sombre dans la folie. Une guerre civile oppose Armagnacs et Bourguignons. Après la défaite d’**Azincourt** (1415), le traité de Troyes (1420) promet la couronne au roi d’Angleterre.",
+            "## Jeanne d’Arc",
+            "En **1429**, cette jeune femme venue de Domrémy convainc le dauphin, délivre **Orléans** et le conduit au sacre à Reims : il devient **Charles VII**. Capturée en 1430, jugée par un tribunal d’Église favorable aux Anglais, elle est **brûlée à Rouen en 1431**.",
+            "## La victoire",
+            "Charles VII réorganise l’armée, avec une artillerie efficace et des troupes permanentes financées par un impôt, la **taille**. En 1453, les Anglais ne gardent que Calais. De cette guerre sortent un roi plus fort et un sentiment d’appartenance plus marqué.",
+            "Des trêves, parfois longues, interrompent les combats."
+          ],
+          "approfondi": [
+            "## Les armes",
+            "L’arc long anglais marque les batailles, puis l’artillerie à poudre change la guerre : elle aide Charles VII à reprendre les places fortes à la fin du conflit."
+          ],
+          "keyPoints": [
+            "1337 à 1453.",
+            "1429 : Jeanne d’Arc délivre Orléans.",
+            "Impôt et armée permanente."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La guerre de Cent Ans",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Début",
+                    "at": 5,
+                    "example": "Un conflit de succession et de territoires éclate.",
+                    "translation": "1337"
+                  },
+                  {
+                    "label": "Peste noire",
+                    "at": 20,
+                    "example": "L’épidémie ravage l’Europe.",
+                    "translation": "1348"
+                  },
+                  {
+                    "label": "Azincourt",
+                    "at": 65,
+                    "example": "La noblesse française est écrasée.",
+                    "translation": "1415"
+                  },
+                  {
+                    "label": "Jeanne d’Arc",
+                    "at": 80,
+                    "example": "Orléans est délivrée.",
+                    "translation": "1429"
+                  },
+                  {
+                    "label": "Fin",
+                    "at": 98,
+                    "example": "Les Anglais sont chassés, sauf de Calais.",
+                    "translation": "1453"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "En quelle année Jeanne d’Arc délivre-t-elle Orléans ?",
+              "ok": "1429",
+              "no": [
+                "1337",
+                "1453"
+              ],
+              "why": "Puis sacre à Reims."
+            },
+            {
+              "id": "m2q32",
+              "q": "La peste noire arrive vers :",
+              "ok": "1348",
+              "no": [
+                "1214",
+                "1515"
+              ],
+              "why": "Environ un tiers de morts."
+            },
+            {
+              "id": "m2q33",
+              "q": "Quelle ville les Anglais gardent-ils en 1453 ?",
+              "ok": "Calais",
+              "no": [
+                "Orléans",
+                "Reims"
+              ],
+              "why": "Seule possession."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "Hugues Capet fonde la dynastie :",
+          "ok": "capétienne",
+          "no": [
+            "carolingienne",
+            "mérovingienne"
+          ],
+          "why": "En 987."
+        },
+        {
+          "id": "m2e2",
+          "q": "Le serment de fidélité du vassal :",
+          "ok": "l’hommage",
+          "no": [
+            "la taille",
+            "le sacre"
+          ],
+          "why": "Lien féodal."
+        },
+        {
+          "id": "m2e3",
+          "q": "Guillaume de Normandie devient en 1066 :",
+          "ok": "roi d’Angleterre",
+          "no": [
+            "empereur",
+            "pape"
+          ],
+          "why": "Conquête."
+        },
+        {
+          "id": "m2e4",
+          "q": "La Sainte-Chapelle est bâtie sous :",
+          "ok": "Louis IX",
+          "no": [
+            "Philippe Auguste",
+            "Charles VI"
+          ],
+          "why": "Saint Louis."
+        },
+        {
+          "id": "m2e5",
+          "q": "La guerre de Cent Ans oppose la France à :",
+          "ok": "l’Angleterre",
+          "no": [
+            "l’Espagne",
+            "la Russie"
+          ],
+          "why": "Succession."
+        },
+        {
+          "id": "m2e6",
+          "q": "Jeanne d’Arc est brûlée à :",
+          "ok": "Rouen",
+          "no": [
+            "Paris",
+            "Domrémy"
+          ],
+          "why": "En 1431."
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "De François Ier à Louis XIV",
+      "summary": "Renaissance, religion et monarchie absolue.",
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "La Renaissance et François Ier",
+          "duration": 9,
+          "essentiel": [
+            "## L’Italie et un style nouveau",
+            "À la fin du XVe siècle, les rois de France font la guerre en **Italie**. Ils y découvrent la **Renaissance** : un mouvement qui admire l’Antiquité et place l’être humain au centre, avec de nouvelles formes en peinture et en architecture.",
+            "## François Ier",
+            "Roi de **1515 à 1547**, il commence par la victoire de **Marignan** (1515). Ensuite, il affronte durablement l’empereur **Charles Quint**, qui le fait prisonnier à Pavie en 1525.",
+            "## Le mécène",
+            "Il invite des artistes italiens, dont **Léonard de Vinci**, mort à Amboise en 1519. Il fait construire ou transformer des châteaux : **Chambord**, Fontainebleau. Il crée des « lecteurs royaux », à l’origine du **Collège de France**.",
+            "## La langue et l’État",
+            "L’**ordonnance de Villers-Cotterêts** (1539) impose que les actes de justice et d’administration soient rédigés en **français** et non plus en latin. Elle demande aussi aux curés de tenir des registres de baptêmes, ancêtres de l’état civil.",
+            "## L’imprimerie et les explorations",
+            "L’imprimerie, mise au point par **Gutenberg** vers 1450, diffuse les livres et les idées. En 1534, **Jacques Cartier** explore le golfe du Saint-Laurent : c’est le début de la présence française au Canada.",
+            "## Nuance",
+            "La Renaissance ne coupe pas brutalement avec le Moyen Âge : les changements sont progressifs et touchent d’abord les élites. La plupart des habitants restent des paysans parlant leurs langues régionales."
+          ],
+          "approfondi": [
+            "## La Loire et ses châteaux",
+            "Le val de Loire conserve de nombreux châteaux de cette époque. Ils servent moins à se défendre qu’à montrer le prestige de leur propriétaire."
+          ],
+          "keyPoints": [
+            "1515 : Marignan.",
+            "1539 : Villers-Cotterêts.",
+            "Chambord et Léonard de Vinci."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Le temps de François Ier",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Marignan",
+                    "at": 15,
+                    "example": "Victoire en Italie.",
+                    "translation": "1515"
+                  },
+                  {
+                    "label": "Chambord",
+                    "at": 40,
+                    "example": "Le grand château est mis en chantier.",
+                    "translation": "à partir de 1519"
+                  },
+                  {
+                    "label": "Villers-Cotterêts",
+                    "at": 55,
+                    "example": "Le français s’impose dans les actes officiels.",
+                    "translation": "1539"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Quelle ordonnance impose le français dans les actes officiels ?",
+              "ok": "Villers-Cotterêts",
+              "no": [
+                "Nantes",
+                "Verdun"
+              ],
+              "why": "En 1539."
+            },
+            {
+              "id": "m3q12",
+              "q": "Quel artiste italien finit sa vie en France ?",
+              "ok": "Léonard de Vinci",
+              "no": [
+                "Michel-Ange",
+                "Gutenberg"
+              ],
+              "why": "À Amboise, en 1519."
+            },
+            {
+              "id": "m3q13",
+              "q": "Marignan est une victoire de :",
+              "ok": "François Ier",
+              "no": [
+                "Henri IV",
+                "Louis XIV"
+              ],
+              "why": "En 1515."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les guerres de Religion et Henri IV",
+          "duration": 9,
+          "essentiel": [
+            "## La Réforme",
+            "Au XVIe siècle, **Martin Luther** puis **Jean Calvin** critiquent l’Église catholique et fondent le **protestantisme**. En France, les partisans de Calvin sont appelés **huguenots**. De grandes familles nobles se rallient à l’un ou l’autre camp.",
+            "## Huit guerres",
+            "De **1562 à 1598**, les **guerres de Religion** ravagent le royaume, avec des trêves. La reine mère **Catherine de Médicis** tente de maintenir l’autorité de ses fils. Le **massacre de la Saint-Barthélemy**, dans la nuit du 23 au 24 août **1572**, tue des milliers de protestants à Paris puis en province.",
+            "## Henri IV",
+            "En 1589, le roi Henri III est assassiné. L’héritier, **Henri de Navarre**, protestant, fonde la branche des **Bourbons**. Pour être accepté, il se convertit au catholicisme en 1593. La formule « Paris vaut bien une messe » lui est attribuée, sans certitude.",
+            "## L’édit de Nantes",
+            "En **1598**, il accorde aux protestants la **liberté de conscience**, un culte autorisé dans certains lieux, l’accès aux charges et des places de sûreté. Le catholicisme reste la religion du royaume. Ce n’est pas la liberté religieuse moderne, mais un compromis remarquable pour l’époque.",
+            "## Reconstruire",
+            "Avec son ministre **Sully**, Henri IV rétablit les finances et encourage l’agriculture. Il est assassiné en **1610** par Ravaillac, un catholique fanatique.",
+            "La paix reste d’abord fragile.",
+            "Ces conflits laissent le royaume épuisé."
+          ],
+          "approfondi": [
+            "## Au-delà de la France",
+            "D’autres pays d’Europe connaissent aussi des conflits religieux. L’Angleterre et l’Espagne interviennent dans les guerres françaises en soutenant chacune un camp."
+          ],
+          "keyPoints": [
+            "1572 : Saint-Barthélemy.",
+            "1598 : édit de Nantes.",
+            "Henri IV, premier Bourbon."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Vers la paix",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "✝️",
+                    "label": "Réforme"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚔️",
+                    "label": "Guerres"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📜",
+                    "label": "Édit de Nantes"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "divisions",
+                    "text": "Catholiques et protestants s’affrontent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "paix",
+                    "text": "Henri IV accorde des droits aux protestants."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Que garantit l’édit de Nantes aux protestants ?",
+              "ok": "La liberté de conscience",
+              "no": [
+                "Le trône",
+                "L’exemption de toute loi"
+              ],
+              "why": "En 1598."
+            },
+            {
+              "id": "m3q22",
+              "q": "En quelle année a lieu la Saint-Barthélemy ?",
+              "ok": "1572",
+              "no": [
+                "1598",
+                "1610"
+              ],
+              "why": "Août 1572."
+            },
+            {
+              "id": "m3q23",
+              "q": "Henri IV fonde la branche des :",
+              "ok": "Bourbons",
+              "no": [
+                "Valois",
+                "Mérovingiens"
+              ],
+              "why": "En 1589."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Louis XIV et Versailles",
+          "duration": 9,
+          "essentiel": [
+            "## Avant lui",
+            "Sous **Louis XIII**, le cardinal de **Richelieu** renforce le pouvoir royal contre les grands. Richelieu meurt en 1642, le roi en 1643 : son fils, Louis XIV, n’a pas cinq ans. Sa mère gouverne avec le cardinal **Mazarin**. La révolte de la **Fronde** (1648-1653) marque profondément le jeune roi.",
+            "## La monarchie absolue",
+            "À la mort de Mazarin, en **1661**, Louis XIV décide de gouverner sans premier ministre. Le roi affirme tenir son pouvoir de Dieu : on parle de **monarchie absolue**. Ce n’est pas une liberté totale : il doit respecter la religion, les lois fondamentales et les privilèges. Dans les provinces, les **intendants** appliquent ses ordres.",
+            "## Versailles",
+            "La cour s’y installe en **1682**. Le **Roi-Soleil** y attire la noblesse : la vie est réglée par l’**étiquette**, et les faveurs dépendent de la présence auprès du roi.",
+            "## Économie et arts",
+            "Le ministre **Colbert** développe des manufactures et la marine. **Molière**, Racine et Lully illustrent le règne.",
+            "## Les ombres",
+            "Les guerres sont nombreuses et coûteuses ; les famines, comme en 1693 et 1709, sont terribles. En **1685**, la **révocation de l’édit de Nantes** interdit le protestantisme : environ 200 000 personnes quittent le royaume. Le Code noir (1685) encadre l’**esclavage** dans les colonies.",
+            "## La fin",
+            "Louis XIV meurt en **1715**, après 72 ans de règne. Son arrière-petit-fils lui succède sous le nom de Louis XV."
+          ],
+          "approfondi": [
+            "## La grande majorité",
+            "Sur une vingtaine de millions de sujets, la plupart sont des paysans. Versailles donne une image brillante d’un royaume où la vie quotidienne reste souvent rude."
+          ],
+          "keyPoints": [
+            "1661 : règne personnel.",
+            "Versailles en 1682.",
+            "1685 : révocation de l’édit de Nantes."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Le règne de Louis XIV",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Avènement",
+                    "at": 5,
+                    "example": "Louis XIV devient roi à quatre ans.",
+                    "translation": "1643"
+                  },
+                  {
+                    "label": "Règne personnel",
+                    "at": 25,
+                    "example": "Le roi décide de gouverner lui-même.",
+                    "translation": "1661"
+                  },
+                  {
+                    "label": "Versailles",
+                    "at": 55,
+                    "example": "La cour s’installe au château.",
+                    "translation": "1682"
+                  },
+                  {
+                    "label": "Révocation",
+                    "at": 62,
+                    "example": "L’édit de Nantes est révoqué.",
+                    "translation": "1685"
+                  },
+                  {
+                    "label": "Mort",
+                    "at": 98,
+                    "example": "Fin d’un règne de 72 ans.",
+                    "translation": "1715"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Où la cour s’installe-t-elle en 1682 ?",
+              "ok": "À Versailles",
+              "no": [
+                "À Chambord",
+                "À Reims"
+              ],
+              "why": "Le château du Roi-Soleil."
+            },
+            {
+              "id": "m3q32",
+              "q": "Quel ministre développe les manufactures ?",
+              "ok": "Colbert",
+              "no": [
+                "Sully",
+                "Richelieu"
+              ],
+              "why": "Sous Louis XIV."
+            },
+            {
+              "id": "m3q33",
+              "q": "Que se passe-t-il en 1685 ?",
+              "ok": "L’édit de Nantes est révoqué",
+              "no": [
+                "La Bastille est prise",
+                "Henri IV est sacré"
+              ],
+              "why": "Protestantisme interdit."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "La Renaissance admire surtout :",
+          "ok": "l’Antiquité",
+          "no": [
+            "la féodalité",
+            "l’industrie"
+          ],
+          "why": "Modèles anciens."
+        },
+        {
+          "id": "m3e2",
+          "q": "Jacques Cartier explore :",
+          "ok": "le Saint-Laurent",
+          "no": [
+            "le Nil",
+            "l’Australie"
+          ],
+          "why": "Canada."
+        },
+        {
+          "id": "m3e3",
+          "q": "Les protestants français sont appelés :",
+          "ok": "les huguenots",
+          "no": [
+            "les jacobins",
+            "les serfs"
+          ],
+          "why": "Calvinistes."
+        },
+        {
+          "id": "m3e4",
+          "q": "Henri IV est assassiné en :",
+          "ok": "1610",
+          "no": [
+            "1598",
+            "1715"
+          ],
+          "why": "Par Ravaillac."
+        },
+        {
+          "id": "m3e5",
+          "q": "La Fronde est :",
+          "ok": "une révolte pendant la jeunesse de Louis XIV",
+          "no": [
+            "une guerre contre Rome",
+            "un château"
+          ],
+          "why": "1648-1653."
+        },
+        {
+          "id": "m3e6",
+          "q": "Louis XIV est surnommé :",
+          "ok": "le Roi-Soleil",
+          "no": [
+            "le Conquérant",
+            "le Bel"
+          ],
+          "why": "Symbole du soleil."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Révolution et Empire",
+      "summary": "De 1789 à Waterloo.",
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "1789, la Révolution commence",
+          "duration": 9,
+          "essentiel": [
+            "## La crise",
+            "Sous **Louis XVI**, l’État est très endetté, notamment après l’aide à l’indépendance américaine. La noblesse et le clergé paient peu d’impôts. De mauvaises récoltes font monter le prix du **pain**. Les idées des **Lumières** critiquent les privilèges et l’arbitraire.",
+            "## Les états généraux",
+            "Le roi les convoque à Versailles le **5 mai 1789**. Le **tiers état**, qui représente la très grande majorité, réclame un vote par tête et non par ordre. Il se proclame **Assemblée nationale**. Le **20 juin**, par le **serment du Jeu de paume**, les députés jurent de ne pas se séparer avant d’avoir donné une constitution à la France.",
+            "## Le 14 juillet",
+            "À Paris, le peuple, inquiet de l’arrivée de troupes, prend la **Bastille**, prison symbole de l’arbitraire. Dans les campagnes, la **Grande Peur** pousse des paysans à attaquer des châteaux.",
+            "## La fin des privilèges",
+            "La nuit du **4 août**, l’Assemblée abolit les privilèges. Le **26 août**, elle adopte la **Déclaration des droits de l’homme et du citoyen** : « les hommes naissent et demeurent libres et égaux en droits ». Elle affirme la souveraineté de la nation, la liberté d’opinion et l’égalité devant la loi et l’impôt.",
+            "## Limites",
+            "Les femmes n’obtiennent pas de droits politiques et l’esclavage subsiste dans les colonies. **Olympe de Gouges** publie en 1791 une Déclaration des droits de la femme."
+          ],
+          "approfondi": [
+            "## Un symbole plus qu’une prison pleine",
+            "La Bastille ne détenait que sept prisonniers le 14 juillet. Les assaillants cherchaient aussi de la poudre. Sa portée symbolique explique la date de la fête nationale, fixée en 1880 en rappelant également la fête de la Fédération de 1790."
+          ],
+          "keyPoints": [
+            "14 juillet 1789 : Bastille.",
+            "4 août : abolition des privilèges.",
+            "26 août : Déclaration des droits."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "L’année 1789",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "États généraux",
+                    "at": 20,
+                    "example": "Les députés se réunissent à Versailles.",
+                    "translation": "5 mai"
+                  },
+                  {
+                    "label": "Serment",
+                    "at": 35,
+                    "example": "Les députés jurent de donner une constitution.",
+                    "translation": "20 juin"
+                  },
+                  {
+                    "label": "Bastille",
+                    "at": 50,
+                    "example": "Les Parisiens prennent la forteresse.",
+                    "translation": "14 juillet"
+                  },
+                  {
+                    "label": "Privilèges",
+                    "at": 65,
+                    "example": "L’Assemblée abolit les privilèges.",
+                    "translation": "4 août"
+                  },
+                  {
+                    "label": "Déclaration",
+                    "at": 75,
+                    "example": "Les droits de l’homme sont proclamés.",
+                    "translation": "26 août"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Quel événement a lieu le 14 juillet 1789 ?",
+              "ok": "La prise de la Bastille",
+              "no": [
+                "Le sacre de Napoléon",
+                "La mort de Louis XVI"
+              ],
+              "why": "À Paris."
+            },
+            {
+              "id": "m4q12",
+              "q": "Que se passe-t-il la nuit du 4 août 1789 ?",
+              "ok": "Les privilèges sont abolis",
+              "no": [
+                "Le roi est exécuté",
+                "La guerre finit"
+              ],
+              "why": "Vote de l’Assemblée."
+            },
+            {
+              "id": "m4q13",
+              "q": "Le serment du Jeu de paume promet :",
+              "ok": "une constitution",
+              "no": [
+                "un nouveau roi",
+                "une croisade"
+              ],
+              "why": "20 juin 1789."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "La République et la Terreur",
+          "duration": 9,
+          "essentiel": [
+            "## L’échec de la monarchie constitutionnelle",
+            "En 1791, une constitution partage le pouvoir entre le roi et une assemblée. Mais Louis XVI tente de fuir et est arrêté à **Varennes**. La guerre contre l’Autriche commence en 1792. Le **10 août 1792**, les Tuileries sont prises et le roi emprisonné.",
+            "## La République",
+            "Après la victoire de **Valmy** (20 septembre), la nouvelle assemblée, la **Convention**, abolit la royauté et proclame la **République** les 21 et 22 septembre **1792**. Louis XVI est jugé et **guillotiné le 21 janvier 1793**. Marie-Antoinette l’est en octobre.",
+            "## La Terreur",
+            "La République affronte une guerre aux frontières et des soulèvements, notamment en **Vendée**, réprimé avec une violence extrême. Le **Comité de salut public**, dominé un temps par **Robespierre**, gouverne par la force. De 1793 à 1794, c’est la **Terreur** : des dizaines de milliers de personnes sont exécutées ou meurent en prison. Robespierre est renversé et guillotiné en juillet 1794.",
+            "## Des réformes",
+            "La Convention abolit l’**esclavage** en 1794 (Napoléon le rétablit en 1802) et adopte le **système métrique**. La devise *Liberté, Égalité, Fraternité* se diffuse à cette époque.",
+            "## Le Directoire",
+            "De 1795 à 1799, le **Directoire** cherche un équilibre, mais reste instable et dépend de l’armée. Un jeune général, **Bonaparte**, s’y fait connaître par ses victoires en Italie.",
+            "Le calendrier républicain est adopté durant cette période.",
+            "Ces années restent très débattues."
+          ],
+          "approfondi": [
+            "## Gauche et droite",
+            "Ces mots viennent des places occupées dans les assemblées révolutionnaires : les partisans d’un fort pouvoir royal à droite du président, ses adversaires à gauche."
+          ],
+          "keyPoints": [
+            "1792 : République.",
+            "Janvier 1793 : mort de Louis XVI.",
+            "1793-1794 : Terreur."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La monarchie tombe",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👑",
+                    "label": "Roi"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏛️",
+                    "label": "Assemblée"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🇫🇷",
+                    "label": "République"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "défiance",
+                    "text": "La fuite de Varennes rompt la confiance."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "1792",
+                    "text": "La monarchie est renversée."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Quand la République est-elle proclamée pour la première fois ?",
+              "ok": "En 1792",
+              "no": [
+                "En 1789",
+                "En 1848"
+              ],
+              "why": "Septembre 1792."
+            },
+            {
+              "id": "m4q22",
+              "q": "Qui domine un temps le Comité de salut public ?",
+              "ok": "Robespierre",
+              "no": [
+                "Louis XVI",
+                "Colbert"
+              ],
+              "why": "Jusqu’en 1794."
+            },
+            {
+              "id": "m4q23",
+              "q": "Quel système de mesures est adopté ?",
+              "ok": "Le système métrique",
+              "no": [
+                "Le système féodal",
+                "Le système solaire"
+              ],
+              "why": "Sous la Convention."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Napoléon Bonaparte",
+          "duration": 9,
+          "essentiel": [
+            "## La prise du pouvoir",
+            "Le **18 brumaire** (9 novembre **1799**), Bonaparte renverse le Directoire. Il devient **Premier consul** et concentre le pouvoir.",
+            "## Réorganiser la France",
+            "Il crée les **préfets** (1800), la Banque de France, les **lycées** (1802) et la Légion d’honneur. Le **Concordat** de 1801 rétablit la paix avec l’Église. Le **Code civil** de **1804** unifie le droit : égalité devant la loi des hommes et propriété, mais forte infériorité juridique des femmes mariées. Plusieurs de ces institutions existent encore.",
+            "## L’Empire",
+            "En décembre 1804, il est sacré **empereur** à Notre-Dame de Paris. La censure et la police limitent les libertés.",
+            "## Les guerres",
+            "La Grande Armée remporte **Austerlitz** (1805), Iéna et Wagram. La marine est battue à **Trafalgar** (1805). En **1812**, la campagne de **Russie** est un désastre : le froid, la faim et les combats détruisent l’armée.",
+            "## La chute",
+            "Vaincu par une coalition, Napoléon abdique en 1814 et part à l’île d’**Elbe**. Il revient pour les **Cent-Jours**, puis est battu à **Waterloo** le 18 juin **1815**. Exilé à **Sainte-Hélène**, il y meurt en 1821.",
+            "## Un bilan discuté",
+            "Modernisateur pour les uns, dictateur guerrier pour les autres : les deux aspects coexistent. Ses guerres ont causé des centaines de milliers de morts français.",
+            "Son nom reste très présent dans la mémoire collective et dans le droit français.",
+            "Son règne transforme aussi l’Europe."
+          ],
+          "approfondi": [
+            "## Des images construites",
+            "Napoléon soigne sa légende par des bulletins, des tableaux et, à Sainte-Hélène, des mémoires dictés. Il faut distinguer ces récits des faits."
+          ],
+          "keyPoints": [
+            "1804 : Code civil et Empire.",
+            "1812 : Russie.",
+            "1815 : Waterloo."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "De Bonaparte à Waterloo",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Coup d’État",
+                    "at": 5,
+                    "example": "Bonaparte prend le pouvoir.",
+                    "translation": "1799"
+                  },
+                  {
+                    "label": "Code civil",
+                    "at": 30,
+                    "example": "Une loi civile unique est publiée.",
+                    "translation": "1804"
+                  },
+                  {
+                    "label": "Sacre",
+                    "at": 35,
+                    "example": "Napoléon devient empereur.",
+                    "translation": "décembre 1804"
+                  },
+                  {
+                    "label": "Russie",
+                    "at": 75,
+                    "example": "La campagne tourne au désastre.",
+                    "translation": "1812"
+                  },
+                  {
+                    "label": "Waterloo",
+                    "at": 98,
+                    "example": "Défaite définitive.",
+                    "translation": "1815"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Quel texte de 1804 unifie le droit ?",
+              "ok": "Le Code civil",
+              "no": [
+                "L’édit de Nantes",
+                "La Constitution de 1958"
+              ],
+              "why": "Toujours en vigueur, modifié."
+            },
+            {
+              "id": "m4q32",
+              "q": "Où Napoléon est-il battu en 1815 ?",
+              "ok": "À Waterloo",
+              "no": [
+                "À Austerlitz",
+                "À Valmy"
+              ],
+              "why": "18 juin 1815."
+            },
+            {
+              "id": "m4q33",
+              "q": "Quelle institution locale Bonaparte crée-t-il ?",
+              "ok": "Les préfets",
+              "no": [
+                "Les baillis",
+                "Les intendants"
+              ],
+              "why": "En 1800."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Le roi au début de la Révolution :",
+          "ok": "Louis XVI",
+          "no": [
+            "Louis XIV",
+            "Charles X"
+          ],
+          "why": "Depuis 1774."
+        },
+        {
+          "id": "m4e2",
+          "q": "La Déclaration des droits de 1789 affirme :",
+          "ok": "l’égalité en droits",
+          "no": [
+            "le droit divin",
+            "les privilèges"
+          ],
+          "why": "Article premier."
+        },
+        {
+          "id": "m4e3",
+          "q": "La royauté est abolie par :",
+          "ok": "la Convention",
+          "no": [
+            "le Directoire",
+            "Napoléon"
+          ],
+          "why": "1792."
+        },
+        {
+          "id": "m4e4",
+          "q": "La Terreur date de :",
+          "ok": "1793-1794",
+          "no": [
+            "1804-1805",
+            "1830"
+          ],
+          "why": "Guerre et soulèvements."
+        },
+        {
+          "id": "m4e5",
+          "q": "Bonaparte prend le pouvoir en :",
+          "ok": "1799",
+          "no": [
+            "1789",
+            "1815"
+          ],
+          "why": "Brumaire."
+        },
+        {
+          "id": "m4e6",
+          "q": "Napoléon meurt à :",
+          "ok": "Sainte-Hélène",
+          "no": [
+            "Elbe",
+            "Paris"
+          ],
+          "why": "1821."
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "De 1815 à aujourd’hui",
+      "summary": "Républiques et guerres mondiales.",
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Le XIXe siècle, entre rois, empire et République",
+          "duration": 9,
+          "essentiel": [
+            "## Des régimes successifs",
+            "Après 1815, la **Restauration** rend le trône aux Bourbons : Louis XVIII puis Charles X. En juillet **1830**, une révolution chasse Charles X ; **Louis-Philippe** devient « roi des Français ».",
+            "## 1848",
+            "Une nouvelle révolution proclame la **Deuxième République**. Elle instaure le **suffrage universel masculin** et abolit définitivement l’**esclavage**, grâce notamment à **Victor Schœlcher**. **Louis-Napoléon Bonaparte**, neveu de Napoléon, est élu président, puis fait un coup d’État en 1851.",
+            "## Le Second Empire",
+            "Devenu **Napoléon III**, il règne de 1852 à 1870. L’époque voit les **chemins de fer**, les grandes banques, les grands magasins et les travaux du préfet **Haussmann** à Paris. La défaite de **Sedan** contre la Prusse, en 1870, fait tomber le régime.",
+            "## La Commune et la IIIe République",
+            "En 1871, Paris se soulève : la **Commune** est écrasée dans le sang. La France perd l’**Alsace** et une partie de la Lorraine. La **Troisième République** s’installe pourtant durablement. Les **lois Ferry** (1881-1882) rendent l’école primaire **gratuite, laïque et obligatoire**. En **1905**, la loi sépare les Églises et l’État.",
+            "## L’affaire Dreyfus",
+            "À partir de 1894, le capitaine **Alfred Dreyfus**, juif, est condamné à tort pour trahison. **Zola** publie « J’accuse… ! » en 1898. Il est réhabilité en 1906. L’affaire divise profondément le pays.",
+            "Ces changements expliquent qu’on parle d’un siècle agité.",
+            "Retenir l’ordre de ces régimes aide à situer les événements."
+          ],
+          "approfondi": [
+            "## Victor Hugo",
+            "Opposant au Second Empire, l’écrivain vit en exil jusqu’en 1870. Ses funérailles en 1885 rassemblent une foule immense."
+          ],
+          "keyPoints": [
+            "1848 : suffrage universel masculin.",
+            "1881-1882 : lois Ferry.",
+            "1905 : séparation."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Les régimes du XIXe siècle",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Restauration",
+                    "at": 8,
+                    "example": "Les Bourbons reviennent.",
+                    "translation": "1815 à 1830"
+                  },
+                  {
+                    "label": "Monarchie de Juillet",
+                    "at": 25,
+                    "example": "Louis-Philippe règne.",
+                    "translation": "1830 à 1848"
+                  },
+                  {
+                    "label": "Deuxième République",
+                    "at": 40,
+                    "example": "Le suffrage universel masculin est instauré.",
+                    "translation": "1848"
+                  },
+                  {
+                    "label": "Second Empire",
+                    "at": 55,
+                    "example": "Napoléon III gouverne.",
+                    "translation": "1852 à 1870"
+                  },
+                  {
+                    "label": "Troisième République",
+                    "at": 80,
+                    "example": "Elle dure soixante-dix ans.",
+                    "translation": "1870 à 1940"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Qu’instaure la Deuxième République en 1848 ?",
+              "ok": "Le suffrage universel masculin",
+              "no": [
+                "La monarchie absolue",
+                "Le vote des femmes"
+              ],
+              "why": "Et l’abolition de l’esclavage."
+            },
+            {
+              "id": "m5q12",
+              "q": "Les lois Ferry concernent :",
+              "ok": "l’école",
+              "no": [
+                "les chemins de fer",
+                "l’armée"
+              ],
+              "why": "Gratuite, laïque, obligatoire."
+            },
+            {
+              "id": "m5q13",
+              "q": "Qui écrit « J’accuse… ! » ?",
+              "ok": "Zola",
+              "no": [
+                "Hugo",
+                "Dreyfus"
+              ],
+              "why": "En 1898."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Les deux guerres mondiales",
+          "duration": 9,
+          "essentiel": [
+            "## La Première Guerre mondiale",
+            "De **1914 à 1918**, la France combat l’Allemagne et ses alliés. Après la victoire de la **Marne**, le front se fige en **tranchées**. La bataille de **Verdun** (1916) devient un symbole. L’**armistice** est signé le **11 novembre 1918**. La France compte environ 1,4 million de morts militaires. Le traité de **Versailles** (1919) lui rend l’Alsace et la Moselle.",
+            "## L’entre-deux-guerres",
+            "Le pays reconstruit. En 1936, le **Front populaire** de Léon Blum instaure les **congés payés** (deux semaines) et la semaine de 40 heures.",
+            "## 1940",
+            "L’Allemagne envahit la France en mai. Le maréchal **Pétain** obtient l’armistice en juin. Le 10 juillet, il reçoit les pleins pouvoirs : c’est le **régime de Vichy**, qui collabore avec l’occupant et participe à la **déportation des juifs**, comme lors de la rafle du **Vél’ d’Hiv** (juillet 1942).",
+            "## Résister",
+            "Le **18 juin 1940**, depuis Londres, le général **de Gaulle** appelle à continuer le combat. La **France libre** et la **Résistance** intérieure, unifiée notamment par **Jean Moulin**, s’organisent.",
+            "## La Libération",
+            "Les Alliés débarquent en **Normandie** le **6 juin 1944**, puis en Provence en août. Paris est libéré en août. L’Allemagne capitule le **8 mai 1945**. La même année, les **femmes votent** pour la première fois (le droit date de 1944).",
+            "La guerre marque durablement les familles et les paysages.",
+            "Les civils souffrent aussi des combats et des privations."
+          ],
+          "approfondi": [
+            "## La guerre dans les villages",
+            "Presque chaque commune possède un monument aux morts. Y lire les noms, souvent répétés au sein d’une même famille, permet de mesurer le choc de 1914-1918."
+          ],
+          "keyPoints": [
+            "11 novembre 1918.",
+            "18 juin 1940 : appel.",
+            "6 juin 1944 et 8 mai 1945."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "1914 à 1945",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Grande Guerre",
+                    "at": 5,
+                    "to": 20,
+                    "example": "La France combat sur son sol.",
+                    "translation": "1914 à 1918"
+                  },
+                  {
+                    "label": "Verdun",
+                    "at": 14,
+                    "example": "Une bataille de dix mois.",
+                    "translation": "1916"
+                  },
+                  {
+                    "label": "Défaite",
+                    "at": 70,
+                    "example": "L’armistice est signé avec l’Allemagne.",
+                    "translation": "1940"
+                  },
+                  {
+                    "label": "Débarquement",
+                    "at": 90,
+                    "example": "Les Alliés débarquent en Normandie.",
+                    "translation": "6 juin 1944"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Quand l’armistice de la Grande Guerre est-il signé ?",
+              "ok": "Le 11 novembre 1918",
+              "no": [
+                "Le 8 mai 1945",
+                "Le 14 juillet 1919"
+              ],
+              "why": "Fin des combats."
+            },
+            {
+              "id": "m5q22",
+              "q": "Qui lance l’appel du 18 juin 1940 ?",
+              "ok": "Le général de Gaulle",
+              "no": [
+                "Le maréchal Pétain",
+                "Léon Blum"
+              ],
+              "why": "Depuis Londres."
+            },
+            {
+              "id": "m5q23",
+              "q": "Où les Alliés débarquent-ils le 6 juin 1944 ?",
+              "ok": "En Normandie",
+              "no": [
+                "En Bretagne seule",
+                "À Verdun"
+              ],
+              "why": "Libération."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "De la IVe à la Ve République",
+          "duration": 9,
+          "essentiel": [
+            "## La IVe République",
+            "De 1946 à 1958, le Parlement domine et les gouvernements changent souvent. Pourtant le pays se **reconstruit**, crée la **Sécurité sociale** (1945) et participe aux débuts de l’Europe, avec la CECA puis le traité de Rome (1957). Les guerres d’**Indochine** puis d’**Algérie** la fragilisent.",
+            "## La Ve République",
+            "En **1958**, en pleine crise algérienne, **de Gaulle** revient au pouvoir et fait adopter une nouvelle **Constitution**. Le président a un rôle fort. Depuis le référendum de **1962**, il est élu au **suffrage universel direct**. L’Algérie devient indépendante la même année.",
+            "## Des changements de société",
+            "En **mai 1968**, étudiants et ouvriers lancent un vaste mouvement. La majorité passe à **18 ans** en 1974. La loi Veil autorise l’**IVG** en 1975. En **1981**, **François Mitterrand** devient président ; la **peine de mort** est abolie, sur proposition de Robert Badinter.",
+            "## L’alternance",
+            "Quand la majorité de l’Assemblée s’oppose au président, on parle de **cohabitation** (1986, 1993, 1997). Le mandat présidentiel passe de sept à **cinq ans** en 2000.",
+            "## L’Europe et le présent",
+            "La France adopte l’**euro** (monnaie scripturale en 1999, pièces et billets en 2002). Mondialisation, emploi, environnement et vivre ensemble font partie des grands débats actuels.",
+            "## Les présidents",
+            "De Gaulle, Pompidou, Giscard d’Estaing, Mitterrand, Chirac, Sarkozy, Hollande, Macron.",
+            "La France reste membre de l’Union européenne.",
+            "Ces repères aident à comprendre l’actualité."
+          ],
+          "approfondi": [
+            "## Une Constitution modifiée",
+            "La Constitution de 1958 a été révisée de nombreuses fois, notamment en 2008 pour renforcer certains pouvoirs du Parlement."
+          ],
+          "keyPoints": [
+            "1958 : Ve République.",
+            "1962 : président élu au suffrage direct.",
+            "1981 : fin de la peine de mort."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Depuis 1946",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Quatrième République",
+                    "at": 5,
+                    "to": 25,
+                    "example": "Les gouvernements se succèdent.",
+                    "translation": "1946 à 1958"
+                  },
+                  {
+                    "label": "Cinquième République",
+                    "at": 30,
+                    "example": "Une nouvelle constitution est adoptée.",
+                    "translation": "1958"
+                  },
+                  {
+                    "label": "Président élu",
+                    "at": 40,
+                    "example": "Les électeurs choisissent directement le président.",
+                    "translation": "1962"
+                  },
+                  {
+                    "label": "Mai 68",
+                    "at": 50,
+                    "example": "Étudiants et salariés se mobilisent.",
+                    "translation": "1968"
+                  },
+                  {
+                    "label": "Euro",
+                    "at": 90,
+                    "example": "Les pièces et billets circulent.",
+                    "translation": "2002"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "En quelle année naît la Ve République ?",
+              "ok": "1958",
+              "no": [
+                "1946",
+                "1968"
+              ],
+              "why": "Nouvelle constitution."
+            },
+            {
+              "id": "m5q32",
+              "q": "Depuis 1962, le président est élu :",
+              "ok": "au suffrage universel direct",
+              "no": [
+                "par le Sénat seul",
+                "par le Premier ministre"
+              ],
+              "why": "Référendum."
+            },
+            {
+              "id": "m5q33",
+              "q": "Qu’est-ce que la cohabitation ?",
+              "ok": "Un président face à une majorité opposée",
+              "no": [
+                "Deux présidents",
+                "Un gouvernement sans Parlement"
+              ],
+              "why": "1986, 1993, 1997."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "En 1830, le nouveau roi est :",
+          "ok": "Louis-Philippe",
+          "no": [
+            "Louis XVIII",
+            "Napoléon III"
+          ],
+          "why": "Révolution de Juillet."
+        },
+        {
+          "id": "m5e2",
+          "q": "Le régime qui tombe à Sedan :",
+          "ok": "le Second Empire",
+          "no": [
+            "la Restauration",
+            "la IVe République"
+          ],
+          "why": "1870."
+        },
+        {
+          "id": "m5e3",
+          "q": "La loi de 1905 :",
+          "ok": "sépare les Églises et l’État",
+          "no": [
+            "rétablit l’Empire",
+            "crée l’euro"
+          ],
+          "why": "Laïcité."
+        },
+        {
+          "id": "m5e4",
+          "q": "Les congés payés datent de :",
+          "ok": "1936",
+          "no": [
+            "1914",
+            "1958"
+          ],
+          "why": "Front populaire."
+        },
+        {
+          "id": "m5e5",
+          "q": "Le régime de Pétain s’appelle :",
+          "ok": "le régime de Vichy",
+          "no": [
+            "la Commune",
+            "le Directoire"
+          ],
+          "why": "1940-1944."
+        },
+        {
+          "id": "m5e6",
+          "q": "La peine de mort est abolie en :",
+          "ok": "1981",
+          "no": [
+            "1962",
+            "2002"
+          ],
+          "why": "Badinter."
+        }
+      ]
+    }
+  ]
+}

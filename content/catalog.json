@@ -13,6 +13,9 @@
     ] },
     { "id": "programmation", "name": "Programmation", "icon": "💻", "subjects": [
       { "id": "web", "name": "Web", "icon": "🌐", "description": "HTML, CSS et JavaScript pour créer des sites.", "levels": ["debutant", "intermediaire", "avance"] }
+    ] },
+    { "id": "histoire", "name": "Histoire", "icon": "📜", "subjects": [
+      { "id": "histoire", "name": "Histoire de France", "icon": "🏰", "description": "Des Gaulois à la Ve République, repères, explications et débats.", "levels": ["debutant", "intermediaire", "avance"] }
     ] }
   ]
 }

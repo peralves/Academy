@@ -1,0 +1,1910 @@
+{
+  "title": "Histoire de France — comprendre les tournants",
+  "description": "Expliquer les causes et les conséquences.",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Construire l’État royal",
+      "summary": "Comment le roi étend son pouvoir.",
+      "lessons": [
+        {
+          "id": "m1l1",
+          "title": "Le domaine royal et les frontières",
+          "duration": 9,
+          "essentiel": [
+            "## Domaine et royaume",
+            "Ne confondez pas le **royaume**, où le roi est reconnu comme souverain, et le **domaine royal**, les terres qu’il administre directement et dont il tire des revenus. L’histoire capétienne est en grande partie celle de l’extension du second.",
+            "## Les moyens",
+            "| Moyen | Exemple |",
+            "|---|---|",
+            "| conquête | la Normandie, 1204 |",
+            "| confiscation | terres d’un vassal jugé déloyal |",
+            "| mariage | la Bretagne |",
+            "| héritage | la Provence, 1481 |",
+            "| achat | le Dauphiné, 1349 |",
+            "## La croisade des Albigeois",
+            "Lancée en **1209** contre les **cathares**, jugés hérétiques, elle est menée par des seigneurs du Nord avec une grande violence, puis reprise par le roi. Le **Languedoc** passe au domaine royal en 1271.",
+            "## Les apanages",
+            "Les rois confient des territoires à leurs fils cadets : les **apanages**. Cela évite des querelles, mais peut créer des princes trop puissants, comme les **ducs de Bourgogne** au XVe siècle.",
+            "## Louis XI",
+            "Il affronte Charles le Téméraire, duc de Bourgogne, qui meurt en **1477**. Louis XI récupère la Bourgogne, puis hérite de la Provence.",
+            "## Des frontières mouvantes",
+            "L’image d’un « hexagone » prévu de longue date est trompeuse : les limites ont beaucoup varié, et certaines régions sont françaises tardivement, comme la Franche-Comté (1678), la Corse (1768), ou la Savoie et Nice (1860).",
+            "Comparer des cartes de différentes dates montre ces changements : une région peut entrer dans le royaume, en sortir par une guerre ou un partage, puis y revenir plus tard.",
+            "La **Bretagne**, entrée dans la famille royale par mariage, est officiellement unie au royaume en **1532**."
+          ],
+          "approfondi": [
+            "## Intégrer n’est pas uniformiser",
+            "Les provinces rattachées gardent souvent leurs coutumes, leurs privilèges et parfois leurs assemblées jusqu’en 1789."
+          ],
+          "keyPoints": [
+            "Domaine ≠ royaume.",
+            "Conquête, mariage, héritage, achat.",
+            "Les frontières ne sont pas fixées d’avance."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Agrandir le domaine",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Normandie",
+                    "at": 15,
+                    "example": "Philippe Auguste la conquiert.",
+                    "translation": "1204"
+                  },
+                  {
+                    "label": "Languedoc",
+                    "at": 35,
+                    "example": "Il rejoint le domaine après la croisade des Albigeois.",
+                    "translation": "1271"
+                  },
+                  {
+                    "label": "Dauphiné",
+                    "at": 55,
+                    "example": "Il est acquis par le royaume.",
+                    "translation": "1349"
+                  },
+                  {
+                    "label": "Provence",
+                    "at": 80,
+                    "example": "Elle est rattachée à la couronne.",
+                    "translation": "1481"
+                  },
+                  {
+                    "label": "Bretagne",
+                    "at": 95,
+                    "example": "L’union est conclue.",
+                    "translation": "1532"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q11",
+              "q": "Le domaine royal désigne :",
+              "ok": "les terres que le roi administre directement",
+              "no": [
+                "tout le monde connu",
+                "les seules églises"
+              ],
+              "why": "Revenus du roi."
+            },
+            {
+              "id": "m1q12",
+              "q": "La croisade des Albigeois vise :",
+              "ok": "les cathares",
+              "no": [
+                "les Vikings",
+                "les huguenots"
+              ],
+              "why": "Lancée en 1209."
+            },
+            {
+              "id": "m1q13",
+              "q": "Quand la Savoie et Nice deviennent-elles françaises ?",
+              "ok": "En 1860",
+              "no": [
+                "En 1204",
+                "En 1481"
+              ],
+              "why": "Tardivement."
+            }
+          ]
+        },
+        {
+          "id": "m1l2",
+          "title": "Administrer, juger, imposer",
+          "duration": 9,
+          "essentiel": [
+            "## Des institutions",
+            "À partir de la cour du roi se distinguent peu à peu des organes spécialisés.",
+            "| Institution | Rôle |",
+            "|---|---|",
+            "| Conseil du roi | préparer les décisions |",
+            "| **Parlement** | cour de justice, à Paris |",
+            "| Chambre des comptes | contrôler les finances |",
+            "| baillis, sénéchaux | représenter le roi localement |",
+            "Le **Parlement** de l’Ancien Régime n’est pas une assemblée élue qui vote les lois : c’est avant tout un **tribunal**. Il enregistre les édits et peut présenter des **remontrances**.",
+            "## La justice",
+            "Le roi est le juge suprême. La possibilité de faire **appel** à sa justice réduit peu à peu le pouvoir des tribunaux seigneuriaux.",
+            "## L’impôt",
+            "Au début, le roi doit « vivre du sien », c’est-à-dire des revenus de son domaine. La guerre rend cela impossible. Des impôts deviennent réguliers au XVe siècle : la **taille** (directe), la **gabelle** (sur le sel), les **aides** (sur les boissons et marchandises).",
+            "## Les officiers",
+            "Les charges deviennent souvent **vénales** : on les achète. Avec le droit annuel de la **paulette** (1604), elles se transmettent. L’État y gagne de l’argent, mais contrôle moins ses agents.",
+            "## Consulter",
+            "Les **états généraux** sont réunis irrégulièrement, surtout en temps de crise. Entre 1614 et 1789, ils ne sont plus convoqués. Certaines provinces gardent des **états provinciaux** qui négocient l’impôt.",
+            "Ces outils se mettent en place lentement, au fil des besoins."
+          ],
+          "approfondi": [
+            "## Peu d’agents",
+            "Les officiers restent peu nombreux au regard de la population : le roi dépend des seigneurs, des villes et du clergé pour faire appliquer ses décisions."
+          ],
+          "keyPoints": [
+            "Parlement : un tribunal.",
+            "Taille, gabelle, aides.",
+            "Charges vénales."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La chaîne du pouvoir",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👑",
+                    "label": "Roi et Conseil"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚖️",
+                    "label": "Parlement"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📍",
+                    "label": "Baillis"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n3",
+                    "message": "ordres",
+                    "text": "Les officiers appliquent les décisions."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n2",
+                    "message": "appels",
+                    "text": "Les affaires remontent au tribunal royal."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q21",
+              "q": "Le Parlement de Paris est avant tout :",
+              "ok": "une cour de justice",
+              "no": [
+                "une assemblée élue",
+                "une armée"
+              ],
+              "why": "Il enregistre les édits."
+            },
+            {
+              "id": "m1q22",
+              "q": "La gabelle porte sur :",
+              "ok": "le sel",
+              "no": [
+                "le pain",
+                "les fenêtres"
+              ],
+              "why": "Impôt indirect."
+            },
+            {
+              "id": "m1q23",
+              "q": "Une charge vénale est une charge que l’on :",
+              "ok": "achète",
+              "no": [
+                "tire au sort",
+                "reçoit à l’élection"
+              ],
+              "why": "Office."
+            }
+          ]
+        },
+        {
+          "id": "m1l3",
+          "title": "La langue et l’image du roi",
+          "duration": 9,
+          "essentiel": [
+            "## Un roi sacré",
+            "Au **sacre**, le roi reçoit l’**onction** d’une huile réputée venue du baptême de Clovis. On lui attribue même le pouvoir de guérir les **écrouelles**, une maladie de la peau et des ganglions, en touchant les malades. L’historien **Marc Bloch** a étudié cette croyance dans *Les Rois thaumaturges* (1924).",
+            "## Des devises et des règles",
+            "La **loi salique**, invoquée au XIVe siècle, sert à justifier que la couronne ne passe ni par les femmes ni aux femmes. Il s’agit d’une relecture tardive d’un ancien texte franc, à des fins politiques.",
+            "## La continuité",
+            "La formule « Le roi est mort, vive le roi ! » exprime que la fonction ne s’interrompt jamais : l’héritier règne aussitôt.",
+            "## La langue",
+            "Au Moyen Âge, on parle des **langues d’oïl** au nord et des **langues d’oc** au sud, sans compter le breton, le basque ou l’alsacien. Le latin reste la langue des savants. Le français de l’Île-de-France gagne les chancelleries, puis l’ordonnance de 1539 le généralise dans les actes. Au XVIIe siècle, l’**Académie française** (1635), fondée sous Richelieu, veut en fixer l’usage.",
+            "## Une unité lente",
+            "Jusqu’au XIXe siècle, beaucoup d’habitants parlent d’abord une langue régionale : l’école obligatoire a fortement diffusé le français.",
+            "## Lire les symboles",
+            "La fleur de lys, le sceau et les entrées royales dans les villes rendaient visible un souverain que la plupart ne voyaient jamais."
+          ],
+          "approfondi": [
+            "## Les entrées royales",
+            "Lors de sa première visite, le roi est accueilli par des arcs de triomphe et des spectacles. La ville affirme sa fidélité et rappelle ses privilèges."
+          ],
+          "keyPoints": [
+            "Sacre et pouvoir de guérir.",
+            "Loi salique : usage politique.",
+            "Le français s’impose lentement."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Ce qui fonde l’autorité",
+              "params": {
+                "root": {
+                  "tag": "Autorité royale",
+                  "children": [
+                    {
+                      "tag": "Sacre",
+                      "info": "Onction à Reims, caractère sacré."
+                    },
+                    {
+                      "tag": "Justice",
+                      "info": "Le roi juge en dernier recours."
+                    },
+                    {
+                      "tag": "Écrit",
+                      "info": "Archives et actes en français."
+                    },
+                    {
+                      "tag": "Image",
+                      "info": "Monnaies, sceaux, cérémonies."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q31",
+              "q": "Le pouvoir attribué au roi concernait :",
+              "ok": "la guérison des écrouelles",
+              "no": [
+                "la pluie",
+                "la vue"
+              ],
+              "why": "Rois thaumaturges."
+            },
+            {
+              "id": "m1q32",
+              "q": "L’Académie française est fondée en :",
+              "ok": "1635",
+              "no": [
+                "1539",
+                "1789"
+              ],
+              "why": "Sous Richelieu."
+            },
+            {
+              "id": "m1q33",
+              "q": "« Le roi est mort, vive le roi ! » exprime :",
+              "ok": "la continuité de la fonction",
+              "no": [
+                "une révolte",
+                "une abdication"
+              ],
+              "why": "Pas d’interruption."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m1e1",
+          "q": "La Bretagne est unie au royaume en :",
+          "ok": "1532",
+          "no": [
+            "1204",
+            "1860"
+          ],
+          "why": "Après des mariages."
+        },
+        {
+          "id": "m1e2",
+          "q": "Un apanage est une terre confiée :",
+          "ok": "à un fils cadet du roi",
+          "no": [
+            "au pape",
+            "à un paysan"
+          ],
+          "why": "Compensation."
+        },
+        {
+          "id": "m1e3",
+          "q": "Le roi « vivre du sien » signifie vivre :",
+          "ok": "des revenus de son domaine",
+          "no": [
+            "d’emprunts étrangers",
+            "de la guerre seule"
+          ],
+          "why": "Principe ancien."
+        },
+        {
+          "id": "m1e4",
+          "q": "Les remontrances sont présentées par :",
+          "ok": "le Parlement",
+          "no": [
+            "les serfs",
+            "l’Académie"
+          ],
+          "why": "Contre un édit."
+        },
+        {
+          "id": "m1e5",
+          "q": "Entre 1614 et 1789, les états généraux :",
+          "ok": "ne sont pas réunis",
+          "no": [
+            "siègent chaque année",
+            "sont élus à vie"
+          ],
+          "why": "Longue absence."
+        },
+        {
+          "id": "m1e6",
+          "q": "La loi salique sert à écarter :",
+          "ok": "la succession par les femmes",
+          "no": [
+            "les nobles",
+            "le clergé"
+          ],
+          "why": "Argument du XIVe siècle."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Religion et absolutisme",
+      "summary": "Des guerres civiles à Versailles.",
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Pourquoi des guerres de Religion",
+          "duration": 9,
+          "essentiel": [
+            "## Des causes mêlées",
+            "La religion est centrale : à l’époque, on juge difficile que deux fois coexistent dans un même royaume, selon l’idéal « une foi, une loi, un roi ». Mais la politique pèse aussi. Après la mort accidentelle d’**Henri II** en 1559, ses fils sont jeunes ou faibles.",
+            "## Les clans",
+            "| Camp | Figures |",
+            "|---|---|",
+            "| catholiques radicaux | famille de **Guise** |",
+            "| protestants | Bourbons, amiral de **Coligny** |",
+            "| modérés, « politiques » | chancelier **Michel de L’Hospital** |",
+            "## Le déclenchement",
+            "En **1562**, le massacre de protestants à **Wassy** par les hommes du duc de Guise ouvre la première guerre.",
+            "## La Saint-Barthélemy",
+            "En août 1572, après un attentat contre Coligny, le pouvoir royal décide d’éliminer les chefs huguenots réunis à Paris pour le mariage d’Henri de Navarre. La tuerie s’étend à la population. La responsabilité exacte de **Charles IX** et de Catherine de Médicis est discutée par les historiens.",
+            "## La Ligue",
+            "Les catholiques intransigeants forment la **Ligue**, qui conteste Henri III puis Henri IV. En 1588, Henri III fait tuer le duc de Guise ; il est assassiné à son tour en 1589.",
+            "## La sortie de crise",
+            "La victoire militaire d’Henri IV, sa conversion et l’**édit de Nantes** ramènent la paix. L’idée d’un État placé au-dessus des partis en sort renforcée, ce qui prépare l’absolutisme.",
+            "Les violences touchent les deux camps."
+          ],
+          "approfondi": [
+            "## L’iconoclasme",
+            "Des protestants détruisent des statues et des images, qu’ils jugent idolâtres. Ces gestes sont vécus comme des sacrilèges par les catholiques."
+          ],
+          "keyPoints": [
+            "Foi et politique mêlées.",
+            "1562 : Wassy.",
+            "L’État sort renforcé."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "L’engrenage",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "✝️",
+                    "label": "Deux confessions"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏰",
+                    "label": "Clans nobles"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "⚔️",
+                    "label": "Guerre civile"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "alliances",
+                    "text": "Les grands prennent parti."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "violences",
+                    "text": "La faiblesse royale laisse éclater le conflit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Quel massacre ouvre la première guerre ?",
+              "ok": "Wassy",
+              "no": [
+                "Azincourt",
+                "Sedan"
+              ],
+              "why": "1562."
+            },
+            {
+              "id": "m2q12",
+              "q": "Quelle famille mène les catholiques radicaux ?",
+              "ok": "Les Guise",
+              "no": [
+                "Les Capet",
+                "Les Orléans"
+              ],
+              "why": "Puissant clan."
+            },
+            {
+              "id": "m2q13",
+              "q": "La Ligue rassemble :",
+              "ok": "des catholiques intransigeants",
+              "no": [
+                "des protestants anglais",
+                "des paysans vikings"
+              ],
+              "why": "Contre Henri III."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Richelieu, Mazarin et la Fronde",
+          "duration": 9,
+          "essentiel": [
+            "## Richelieu",
+            "Principal ministre de Louis XIII à partir de **1624**, il poursuit un objectif : la puissance du roi. Il prend **La Rochelle** (1628) et retire aux protestants leurs places fortes, tout en leur laissant le culte. Il fait détruire des châteaux, punit les complots et les duels, et généralise les **intendants**.",
+            "## La guerre",
+            "Contre les **Habsbourg** d’Espagne et d’Autriche, la France entre ouvertement dans la **guerre de Trente Ans** en **1635**, aux côtés de puissances parfois protestantes : la **raison d’État** passe avant la solidarité religieuse. L’effort de guerre alourdit les impôts et provoque des révoltes paysannes.",
+            "## La Fronde",
+            "Sous Mazarin, pendant la minorité de Louis XIV, deux révoltes se succèdent : la **Fronde parlementaire** (1648) puis la **Fronde des princes**. La famille royale doit fuir Paris en 1649. L’opposition, divisée, échoue.",
+            "## Les traités",
+            "La paix de **Westphalie** (1648) et le traité des **Pyrénées** (1659) renforcent la position française en Europe. Le mariage de Louis XIV avec l’infante Marie-Thérèse scelle la paix avec l’Espagne.",
+            "## Ce qu’en tire le roi",
+            "Louis XIV retient de la Fronde une méfiance envers les grands, les parlements et Paris. Cela éclaire sa politique : gouverner lui-même, domestiquer la noblesse à la cour et limiter les remontrances.",
+            "Ces années expliquent la suite du règne de Louis XIV.",
+            "La **raison d’État** signifie que l’intérêt de l’État prime, même sur les préférences religieuses."
+          ],
+          "approfondi": [
+            "## Les mazarinades",
+            "Des milliers de pamphlets attaquent Mazarin pendant la Fronde : un témoignage sur la circulation de la critique politique."
+          ],
+          "keyPoints": [
+            "1628 : La Rochelle.",
+            "Raison d’État.",
+            "La Fronde marque Louis XIV."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Vers l’absolutisme",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "La Rochelle",
+                    "at": 20,
+                    "example": "La place protestante capitule.",
+                    "translation": "1628"
+                  },
+                  {
+                    "label": "Guerre de Trente Ans",
+                    "at": 40,
+                    "example": "La France entre ouvertement en guerre.",
+                    "translation": "1635"
+                  },
+                  {
+                    "label": "Fronde",
+                    "at": 60,
+                    "to": 70,
+                    "example": "Le royaume se révolte.",
+                    "translation": "1648 à 1653"
+                  },
+                  {
+                    "label": "Pyrénées",
+                    "at": 85,
+                    "example": "La paix est signée avec l’Espagne.",
+                    "translation": "1659"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Quelle ville protestante capitule en 1628 ?",
+              "ok": "La Rochelle",
+              "no": [
+                "Nantes",
+                "Lyon"
+              ],
+              "why": "Siège de Richelieu."
+            },
+            {
+              "id": "m2q22",
+              "q": "La « raison d’État » signifie :",
+              "ok": "l’intérêt de l’État prime",
+              "no": [
+                "l’Église décide de tout",
+                "le peuple vote"
+              ],
+              "why": "Alliances utiles."
+            },
+            {
+              "id": "m2q23",
+              "q": "La première Fronde est celle :",
+              "ok": "du Parlement",
+              "no": [
+                "des Vikings",
+                "des ouvriers d’usine"
+              ],
+              "why": "1648."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Le règne personnel et ses limites",
+          "duration": 9,
+          "essentiel": [
+            "## Gouverner par conseils",
+            "Louis XIV travaille chaque jour avec quelques ministres, souvent issus de la bourgeoisie ou de la noblesse récente : **Colbert**, **Louvois**. Il évite de donner du pouvoir aux princes du sang.",
+            "## Le mercantilisme",
+            "Colbert veut enrichir l’État en **exportant plus qu’on n’importe** : manufactures (Gobelins), droits de douane, marine, colonies et compagnies de commerce.",
+            "## La guerre",
+            "La guerre de Hollande, celle de la Ligue d’Augsbourg et celle de **Succession d’Espagne** (1701-1714) étendent les frontières du nord et de l’est, fortifiées par **Vauban**, mais épuisent les finances.",
+            "## L’unité religieuse",
+            "La révocation de 1685 par l’édit de **Fontainebleau** s’inscrit dans le même idéal d’unité. Elle provoque l’exil d’artisans et de négociants. Le roi combat aussi les **jansénistes**.",
+            "## Les limites réelles",
+            "L’autorité dépend du temps que met un ordre à arriver, des privilèges des provinces et des corps, et de la coopération des élites locales. Des historiens comme William Beik ont montré que l’absolutisme reposait largement sur des **compromis** avec les notables.",
+            "## Après 1715",
+            "Le Régent rend au Parlement son droit de remontrance. Sous Louis XV et Louis XVI, les tentatives de réformer l’impôt se heurtent aux privilégiés et aux parlements : ce blocage est l’une des racines de 1789.",
+            "## Vocabulaire",
+            "On appelle **Ancien Régime** la société d’avant 1789 : le mot a été forgé par la Révolution."
+          ],
+          "approfondi": [
+            "## Une cour comme outil",
+            "Le sociologue Norbert Elias a analysé l’étiquette comme un moyen de tenir la noblesse. Des historiens ont depuis nuancé l’idée d’une noblesse entièrement domestiquée."
+          ],
+          "keyPoints": [
+            "Mercantilisme de Colbert.",
+            "Vauban fortifie les frontières.",
+            "L’absolutisme repose sur des compromis."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un système",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👑",
+                    "label": "Roi"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏛️",
+                    "label": "Conseils"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📍",
+                    "label": "Intendants"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "décide",
+                    "text": "Le roi préside et tranche."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "ordres",
+                    "text": "Les provinces sont administrées."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Le mercantilisme cherche à :",
+              "ok": "exporter plus qu’importer",
+              "no": [
+                "supprimer la monnaie",
+                "interdire le commerce"
+              ],
+              "why": "Enrichir l’État."
+            },
+            {
+              "id": "m2q32",
+              "q": "Qui fortifie les frontières ?",
+              "ok": "Vauban",
+              "no": [
+                "Molière",
+                "Le Nôtre"
+              ],
+              "why": "Ingénieur militaire."
+            },
+            {
+              "id": "m2q33",
+              "q": "L’absolutisme réel reposait aussi sur :",
+              "ok": "des compromis avec les élites",
+              "no": [
+                "le suffrage universel",
+                "l’absence de privilèges"
+              ],
+              "why": "Travaux d’historiens."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "L’idéal « une foi, une loi, un roi » refuse :",
+          "ok": "la coexistence de deux religions",
+          "no": [
+            "l’impôt",
+            "la justice"
+          ],
+          "why": "Unité."
+        },
+        {
+          "id": "m2e2",
+          "q": "Henri II meurt en :",
+          "ok": "1559",
+          "no": [
+            "1610",
+            "1643"
+          ],
+          "why": "Accident de tournoi."
+        },
+        {
+          "id": "m2e3",
+          "q": "Richelieu est ministre de :",
+          "ok": "Louis XIII",
+          "no": [
+            "Louis XI",
+            "Louis XVI"
+          ],
+          "why": "Dès 1624."
+        },
+        {
+          "id": "m2e4",
+          "q": "La France entre dans la guerre de Trente Ans en :",
+          "ok": "1635",
+          "no": [
+            "1562",
+            "1701"
+          ],
+          "why": "Contre les Habsbourg."
+        },
+        {
+          "id": "m2e5",
+          "q": "La révocation se fait par l’édit de :",
+          "ok": "Fontainebleau",
+          "no": [
+            "Nantes",
+            "Villers-Cotterêts"
+          ],
+          "why": "1685."
+        },
+        {
+          "id": "m2e6",
+          "q": "L’expression « Ancien Régime » date :",
+          "ok": "de la Révolution",
+          "no": [
+            "de Clovis",
+            "de 1958"
+          ],
+          "why": "Regard rétrospectif."
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Des Lumières à la Terreur",
+      "summary": "Idées, crise et radicalisation.",
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Les Lumières",
+          "duration": 8,
+          "essentiel": [
+            "## Un mouvement européen",
+            "Au XVIIIe siècle, des philosophes et des savants veulent soumettre les croyances et les institutions à l’examen de la **raison**.",
+            "| Auteur | Idée majeure | Œuvre |",
+            "|---|---|---|",
+            "| **Montesquieu** | séparation des pouvoirs | *De l’esprit des lois* (1748) |",
+            "| **Voltaire** | tolérance | *Traité sur la tolérance* (1763) |",
+            "| **Rousseau** | souveraineté du peuple | *Du contrat social* (1762) |",
+            "| Diderot, d’Alembert | diffusion du savoir | *Encyclopédie* |",
+            "## Comment les idées circulent",
+            "Les **salons**, souvent tenus par des femmes, les cafés, les académies de province et les loges maçonniques favorisent la discussion. La censure existe : certains livres sont imprimés à l’étranger et vendus clandestinement.",
+            "## Des engagements",
+            "Voltaire obtient la réhabilitation de **Jean Calas**, protestant exécuté en 1762. Certains auteurs attaquent la traite et l’esclavage, comme Condorcet.",
+            "## Ni un bloc, ni un programme révolutionnaire",
+            "Les philosophes ne s’accordent pas entre eux. Beaucoup souhaitent des réformes par un souverain éclairé plutôt qu’une révolution. Dire que les Lumières ont « causé » 1789 est trop simple : elles fournissent un **vocabulaire** (liberté, droits, nation) que les acteurs de la crise vont mobiliser.",
+            "## Lire un texte",
+            "Demandez qui écrit, pour quel public, et ce que la censure empêche de dire ouvertement.",
+            "Lire un extrait permet de saisir la force des arguments et la prudence des auteurs.",
+            "Ces écrits circulent aussi hors de France."
+          ],
+          "approfondi": [
+            "## Des limites",
+            "Les auteurs des Lumières n’échappent pas à tous les préjugés de leur temps : leurs positions sur les femmes, les juifs ou les peuples lointains sont souvent contrastées."
+          ],
+          "keyPoints": [
+            "Raison et critique.",
+            "Montesquieu : séparation des pouvoirs.",
+            "Un vocabulaire pour 1789."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Des idées",
+              "params": {
+                "root": {
+                  "tag": "Lumières",
+                  "children": [
+                    {
+                      "tag": "Montesquieu",
+                      "info": "Séparation des pouvoirs."
+                    },
+                    {
+                      "tag": "Voltaire",
+                      "info": "Tolérance, contre le fanatisme."
+                    },
+                    {
+                      "tag": "Rousseau",
+                      "info": "Souveraineté du peuple, contrat social."
+                    },
+                    {
+                      "tag": "Encyclopédie",
+                      "info": "Diffuser les savoirs, Diderot et d’Alembert."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "La séparation des pouvoirs est associée à :",
+              "ok": "Montesquieu",
+              "no": [
+                "Louis XIV",
+                "Colbert"
+              ],
+              "why": "De l’esprit des lois."
+            },
+            {
+              "id": "m3q12",
+              "q": "L’Encyclopédie est dirigée par :",
+              "ok": "Diderot et d’Alembert",
+              "no": [
+                "Sully et Colbert",
+                "Zola et Hugo"
+              ],
+              "why": "Diffuser le savoir."
+            },
+            {
+              "id": "m3q13",
+              "q": "Voltaire défend la mémoire de :",
+              "ok": "Jean Calas",
+              "no": [
+                "Alfred Dreyfus",
+                "Jean Moulin"
+              ],
+              "why": "Tolérance."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "La crise de l’Ancien Régime",
+          "duration": 9,
+          "essentiel": [
+            "## La dette",
+            "Les guerres, dont celle d’**Amérique** (1778-1783), ont été financées par l’emprunt. En 1788, le service de la dette absorbe environ la **moitié des dépenses**.",
+            "## Réformer l’impôt",
+            "Les ministres **Turgot**, Necker, Calonne et Brienne proposent des solutions. Faire contribuer les privilégiés se heurte à l’assemblée des notables et aux parlements, qui réclament les états généraux.",
+            "## La société",
+            "Les trois ordres ne correspondent plus aux réalités : une bourgeoisie riche et instruite n’a pas la considération de la noblesse, tandis que des nobles sont pauvres. Les paysans supportent impôts, dîme et droits seigneuriaux.",
+            "## La conjoncture",
+            "La grêle de juillet 1788 et un hiver rigoureux font flamber le prix du **pain**, qui représente une grande part du budget populaire.",
+            "## La parole",
+            "Avant les états généraux, les communautés rédigent des **cahiers de doléances**. Des brochures se multiplient, comme *Qu’est-ce que le tiers état ?* de **Sieyès**. Sa réponse : « Tout. »",
+            "## Causes longues et courtes",
+            "| Longues | Courtes |",
+            "|---|---|",
+            "| privilèges, idées nouvelles | dette, mauvaise récolte |",
+            "| faiblesse fiscale | convocation des états |",
+            "## Éviter la fatalité",
+            "La Révolution n’était pas écrite d’avance : les choix du roi, des députés et des foules en 1789 ont compté. Un historien distingue les conditions qui rendent un événement possible et ce qui le déclenche.",
+            "Une hausse brutale provoque vite des émeutes.",
+            "Ces cahiers recueillent les **plaintes et les demandes** des habitants."
+          ],
+          "approfondi": [
+            "## Le prix du pain",
+            "Un ouvrier pouvait consacrer la moitié de son revenu au pain, bien davantage lors des disettes. La politique des grains est donc très sensible."
+          ],
+          "keyPoints": [
+            "Dette et blocage fiscal.",
+            "Cahiers de doléances.",
+            "Causes longues et courtes."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Vers 1789",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "💰",
+                    "label": "Dette"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🚫",
+                    "label": "Blocage"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🗳️",
+                    "label": "États généraux"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "réformes",
+                    "text": "Les réformes fiscales sont refusées."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "appel",
+                    "text": "Le roi doit convoquer les états."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Les cahiers de doléances recueillent :",
+              "ok": "les plaintes et demandes",
+              "no": [
+                "les comptes du roi",
+                "les lois votées"
+              ],
+              "why": "Avant les états généraux."
+            },
+            {
+              "id": "m3q22",
+              "q": "Qui écrit « Qu’est-ce que le tiers état ? »",
+              "ok": "Sieyès",
+              "no": [
+                "Turgot",
+                "Voltaire"
+              ],
+              "why": "Brochure de 1789."
+            },
+            {
+              "id": "m3q23",
+              "q": "En 1788, la dette absorbe environ :",
+              "ok": "la moitié des dépenses",
+              "no": [
+                "un centième",
+                "la totalité des récoltes"
+              ],
+              "why": "Service de la dette."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "La radicalisation",
+          "duration": 9,
+          "essentiel": [
+            "## Des fractures",
+            "La **Constitution civile du clergé** (1790) fait élire curés et évêques et exige un serment. Le clergé se divise entre **jureurs** et **réfractaires**, et une partie de la population suit ces derniers : la question religieuse devient explosive.",
+            "## La confiance rompue",
+            "La fuite à **Varennes** fait douter de la sincérité du roi. La guerre déclarée en avril **1792** fait peser la menace d’une invasion et le soupçon de trahison.",
+            "## Les forces",
+            "| Groupe | Position |",
+            "|---|---|",
+            "| Feuillants | monarchie constitutionnelle |",
+            "| **Girondins** | république, méfiance envers Paris |",
+            "| **Montagnards** | alliance avec les sans-culottes |",
+            "| sans-culottes | militants populaires parisiens |",
+            "## La spirale",
+            "En 1793 : guerre contre une coalition, insurrection de Vendée, révoltes de villes. La Convention crée le Tribunal révolutionnaire et le Comité de salut public, vote la **loi des suspects** et fixe des prix maximums. Les Girondins sont éliminés.",
+            "## Interpréter la Terreur",
+            "Deux grandes lectures s’opposent : la violence comme réponse aux **circonstances** (guerre, trahisons), ou comme conséquence d’une **idéologie** qui voit dans l’opposant un ennemi du peuple. Les travaux récents soulignent aussi les improvisations et les luttes entre factions.",
+            "## La sortie",
+            "Le 9 thermidor an II (27 juillet 1794), Robespierre est arrêté, puis exécuté le lendemain.",
+            "Après Thermidor, la violence ne disparaît pas aussitôt.",
+            "La Convention cherche alors à rétablir un équilibre, sans rendre le pouvoir à un roi."
+          ],
+          "approfondi": [
+            "## La Vendée",
+            "La guerre et sa répression y font un très grand nombre de victimes. La qualification de ces violences reste débattue entre historiens."
+          ],
+          "keyPoints": [
+            "La question religieuse divise.",
+            "La guerre radicalise.",
+            "Deux lectures de la Terreur."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "De la monarchie à la Terreur",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Constitution civile",
+                    "at": 15,
+                    "example": "Le clergé est réorganisé.",
+                    "translation": "1790"
+                  },
+                  {
+                    "label": "Varennes",
+                    "at": 35,
+                    "example": "Le roi tente de fuir.",
+                    "translation": "juin 1791"
+                  },
+                  {
+                    "label": "Guerre",
+                    "at": 50,
+                    "example": "La France déclare la guerre.",
+                    "translation": "avril 1792"
+                  },
+                  {
+                    "label": "Levée en masse",
+                    "at": 75,
+                    "example": "La nation entière est mobilisée.",
+                    "translation": "1793"
+                  },
+                  {
+                    "label": "Thermidor",
+                    "at": 95,
+                    "example": "Robespierre tombe.",
+                    "translation": "juillet 1794"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Les prêtres qui refusent le serment sont :",
+              "ok": "réfractaires",
+              "no": [
+                "jureurs",
+                "jacobins"
+              ],
+              "why": "Constitution civile."
+            },
+            {
+              "id": "m3q32",
+              "q": "La loi des suspects appartient à :",
+              "ok": "la Terreur",
+              "no": [
+                "la Restauration",
+                "Mai 68"
+              ],
+              "why": "1793."
+            },
+            {
+              "id": "m3q33",
+              "q": "La lecture « par les circonstances » insiste sur :",
+              "ok": "la guerre et les trahisons",
+              "no": [
+                "le climat seul",
+                "Napoléon III"
+              ],
+              "why": "Contexte."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Du contrat social est de :",
+          "ok": "Rousseau",
+          "no": [
+            "Montesquieu",
+            "Diderot"
+          ],
+          "why": "1762."
+        },
+        {
+          "id": "m3e2",
+          "q": "Les salons servent à :",
+          "ok": "discuter les idées",
+          "no": [
+            "lever l’impôt",
+            "juger les nobles"
+          ],
+          "why": "Sociabilité."
+        },
+        {
+          "id": "m3e3",
+          "q": "Turgot est :",
+          "ok": "un ministre réformateur",
+          "no": [
+            "un chef vendéen",
+            "un peintre"
+          ],
+          "why": "Contrôleur général."
+        },
+        {
+          "id": "m3e4",
+          "q": "La France déclare la guerre en :",
+          "ok": "1792",
+          "no": [
+            "1789",
+            "1799"
+          ],
+          "why": "Avril."
+        },
+        {
+          "id": "m3e5",
+          "q": "Les sans-culottes sont :",
+          "ok": "des militants populaires parisiens",
+          "no": [
+            "des nobles émigrés",
+            "des évêques"
+          ],
+          "why": "Force politique."
+        },
+        {
+          "id": "m3e6",
+          "q": "Le 9 thermidor marque :",
+          "ok": "la chute de Robespierre",
+          "no": [
+            "le sacre",
+            "la prise de la Bastille"
+          ],
+          "why": "1794."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Le XIXe siècle",
+      "summary": "Régimes, industrie et République.",
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Chercher un régime stable",
+          "duration": 9,
+          "essentiel": [
+            "## Un siècle d’essais",
+            "De 1789 à 1875, la France change souvent de régime. La question reste la même : comment concilier l’héritage de la Révolution et l’ordre ?",
+            "| Famille | Idée |",
+            "|---|---|",
+            "| **légitimistes** | retour de la branche aînée des Bourbons |",
+            "| **orléanistes** | monarchie parlementaire |",
+            "| **bonapartistes** | chef fort validé par plébiscite |",
+            "| **républicains** | souveraineté du peuple |",
+            "## La Charte",
+            "La **Charte de 1814** conserve l’égalité civile mais réserve le vote à une minorité riche : c’est le **suffrage censitaire**.",
+            "## 1830 et 1848",
+            "Les **Trois Glorieuses** (27-29 juillet 1830) défendent la liberté de la presse. En 1848, le refus d’élargir le vote et la crise économique provoquent la chute de Louis-Philippe. En juin, la fermeture des **ateliers nationaux** déclenche une insurrection ouvrière durement réprimée.",
+            "## Le plébiscite",
+            "Napoléon III s’appuie sur le suffrage universel, tout en contrôlant les élections par des **candidatures officielles**. Le régime se libéralise dans les années 1860.",
+            "## La République l’emporte",
+            "En 1873, la restauration échoue, notamment parce que le comte de Chambord refuse le drapeau tricolore. Les **lois constitutionnelles de 1875** organisent la République. La crise du **16 mai 1877** confirme que le gouvernement doit avoir l’appui de la Chambre.",
+            "## Un critère d’analyse",
+            "Pour comparer les régimes, demandez : qui vote, qui fait la loi, et quelles libertés sont garanties ?",
+            "Chaque régime reprend une part de l’héritage précédent.",
+            "Les révolutions parisiennes pèsent lourd dans ces changements."
+          ],
+          "approfondi": [
+            "## Tocqueville",
+            "Dans *L’Ancien Régime et la Révolution* (1856), il souligne des continuités, notamment la centralisation administrative."
+          ],
+          "keyPoints": [
+            "Suffrage censitaire.",
+            "1848 : suffrage universel masculin.",
+            "1875 : la République s’organise."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Trois familles politiques",
+              "params": {
+                "root": {
+                  "tag": "XIXe siècle",
+                  "children": [
+                    {
+                      "tag": "Royalistes",
+                      "info": "Légitimistes et orléanistes."
+                    },
+                    {
+                      "tag": "Bonapartistes",
+                      "info": "Autorité appuyée sur le plébiscite."
+                    },
+                    {
+                      "tag": "Républicains",
+                      "info": "Souveraineté du peuple."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Le suffrage censitaire réserve le vote :",
+              "ok": "aux plus riches",
+              "no": [
+                "à tous les adultes",
+                "aux femmes"
+              ],
+              "why": "Condition de fortune."
+            },
+            {
+              "id": "m4q12",
+              "q": "Les Trois Glorieuses ont lieu en :",
+              "ok": "1830",
+              "no": [
+                "1848",
+                "1871"
+              ],
+              "why": "Juillet."
+            },
+            {
+              "id": "m4q13",
+              "q": "La restauration échoue en 1873 notamment à cause :",
+              "ok": "du drapeau",
+              "no": [
+                "d’une épidémie",
+                "d’une guerre avec Rome"
+              ],
+              "why": "Comte de Chambord."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "L’industrialisation et la société",
+          "duration": 9,
+          "essentiel": [
+            "## Un rythme progressif",
+            "La France s’industrialise plus **lentement** que la Grande-Bretagne : l’agriculture et le petit atelier restent longtemps importants. La croissance est réelle mais étalée.",
+            "## Les moteurs",
+            "Charbon, fer puis acier, textile, et surtout **chemin de fer** : la loi de 1842 organise le réseau, développé sous le Second Empire. Les banques et les grands magasins (le **Bon Marché**) transforment l’économie.",
+            "## L’exode rural",
+            "Les campagnes se vident peu à peu. La population devient majoritairement urbaine seulement vers **1930**.",
+            "## La condition ouvrière",
+            "Longues journées, salaires faibles, travail des enfants. La loi de **1841** est la première à limiter ce travail, avec peu de contrôles. Le médecin **Villermé** avait décrit la misère des ouvriers du textile.",
+            "## Conquêtes sociales",
+            "| Année | Droit |",
+            "|---|---|",
+            "| 1864 | droit de grève (fin du délit de coalition) |",
+            "| 1884 | liberté syndicale (loi Waldeck-Rousseau) |",
+            "| 1906 | repos hebdomadaire |",
+            "| 1910 | premières retraites ouvrières et paysannes |",
+            "Ces droits résultent de luttes, de réformateurs et de calculs politiques.",
+            "## Les idées",
+            "Le **socialisme** se développe, de Proudhon à **Jaurès**. La **CGT** est fondée en 1895. Le 1er mai 1891, à **Fourmies**, l’armée tire sur des manifestants.",
+            "## Femmes et travail",
+            "Beaucoup de femmes travaillent aux champs, à l’usine ou comme domestiques, sans droits politiques et avec des salaires inférieurs.",
+            "Les écarts entre régions et métiers restent importants.",
+            "La ville transforme les modes de vie."
+          ],
+          "approfondi": [
+            "## Les canuts",
+            "En 1831 puis 1834, les ouvriers de la soie de Lyon se révoltent. Ces soulèvements sont des repères majeurs de l’histoire ouvrière."
+          ],
+          "keyPoints": [
+            "Industrialisation progressive.",
+            "1864 : grève, 1884 : syndicats.",
+            "Urbains majoritaires vers 1930."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une transformation",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌾",
+                    "label": "Campagne"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🚂",
+                    "label": "Rail"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏭",
+                    "label": "Ville industrielle"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "départs",
+                    "text": "Des ruraux partent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "marché",
+                    "text": "Le rail relie et approvisionne."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "La liberté syndicale date de :",
+              "ok": "1884",
+              "no": [
+                "1841",
+                "1936"
+              ],
+              "why": "Loi Waldeck-Rousseau."
+            },
+            {
+              "id": "m4q22",
+              "q": "La première loi sur le travail des enfants est de :",
+              "ok": "1841",
+              "no": [
+                "1789",
+                "1905"
+              ],
+              "why": "Peu appliquée."
+            },
+            {
+              "id": "m4q23",
+              "q": "Comparée à la Grande-Bretagne, la France s’industrialise :",
+              "ok": "plus lentement",
+              "no": [
+                "beaucoup plus tôt",
+                "jamais"
+              ],
+              "why": "Rythme étalé."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Enraciner la République",
+          "duration": 9,
+          "essentiel": [
+            "## Des symboles",
+            "Sous la IIIe République, **la Marseillaise** devient hymne national (1879), le **14 juillet** fête nationale (1880), et Marianne orne les mairies.",
+            "## Des libertés",
+            "La loi de **1881** sur la presse reste une référence. La loi de **1901** permet de créer librement une association.",
+            "## L’école",
+            "**Jules Ferry** veut former des citoyens et retirer à l’Église son influence sur l’enseignement public. Les instituteurs sont surnommés les « hussards noirs ». L’école diffuse le français et un récit national.",
+            "## Les crises",
+            "Le **boulangisme** (1886-1889), mouvement autour d’un général populaire, menace le régime. Le scandale de Panama atteint des parlementaires. L’**affaire Dreyfus** oppose dreyfusards, défenseurs de la justice individuelle et des droits, et antidreyfusards, qui invoquent l’honneur de l’armée, souvent avec un violent **antisémitisme**.",
+            "## Les conséquences",
+            "La Ligue des droits de l’homme naît en 1898. La gauche gouverne et mène à la **loi de 1905**.",
+            "## L’empire",
+            "La République conduit en même temps une vaste **expansion coloniale**, en Afrique et en Asie, au nom d’une prétendue « mission civilisatrice ». Elle impose aux colonisés un statut inférieur, ce qui contredit les principes affichés.",
+            "## Bilan",
+            "En 1914, la République est largement acceptée ; face à la guerre, les partis proclament l’**Union sacrée**.",
+            "Ces débats structurent durablement la vie politique.",
+            "Chaque liberté conquise sert d’appui aux suivantes.",
+            "La société politique s’élargit peu à peu."
+          ],
+          "approfondi": [
+            "## Les limites de la citoyenneté",
+            "Les femmes ne votent toujours pas. Des militantes comme **Hubertine Auclert** réclament ce droit dès les années 1880."
+          ],
+          "keyPoints": [
+            "1881 : presse. 1901 : associations.",
+            "Dreyfus : justice contre raison d’armée.",
+            "Expansion coloniale."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La République s’installe",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Presse",
+                    "at": 10,
+                    "example": "La liberté de la presse est garantie.",
+                    "translation": "1881"
+                  },
+                  {
+                    "label": "École",
+                    "at": 15,
+                    "example": "Les lois Ferry sont votées.",
+                    "translation": "1881-1882"
+                  },
+                  {
+                    "label": "Dreyfus",
+                    "at": 60,
+                    "example": "L’affaire éclate au grand jour.",
+                    "translation": "1898"
+                  },
+                  {
+                    "label": "Associations",
+                    "at": 70,
+                    "example": "La liberté d’association est reconnue.",
+                    "translation": "1901"
+                  },
+                  {
+                    "label": "Séparation",
+                    "at": 85,
+                    "example": "La loi de 1905 est votée.",
+                    "translation": "1905"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "La loi de 1901 concerne :",
+              "ok": "les associations",
+              "no": [
+                "les retraites",
+                "les préfets"
+              ],
+              "why": "Liberté d’association."
+            },
+            {
+              "id": "m4q32",
+              "q": "Le 14 juillet devient fête nationale en :",
+              "ok": "1880",
+              "no": [
+                "1790 seulement",
+                "1945"
+              ],
+              "why": "Troisième République."
+            },
+            {
+              "id": "m4q33",
+              "q": "Le boulangisme est :",
+              "ok": "un mouvement autour d’un général",
+              "no": [
+                "une grève de boulangers",
+                "une école de peinture"
+              ],
+              "why": "1886-1889."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "La Charte est accordée en :",
+          "ok": "1814",
+          "no": [
+            "1875",
+            "1946"
+          ],
+          "why": "Restauration."
+        },
+        {
+          "id": "m4e2",
+          "q": "Les lois de 1875 organisent :",
+          "ok": "la République",
+          "no": [
+            "l’Empire",
+            "la féodalité"
+          ],
+          "why": "Lois constitutionnelles."
+        },
+        {
+          "id": "m4e3",
+          "q": "Le droit de grève date de :",
+          "ok": "1864",
+          "no": [
+            "1914",
+            "1968"
+          ],
+          "why": "Délit de coalition supprimé."
+        },
+        {
+          "id": "m4e4",
+          "q": "La CGT naît en :",
+          "ok": "1895",
+          "no": [
+            "1830",
+            "1958"
+          ],
+          "why": "Syndicalisme."
+        },
+        {
+          "id": "m4e5",
+          "q": "Les « hussards noirs » sont :",
+          "ok": "les instituteurs",
+          "no": [
+            "des soldats de Napoléon",
+            "des mineurs"
+          ],
+          "why": "Surnom."
+        },
+        {
+          "id": "m4e6",
+          "q": "L’Union sacrée désigne :",
+          "ok": "l’union des partis en 1914",
+          "no": [
+            "le Concordat",
+            "un traité colonial"
+          ],
+          "why": "Guerre."
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "Les deux guerres mondiales",
+      "summary": "Front, occupation et Libération.",
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "La Grande Guerre, au front et à l’arrière",
+          "duration": 9,
+          "essentiel": [
+            "## D’une guerre courte à une guerre totale",
+            "En août 1914, beaucoup attendent une victoire rapide. Après la **Marne**, les armées s’enterrent. La guerre devient **totale** : elle mobilise soldats, industrie, finances, science et opinions.",
+            "## Le front",
+            "Boue, poux, bombardements d’**artillerie** (responsables de la majorité des blessures), gaz de combat. Environ 8 millions de Français sont mobilisés.",
+            "## L’arrière",
+            "Les **femmes** remplacent des hommes aux champs, dans les bureaux et les usines d’armement (les « **munitionnettes** »). L’État dirige une partie de l’économie, lance des emprunts et censure la presse. Des civils vivent sous occupation dans le Nord et l’Est.",
+            "## La crise de 1917",
+            "Après l’échec meurtrier du **Chemin des Dames**, des **mutineries** éclatent. **Pétain** répond par de meilleures conditions et une répression limitée mais réelle. **Clemenceau** prend la tête du gouvernement en novembre.",
+            "## La victoire",
+            "L’arrivée des États-Unis et la contre-offensive alliée de 1918 mènent à l’armistice.",
+            "## Les conséquences",
+            "Environ 1,4 million de morts, des millions de blessés dont les « **gueules cassées** », des veuves et des orphelins, des régions dévastées. Chaque commune élève un **monument aux morts**.",
+            "## La question des soldats",
+            "Pourquoi ont-ils « tenu » ? Des historiens insistent sur le **consentement** patriotique, d’autres sur la **contrainte** ; beaucoup montrent aujourd’hui un mélange, avec la solidarité entre camarades.",
+            "Le souvenir reste vif aujourd’hui.",
+            "En résumé, une guerre totale mobilise **toute la société**."
+          ],
+          "approfondi": [
+            "## Des combattants venus d’ailleurs",
+            "Des centaines de milliers d’hommes des colonies servent comme soldats ou travailleurs, notamment les tirailleurs sénégalais."
+          ],
+          "keyPoints": [
+            "Guerre totale.",
+            "1917 : mutineries.",
+            "1,4 million de morts."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La guerre de 1914 à 1918",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Marne",
+                    "at": 10,
+                    "example": "L’offensive allemande est arrêtée.",
+                    "translation": "septembre 1914"
+                  },
+                  {
+                    "label": "Verdun",
+                    "at": 45,
+                    "example": "La bataille dure dix mois.",
+                    "translation": "1916"
+                  },
+                  {
+                    "label": "Chemin des Dames",
+                    "at": 65,
+                    "example": "L’échec provoque des mutineries.",
+                    "translation": "1917"
+                  },
+                  {
+                    "label": "Armistice",
+                    "at": 98,
+                    "example": "Les combats cessent.",
+                    "translation": "11 novembre 1918"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Les « munitionnettes » sont :",
+              "ok": "des ouvrières de l’armement",
+              "no": [
+                "des infirmières anglaises",
+                "des soldats coloniaux"
+              ],
+              "why": "Travail de guerre."
+            },
+            {
+              "id": "m5q12",
+              "q": "Les mutineries de 1917 suivent :",
+              "ok": "le Chemin des Dames",
+              "no": [
+                "Austerlitz",
+                "Sedan"
+              ],
+              "why": "Offensive manquée."
+            },
+            {
+              "id": "m5q13",
+              "q": "Une guerre totale mobilise :",
+              "ok": "toute la société",
+              "no": [
+                "seulement l’armée de métier",
+                "uniquement la marine"
+              ],
+              "why": "Économie et opinion."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Vichy et l’Occupation",
+          "duration": 9,
+          "essentiel": [
+            "## La défaite",
+            "En six semaines, en 1940, l’armée française est battue ; des millions de civils fuient : c’est l’**exode**. L’armistice coupe le pays en une **zone occupée** au nord et une **zone libre** au sud, séparées par la **ligne de démarcation**. Les Allemands occupent tout le territoire en novembre 1942.",
+            "## Vichy",
+            "L’« **État français** » remplace la République. Sa **Révolution nationale** a pour devise *Travail, Famille, Patrie*. C’est un régime autoritaire : partis et syndicats sont supprimés.",
+            "## La collaboration",
+            "Après l’entrevue de **Montoire** (octobre 1940), Pétain annonce « entrer dans la voie de la collaboration ». Le **STO** (1943) envoie des travailleurs en Allemagne.",
+            "## La persécution des juifs",
+            "Vichy adopte dès octobre **1940**, de sa propre initiative, un **statut des juifs** qui les exclut de nombreux métiers. Sa police participe aux rafles. Environ **76 000 juifs** sont déportés de France ; très peu reviennent. En 1995, le président Chirac reconnaît la responsabilité de l’État français.",
+            "## Vivre sous l’Occupation",
+            "Rationnement, marché noir, couvre-feu, censure, otages exécutés.",
+            "## Une historiographie",
+            "L’idée d’un Vichy « bouclier » protégeant les Français a été réfutée, notamment par l’historien américain **Robert Paxton** (1972), à partir des archives allemandes : le régime a lui-même recherché la collaboration.",
+            "Les attitudes de la population sont très diverses et évoluent au cours de la guerre.",
+            "Ces réalités diffèrent selon la zone et la période."
+          ],
+          "approfondi": [
+            "## Des sauvetages",
+            "Des particuliers, des réseaux et des villages, comme Le Chambon-sur-Lignon, ont caché des juifs. Beaucoup sont honorés comme « Justes parmi les nations »."
+          ],
+          "keyPoints": [
+            "Zone occupée et zone libre.",
+            "Statut des juifs dès 1940.",
+            "Paxton : collaboration recherchée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La France coupée",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🇩🇪",
+                    "label": "Occupant"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏛️",
+                    "label": "Vichy"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👥",
+                    "label": "Population"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "exigences",
+                    "text": "L’Allemagne impose des conditions."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "lois",
+                    "text": "Le régime applique et ajoute ses mesures."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "La devise de Vichy est :",
+              "ok": "Travail, Famille, Patrie",
+              "no": [
+                "Liberté, Égalité, Fraternité",
+                "Paix et Pain"
+              ],
+              "why": "Révolution nationale."
+            },
+            {
+              "id": "m5q22",
+              "q": "Le STO envoie :",
+              "ok": "des travailleurs en Allemagne",
+              "no": [
+                "des soldats en Algérie",
+                "des élèves à Londres"
+              ],
+              "why": "1943."
+            },
+            {
+              "id": "m5q23",
+              "q": "Quel historien a montré que Vichy recherchait la collaboration ?",
+              "ok": "Robert Paxton",
+              "no": [
+                "Marc Bloch",
+                "Victor Schœlcher"
+              ],
+              "why": "Ouvrage de 1972."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Résistance, Libération et mémoires",
+          "duration": 8,
+          "essentiel": [
+            "## Des formes variées",
+            "Résister, c’est imprimer des journaux clandestins, renseigner les Alliés, cacher des personnes persécutées, saboter, ou prendre les armes dans les **maquis**. La Résistance active est longtemps **minoritaire**, mais elle dépend de nombreux appuis discrets.",
+            "## Des acteurs divers",
+            "Gaullistes, communistes, socialistes, chrétiens, étrangers, femmes, soldats venus de l’empire. **Jean Moulin**, envoyé par de Gaulle, préside le **Conseil national de la Résistance** (CNR) en 1943 ; arrêté, il meurt la même année.",
+            "## La Libération",
+            "Le débarquement, les combats de la Résistance et l’insurrection parisienne précèdent la libération de Paris (25 août 1944). De Gaulle rétablit l’autorité de la République et évite une administration étrangère.",
+            "## L’épuration",
+            "Des exécutions sommaires, puis des procès, frappent des collaborateurs ; des femmes sont tondues publiquement.",
+            "## Le programme du CNR",
+            "Il inspire la **Sécurité sociale**, des **nationalisations** et de nouveaux droits.",
+            "## Mémoires successives",
+            "| Période | Récit dominant |",
+            "|---|---|",
+            "| après 1945 | une France massivement résistante |",
+            "| années 1970 | retour sur Vichy et la collaboration |",
+            "| depuis les années 1990 | reconnaissance de la déportation, mémoires plurielles |",
+            "L’**histoire** cherche à établir les faits ; la **mémoire** est le souvenir qu’un groupe entretient. Les deux se répondent sans se confondre.",
+            "Chaque génération pose de nouvelles questions.",
+            "Les témoins disparaissant, les archives, les lieux et les récits enregistrés prennent le relais pour transmettre cette histoire."
+          ],
+          "approfondi": [
+            "## Les femmes dans la Résistance",
+            "Agentes de liaison, rédactrices ou cheffes de réseau, comme **Marie-Madeleine Fourcade**, elles ont longtemps été peu reconnues."
+          ],
+          "keyPoints": [
+            "Résistance diverse.",
+            "CNR et Jean Moulin.",
+            "Mémoire ≠ histoire."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Résister et libérer",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Appel",
+                    "at": 5,
+                    "example": "De Gaulle appelle à continuer le combat.",
+                    "translation": "juin 1940"
+                  },
+                  {
+                    "label": "CNR",
+                    "at": 55,
+                    "example": "La Résistance s’unifie.",
+                    "translation": "mai 1943"
+                  },
+                  {
+                    "label": "Débarquement",
+                    "at": 75,
+                    "example": "Les Alliés arrivent en Normandie.",
+                    "translation": "juin 1944"
+                  },
+                  {
+                    "label": "Paris",
+                    "at": 85,
+                    "example": "La capitale est libérée.",
+                    "translation": "août 1944"
+                  },
+                  {
+                    "label": "Capitulation",
+                    "at": 98,
+                    "example": "L’Allemagne capitule.",
+                    "translation": "mai 1945"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Qui préside le CNR à sa création ?",
+              "ok": "Jean Moulin",
+              "no": [
+                "Pétain",
+                "Clemenceau"
+              ],
+              "why": "1943."
+            },
+            {
+              "id": "m5q32",
+              "q": "Les maquis sont :",
+              "ok": "des groupes de résistants armés",
+              "no": [
+                "des journaux officiels",
+                "des camps allemands"
+              ],
+              "why": "Zones rurales."
+            },
+            {
+              "id": "m5q33",
+              "q": "Le programme du CNR inspire :",
+              "ok": "la Sécurité sociale",
+              "no": [
+                "le suffrage censitaire",
+                "la gabelle"
+              ],
+              "why": "Après-guerre."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "La Marne date de :",
+          "ok": "1914",
+          "no": [
+            "1916",
+            "1940"
+          ],
+          "why": "Septembre."
+        },
+        {
+          "id": "m5e2",
+          "q": "Clemenceau dirige le gouvernement à partir de :",
+          "ok": "1917",
+          "no": [
+            "1905",
+            "1936"
+          ],
+          "why": "Novembre."
+        },
+        {
+          "id": "m5e3",
+          "q": "La ligne de démarcation sépare :",
+          "ok": "zone occupée et zone libre",
+          "no": [
+            "Alsace et Bretagne",
+            "France et Algérie"
+          ],
+          "why": "1940-1942."
+        },
+        {
+          "id": "m5e4",
+          "q": "Nombre approximatif de juifs déportés de France :",
+          "ok": "76 000",
+          "no": [
+            "500",
+            "8 millions"
+          ],
+          "why": "Très peu de retours."
+        },
+        {
+          "id": "m5e5",
+          "q": "Paris est libéré en :",
+          "ok": "août 1944",
+          "no": [
+            "juin 1940",
+            "mai 1945"
+          ],
+          "why": "Insurrection et armée."
+        },
+        {
+          "id": "m5e6",
+          "q": "La mémoire est :",
+          "ok": "le souvenir entretenu par un groupe",
+          "no": [
+            "un document officiel unique",
+            "la même chose que l’histoire"
+          ],
+          "why": "Distinction."
+        }
+      ]
+    }
+  ]
+}

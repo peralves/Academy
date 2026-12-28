@@ -1,0 +1,1892 @@
+{
+  "title": "Histoire de France — analyser et débattre",
+  "description": "Méthode historique et grandes questions.",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Le métier d’historien",
+      "summary": "Sources, critique et mémoire.",
+      "lessons": [
+        {
+          "id": "m1l1",
+          "title": "Sources et critique",
+          "duration": 9,
+          "essentiel": [
+            "## Qu’est-ce qu’une source ?",
+            "Tout ce qui nous renseigne sur le passé : textes, images, objets, bâtiments, témoignages oraux, restes archéologiques. On distingue la **source**, produite à l’époque ou par un témoin, de l’**étude** rédigée ensuite par un historien.",
+            "## La critique externe",
+            "Le document est-il **authentique** ? Support, écriture, date, provenance. La fausse **Donation de Constantin**, démasquée au XVe siècle par Lorenzo Valla grâce à l’analyse de sa langue, est un exemple célèbre.",
+            "## La critique interne",
+            "Que dit l’auteur, que sait-il, que veut-il obtenir ? César écrit sur la Gaule pour servir sa carrière. Un procès-verbal de police reflète le regard de la police.",
+            "## Recouper",
+            "Une information gagne en solidité quand des sources **indépendantes** concordent. Deux textes copiés l’un sur l’autre ne comptent que pour un.",
+            "## Les silences",
+            "Les puissants laissent plus de traces que les pauvres. Femmes, paysans ou colonisés apparaissent souvent à travers le regard d’autrui. L’absence de document ne prouve pas l’absence de fait.",
+            "## Les pièges",
+            "| Piège | Définition |",
+            "|---|---|",
+            "| **anachronisme** | prêter au passé des idées ou des mots d’aujourd’hui |",
+            "| **téléologie** | croire que la fin connue était inévitable |",
+            "| argument unique | expliquer par une seule cause |",
+            "## Citer",
+            "Un travail d’histoire indique ses sources : le lecteur doit pouvoir vérifier. C’est ce qui le distingue d’un simple récit.",
+            "La critique interne interroge ainsi les **intentions** et le **savoir** de l’auteur."
+          ],
+          "approfondi": [
+            "## Les archives",
+            "Les Archives nationales et départementales sont ouvertes au public. Certains documents ne sont communicables qu’après un délai fixé par la loi."
+          ],
+          "keyPoints": [
+            "Critique externe et interne.",
+            "Recouper des sources indépendantes.",
+            "Éviter l’anachronisme."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La méthode",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📜",
+                    "label": "Source"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔎",
+                    "label": "Critique"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🧠",
+                    "label": "Interprétation"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "questions",
+                    "text": "Qui, quand, pourquoi ?"
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "recoupement",
+                    "text": "On compare avant de conclure."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q11",
+              "q": "La critique externe vérifie :",
+              "ok": "l’authenticité du document",
+              "no": [
+                "le goût du lecteur",
+                "la longueur"
+              ],
+              "why": "Support, date, provenance."
+            },
+            {
+              "id": "m1q12",
+              "q": "L’anachronisme consiste à :",
+              "ok": "prêter au passé des idées d’aujourd’hui",
+              "no": [
+                "dater précisément",
+                "recouper des sources"
+              ],
+              "why": "Piège."
+            },
+            {
+              "id": "m1q13",
+              "q": "Qui démasque la Donation de Constantin ?",
+              "ok": "Lorenzo Valla",
+              "no": [
+                "Marc Bloch",
+                "Voltaire seul"
+              ],
+              "why": "Analyse de la langue."
+            }
+          ]
+        },
+        {
+          "id": "m1l2",
+          "title": "Écrire l’histoire",
+          "duration": 9,
+          "essentiel": [
+            "## L’historiographie",
+            "C’est l’**histoire de la manière d’écrire l’histoire**. Chaque époque pose au passé ses propres questions.",
+            "## Le XIXe siècle",
+            "**Michelet** fait du peuple un héros. **Ernest Lavisse** rédige des manuels qui forment des générations d’écoliers : « Nos ancêtres les Gaulois », grands hommes et dates. On parle de **roman national** : un récit qui unit, mais simplifie.",
+            "## L’école des Annales",
+            "En 1929, **Marc Bloch** et **Lucien Febvre** fondent la revue des Annales. Ils veulent étudier les sociétés, l’économie, les mentalités, et pas seulement les rois et les batailles. Bloch, résistant, est fusillé en 1944.",
+            "## Le temps long",
+            "**Fernand Braudel** distingue trois rythmes : le temps très lent de la géographie, le temps des économies et des sociétés, le temps court des événements.",
+            "## Ensuite",
+            "Histoire des femmes (Michelle Perrot), histoire des mentalités, des mémoires (**Pierre Nora**, *Les Lieux de mémoire*), histoire globale qui replace la France dans le monde.",
+            "## Débattre",
+            "Un désaccord entre historiens peut venir de sources nouvelles, de questions différentes ou de cadres d’interprétation. Il ne signifie pas que « tout se vaut » : les faits établis contraignent les interprétations.",
+            "## Histoire et politique",
+            "Les dirigeants invoquent souvent le passé. Demandez-vous ce qui est sélectionné, ce qui est omis et dans quel but. Des **lois mémorielles** ont elles-mêmes suscité des débats entre juristes et historiens."
+          ],
+          "approfondi": [
+            "## L’archéologie préventive",
+            "Les fouilles menées avant de grands travaux renouvellent les connaissances sur les périodes pauvres en textes."
+          ],
+          "keyPoints": [
+            "Lavisse et le roman national.",
+            "Annales : Bloch et Febvre.",
+            "Braudel : trois temps."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Des écoles",
+              "params": {
+                "root": {
+                  "tag": "Historiographie",
+                  "children": [
+                    {
+                      "tag": "Roman national",
+                      "info": "Michelet, Lavisse : raconter la nation."
+                    },
+                    {
+                      "tag": "Annales",
+                      "info": "Bloch, Febvre : société et temps long."
+                    },
+                    {
+                      "tag": "Histoire culturelle",
+                      "info": "Représentations et mémoires."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q21",
+              "q": "Qui fonde les Annales en 1929 ?",
+              "ok": "Bloch et Febvre",
+              "no": [
+                "Michelet et Lavisse",
+                "Braudel et Nora"
+              ],
+              "why": "Revue."
+            },
+            {
+              "id": "m1q22",
+              "q": "Braudel distingue :",
+              "ok": "trois rythmes du temps",
+              "no": [
+                "deux dynasties",
+                "quatre religions"
+              ],
+              "why": "Temps long."
+            },
+            {
+              "id": "m1q23",
+              "q": "Le « roman national » est :",
+              "ok": "un récit unificateur et simplificateur",
+              "no": [
+                "un roman de fiction médiéval",
+                "une loi"
+              ],
+              "why": "Manuels."
+            }
+          ]
+        },
+        {
+          "id": "m1l3",
+          "title": "Mémoire, commémorations et lieux",
+          "duration": 9,
+          "essentiel": [
+            "## Deux rapports au passé",
+            "L’**histoire** est une enquête critique, ouverte à la révision. La **mémoire** est un rapport vivant et affectif d’un groupe à son passé ; elle sélectionne et peut oublier.",
+            "## Les lieux de mémoire",
+            "Pour Pierre Nora, ce sont des lieux matériels ou symboliques où la mémoire collective se cristallise : le Panthéon, la Marseillaise, le 14 juillet, le monument aux morts, un manuel scolaire.",
+            "## Commémorer",
+            "Une date officielle est un **choix politique** du présent. Le 11 novembre honore aujourd’hui tous les morts pour la France. Le **10 mai** commémore la mémoire de la traite, de l’esclavage et de leur abolition. La loi **Taubira** (2001) reconnaît la traite et l’esclavage comme **crime contre l’humanité**.",
+            "## Le Panthéon",
+            "Y faire entrer une personne, c’est désigner un modèle : Victor Hugo, Jean Moulin, Marie Curie, Simone Veil, Joséphine Baker, Missak Manouchian.",
+            "## Les conflits de mémoire",
+            "La guerre d’Algérie est vécue différemment par les anciens appelés, les pieds-noirs, les harkis, les immigrés algériens et leurs descendants. L’historien ne tranche pas quelle souffrance « compte » : il établit les faits et explique les récits.",
+            "## Le témoin",
+            "Un témoignage est précieux mais n’est pas infaillible : le souvenir se reconstruit avec le temps.",
+            "## Pour analyser une commémoration",
+            "Qui l’organise, quand est-elle instituée, qui est absent, quel message pour aujourd’hui ?"
+          ],
+          "approfondi": [
+            "## Devoir de mémoire",
+            "L’expression appelle à ne pas oublier les victimes. Certains historiens préfèrent parler d’un « devoir d’histoire », qui exige d’abord de comprendre."
+          ],
+          "keyPoints": [
+            "Histoire : enquête critique.",
+            "Lieux de mémoire.",
+            "2001 : loi Taubira."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Du fait à la mémoire",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "⚡",
+                    "label": "Événement"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🗣️",
+                    "label": "Témoins"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏛️",
+                    "label": "Commémoration"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "récits",
+                    "text": "Ceux qui ont vécu racontent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "choix",
+                    "text": "La société retient et célèbre."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m1q31",
+              "q": "La mémoire est :",
+              "ok": "sélective et affective",
+              "no": [
+                "toujours complète",
+                "une science exacte"
+              ],
+              "why": "Rapport vivant."
+            },
+            {
+              "id": "m1q32",
+              "q": "La loi Taubira reconnaît :",
+              "ok": "la traite et l’esclavage comme crime contre l’humanité",
+              "no": [
+                "le droit de vote",
+                "la laïcité"
+              ],
+              "why": "2001."
+            },
+            {
+              "id": "m1q33",
+              "q": "Un témoignage est :",
+              "ok": "précieux mais faillible",
+              "no": [
+                "toujours faux",
+                "une preuve absolue"
+              ],
+              "why": "Reconstruction."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m1e1",
+          "q": "Une étude d’historien est :",
+          "ok": "rédigée après les faits à partir des sources",
+          "no": [
+            "toujours un témoignage direct",
+            "un objet archéologique"
+          ],
+          "why": "Distinction."
+        },
+        {
+          "id": "m1e2",
+          "q": "La téléologie est :",
+          "ok": "croire la fin inévitable",
+          "no": [
+            "dater au carbone",
+            "traduire"
+          ],
+          "why": "Piège."
+        },
+        {
+          "id": "m1e3",
+          "q": "La critique interne interroge :",
+          "ok": "les intentions et le savoir de l’auteur",
+          "no": [
+            "la couleur du papier",
+            "le prix"
+          ],
+          "why": "Contenu."
+        },
+        {
+          "id": "m1e4",
+          "q": "Lavisse est connu pour :",
+          "ok": "ses manuels scolaires",
+          "no": [
+            "ses peintures",
+            "la loi de 1905"
+          ],
+          "why": "Roman national."
+        },
+        {
+          "id": "m1e5",
+          "q": "Les Lieux de mémoire sont dirigés par :",
+          "ok": "Pierre Nora",
+          "no": [
+            "Fernand Braudel",
+            "Robert Paxton"
+          ],
+          "why": "Ouvrage collectif."
+        },
+        {
+          "id": "m1e6",
+          "q": "La date du 10 mai commémore :",
+          "ok": "la traite, l’esclavage et leur abolition",
+          "no": [
+            "l’armistice de 1918",
+            "la Commune"
+          ],
+          "why": "Mémoire."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Colonisation et décolonisation",
+      "summary": "L’empire et sa fin.",
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Les deux empires coloniaux",
+          "duration": 9,
+          "essentiel": [
+            "## Le premier empire",
+            "Aux XVIIe et XVIIIe siècles : Nouvelle-France (Canada), Louisiane, Antilles, comptoirs en Inde et au Sénégal. Les Antilles, surtout **Saint-Domingue**, reposent sur les plantations de sucre et l’**esclavage** ; des ports comme **Nantes** et Bordeaux s’enrichissent par la traite. La France perd le Canada en 1763 et vend la Louisiane en 1803. La révolte menée notamment par **Toussaint Louverture** conduit à l’indépendance d’**Haïti** en 1804.",
+            "## Le second empire colonial",
+            "Il débute avec la prise d’**Alger** en 1830 ; la conquête de l’Algérie est longue et très violente. Sous la IIIe République : Tunisie (1881), Indochine, Afrique occidentale et équatoriale, Madagascar, Maroc (1912).",
+            "## Les motifs",
+            "| Motif | Contenu |",
+            "|---|---|",
+            "| économique | marchés, matières premières |",
+            "| stratégique | bases, rivalité avec Londres |",
+            "| idéologique | « mission civilisatrice » et racisme |",
+            "## Gouverner",
+            "L’Algérie est découpée en départements, mais la majorité musulmane n’y a pas les mêmes droits. Le régime de l’**indigénat** permet des sanctions sans jugement ordinaire. Le **travail forcé** est imposé dans plusieurs territoires.",
+            "## Résistances",
+            "Abd el-Kader en Algérie, Samory Touré en Afrique de l’Ouest, puis des mouvements nationalistes.",
+            "## Débat en France",
+            "Des voix s’opposaient à la colonisation, comme **Clemenceau** face à Jules Ferry en 1885. Tout le monde ne pensait pas de la même manière à l’époque.",
+            "Ces repères ne disent pas tout : chaque territoire a connu sa propre chronologie."
+          ],
+          "approfondi": [
+            "## Les abolitions",
+            "L’esclavage est aboli en 1794, rétabli en 1802, puis définitivement aboli en 1848. Les anciens propriétaires sont indemnisés, non les personnes libérées."
+          ],
+          "keyPoints": [
+            "Premier empire : sucre et esclavage.",
+            "1830 : Alger.",
+            "Indigénat et inégalité des droits."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Les temps de l’empire",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Premier empire",
+                    "at": 10,
+                    "to": 30,
+                    "example": "Antilles, Canada et comptoirs.",
+                    "translation": "XVIe au XVIIIe siècle"
+                  },
+                  {
+                    "label": "Haïti",
+                    "at": 35,
+                    "example": "Saint-Domingue devient indépendante.",
+                    "translation": "1804"
+                  },
+                  {
+                    "label": "Alger",
+                    "at": 50,
+                    "example": "La conquête de l’Algérie commence.",
+                    "translation": "1830"
+                  },
+                  {
+                    "label": "Apogée",
+                    "at": 80,
+                    "example": "L’empire atteint sa plus grande étendue.",
+                    "translation": "entre-deux-guerres"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Quel pays naît de la révolte de Saint-Domingue ?",
+              "ok": "Haïti",
+              "no": [
+                "Le Sénégal",
+                "Le Canada"
+              ],
+              "why": "Indépendance en 1804."
+            },
+            {
+              "id": "m2q12",
+              "q": "La conquête de l’Algérie commence en :",
+              "ok": "1830",
+              "no": [
+                "1881",
+                "1954"
+              ],
+              "why": "Prise d’Alger."
+            },
+            {
+              "id": "m2q13",
+              "q": "L’indigénat permet :",
+              "ok": "des sanctions sans jugement ordinaire",
+              "no": [
+                "le vote de tous",
+                "l’égalité fiscale"
+              ],
+              "why": "Régime d’exception."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Décoloniser",
+          "duration": 9,
+          "essentiel": [
+            "## Un contexte nouveau",
+            "La guerre de 1939-1945 affaiblit le prestige colonial. Les soldats de l’empire ont combattu, l’ONU affirme le droit des peuples, et les deux grandes puissances contestent les empires.",
+            "## 1945-1947",
+            "Le 8 mai 1945, à **Sétif** et Guelma, des émeutes sont suivies d’une répression qui fait des milliers de morts algériens. En 1947, une insurrection à **Madagascar** est écrasée.",
+            "## L’Indochine",
+            "Guerre de **1946 à 1954** contre le Viêt Minh de Hô Chi Minh. La défaite de **Diên Biên Phu** conduit aux accords de Genève.",
+            "## L’Afrique",
+            "Le Maroc et la Tunisie sont indépendants en 1956. En **1960**, la plupart des colonies d’Afrique subsaharienne le deviennent, souvent par négociation, en gardant des liens étroits.",
+            "## L’Algérie",
+            "De **1954 à 1962**, guerre entre le **FLN** et la France, longtemps désignée comme des « opérations de maintien de l’ordre » (le terme de guerre est reconnu par la loi en 1999). Elle comporte attentats, **torture** pratiquée par l’armée, déplacements de populations et luttes internes. Le 17 octobre 1961, la police réprime violemment des manifestants algériens à Paris. Les **accords d’Évian** (1962) mènent à l’indépendance. Environ un million de **pieds-noirs** quittent le pays ; de nombreux **harkis** sont abandonnés et tués.",
+            "## Héritages",
+            "Outre-mer, francophonie, migrations, liens monétaires et militaires, débats sur la « Françafrique ».",
+            "Les mémoires en restent sensibles.",
+            "Chaque indépendance suit sa propre voie."
+          ],
+          "approfondi": [
+            "## La Communauté française",
+            "En 1958, un référendum propose aux colonies d’entrer dans une Communauté. La Guinée de Sékou Touré vote non et devient aussitôt indépendante."
+          ],
+          "keyPoints": [
+            "1954 : Diên Biên Phu.",
+            "1960 : Afrique.",
+            "1962 : Évian."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La fin de l’empire",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Sétif",
+                    "at": 10,
+                    "example": "La répression est massive en Algérie.",
+                    "translation": "1945"
+                  },
+                  {
+                    "label": "Diên Biên Phu",
+                    "at": 40,
+                    "example": "La défaite met fin à la guerre d’Indochine.",
+                    "translation": "1954"
+                  },
+                  {
+                    "label": "Afrique",
+                    "at": 70,
+                    "example": "La plupart des colonies subsahariennes deviennent indépendantes.",
+                    "translation": "1960"
+                  },
+                  {
+                    "label": "Évian",
+                    "at": 85,
+                    "example": "Les accords mettent fin à la guerre d’Algérie.",
+                    "translation": "1962"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "La défaite française de 1954 en Indochine :",
+              "ok": "Diên Biên Phu",
+              "no": [
+                "Sedan",
+                "Waterloo"
+              ],
+              "why": "Puis Genève."
+            },
+            {
+              "id": "m2q22",
+              "q": "Les accords qui mettent fin à la guerre d’Algérie :",
+              "ok": "Évian",
+              "no": [
+                "Genève",
+                "Rome"
+              ],
+              "why": "1962."
+            },
+            {
+              "id": "m2q23",
+              "q": "L’année des nombreuses indépendances africaines :",
+              "ok": "1960",
+              "no": [
+                "1946",
+                "1981"
+              ],
+              "why": "Afrique subsaharienne."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Interpréter le fait colonial",
+          "duration": 9,
+          "essentiel": [
+            "## Sortir du bilan simpliste",
+            "Dresser une liste d’« aspects positifs et négatifs » mêle des réalités sans commune mesure. Les historiens préfèrent analyser des **mécanismes** : domination, inégalité juridique, échanges, résistances, accommodements.",
+            "## Des exemples d’enquêtes",
+            "- **Économie** : l’empire a enrichi certaines entreprises et régions ; son coût pour l’État est discuté.",
+            "- **École et santé** : des équipements ont existé, mais limités, et l’accès restait très inégal.",
+            "- **Infrastructures** : routes et chemins de fer servaient souvent à exporter les ressources, parfois bâtis par travail forcé.",
+            "## Les acteurs colonisés",
+            "Ils ne sont pas de simples victimes passives : ils négocient, résistent, s’approprient le droit, la langue et les idées républicaines pour les retourner contre la domination. **Aimé Césaire** et **Léopold Sédar Senghor** portent la **négritude** ; **Frantz Fanon** analyse la violence coloniale.",
+            "## La loi de 2005",
+            "Un article demandait aux programmes scolaires de reconnaître le « rôle positif » de la présence française outre-mer. Après les protestations d’historiens et d’élus, il est abrogé en 2006 : la loi ne doit pas dicter l’interprétation historique.",
+            "## Comparer",
+            "Les situations diffèrent : Algérie (colonie de peuplement), Sénégal, Indochine, Antilles. Comparer évite de généraliser.",
+            "## Vocabulaire",
+            "Les mots comptent : « pacification », « événements », « découverte » portent un point de vue. L’historien les cite entre guillemets et les explique.",
+            "Les sources produites par les colonisés sont précieuses."
+          ],
+          "approfondi": [
+            "## L’histoire orale",
+            "Les récits recueillis auprès des familles complètent les archives coloniales, avec la même exigence de critique et de recoupement."
+          ],
+          "keyPoints": [
+            "Analyser des mécanismes.",
+            "Les colonisés sont des acteurs.",
+            "2006 : abrogation."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Des questions",
+              "params": {
+                "root": {
+                  "tag": "Fait colonial",
+                  "children": [
+                    {
+                      "tag": "Économie",
+                      "info": "Qui a gagné, qui a payé ?"
+                    },
+                    {
+                      "tag": "Violence",
+                      "info": "Conquêtes, répressions, travail forcé."
+                    },
+                    {
+                      "tag": "Sociétés",
+                      "info": "Transformations et résistances."
+                    },
+                    {
+                      "tag": "Héritages",
+                      "info": "Migrations, langues, frontières."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "La négritude est portée notamment par :",
+              "ok": "Césaire et Senghor",
+              "no": [
+                "Ferry et Clemenceau",
+                "Bloch et Febvre"
+              ],
+              "why": "Mouvement littéraire et politique."
+            },
+            {
+              "id": "m2q32",
+              "q": "L’article de 2005 sur le « rôle positif » est :",
+              "ok": "abrogé en 2006",
+              "no": [
+                "toujours obligatoire",
+                "inscrit dans la Constitution"
+              ],
+              "why": "Protestations."
+            },
+            {
+              "id": "m2q33",
+              "q": "L’Algérie est une colonie :",
+              "ok": "de peuplement",
+              "no": [
+                "sans habitants européens",
+                "uniquement commerciale"
+              ],
+              "why": "Installation de colons."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "La France perd le Canada en :",
+          "ok": "1763",
+          "no": [
+            "1803",
+            "1960"
+          ],
+          "why": "Traité de Paris."
+        },
+        {
+          "id": "m2e2",
+          "q": "Un port enrichi par la traite :",
+          "ok": "Nantes",
+          "no": [
+            "Strasbourg",
+            "Grenoble"
+          ],
+          "why": "Commerce atlantique."
+        },
+        {
+          "id": "m2e3",
+          "q": "Le FLN combat :",
+          "ok": "pour l’indépendance algérienne",
+          "no": [
+            "pour Vichy",
+            "pour la monarchie"
+          ],
+          "why": "Guerre."
+        },
+        {
+          "id": "m2e4",
+          "q": "Les harkis sont :",
+          "ok": "des supplétifs algériens de l’armée française",
+          "no": [
+            "des colons",
+            "des diplomates"
+          ],
+          "why": "Abandonnés en 1962."
+        },
+        {
+          "id": "m2e5",
+          "q": "Fanon analyse :",
+          "ok": "la violence coloniale",
+          "no": [
+            "l’économie féodale",
+            "l’art roman"
+          ],
+          "why": "Psychiatre et penseur."
+        },
+        {
+          "id": "m2e6",
+          "q": "Comparer les colonies permet :",
+          "ok": "d’éviter de généraliser",
+          "no": [
+            "de tout confondre",
+            "d’oublier les dates"
+          ],
+          "why": "Méthode."
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "République et laïcité",
+      "summary": "Principes et conflits.",
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Aux origines de la laïcité",
+          "duration": 9,
+          "essentiel": [
+            "## Un long conflit",
+            "Sous l’Ancien Régime, le catholicisme est religion d’État. La Déclaration de 1789 affirme que nul ne doit être inquiété pour ses opinions, « même religieuses », si leur expression ne trouble pas l’ordre public.",
+            "## Le Concordat",
+            "De 1801 à 1905, l’État **salarie** les ministres des cultes reconnus et intervient dans la nomination des évêques.",
+            "## Deux France",
+            "Au XIXe siècle, **cléricaux** et **anticléricaux** s’opposent sur l’école, le mariage et la place de l’Église. Les lois scolaires des années 1880 laïcisent les programmes puis le personnel. En 1901-1904, des congrégations sont fermées.",
+            "## La loi de 1905",
+            "| Article | Principe |",
+            "|---|---|",
+            "| 1 | la République assure la **liberté de conscience** et garantit le libre exercice des cultes |",
+            "| 2 | elle **ne reconnaît, ne salarie ni ne subventionne** aucun culte |",
+            "Portée par **Aristide Briand**, elle est un compromis : des aumôneries restent financées et les églises construites avant 1905 appartiennent aux communes.",
+            "## Des exceptions",
+            "En **Alsace-Moselle**, allemande en 1905, le régime concordataire s’applique toujours. Plusieurs territoires d’outre-mer ont aussi des régimes particuliers.",
+            "## Un apaisement",
+            "La tension baisse après la Première Guerre mondiale. En 1946 puis 1958, la Constitution proclame une République **laïque**.",
+            "## Définition",
+            "La laïcité associe la **liberté de croire ou non**, la **neutralité de l’État** et l’égalité des citoyens quelle que soit leur religion.",
+            "Le vocabulaire garde la trace de ce passé."
+          ],
+          "approfondi": [
+            "## Avant 1905",
+            "La Commune de Paris avait décrété la séparation des Églises et de l’État en 1871, mesure restée sans suite après son écrasement."
+          ],
+          "keyPoints": [
+            "1905 : liberté et séparation.",
+            "Alsace-Moselle : exception.",
+            "Neutralité de l’État."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Religion et État",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Déclaration",
+                    "at": 5,
+                    "example": "La liberté d’opinion, même religieuse, est affirmée.",
+                    "translation": "1789"
+                  },
+                  {
+                    "label": "Concordat",
+                    "at": 20,
+                    "example": "Bonaparte organise les cultes.",
+                    "translation": "1801"
+                  },
+                  {
+                    "label": "École laïque",
+                    "at": 60,
+                    "example": "L’enseignement public devient laïque.",
+                    "translation": "1882"
+                  },
+                  {
+                    "label": "Séparation",
+                    "at": 85,
+                    "example": "L’État ne subventionne plus aucun culte.",
+                    "translation": "1905"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Qui porte la loi de 1905 ?",
+              "ok": "Aristide Briand",
+              "no": [
+                "Jules Ferry",
+                "Bonaparte"
+              ],
+              "why": "Rapporteur."
+            },
+            {
+              "id": "m3q12",
+              "q": "Où le Concordat s’applique-t-il encore ?",
+              "ok": "En Alsace-Moselle",
+              "no": [
+                "À Paris",
+                "En Bretagne"
+              ],
+              "why": "Territoire allemand en 1905."
+            },
+            {
+              "id": "m3q13",
+              "q": "L’article 1 de la loi de 1905 assure :",
+              "ok": "la liberté de conscience",
+              "no": [
+                "une religion officielle",
+                "le salaire des évêques"
+              ],
+              "why": "Principe premier."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les débats contemporains sur la laïcité",
+          "duration": 9,
+          "essentiel": [
+            "## Distinguer les situations",
+            "| Qui, où | Règle générale |",
+            "|---|---|",
+            "| agents publics en service | **neutralité** stricte |",
+            "| élèves des écoles, collèges et lycées publics | pas de signes religieux ostensibles (loi de **2004**) |",
+            "| étudiants à l’université | liberté, dans le respect de l’ordre |",
+            "| rue | liberté de manifester sa religion |",
+            "| entreprise privée | liberté, avec limites justifiées |",
+            "## Les textes",
+            "La loi de **2004** concerne les signes ou tenues manifestant **ostensiblement** une appartenance religieuse. La loi de **2010** interdit la dissimulation du visage dans l’espace public, au nom de l’ordre public et du « vivre ensemble ». La loi de **2021** confortant le respect des principes de la République ajoute des obligations, notamment pour des organismes chargés d’un service public.",
+            "## Des interprétations",
+            "Certains mettent l’accent sur la **liberté** individuelle et la neutralité du seul État ; d’autres souhaitent étendre la neutralité pour protéger un espace commun. Le désaccord porte sur l’équilibre, et les juges, dont le **Conseil d’État**, précisent l’application.",
+            "## Analyser sans trancher d’avance",
+            "Identifiez le lieu, la personne (agent ou usager), le texte applicable, puis les libertés en présence.",
+            "## Le contexte",
+            "La société est devenue plus diverse et moins pratiquante. L’islam, religion installée plus récemment en métropole à grande échelle, est souvent au centre des controverses.",
+            "## Comparer",
+            "D’autres démocraties organisent autrement les rapports entre religions et État : la solution française a sa propre histoire."
+          ],
+          "approfondi": [
+            "## Les jours fériés",
+            "Plusieurs jours fériés sont d’origine chrétienne. Les agents publics peuvent demander des autorisations d’absence pour d’autres fêtes, selon les nécessités du service."
+          ],
+          "keyPoints": [
+            "Agents : neutralité.",
+            "2004 : signes à l’école.",
+            "Raisonner selon le lieu et la personne."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Qui doit être neutre ?",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🏛️",
+                    "label": "État et agents"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏫",
+                    "label": "Élèves"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌳",
+                    "label": "Espace public"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "règles propres",
+                    "text": "L’école publique a sa loi."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "liberté",
+                    "text": "La règle générale y reste la liberté."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Qui est tenu à une neutralité stricte ?",
+              "ok": "Les agents publics en service",
+              "no": [
+                "Les passants",
+                "Les étudiants"
+              ],
+              "why": "Service public."
+            },
+            {
+              "id": "m3q22",
+              "q": "La loi de 2004 concerne :",
+              "ok": "les élèves du public",
+              "no": [
+                "les retraités",
+                "les entreprises privées"
+              ],
+              "why": "Signes ostensibles."
+            },
+            {
+              "id": "m3q23",
+              "q": "La loi de 2010 interdit :",
+              "ok": "la dissimulation du visage dans l’espace public",
+              "no": [
+                "tout culte",
+                "les cloches"
+              ],
+              "why": "Ordre public."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Les valeurs de la République",
+          "duration": 9,
+          "essentiel": [
+            "## L’article premier",
+            "La Constitution de 1958 déclare : la France est une République **indivisible, laïque, démocratique et sociale**. Elle assure l’égalité devant la loi « sans distinction d’origine, de race ou de religion ».",
+            "## Liberté",
+            "Libertés d’opinion, d’expression, de réunion, d’association. Elles ont des **limites** fixées par la loi : diffamation, incitation à la haine.",
+            "## Égalité",
+            "L’égalité **juridique** ne garantit pas l’égalité **réelle**. De là des débats sur la redistribution, l’école, la parité entre femmes et hommes (révision de 1999) ou les politiques ciblées sur des territoires.",
+            "## Fraternité",
+            "En 2018, le **Conseil constitutionnel** lui reconnaît une valeur constitutionnelle, à propos de l’aide désintéressée à des étrangers.",
+            "## Indivisibilité et diversité",
+            "La République reconnaît des citoyens plutôt que des communautés. Depuis 2003, l’organisation est dite **décentralisée**, et les langues régionales sont mentionnées au patrimoine (2008).",
+            "## Un bloc de références",
+            "La Constitution renvoie à la Déclaration de 1789, au préambule de 1946 (droits sociaux) et à la Charte de l’environnement (2004, intégrée en 2005). Le Conseil constitutionnel contrôle la conformité des lois à cet ensemble.",
+            "## Principes et réalités",
+            "Une valeur proclamée n’est pas toujours appliquée : la citoyenneté des femmes en 1944, ou le statut des colonisés, le montrent. L’histoire étudie cet écart et la façon dont des mouvements s’en saisissent pour réclamer des droits.",
+            "Les juges précisent peu à peu la portée de ces principes."
+          ],
+          "approfondi": [
+            "## La devise",
+            "*Liberté, Égalité, Fraternité* apparaît sous la Révolution, devient officielle en 1848 et est inscrite dans les Constitutions de 1946 et 1958."
+          ],
+          "keyPoints": [
+            "Indivisible, laïque, démocratique, sociale.",
+            "2018 : fraternité.",
+            "Égalité juridique et réelle."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "La devise",
+              "params": {
+                "root": {
+                  "tag": "République",
+                  "children": [
+                    {
+                      "tag": "Liberté",
+                      "info": "Libertés individuelles et publiques."
+                    },
+                    {
+                      "tag": "Égalité",
+                      "info": "Devant la loi, débats sur l’égalité réelle."
+                    },
+                    {
+                      "tag": "Fraternité",
+                      "info": "Solidarité, principe reconnu par le juge."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Selon l’article premier, la République est :",
+              "ok": "indivisible, laïque, démocratique et sociale",
+              "no": [
+                "impériale et fédérale",
+                "monarchique"
+              ],
+              "why": "Constitution de 1958."
+            },
+            {
+              "id": "m3q32",
+              "q": "La fraternité est reconnue principe constitutionnel en :",
+              "ok": "2018",
+              "no": [
+                "1789",
+                "1905"
+              ],
+              "why": "Conseil constitutionnel."
+            },
+            {
+              "id": "m3q33",
+              "q": "Le préambule de 1946 porte surtout :",
+              "ok": "des droits sociaux",
+              "no": [
+                "la loi salique",
+                "l’indigénat"
+              ],
+              "why": "Bloc de constitutionnalité."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "La Déclaration de 1789 protège les opinions « même religieuses » si elles :",
+          "ok": "ne troublent pas l’ordre public",
+          "no": [
+            "sont catholiques",
+            "restent écrites"
+          ],
+          "why": "Limite."
+        },
+        {
+          "id": "m3e2",
+          "q": "Le Concordat dure en général jusqu’en :",
+          "ok": "1905",
+          "no": [
+            "1881",
+            "1958"
+          ],
+          "why": "Séparation."
+        },
+        {
+          "id": "m3e3",
+          "q": "La loi de 1905 refuse à l’État de :",
+          "ok": "salarier les cultes",
+          "no": [
+            "protéger la liberté",
+            "voter un budget"
+          ],
+          "why": "Article 2."
+        },
+        {
+          "id": "m3e4",
+          "q": "Le juge administratif suprême :",
+          "ok": "le Conseil d’État",
+          "no": [
+            "le Concordat",
+            "la Convention"
+          ],
+          "why": "Jurisprudence."
+        },
+        {
+          "id": "m3e5",
+          "q": "La parité est inscrite par la révision de :",
+          "ok": "1999",
+          "no": [
+            "1946",
+            "1962"
+          ],
+          "why": "Femmes et hommes."
+        },
+        {
+          "id": "m3e6",
+          "q": "Les libertés ont :",
+          "ok": "des limites fixées par la loi",
+          "no": [
+            "aucune limite",
+            "des limites secrètes"
+          ],
+          "why": "Cadre légal."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "La société depuis 1945",
+      "summary": "Croissance, mutations et crises.",
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Les Trente Glorieuses",
+          "duration": 8,
+          "essentiel": [
+            "## Une expression",
+            "**Jean Fourastié** nomme « **Trente Glorieuses** » (1979) les années d’environ 1945 à 1973, marquées par une croissance forte et régulière, autour de 5 % par an.",
+            "## Les moteurs",
+            "- Reconstruction, aide américaine du **plan Marshall**.",
+            "- **Planification** (Jean Monnet) et entreprises **nationalisées** (EDF, Renault).",
+            "- Gains de productivité, énergie peu chère.",
+            "- Ouverture du marché européen.",
+            "## Les Français changent",
+            "Le **baby-boom** rajeunit la société. L’immigration fournit une main-d’œuvre, venue d’Italie, d’Espagne, du Portugal et du Maghreb. L’**exode rural** s’accélère : les agriculteurs, plus d’un quart des actifs après la guerre, deviennent une petite minorité. Le secteur **tertiaire** domine.",
+            "## La consommation",
+            "Réfrigérateur, machine à laver, télévision, automobile se diffusent. Les congés payés s’allongent.",
+            "## La protection sociale",
+            "La **Sécurité sociale** (1945) couvre maladie, vieillesse, famille. Le **SMIG** (1950) devient SMIC en 1970.",
+            "## Les ombres",
+            "Crise du **logement** et bidonvilles (appel de l’abbé Pierre, 1954), travail à la chaîne, inégalités, atteintes à l’environnement. Les femmes obtiennent en 1965 le droit de travailler et d’ouvrir un compte sans l’autorisation du mari.",
+            "## Nuance",
+            "Le terme embellit : tous n’en profitent pas au même rythme, et la nostalgie fait oublier les conflits sociaux, comme ceux de 1968.",
+            "Les comparaisons avec d’autres pays européens montrent que cette croissance fut générale, à des rythmes différents, en Italie et en Allemagne notamment.",
+            "Elle transforme durablement les villes."
+          ],
+          "approfondi": [
+            "## Un débat",
+            "La croissance doit-elle beaucoup à l’État planificateur, ou surtout au rattrapage d’un retard sur les États-Unis ? Les économistes accordent du poids aux deux."
+          ],
+          "keyPoints": [
+            "Fourastié : 1945-1973.",
+            "Plan et nationalisations.",
+            "Baby-boom et tertiaire."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La grande croissance",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Sécurité sociale",
+                    "at": 5,
+                    "example": "La protection sociale est généralisée.",
+                    "translation": "1945"
+                  },
+                  {
+                    "label": "Plan Monnet",
+                    "at": 10,
+                    "example": "La modernisation est planifiée.",
+                    "translation": "1946"
+                  },
+                  {
+                    "label": "SMIG",
+                    "at": 20,
+                    "example": "Un salaire minimum est créé.",
+                    "translation": "1950"
+                  },
+                  {
+                    "label": "Premier choc pétrolier",
+                    "at": 95,
+                    "example": "La croissance se brise.",
+                    "translation": "1973"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Qui forge l’expression « Trente Glorieuses » ?",
+              "ok": "Jean Fourastié",
+              "no": [
+                "Jean Monnet",
+                "Charles de Gaulle"
+              ],
+              "why": "Ouvrage de 1979."
+            },
+            {
+              "id": "m4q12",
+              "q": "Une femme mariée peut travailler sans l’accord du mari depuis :",
+              "ok": "1965",
+              "no": [
+                "1905",
+                "1981"
+              ],
+              "why": "Réforme."
+            },
+            {
+              "id": "m4q13",
+              "q": "Le SMIG est créé en :",
+              "ok": "1950",
+              "no": [
+                "1936",
+                "1973"
+              ],
+              "why": "Salaire minimum."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Mai 68 et les mutations culturelles",
+          "duration": 8,
+          "essentiel": [
+            "## Les trois temps",
+            "| Temps | Faits |",
+            "|---|---|",
+            "| étudiant | Nanterre, barricades au Quartier latin |",
+            "| social | grève générale, environ 7 à 10 millions de grévistes |",
+            "| politique | dissolution et large victoire gaulliste en juin |",
+            "## Les accords de Grenelle",
+            "Ils prévoient une forte hausse du salaire minimum et des droits syndicaux dans l’entreprise. La base les juge d’abord insuffisants.",
+            "## Les causes",
+            "Universités saturées, hiérarchies rigides, conditions de travail, jeunesse nombreuse, contexte international (guerre du Vietnam, mouvements dans plusieurs pays).",
+            "## Les effets",
+            "À court terme, le pouvoir se maintient ; de Gaulle démissionne en **1969** après un référendum perdu. À long terme, les rapports d’autorité évoluent à l’école, dans la famille et au travail.",
+            "## Les femmes",
+            "Le **MLF** naît vers 1970. La loi **Neuwirth** (1967) avait autorisé la contraception ; la loi **Veil** (1975) autorise l’IVG ; en 1975 aussi, le divorce par consentement mutuel est instauré.",
+            "## Interprétations",
+            "Révolte contre l’autorité, crise sociale classique, ou accélération de changements déjà engagés ? Les historiens insistent sur la diversité des « 68 » : Paris et province, ouvriers, paysans, lycéens.",
+            "## Méthode",
+            "Les archives, la presse, les tracts et les témoignages donnent des images différentes ; les anciens acteurs ont aussi réécrit leurs souvenirs.",
+            "Le sujet reste l’objet de relectures à chaque anniversaire.",
+            "Il faut aussi distinguer le mouvement lui-même des symboles qu’on lui a attachés depuis, parfois pour le célébrer, parfois pour le condamner."
+          ],
+          "approfondi": [
+            "## Une jeunesse nombreuse",
+            "Le nombre d’étudiants a fortement augmenté dans les années 1960, sans que l’organisation des universités suive le même rythme."
+          ],
+          "keyPoints": [
+            "Trois temps : étudiant, social, politique.",
+            "Grenelle.",
+            "1975 : loi Veil."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La mobilisation",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🎓",
+                    "label": "Étudiants"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏭",
+                    "label": "Grévistes"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏛️",
+                    "label": "Pouvoir"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "extension",
+                    "text": "Le mouvement gagne les usines."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "pression",
+                    "text": "La grève paralyse le pays."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Les accords conclus en mai 1968 sont ceux de :",
+              "ok": "Grenelle",
+              "no": [
+                "Évian",
+                "Matignon de 1936"
+              ],
+              "why": "Salaires et droits."
+            },
+            {
+              "id": "m4q22",
+              "q": "La loi Neuwirth autorise :",
+              "ok": "la contraception",
+              "no": [
+                "le divorce pour la première fois",
+                "le vote à 18 ans"
+              ],
+              "why": "1967."
+            },
+            {
+              "id": "m4q23",
+              "q": "De Gaulle démissionne en :",
+              "ok": "1969",
+              "no": [
+                "1968",
+                "1981"
+              ],
+              "why": "Référendum perdu."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Crises et transformations depuis 1973",
+          "duration": 8,
+          "essentiel": [
+            "## La fin de la croissance forte",
+            "Les **chocs pétroliers** de 1973 et 1979 ouvrent une période de croissance plus faible, d’inflation puis de **chômage de masse** durable.",
+            "## Désindustrialisation",
+            "Sidérurgie, mines, textile perdent des emplois, avec des effets sévères dans le Nord et l’Est. Les services dominent.",
+            "## Des politiques",
+            "En 1981, relance et nationalisations ; en **1983**, « tournant de la rigueur » pour rester dans le système monétaire européen. À partir de 1986, des **privatisations**. Création du **RMI** (1988), remplacé par le RSA ; passage aux **35 heures** (lois de 1998 et 2000).",
+            "## Territoires et société",
+            "La **décentralisation** (lois Defferre, 1982) donne plus de pouvoirs aux collectivités. Des quartiers populaires concentrent les difficultés ; les émeutes de 2005 les mettent en lumière.",
+            "## La vie politique",
+            "Alternances, cohabitations, montée de l’abstention et de partis contestataires. Le **mouvement des gilets jaunes** (2018) part d’une taxe sur les carburants et exprime des attentes sur le pouvoir de vivre et la représentation.",
+            "## Nouveaux enjeux",
+            "Numérique, vieillissement, environnement, dette publique.",
+            "## La prudence du présent",
+            "Pour les événements récents, les archives sont incomplètes et le recul manque : on distingue les faits établis, les analyses et les opinions. C’est l’**histoire du temps présent**.",
+            "On peut comparer avec les voisins européens avant de juger une évolution typiquement française.",
+            "Les effets varient selon les générations et les territoires."
+          ],
+          "approfondi": [
+            "## Des indicateurs",
+            "Chômage, inflation, dette : lisez toujours la définition et la source d’un chiffre, comme celles de l’INSEE, avant de comparer deux périodes."
+          ],
+          "keyPoints": [
+            "1973 : rupture.",
+            "1983 : rigueur.",
+            "1982 : décentralisation."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Depuis le choc pétrolier",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "Choc",
+                    "at": 5,
+                    "example": "Le prix du pétrole flambe.",
+                    "translation": "1973"
+                  },
+                  {
+                    "label": "Alternance",
+                    "at": 25,
+                    "example": "La gauche accède au pouvoir.",
+                    "translation": "1981"
+                  },
+                  {
+                    "label": "RMI",
+                    "at": 35,
+                    "example": "Un revenu minimum est créé.",
+                    "translation": "1988"
+                  },
+                  {
+                    "label": "Maastricht",
+                    "at": 45,
+                    "example": "Les Français approuvent le traité de justesse.",
+                    "translation": "1992"
+                  },
+                  {
+                    "label": "Crise financière",
+                    "at": 75,
+                    "example": "Une récession frappe le monde.",
+                    "translation": "2008"
+                  },
+                  {
+                    "label": "Pandémie",
+                    "at": 95,
+                    "example": "Le pays est confiné.",
+                    "translation": "2020"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Le « tournant de la rigueur » date de :",
+              "ok": "1983",
+              "no": [
+                "1973",
+                "2008"
+              ],
+              "why": "Gouvernement de gauche."
+            },
+            {
+              "id": "m4q32",
+              "q": "Les lois de décentralisation de 1982 sont dites :",
+              "ok": "lois Defferre",
+              "no": [
+                "lois Ferry",
+                "loi Veil"
+              ],
+              "why": "Ministre de l’Intérieur."
+            },
+            {
+              "id": "m4q33",
+              "q": "Pour le temps présent, il manque surtout :",
+              "ok": "du recul et des archives",
+              "no": [
+                "des faits",
+                "des dates"
+              ],
+              "why": "Prudence."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Le plan Marshall est :",
+          "ok": "une aide américaine",
+          "no": [
+            "un impôt royal",
+            "un traité colonial"
+          ],
+          "why": "Reconstruction."
+        },
+        {
+          "id": "m4e2",
+          "q": "Jean Monnet est lié à :",
+          "ok": "la planification",
+          "no": [
+            "la Terreur",
+            "la laïcité de 1905"
+          ],
+          "why": "Modernisation."
+        },
+        {
+          "id": "m4e3",
+          "q": "La grève de mai 68 rassemble environ :",
+          "ok": "7 à 10 millions de personnes",
+          "no": [
+            "10 000",
+            "60 millions"
+          ],
+          "why": "Grève générale."
+        },
+        {
+          "id": "m4e4",
+          "q": "La loi Veil date de :",
+          "ok": "1975",
+          "no": [
+            "1944",
+            "2000"
+          ],
+          "why": "IVG."
+        },
+        {
+          "id": "m4e5",
+          "q": "Le RMI est créé en :",
+          "ok": "1988",
+          "no": [
+            "1950",
+            "2012"
+          ],
+          "why": "Revenu minimum."
+        },
+        {
+          "id": "m4e6",
+          "q": "La désindustrialisation touche fortement :",
+          "ok": "le Nord et l’Est",
+          "no": [
+            "aucune région",
+            "seulement la Corse"
+          ],
+          "why": "Mines et acier."
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "La France dans l’Europe et le monde",
+      "summary": "Puissance, alliances et construction européenne.",
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Construire l’Europe",
+          "duration": 8,
+          "essentiel": [
+            "## Une idée d’après-guerre",
+            "Empêcher une nouvelle guerre entre la France et l’Allemagne en liant leurs économies. Le **9 mai 1950**, **Robert Schuman**, inspiré par Jean Monnet, propose de mettre en commun le charbon et l’acier : la **CECA** (1951) réunit six pays.",
+            "## Les étapes",
+            "| Année | Étape |",
+            "|---|---|",
+            "| 1954 | la France rejette la défense commune (CED) |",
+            "| 1957 | traité de Rome : CEE |",
+            "| 1962 | politique agricole commune |",
+            "| 1992 | Maastricht : Union européenne |",
+            "| 2005 | les Français rejettent le traité constitutionnel |",
+            "| 2007 | traité de Lisbonne |",
+            "## Deux visions",
+            "**Intergouvernementale** : les États décident entre eux, position défendue par de Gaulle. **Supranationale** ou fédérale : des institutions communes s’imposent aux États. L’Union mêle les deux.",
+            "## Le couple franco-allemand",
+            "Le traité de l’**Élysée** (1963) organise la coopération. Il n’exclut pas les désaccords.",
+            "## Les institutions",
+            "Commission (propose), Parlement élu depuis 1979 et Conseil de l’UE (votent), Conseil européen (oriente), Cour de justice (interprète).",
+            "## Les débats",
+            "Souveraineté, démocratie, économie, frontières. Le référendum de 2005 montre une société divisée. Étudier l’Europe, c’est analyser des compromis successifs plutôt qu’une marche inévitable.",
+            "La construction avance souvent par crises : un blocage oblige à trouver un nouvel accord. Élargie de six à vingt-sept membres, avec le départ du Royaume-Uni en 2020, l’Union doit concilier des intérêts nombreux, ce qui ravive la question de ses règles de décision.",
+            "Ces choix engagent la France à long terme."
+          ],
+          "approfondi": [
+            "## Schengen",
+            "Les accords de Schengen, signés à partir de 1985, organisent la suppression des contrôles aux frontières intérieures, avec des rétablissements temporaires possibles."
+          ],
+          "keyPoints": [
+            "1950 : déclaration Schuman.",
+            "1957 : Rome. 1992 : Maastricht.",
+            "Intergouvernemental et supranational."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "La construction européenne",
+              "params": {
+                "lang": "fr-FR",
+                "items": [
+                  {
+                    "label": "CECA",
+                    "at": 10,
+                    "example": "Charbon et acier sont mis en commun.",
+                    "translation": "1951"
+                  },
+                  {
+                    "label": "Traité de Rome",
+                    "at": 25,
+                    "example": "Un marché commun est créé.",
+                    "translation": "1957"
+                  },
+                  {
+                    "label": "Traité de l’Élysée",
+                    "at": 35,
+                    "example": "La France et l’Allemagne scellent leur coopération.",
+                    "translation": "1963"
+                  },
+                  {
+                    "label": "Maastricht",
+                    "at": 70,
+                    "example": "L’Union européenne est créée.",
+                    "translation": "1992"
+                  },
+                  {
+                    "label": "Euro",
+                    "at": 90,
+                    "example": "La monnaie circule.",
+                    "translation": "2002"
+                  }
+                ],
+                "legend": [
+                  "avant",
+                  "",
+                  "après"
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Qui présente la déclaration du 9 mai 1950 ?",
+              "ok": "Robert Schuman",
+              "no": [
+                "Aristide Briand",
+                "François Mitterrand"
+              ],
+              "why": "Pool charbon-acier."
+            },
+            {
+              "id": "m5q12",
+              "q": "Le traité de Rome crée :",
+              "ok": "un marché commun",
+              "no": [
+                "l’euro",
+                "l’ONU"
+              ],
+              "why": "CEE, 1957."
+            },
+            {
+              "id": "m5q13",
+              "q": "En 2005, les Français :",
+              "ok": "rejettent le traité constitutionnel",
+              "no": [
+                "adoptent l’euro",
+                "quittent l’Union"
+              ],
+              "why": "Référendum."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Puissance et alliances",
+          "duration": 8,
+          "essentiel": [
+            "## L’héritage gaullien",
+            "Dans la guerre froide, la France appartient au camp occidental mais veut son **autonomie** : arme **nucléaire** (premier essai en 1960), reconnaissance de la Chine populaire (1964), retrait du **commandement intégré de l’OTAN** (1966), sans quitter l’Alliance. Elle le réintègre en 2009.",
+            "## Les instruments",
+            "- Membre permanent du **Conseil de sécurité** de l’ONU, avec droit de **veto**.",
+            "- Dissuasion nucléaire.",
+            "- Présence outre-mer, qui donne un vaste domaine maritime.",
+            "- **Francophonie** et réseaux culturels.",
+            "## Intervenir",
+            "Opérations extérieures en Afrique, au Proche-Orient, dans les Balkans. En 2003, la France s’oppose à l’invasion de l’Irak à l’ONU. Des interventions, comme au Sahel, ont été contestées puis terminées.",
+            "## Des limites",
+            "Une puissance **moyenne** : moins de poids démographique et économique que les géants. Elle agit souvent par l’Europe et les coalitions.",
+            "## Un débat",
+            "Autonomie nationale, défense européenne ou alliance atlantique ? La question traverse les gouvernements depuis 1945.",
+            "## Analyser une politique étrangère",
+            "Distinguez les **discours** (grandeur, droits de l’homme), les **intérêts** (sécurité, commerce, énergie) et les **moyens** réellement disponibles.",
+            "## Continuités",
+            "Malgré les alternances, les grandes orientations changent souvent moins que les programmes ne l’annoncent.",
+            "Les attentats et les conflits récents ont aussi relancé les discussions sur les moyens militaires et les alliances.",
+            "Le budget de la défense en fixe aussi les limites concrètes.",
+            "Comparez avec nos voisins."
+          ],
+          "approfondi": [
+            "## Le domaine réservé",
+            "L’expression désigne l’usage selon lequel le président domine la défense et la diplomatie. La Constitution partage pourtant des compétences avec le gouvernement."
+          ],
+          "keyPoints": [
+            "1966 : retrait du commandement intégré.",
+            "Siège permanent à l’ONU.",
+            "Puissance moyenne agissant par alliances."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "Les leviers",
+              "params": {
+                "root": {
+                  "tag": "Puissance",
+                  "children": [
+                    {
+                      "tag": "Défense",
+                      "info": "Dissuasion nucléaire, interventions."
+                    },
+                    {
+                      "tag": "Diplomatie",
+                      "info": "Siège permanent à l’ONU."
+                    },
+                    {
+                      "tag": "Économie",
+                      "info": "Entreprises, zone euro."
+                    },
+                    {
+                      "tag": "Culture",
+                      "info": "Langue, Francophonie."
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "En 1966, la France quitte :",
+              "ok": "le commandement intégré de l’OTAN",
+              "no": [
+                "l’ONU",
+                "la CEE"
+              ],
+              "why": "Sans quitter l’Alliance."
+            },
+            {
+              "id": "m5q22",
+              "q": "À l’ONU, la France dispose :",
+              "ok": "d’un droit de veto",
+              "no": [
+                "d’aucun siège",
+                "d’un siège tournant seulement"
+              ],
+              "why": "Membre permanent."
+            },
+            {
+              "id": "m5q23",
+              "q": "En 2003, la France s’oppose à :",
+              "ok": "l’invasion de l’Irak",
+              "no": [
+                "la création de l’euro",
+                "l’élargissement de l’ONU"
+              ],
+              "why": "Conseil de sécurité."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "La France dans l’histoire globale",
+          "duration": 9,
+          "essentiel": [
+            "## Changer d’échelle",
+            "L’**histoire globale** ou connectée refuse de raconter la France en vase clos. Elle suit les circulations de personnes, de marchandises, d’idées et de maladies.",
+            "## Des exemples",
+            "| Sujet | Lecture nationale | Lecture globale |",
+            "|---|---|---|",
+            "| 1789 | événement français | cycle de révolutions atlantiques, avec l’Amérique et Haïti |",
+            "| peste de 1348 | crise du royaume | pandémie venue d’Asie par les routes commerciales |",
+            "| industrialisation | retard français | chemins différents selon les pays |",
+            "| 1914-1918 | guerre franco-allemande | guerre mondiale, avec des soldats de tous les continents |",
+            "## Les migrations",
+            "La France est depuis le XIXe siècle un grand pays d’**immigration** : Belges, Italiens, Polonais, Espagnols, Portugais, Maghrébins, Africains, Asiatiques. Elle a aussi connu des départs et des exils.",
+            "## Une ouverture, pas un effacement",
+            "La nation reste un cadre important : lois, langue, institutions. Changer d’échelle permet de mieux voir ce qui est **singulier** et ce qui est partagé. Un ouvrage collectif, *Histoire mondiale de la France* (2017), a relancé ce débat.",
+            "## Une synthèse personnelle",
+            "Pour répondre à une question d’histoire : définir les mots, situer dans le temps, mobiliser des faits sourcés, présenter plusieurs causes, signaler les débats, puis conclure avec mesure. Comparez enfin avec un autre pays ou une autre époque.",
+            "Variez les échelles : locale, nationale, mondiale.",
+            "Cette méthode vaut pour toute période.",
+            "Restez curieux et précis."
+          ],
+          "approfondi": [
+            "## Partir d’un objet",
+            "Un bol de chocolat, un tissu de coton ou une pomme de terre permettent de suivre des routes commerciales, des savoirs et des rapports de domination."
+          ],
+          "keyPoints": [
+            "Histoire globale : circulations.",
+            "Révolutions atlantiques.",
+            "Grand pays d’immigration."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Des circulations",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌍",
+                    "label": "Monde"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🇫🇷",
+                    "label": "France"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔁",
+                    "label": "Échanges"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "influences",
+                    "text": "Idées, personnes et produits arrivent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "diffusion",
+                    "text": "La France exporte aussi les siens."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "L’histoire globale étudie surtout :",
+              "ok": "les circulations et connexions",
+              "no": [
+                "un seul village",
+                "les seuls rois"
+              ],
+              "why": "Changer d’échelle."
+            },
+            {
+              "id": "m5q32",
+              "q": "Dans une lecture globale, 1789 appartient :",
+              "ok": "aux révolutions atlantiques",
+              "no": [
+                "à la féodalité",
+                "à la Reconquête"
+              ],
+              "why": "Avec l’Amérique et Haïti."
+            },
+            {
+              "id": "m5q33",
+              "q": "Depuis le XIXe siècle, la France est :",
+              "ok": "un grand pays d’immigration",
+              "no": [
+                "un pays fermé",
+                "sans étrangers"
+              ],
+              "why": "Vagues successives."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "La CECA réunit en 1951 :",
+          "ok": "six pays",
+          "no": [
+            "vingt-sept pays",
+            "deux pays"
+          ],
+          "why": "Fondateurs."
+        },
+        {
+          "id": "m5e2",
+          "q": "La défense commune rejetée en 1954 :",
+          "ok": "la CED",
+          "no": [
+            "la CEE",
+            "la PAC"
+          ],
+          "why": "Assemblée nationale."
+        },
+        {
+          "id": "m5e3",
+          "q": "Le Parlement européen est élu au suffrage direct depuis :",
+          "ok": "1979",
+          "no": [
+            "1951",
+            "2007"
+          ],
+          "why": "Première élection."
+        },
+        {
+          "id": "m5e4",
+          "q": "Le premier essai nucléaire français date de :",
+          "ok": "1960",
+          "no": [
+            "1945",
+            "1981"
+          ],
+          "why": "Sahara."
+        },
+        {
+          "id": "m5e5",
+          "q": "La peste de 1348 arrive :",
+          "ok": "par les routes commerciales",
+          "no": [
+            "de la Lune",
+            "avec les Trente Glorieuses"
+          ],
+          "why": "Pandémie."
+        },
+        {
+          "id": "m5e6",
+          "q": "Un bon raisonnement historique présente :",
+          "ok": "plusieurs causes et les débats",
+          "no": [
+            "une cause unique certaine",
+            "aucune date"
+          ],
+          "why": "Méthode."
+        }
+      ]
+    }
+  ]
+}

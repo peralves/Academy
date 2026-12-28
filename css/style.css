@@ -13,6 +13,7 @@
 [data-cat="langues"] { --accent: light-dark(#d6336c, #ff7aa8); }
 [data-cat="electronique"] { --accent: light-dark(#b45309, #fbbf4d); }
 [data-cat="domotique"] { --accent: light-dark(#087f5b, #3ddba9); }
+[data-cat="histoire"] { --accent: light-dark(#b42318, #ff9a8f); }
 [data-cat="programmation"] { --accent: light-dark(#1c64d9, #6ea8ff); }
 :root, [data-cat] { --soft: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
 

@@ -1,11 +1,11 @@
 // Illustrations pour les langues : frise des temps, scène de vocabulaire, phrase mobile.
 import { h, player, speak, reducedMotion } from './core.js';
 
-export function timeline(el, { items, lang = 'en-GB' }) {
+export function timeline(el, { items, lang = 'en-GB', legend }) {
   const span = h('span', { class: 'tl-span' });
   const track = h('div', { class: 'tl', role: 'img', 'aria-label': 'Frise du temps' },
-    h('div', { class: 'tl-track' }, span, h('span', { class: 'tl-now' })),
-    h('div', { class: 'tl-legend' }, h('span', {}, 'passé'), h('span', {}, 'maintenant'), h('span', {}, 'futur')));
+    h('div', { class: 'tl-track' }, span, legend ? null : h('span', { class: 'tl-now' })),
+    h('div', { class: 'tl-legend' }, (legend ?? ['passé', 'maintenant', 'futur']).map(t => h('span', {}, t))));
   const sentence = h('p', { class: 'example', lang });
   const translation = h('p', { class: 'caption' });
   const tag = h('strong', {});
