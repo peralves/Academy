@@ -31,7 +31,9 @@
             "Si l’on échantillonne trop lentement, des fréquences élevées apparaissent comme de **fausses fréquences basses** : c’est le **repliement** (aliasing). Une fois les mesures prises, on ne peut plus distinguer le vrai du faux.",
             "La parade : un **filtre anti-repliement**, filtre **passe-bas** placé **avant** le CAN.",
             "## Sur Arduino",
-            "`analogRead(A0)` renvoie de 0 à 1023. La conversion en volts : `tension = lecture * 5.0 / 1024`."
+            "`analogRead(A0)` renvoie de 0 à 1023. La conversion en volts : `tension = lecture * 5.0 / 1024`.",
+            "## Un calcul complet",
+            "Avec 12 bits sous 3,3 V, le pas vaut 3,3 / 4096 ≈ 0,8 mV. Une lecture de 1000 correspond donc à environ 0,81 V. Le bruit de la carte dépasse souvent ce pas : moyenner plusieurs mesures stabilise le résultat."
           ],
           "approfondi": [
             "## Ce qui limite la précision",
@@ -116,7 +118,9 @@
             "Wire.write(0x00);              // registre voulu",
             "Wire.endTransmission(false);",
             "Wire.requestFrom(0x48, 2);     // lire 2 octets",
-            "```"
+            "```",
+            "## Dépanner un bus muet",
+            "Vérifiez la masse commune, les résistances de tirage et la tension des modules. Un petit programme « scanner » interroge toutes les adresses et affiche celles qui répondent."
           ],
           "approfondi": [
             "## Débits et longueur",

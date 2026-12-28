@@ -35,7 +35,7 @@
             "```",
             "`setTimeout(f, 0)` ne signifie pas « tout de suite » : f s’exécute **après le code courant et les microtâches**.",
             "## Figer une page",
-            "Une microtâche qui en crée sans fin une autre vide jamais sa file : **le rendu est bloqué**.",
+            "Une microtâche qui en crée sans fin une autre ne vide jamais sa file : **le rendu est bloqué**.",
             "## Les calculs lourds",
             "Un **Web Worker** exécute du code sur un autre fil et communique par messages, sans figer l’interface.",
             "```",
@@ -43,7 +43,9 @@
             "worker.postMessage(donnees);",
             "worker.onmessage = e => afficher(e.data);",
             "```",
-            "Un worker n’a pas accès au DOM."
+            "Un worker n’a pas accès au DOM.",
+            "## Lire un comportement",
+            "Si un message « Calcul en cours » n’apparaît qu’après le calcul, c’est que le rendu attend la fin du code synchrone. Découpez le travail en morceaux avec *setTimeout*, ou confiez-le à un worker, pour laisser le navigateur dessiner."
           ],
           "approfondi": [
             "## requestAnimationFrame",
@@ -180,7 +182,9 @@
             "| Cookie **HttpOnly** | **illisible par JavaScript** |",
             "| Cookie Secure | envoyé seulement en HTTPS |",
             "| Cookie SameSite | limite l’envoi depuis d’autres sites |",
-            "Elles réduisent les dégâts mais ne remplacent pas l’échappement."
+            "Elles réduisent les dégâts mais ne remplacent pas l’échappement.",
+            "## Se relire",
+            "Cherchez *innerHTML* dans votre code et justifiez chaque usage."
           ],
           "approfondi": [
             "## Une CSP de départ",
@@ -307,7 +311,9 @@
             "```",
             "Le HTML, lui, est en `no-cache` pour toujours désigner les bons fichiers.",
             "## Données personnelles",
-            "Une page de compte : `private`. Des données très sensibles : `no-store`."
+            "Une page de compte : `private`. Des données très sensibles : `no-store`.",
+            "## Observer le cache",
+            "Dans l’onglet Réseau, la colonne de taille indique si une réponse vient du cache, et le code 304 signale une revalidation réussie. Décochez « Désactiver le cache » pour voir le comportement réel d’un visiteur qui revient sur la page."
           ],
           "approfondi": [
             "## Sans Cache-Control",

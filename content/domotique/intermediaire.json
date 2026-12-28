@@ -189,7 +189,9 @@
             "## LWT, la dernière volonté",
             "À sa connexion, un appareil confie au broker un message à publier **s’il disparaît anormalement** (coupure, panne), par exemple `maison/capteur1/status offline`.",
             "## Protéger le broker",
-            "Qui contrôle le broker peut commander la maison : identifiant et mot de passe obligatoires, et **jamais exposé sur Internet**."
+            "Qui contrôle le broker peut commander la maison : identifiant et mot de passe obligatoires, et **jamais exposé sur Internet**.",
+            "## Un exemple de bout en bout",
+            "Un capteur publie *21.4* sur *maison/salon/temperature*. La box, abonnée à *maison/+/temperature*, enregistre la valeur ; un écran abonné au même sujet l’affiche. Pour allumer la lampe, la box publie *ON* sur *maison/salon/lampe/set*."
           ],
           "approfondi": [
             "## Qualité de service",
@@ -351,7 +353,9 @@
             "| parallel | une seconde exécution démarre |",
             "Avec `restart`, la lumière reste allumée tant qu’il y a du mouvement.",
             "## Comprendre un échec",
-            "Les **traces** de l’automatisation montrent chaque étape : quel déclencheur, quelle condition a échoué, quelle action a été lancée."
+            "Les **traces** de l’automatisation montrent chaque étape : quel déclencheur, quelle condition a échoué, quelle action a été lancée.",
+            "## Lire la règle à voix haute",
+            "Quand le capteur du couloir passe à *on*, et si le soleil est couché, allumer, attendre deux minutes, éteindre."
           ],
           "approfondi": [
             "## Attendre un état",

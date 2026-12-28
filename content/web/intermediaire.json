@@ -45,7 +45,13 @@
             "```",
             "[10, 9, 1].sort();                 // [1, 10, 9]",
             "[10, 9, 1].sort((a, b) => a - b);  // [1, 9, 10]",
-            "```"
+            "```",
+            "## Sur des objets",
+            "```",
+            "const chers = produits.filter(p => p.prix > 10).map(p => p.nom);",
+            "```",
+            "On obtient les noms des produits à plus de 10 €. La phrase se lit dans l’ordre : filtrer, puis transformer. Pour chercher un seul élément, *find* est plus direct ; pour une réponse oui ou non, *some* et *every*. Pour trier sans modifier l’original, copiez d’abord : *[...liste].sort(…)*.",
+            "Essayez chaque ligne dans la console du navigateur."
           ],
           "approfondi": [
             "## Copier avant de trier",
@@ -182,7 +188,11 @@
             "  const valeur = form.querySelector('input').value;",
             "});",
             "```",
-            "Puis `form.reset()` vide les champs."
+            "Puis `form.reset()` vide les champs.",
+            "## Exemple : supprimer une tâche",
+            "Chaque ligne contient un bouton « × » avec la classe *supprimer*. L’écouteur placé sur la liste teste *event.target.closest('.supprimer')*, puis retire la ligne parente. Les tâches ajoutées plus tard fonctionnent sans aucun code supplémentaire.",
+            "Pensez à mettre aussi à jour vos données, et pas seulement l’écran, sinon la tâche réapparaît au rechargement.",
+            "Vérifiez dans la console après chaque étape."
           ],
           "approfondi": [
             "## classList et dataset",
@@ -289,7 +299,9 @@
             "## CORS",
             "Une page ne peut lire la réponse d’un **autre domaine** que si ce serveur l’autorise par des en-têtes. C’est **le navigateur** qui applique cette règle.",
             "## Les secrets",
-            "Tout le code envoyé au navigateur est lisible : une **clé d’API secrète reste côté serveur**, jamais dans le JavaScript client ni dans l’URL."
+            "Tout le code envoyé au navigateur est lisible : une **clé d’API secrète reste côté serveur**, jamais dans le JavaScript client ni dans l’URL.",
+            "## Montrer l’attente",
+            "Affichez « Chargement… » avant l’appel, puis le résultat ou l’erreur. Sans cela, la page semble figée."
           ],
           "approfondi": [
             "## Envoyer des données",

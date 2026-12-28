@@ -255,7 +255,11 @@
             "```",
             "Pour convertir : valeur = rapport × 255. Ainsi 0,75 × 255 ≈ 191.",
             "## Usages",
-            "Luminosité d’une LED, vitesse d’un moteur (avec transistor), puissance d’un chauffage basse tension, position d’un servomoteur."
+            "Luminosité d’une LED, vitesse d’un moteur (avec transistor), puissance d’un chauffage basse tension, position d’un servomoteur.",
+            "## La fréquence compte",
+            "Trop lente, la PWM fait clignoter une LED : à 10 Hz, l’œil voit les extinctions. Au-delà de quelques centaines de hertz, la lumière paraît continue. Sur une carte Uno, la fréquence est d’environ 490 Hz sur la plupart des broches PWM, et 980 Hz sur les broches 5 et 6.",
+            "## Prudence avec les moteurs",
+            "La broche ne fournit que le signal : un transistor et une diode de roue libre portent le courant du moteur."
           ],
           "approfondi": [
             "## Fréquences",

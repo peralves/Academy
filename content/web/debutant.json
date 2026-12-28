@@ -51,7 +51,9 @@
             "## L’attribut alt",
             "`alt` **décrit l’image** pour les personnes qui ne la voient pas (lecteur d’écran) et s’affiche si l’image ne charge pas : `<img src=\"chat.jpg\" alt=\"Chat roux endormi sur un clavier\">`. Une image purement décorative reçoit `alt=\"\"`.",
             "## L’imbrication",
-            "Les éléments se ferment dans l’ordre inverse de leur ouverture : `<p>Un <strong>mot</strong></p>`. La page forme ainsi un **arbre**."
+            "Les éléments se ferment dans l’ordre inverse de leur ouverture : `<p>Un <strong>mot</strong></p>`. La page forme ainsi un **arbre**.",
+            "## Vérifier sa page",
+            "Enregistrez le fichier sous *index.html*, ouvrez-le dans le navigateur, puis inspectez l’arbre avec F12."
           ],
           "approfondi": [
             "## Les balises qui ont du sens",
@@ -182,7 +184,9 @@
             "Par défaut, `width` ne concerne que le contenu. Avec `width: 100px` et `padding: 10px`, l’élément occupe 100 + 10 + 10 = **120 px** (plus la bordure).",
             "Avec `box-sizing: border-box`, padding et bordure sont **inclus** dans les 100 px.",
             "## Propriétés courantes",
-            "`color`, `background`, `font-family`, `font-size`, `margin`, `padding`, `border-radius`, `text-align`."
+            "`color`, `background`, `font-family`, `font-size`, `margin`, `padding`, `border-radius`, `text-align`.",
+            "## Essayer en direct",
+            "Dans les outils de développement, sélectionnez un élément et modifiez ses valeurs : le résultat s’affiche aussitôt. Le schéma du modèle de boîte montre les marges et le padding réels. Ces essais sont perdus au rechargement : recopiez les bonnes valeurs dans votre fichier."
           ],
           "approfondi": [
             "## Unités",
@@ -293,7 +297,10 @@
             "## Afficher du texte en sécurité",
             "Utilisez **textContent** : le texte est affiché tel quel. `innerHTML` l’interpréterait comme du HTML, et un texte saisi par un visiteur pourrait injecter du code.",
             "## Voir les erreurs",
-            "Ouvrez les outils de développement (**F12**), onglet **Console** : les erreurs y apparaissent, ainsi que vos `console.log()`."
+            "Ouvrez les outils de développement (**F12**), onglet **Console** : les erreurs y apparaissent, ainsi que vos `console.log()`.",
+            "## Suivre le déroulement",
+            "Au chargement, le script trouve le bouton et lui attache la fonction, sans l’exécuter. Elle ne s’exécute qu’au clic. Si *querySelector* renvoie *null*, *addEventListener* provoque une erreur : vérifiez le sélecteur et que le script se charge en *module*.",
+            "Rechargez ensuite la page."
           ],
           "approfondi": [
             "## Les conditions",

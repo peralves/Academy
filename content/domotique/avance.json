@@ -160,7 +160,9 @@
             "- Automatiques et régulières.",
             "- **Stockées ailleurs** que sur la box : une carte SD finit par mourir.",
             "- **Testées** : une sauvegarde jamais restaurée n’est qu’une hypothèse.",
-            "- Protégées, car elles contiennent des mots de passe."
+            "- Protégées, car elles contiennent des mots de passe.",
+            "## Faire un essai",
+            "Coupez volontairement la box Internet, puis la box domotique, et notez ce qui fonctionne encore. Cet essai de quelques minutes révèle les dépendances oubliées, comme une lampe qui n’a plus aucune commande murale."
           ],
           "approfondi": [
             "## Choisir le stockage",
@@ -303,7 +305,11 @@
             "## Les durées minimales",
             "Imposer par exemple 10 minutes minimum de marche et d’arrêt **protège l’équipement de chauffage** (chaudière, compresseur de pompe à chaleur) des cycles courts.",
             "## Choisir la largeur",
-            "Trop étroite : commutations fréquentes. Trop large : inconfort. 0,5 °C à 1 °C est un point de départ courant."
+            "Trop étroite : commutations fréquentes. Trop large : inconfort. 0,5 °C à 1 °C est un point de départ courant.",
+            "## Dans Home Assistant",
+            "On écrit deux automatisations, ou une seule avec deux déclencheurs de type *numeric_state* : l’un *below: 18.7* pour allumer, l’autre *above: 19.3* pour éteindre. Entre ces valeurs, aucune règle ne se déclenche : l’état précédent est donc conservé.",
+            "## Le même principe ailleurs",
+            "La ventilation d’une salle de bains peut démarrer au-dessus de 65 % d’humidité et ne s’arrêter que sous 55 %. Un arrosage ou un éclairage selon la luminosité suivent la même idée."
           ],
           "approfondi": [
             "## Régulation proportionnelle",

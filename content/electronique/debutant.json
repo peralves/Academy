@@ -219,7 +219,9 @@
             "Exemple : 9 V, R1 = 2 kΩ, R2 = 1 kΩ → 9 × 1 / 3 = **3 V** (et 6 V aux bornes de R1).",
             "La plus grande résistance reçoit la plus grande part.",
             "## Vérifier un calcul",
-            "En série : U1 + U2 = U. En parallèle : I1 + I2 = I total."
+            "En série : U1 + U2 = U. En parallèle : I1 + I2 = I total.",
+            "## Exemple chiffré",
+            "Deux lampes de 100 Ω en série sous 10 V : le courant vaut 0,05 A et chacune reçoit 5 V. En parallèle, chacune reçoit 10 V et consomme 0,1 A : la source fournit 0,2 A."
           ],
           "approfondi": [
             "## Des capteurs avec un diviseur",

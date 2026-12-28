@@ -279,7 +279,9 @@
             "## Les règles du confort",
             "- Gardez une **commande manuelle** : la maison doit rester utilisable par un invité ou en cas de panne.",
             "- Ajoutez une condition de luminosité pour ne pas allumer en plein jour.",
-            "- Testez la règle à différentes heures."
+            "- Testez la règle à différentes heures.",
+            "## Écrire la règle avant de la créer",
+            "Notez-la en une phrase : « quand un mouvement est détecté dans le couloir, s’il fait sombre, allumer ; après deux minutes sans mouvement, éteindre ». Si la phrase est confuse, la règle le sera aussi. Testez ensuite en vrai, de jour comme de nuit."
           ],
           "approfondi": [
             "## Scènes",
