@@ -564,7 +564,13 @@
             "| on | jour, date | on Monday |",
             "| in | mois, année, moment | in May, in the morning |",
             "## Les jours",
-            "*Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.* Ils prennent une majuscule."
+            "*Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.* Ils prennent une majuscule.",
+            "## Comprendre la logique",
+            "L’anglais découpe l’heure en deux moitiés. De la minute 1 à la minute 30, on compte les minutes écoulées avec **past** : *twenty past five* (5 h 20). De la minute 31 à 59, on compte les minutes qui restent avant l’heure suivante avec **to** : *twenty to six* (5 h 40). On peut aussi lire simplement les chiffres, ce qui est très courant : *five forty*.",
+            "## Mini-dialogue",
+            "*Excuse me, what time is it?* — *It’s quarter past nine.*",
+            "*What time does the shop open?* — *It opens at ten o’clock on Saturdays.*",
+            "Notez la préposition : on demande *what time*, et on répond avec **at** devant l’heure."
           ],
           "approfondi": [
             "## La forme numérique",
@@ -683,7 +689,12 @@
             "*What time do you get up?* (À quelle heure te lèves-tu ?) *When does she start work?*",
             "À la 3e personne : *He gets up at six*, *she goes to work*, *he has breakfast*.",
             "## Depuis et jusqu’à",
-            "*I work **from** nine **to** five.* (de 9 h à 17 h)"
+            "*I work **from** nine **to** five.* (de 9 h à 17 h)",
+            "## Exprimer la fréquence",
+            "Les adverbes disent à quelle fréquence on agit : *always* (toujours), *usually* (d’habitude), *often* (souvent), *sometimes* (parfois), *never* (jamais). Ils se placent **avant** le verbe : *I usually get up at seven.* Avec **to be**, ils se placent après : *She is always late.*",
+            "## Exemple complet",
+            "*On weekdays I wake up at half past six, but I don’t get up until seven. First I have a shower, then I have breakfast with my children. I go to work by bike and I usually get home at six.*",
+            "Relisez-le, puis remplacez les heures par les vôtres : c’est le meilleur entraînement."
           ],
           "approfondi": [
             "## Exemple",
@@ -786,7 +797,12 @@
             "| question | How many apples? | How much bread? |",
             "| phrases affirmatives | some apples | some bread |",
             "| questions, négations | any apples | any bread |",
-            "Pour compter un non comptable : *a bottle of water*, *a loaf of bread*."
+            "Pour compter un non comptable : *a bottle of water*, *a loaf of bread*.",
+            "## Dans un magasin",
+            "*Hello, can I help you?* — *Yes, I’m looking for a jacket.* — *What size are you?* — *Medium. Can I try it on?* — *Of course, the fitting room is over there.* — *How much is it?* — *It’s forty pounds.* — *I’ll take it.*",
+            "**I’m looking for** signifie « je cherche », **try on** « essayer » un vêtement, et **I’ll take it** « je le prends ».",
+            "## this, that, these, those",
+            "Près de soi : *this* (singulier), *these* (pluriel). Plus loin : *that*, *those*. *How much are those shoes?*"
           ],
           "approfondi": [
             "## Les grands nombres",
@@ -978,7 +994,12 @@
             "| at the corner | au coin |",
             "*The museum is **opposite** the park.*",
             "## Faire répéter",
-            "*Sorry, could you repeat that, please?* *Could you speak more slowly?*"
+            "*Sorry, could you repeat that, please?* *Could you speak more slowly?*",
+            "## Indiquer un trajet complet",
+            "*Go straight on until you reach the traffic lights. Turn left there, then take the second street on the right. The library is next to the bank, opposite the park. It takes about five minutes on foot.*",
+            "**until you reach** signifie « jusqu’à ce que vous arriviez à » ; **the traffic lights** désigne les feux.",
+            "## Si vous ne comprenez pas",
+            "Ne faites pas semblant : *Sorry, I didn’t catch that* (je n’ai pas saisi) ou *Could you show me on the map?* sont des phrases parfaitement naturelles. Répétez ensuite l’itinéraire pour le vérifier : *So, left at the lights?*"
           ],
           "approfondi": [
             "## Distances",
@@ -1098,7 +1119,11 @@
             "| voiture, taxi | get in | get out of |",
             "*Get off at the third stop.* (Descendez au troisième arrêt.)",
             "## Combien de temps",
-            "*How long does it take?* — *It takes twenty minutes.*"
+            "*How long does it take?* — *It takes twenty minutes.*",
+            "## Un dialogue au guichet",
+            "*Good morning. A return to Brighton, please.* — *When are you coming back?* — *Tonight.* — *That’s eighteen pounds.* — *Which platform is it?* — *Platform four. The next train leaves at ten fifteen, but it’s delayed by five minutes.*",
+            "## Les annonces",
+            "Dans les gares, repérez quelques mots : *calling at* (desservant), *due to* (en raison de), *this train terminates here* (terminus). Il suffit souvent de reconnaître le nom de la ville, l’heure et le numéro du quai pour ne pas se tromper de train."
           ],
           "approfondi": [
             "## Au Royaume-Uni et aux États-Unis",
@@ -1212,7 +1237,12 @@
             "## Demander",
             "*Can you help me?* est courant ; **Could you** help me? est plus poli.",
             "## À l’aéroport",
-            "*passport* (passeport), *boarding pass* (carte d’embarquement), *luggage* (bagages, non comptable), *gate* (porte d’embarquement)."
+            "*passport* (passeport), *boarding pass* (carte d’embarquement), *luggage* (bagages, non comptable), *gate* (porte d’embarquement).",
+            "## Choisir le bon modal",
+            "Demandez-vous ce que vous voulez dire. Une capacité : **can**. Une règle imposée par vous-même ou un panneau : **must**. Une obligation venue de l’extérieur : **have to**. Un simple avis : **should**.",
+            "Exemples : *I can speak a little English.* *You must wear a seat belt.* *I have to show my ticket.* *You should try the local food.*",
+            "## Au passé",
+            "*must* n’a pas de passé : on utilise **had to**. *I had to wait two hours.* Le passé de *can* est **could** : *I couldn’t sleep on the plane.*"
           ],
           "approfondi": [
             "## Permission",
@@ -1444,7 +1474,14 @@
             "*now, right now, at the moment, today, Look!, Listen!*",
             "*Look! It’s raining.* (Regarde ! Il pleut.)",
             "## Une situation temporaire",
-            "*I’m staying with friends this week.* (Je loge chez des amis cette semaine.)"
+            "*I’m staying with friends this week.* (Je loge chez des amis cette semaine.)",
+            "## Comment le construire pas à pas",
+            "1. Choisissez la forme de **be** selon le sujet : *I am, he is, they are*.",
+            "2. Ajoutez le verbe avec **-ing**.",
+            "3. Complétez avec un lieu ou un moment.",
+            "*My brother is cooking in the kitchen.* *We are waiting for the bus.* À l’oral, on contracte : *I’m, she’s, they’re*.",
+            "## Au téléphone",
+            "C’est le temps naturel pour décrire la scène : *Where are you? — I’m walking home. — What’s Tom doing? — He’s watching TV and the children are doing their homework.*"
           ],
           "approfondi": [
             "## Décrire une image",
@@ -1588,7 +1625,11 @@
             "*She usually takes the bus, but today she is walking.*",
             "(D’habitude elle prend le bus, mais aujourd’hui elle marche.)",
             "## Une méthode",
-            "Demandez-vous : est-ce vrai en général, ou seulement en ce moment ? En général, présent simple ; en ce moment, présent continu."
+            "Demandez-vous : est-ce vrai en général, ou seulement en ce moment ? En général, présent simple ; en ce moment, présent continu.",
+            "## Les erreurs typiques",
+            "*I am working every day* est maladroit : *every day* annonce une habitude, donc *I work every day*. À l’inverse, *Look, he runs* est faux quand on montre quelque chose : *Look, he’s running*.",
+            "## Des verbes à deux sens",
+            "Certains verbes changent de sens avec la forme : *I think you’re right* (mon opinion) mais *I’m thinking about my holiday* (je suis en train d’y réfléchir). De même, *I have a car* (je possède) s’oppose à *I’m having lunch* (je déjeune, action en cours)."
           ],
           "approfondi": [
             "## always + continu",
@@ -1682,7 +1723,12 @@
             "| décision spontanée | will | I’ll open the window. |",
             "## Proposer",
             "*Are you free on Saturday?* — *Yes, what shall we do?* — *Let’s go to the cinema.*",
-            "**Let’s + base** = « allons, faisons »."
+            "**Let’s + base** = « allons, faisons ».",
+            "## Trois futurs, une seule scène",
+            "Un ami propose un dîner. Vous avez déjà un engagement : *Sorry, I’m seeing my parents tonight.* Vous aviez un projet personnel : *I’m going to study.* Vous décidez sur-le-champ d’accepter : *OK, I’ll come!*",
+            "## Inviter et répondre",
+            "*Would you like to come to the cinema?* — *I’d love to.* Pour refuser poliment : *I’d love to, but I can’t. I’m working that evening.*",
+            "Pour fixer un rendez-vous : *Shall we meet at seven?* — *That sounds good. See you there.*"
           ],
           "approfondi": [
             "## Négation de will",
@@ -1852,7 +1898,12 @@
             "## Quand",
             "*yesterday* (hier), *last night* (hier soir), *last week*, *two days ago* (il y a deux jours).",
             "## Un exemple complet",
-            "*Where were you last night? — I was at the cinema with my sister. The film was long, but we weren’t bored.*"
+            "*Where were you last night? — I was at the cinema with my sister. The film was long, but we weren’t bored.*",
+            "## Pourquoi deux formes",
+            "**to be** est le seul verbe anglais qui change selon le sujet au passé. Retenez que *was* accompagne ce qui est singulier (*I, he, she, it*) et *were* le reste, y compris *you* même pour une seule personne : *You were great.*",
+            "## Raconter une situation",
+            "*When I was a child, we lived in a small village. The houses were old and there was only one shop. I wasn’t very tall and my brothers were always faster than me.*",
+            "Ce temps plante le décor : lieu, âge, météo, sentiments."
           ],
           "approfondi": [
             "## Exemple",
@@ -2004,7 +2055,13 @@
             "## Réponses courtes",
             "*Yes, I did.* / *No, I didn’t.*",
             "## Un exemple complet",
-            "*Yesterday I got up early, made a coffee and went to work. In the evening I watched a film.*"
+            "*Yesterday I got up early, made a coffee and went to work. In the evening I watched a film.*",
+            "## Situer dans le temps",
+            "Le prétérit s’emploie avec un moment terminé : *yesterday*, *last year*, *in 2020*, *ten minutes ago*. **ago** se place après la durée : *two weeks ago*.",
+            "## Prononcer le -ed",
+            "Trois sons existent : /t/ dans *worked*, /d/ dans *played*, et /ɪd/ seulement après un **t** ou un **d** : *wanted*, *needed*. Dans les deux premiers cas, on n’ajoute pas de syllabe.",
+            "## Dialogue",
+            "*What did you do last weekend?* — *I visited my aunt. We had lunch and then we went for a walk.*"
           ],
           "approfondi": [
             "## Question sur le sujet",
@@ -2100,7 +2157,12 @@
             "## Donner son impression",
             "*It was great / boring / funny / tiring.* (C’était génial / ennuyeux / drôle / fatigant.)",
             "## Relancer",
-            "*What happened next?* (Que s’est-il passé ensuite ?) *How was it?* (C’était comment ?)"
+            "*What happened next?* (Que s’est-il passé ensuite ?) *How was it?* (C’était comment ?)",
+            "## Faire vivre le récit",
+            "Alternez les temps : le prétérit fait avancer l’action, **was / were** décrit le décor. *It was a cold evening. I was tired. Then the phone rang.*",
+            "## Un second modèle",
+            "*Last summer we drove to the coast. The weather was perfect, so we swam all morning. After that we looked for a restaurant, but everything was full because it was a holiday. In the end we bought sandwiches and ate on the beach. It was the best meal of the trip.*",
+            "Écrivez cinq phrases sur votre dernière sortie avec ces connecteurs."
           ],
           "approfondi": [
             "## -ed ou -ing",
