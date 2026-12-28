@@ -372,7 +372,13 @@
             "## Signe négatif",
             "Une tension négative indique seulement que les pointes sont inversées.",
             "## Sécurité",
-            "Débutez sur piles. Les mesures sur le secteur 230 V exigent un appareil de catégorie adaptée et de l’expérience : ne les faites pas."
+            "Débutez sur piles. Les mesures sur le secteur 230 V exigent un appareil de catégorie adaptée et de l’expérience : ne les faites pas.",
+            "## Pas à pas : mesurer une pile",
+            "1. Pointe noire dans **COM**, rouge dans **VΩ**.",
+            "2. Sélecteur sur la tension continue (**V** avec un trait droit).",
+            "3. Noire sur la borne **−** de la pile, rouge sur la borne **+**.",
+            "4. Lire l’écran : une pile AA neuve affiche un peu plus de 1,5 V.",
+            "Pour une résistance, sortez-la du circuit ou coupez l’alimentation : sinon les autres composants faussent la lecture. Évitez de tenir les deux pointes avec les doigts, car votre corps s’ajoute alors en parallèle."
           ],
           "approfondi": [
             "## Tester une pile",
@@ -481,7 +487,11 @@
             "4. Mettre sous tension.",
             "Si quelque chose chauffe, débranchez immédiatement.",
             "## Limites",
-            "Faible courant et basses fréquences seulement ; jamais de 230 V sur une plaque d’essai."
+            "Faible courant et basses fréquences seulement ; jamais de 230 V sur une plaque d’essai.",
+            "## Premier montage : une LED",
+            "Reliez le **+** de la pile à un rail rouge et le **−** au rail bleu. Depuis le rail +, placez une résistance vers une rangée libre, puis la patte longue de la LED dans cette même rangée et la patte courte dans une autre. Terminez par un fil de cette dernière rangée au rail −.",
+            "## Si rien ne s’allume",
+            "Vérifiez dans l’ordre : la pile, le sens de la LED, puis que chaque liaison utilise bien la même bande de cinq trous. Une patte mal enfoncée est la panne la plus courante."
           ],
           "approfondi": [
             "## Dépanner",
@@ -579,7 +589,11 @@
             "## Lecture",
             "On lit généralement l’alimentation en haut, la masse en bas, et le signal de gauche à droite. Repérez d’abord la source, puis chaque boucle de courant.",
             "## Valeurs",
-            "*4k7* signifie 4,7 kΩ ; *2R2* signifie 2,2 Ω."
+            "*4k7* signifie 4,7 kΩ ; *2R2* signifie 2,2 Ω.",
+            "## Lire un exemple",
+            "Imaginez le schéma d’une veilleuse : en haut le **+ 9 V**, puis un interrupteur S1, une résistance R1 marquée *470*, une LED D1 et enfin le symbole de masse. On le lit comme une phrase : le courant part de la source, traverse l’interrupteur, est limité par R1, allume D1 et revient à la source.",
+            "## Schéma et montage",
+            "Sur la plaque, les composants peuvent être placés autrement que sur le dessin : seul compte **ce qui est relié à quoi**. Cochez chaque liaison sur le schéma au fur et à mesure du câblage."
           ],
           "approfondi": [
             "## Étiquettes",
@@ -725,7 +739,12 @@
             "- **LDR** : sa résistance diminue quand la lumière augmente.",
             "- **CTN** : sa résistance diminue quand la température augmente.",
             "## Exemple de choix",
-            "Le calcul donne 700 Ω ? En E12, on prend 820 Ω (ou 680 Ω si le courant un peu plus fort reste admissible)."
+            "Le calcul donne 700 Ω ? En E12, on prend 820 Ω (ou 680 Ω si le courant un peu plus fort reste admissible).",
+            "## Exemple complet : protéger une LED",
+            "On dispose de 9 V et d’une LED rouge (environ 2 V) qui doit recevoir 10 mA. La résistance supporte la différence : 9 − 2 = 7 V. Sa valeur est R = 7 / 0,01 = **700 Ω**. La puissance dissipée vaut 7 × 0,01 = 0,07 W : un modèle 0,25 W convient largement.",
+            "## Associer",
+            "Sans la bonne valeur, on combine : en **série** les résistances s’ajoutent (470 + 220 = 690 Ω). En **parallèle**, deux résistances égales donnent la moitié.",
+            "Vérifiez ensuite la valeur au multimètre avant le montage."
           ],
           "approfondi": [
             "## Cinq anneaux",
@@ -804,7 +823,11 @@
             "## Associations",
             "En **parallèle**, les capacités **s’ajoutent** ; en série, la capacité totale diminue (l’inverse des résistances).",
             "## Précautions",
-            "Respecter la **tension maximale** (marge confortable) et la polarité. Un gros condensateur reste chargé : ne pas toucher l’intérieur d’une alimentation secteur."
+            "Respecter la **tension maximale** (marge confortable) et la polarité. Un gros condensateur reste chargé : ne pas toucher l’intérieur d’une alimentation secteur.",
+            "## L’image du réservoir",
+            "Un condensateur se comporte comme un petit réservoir : il se remplit quand la tension monte et rend de l’énergie quand elle baisse. C’est pourquoi on en place près des circuits intégrés, pour fournir les à-coups de courant.",
+            "## Le temps de charge",
+            "À travers une résistance, la charge n’est pas instantanée. La **constante de temps** τ = R × C donne l’ordre de grandeur : 10 kΩ et 100 µF donnent 1 seconde. Au bout de τ, le condensateur atteint environ 63 % de la tension, et presque tout après 5 τ."
           ],
           "approfondi": [
             "## Énergie",
@@ -879,7 +902,11 @@
             "Une bobine qui actionne un contact : un petit courant commande un circuit **séparé électriquement**. Bornes : **COM, NO, NC**.",
             "## Le fusible",
             "Il fond et coupe le circuit si le courant est excessif. On le remplace par un fusible **de même calibre**, jamais par un fil.",
-            "> Un relais qui commute du 230 V doit être monté par une personne qualifiée, en boîtier fermé."
+            "> Un relais qui commute du 230 V doit être monté par une personne qualifiée, en boîtier fermé.",
+            "## Comprendre la roue libre",
+            "Tant que le transistor conduit, la diode est placée à l’envers et ne fait rien. À la coupure, la bobine veut maintenir son courant : il trouve un chemin par la diode et s’éteint doucement, au lieu de créer une tension élevée qui détruirait le transistor.",
+            "## NO et NC en pratique",
+            "Un bouton de sonnette est **NO** : le circuit ne se ferme que pendant l’appui. Un arrêt d’urgence est **NC** : un fil coupé arrête la machine comme un appui, ce qui est plus sûr."
           ],
           "approfondi": [
             "## Transformateur",
@@ -1055,7 +1082,11 @@
             "## Limites",
             "Chaque diode a un courant maximal (1 A pour la 1N4007) et une tension inverse maximale. Une résistance ou la charge doit limiter le courant.",
             "## Tester",
-            "Le mode diode du multimètre affiche environ 0,6 V dans un sens, *OL* dans l’autre."
+            "Le mode diode du multimètre affiche environ 0,6 V dans un sens, *OL* dans l’autre.",
+            "## L’image du clapet",
+            "Une diode agit comme un clapet anti-retour sur une conduite d’eau : le courant passe dans un sens et se bloque dans l’autre. Le clapet demande une petite pression pour s’ouvrir, comparable aux 0,7 V.",
+            "## Le redressement",
+            "Placée dans un circuit alternatif, une seule diode ne laisse passer qu’une alternance sur deux : la tension devient positive mais hachée. Un condensateur la lisse ensuite. Retenez qu’une diode branchée à l’envers dans une protection bloque tout : l’appareil ne démarre pas, mais rien ne casse."
           ],
           "approfondi": [
             "## Pont",
@@ -1130,7 +1161,10 @@
             "## PNP",
             "Le PNP fonctionne en miroir : il conduit quand la base est tirée vers le bas.",
             "## Références",
-            "2N2222, BC547 : petits NPN courants. Vérifiez l’ordre des pattes dans la fiche technique : il varie."
+            "2N2222, BC547 : petits NPN courants. Vérifiez l’ordre des pattes dans la fiche technique : il varie.",
+            "## Exemple : piloter un relais 5 V",
+            "La broche d’une carte ne peut pas alimenter la bobine. Si le relais demande 70 mA, on vise un courant de base d’environ 7 mA. Avec une sortie à 5 V : (5 − 0,7) / 0,007 ≈ 614 Ω ; on prend 680 Ω.",
+            "N’oubliez ni la **diode de roue libre** aux bornes de la bobine, ni la **masse commune** entre la carte et l’alimentation du relais. Sans masse commune, le courant de base n’a pas de chemin de retour et rien ne se passe."
           ],
           "approfondi": [
             "## Chaleur",
@@ -1236,7 +1270,11 @@
             "## Règle de conception",
             "On dimensionne avec le **pire cas** (min ou max), pas la valeur typique, et l’on garde une marge de sécurité, souvent autour de 30 à 50 % sous les maximums.",
             "## Brochage",
-            "Deux transistors de même forme peuvent avoir des pattes dans un ordre différent. Le dessin indique s’il est vu de face, de dessus ou de dessous."
+            "Deux transistors de même forme peuvent avoir des pattes dans un ordre différent. Le dessin indique s’il est vu de face, de dessus ou de dessous.",
+            "## Exemple de lecture",
+            "Vous voulez utiliser un BC547 pour 200 mA. La rubrique des maximums indique environ 100 mA de courant de collecteur : ce transistor ne convient pas, même s’il « fonctionne » quelques instants. Un 2N2222, donné pour plusieurs centaines de milliampères, laisse de la marge.",
+            "## Les graphiques",
+            "Les courbes montrent comment une valeur change avec la température ou le courant. Vérifiez toujours les conditions de mesure écrites à côté : un chiffre flatteur n’est parfois vrai qu’à 25 °C."
           ],
           "approfondi": [
             "## Courbes",
@@ -1417,7 +1455,17 @@
             "## Envoyer",
             "Choisir la carte et le port, puis *Téléverser*.",
             "## Commentaires",
-            "Le texte après *//* est ignoré par la carte : il sert à expliquer le programme à la personne qui le lit, vous y compris dans six mois."
+            "Le texte après *//* est ignoré par la carte : il sert à expliquer le programme à la personne qui le lit, vous y compris dans six mois.",
+            "## Décortiquer le clignotement",
+            "```",
+            "void setup() { pinMode(13, OUTPUT); }",
+            "void loop() {",
+            "  digitalWrite(13, HIGH); delay(500);",
+            "  digitalWrite(13, LOW);  delay(500);",
+            "}",
+            "```",
+            "La broche 13 est déclarée en sortie une fois. Ensuite la LED s’allume, attend une demi-seconde, s’éteint, attend de nouveau, et cela recommence. Changez les durées pour observer l’effet. Si le téléversement échoue, vérifiez le port choisi et le câble USB : certains ne transportent que l’alimentation.",
+            "Testez toujours ce petit programme avant d’ajouter du matériel."
           ],
           "approfondi": [
             "## LED intégrée",
@@ -1532,7 +1580,12 @@
             "## Observer",
             "*Serial.begin(9600);* puis *Serial.println(valeur);* affiche dans le moniteur série.",
             "## Un exemple complet",
-            "Déclarez la broche 2 en *INPUT_PULLUP* et la broche 13 en *OUTPUT* dans *setup()*, puis, dans *loop()*, lisez le bouton et allumez la LED quand la lecture vaut *LOW*."
+            "Déclarez la broche 2 en *INPUT_PULLUP* et la broche 13 en *OUTPUT* dans *setup()*, puis, dans *loop()*, lisez le bouton et allumez la LED quand la lecture vaut *LOW*.",
+            "## Les rebonds",
+            "Un bouton mécanique ne se ferme pas proprement : ses contacts rebondissent pendant quelques millisecondes, et le programme peut compter plusieurs appuis. Une méthode simple consiste à attendre 20 ms après un changement, puis à relire.",
+            "## Lire sans se tromper",
+            "N’écrivez pas *if (valeur = 500)* : un seul signe égal **affecte** la valeur au lieu de la comparer. C’est une erreur classique, que le moniteur série aide à repérer.",
+            "Ajoutez un seul capteur à la fois et vérifiez ses valeurs avant de continuer."
           ],
           "approfondi": [
             "## Rebond",
@@ -1639,7 +1692,12 @@
             "## Méthode de projet",
             "Testez chaque partie séparément : d’abord la LED, puis le capteur, puis l’ensemble.",
             "## Sécurité",
-            "Ce montage reste en 5 V. Ne le reliez jamais à une lampe 230 V."
+            "Ce montage reste en 5 V. Ne le reliez jamais à une lampe 230 V.",
+            "## Améliorer la veilleuse",
+            "Près du seuil, la LED peut clignoter. Utilisez deux seuils : allumez sous 280 et éteignez seulement au-dessus de 320. Entre les deux, on ne change rien.",
+            "Pour une lumière progressive, remplacez *digitalWrite* par *analogWrite(9, valeur)*, avec une valeur de 0 à 255 : la broche 9 sait produire un signal PWM.",
+            "## Noter ses essais",
+            "Écrivez les valeurs lues dans différentes pièces : elles justifient le seuil choisi et vous feront gagner du temps plus tard."
           ],
           "approfondi": [
             "## Aller plus loin",

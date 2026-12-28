@@ -464,7 +464,11 @@
             "```",
             "Des caractères illisibles signalent presque toujours une mauvaise vitesse.",
             "## Dépanner",
-            "Reliez TX et RX d’une même carte : ce qui est envoyé doit revenir, ce qui prouve que le port fonctionne."
+            "Reliez TX et RX d’une même carte : ce qui est envoyé doit revenir, ce qui prouve que le port fonctionne.",
+            "## Envoyer une lettre",
+            "La lettre **A** vaut 65, soit 01000001 en binaire. Sur la ligne au repos à 1, on voit : un 0 de départ, puis les bits 1,0,0,0,0,0,1,0 (poids faible d’abord), puis le 1 d’arrêt.",
+            "## Recevoir un message entier",
+            "L’UART livre des octets, pas des phrases. Il faut convenir d’un délimiteur, souvent le retour à la ligne, et accumuler les caractères dans un tampon jusqu’à le recevoir. Prévoyez une taille maximale pour éviter le débordement si le délimiteur n’arrive jamais."
           ],
           "approfondi": [
             "## Tampon",
@@ -579,7 +583,11 @@
             "## Niveaux",
             "Attention aux périphériques 3,3 V.",
             "## Câblage type",
-            "Reliez SCK, MOSI et MISO à tous les esclaves en commun, puis un fil CS séparé vers chacun, et une masse partagée. Un esclave non sélectionné libère la ligne MISO."
+            "Reliez SCK, MOSI et MISO à tous les esclaves en commun, puis un fil CS séparé vers chacun, et une masse partagée. Un esclave non sélectionné libère la ligne MISO.",
+            "## Lire un identifiant",
+            "Beaucoup de mémoires flash répondent à la commande **0x9F** par trois octets : le fabricant, le type et la capacité. C’est un excellent premier test : si l’on reçoit uniquement 0x00 ou 0xFF, le câblage, le signal CS ou le mode sont probablement faux.",
+            "## Longueur des fils",
+            "À plusieurs mégahertz, des fils de prototypage longs déforment les fronts. Commencez à 1 MHz, vérifiez que tout répond, puis augmentez la fréquence jusqu’à la limite indiquée par la fiche technique."
           ],
           "approfondi": [
             "## Chaînage",
@@ -697,7 +705,11 @@
             "3. Bon sens des fils.",
             "4. Vitesse et mode.",
             "## Exemple",
-            "Une station météo : capteurs en I²C, carte SD en SPI, module GPS en UART. Les trois coexistent sur le même microcontrôleur."
+            "Une station météo : capteurs en I²C, carte SD en SPI, module GPS en UART. Les trois coexistent sur le même microcontrôleur.",
+            "## Raisonner sur un cas",
+            "Vous devez relier trois capteurs de température, un écran couleur et un module GPS. Les capteurs, lents, partagent les deux fils I²C à condition d’avoir des **adresses différentes**. L’écran, gourmand en données, prend le SPI. Le GPS envoie des phrases en continu sur l’UART.",
+            "## Les résistances de tirage",
+            "L’I²C exige des résistances de tirage sur SDA et SCL, souvent 4,7 kΩ. Les modules du commerce les incluent parfois ; en cumuler beaucoup finit par gêner le bus."
           ],
           "approfondi": [
             "## USB",
@@ -874,7 +886,11 @@
             "## Radio",
             "L’émission domine : grouper les données et transmettre rarement.",
             "## Méthode",
-            "Listez chaque élément, son courant et sa durée d’activité, puis attaquez le plus gros terme du total."
+            "Listez chaque élément, son courant et sa durée d’activité, puis attaquez le plus gros terme du total.",
+            "## Comparer deux stratégies",
+            "Mesurer toutes les minutes et transmettre à chaque fois allume la radio 1440 fois par jour. Garder les valeurs et transmettre tous les quarts d’heure ne l’allume que 96 fois.",
+            "## Mesurer pour de vrai",
+            "Un multimètre en série montre le courant de veille, mais manque les pointes brèves. Un outil de profilage d’énergie, ou un oscilloscope aux bornes d’une petite résistance, révèle la forme complète du cycle. Comparez avec votre calcul : un écart important signale un consommateur oublié."
           ],
           "approfondi": [
             "## Mesurer",
@@ -987,7 +1003,17 @@
             "**delay()** laisse le processeur actif : il consomme autant.",
             "## Usure",
             "Ne pas écrire en flash ou EEPROM à chaque réveil : le nombre de cycles est limité.",
-            "Une entrée laissée **flottante** capte du bruit, bascule sans cesse et peut **augmenter la consommation** : on la fixe par une résistance ou on la configure."
+            "Une entrée laissée **flottante** capte du bruit, bascule sans cesse et peut **augmenter la consommation** : on la fixe par une résistance ou on la configure.",
+            "## Un cycle typique sur ESP32",
+            "```",
+            "void setup() {",
+            "  mesurerEtEnvoyer();",
+            "  esp_sleep_enable_timer_wakeup(60ULL * 1000000);",
+            "  esp_deep_sleep_start();",
+            "}",
+            "void loop() {}",
+            "```",
+            "La durée est donnée en microsecondes. À chaque réveil, le programme repart de *setup()* : *loop()* n’est jamais atteint. Une variable déclarée avec **RTC_DATA_ATTR** garde sa valeur, par exemple un compteur de réveils. Prévoyez un moyen de reprogrammer la carte, difficile à joindre quand elle dort presque toujours."
           ],
           "approfondi": [
             "## AVR",
@@ -1084,7 +1110,11 @@
             "## Surveiller la batterie",
             "Un pont diviseur mesure la tension ; des résistances élevées, ou un transistor qui le coupe, limitent la fuite.",
             "## Sécurité lithium",
-            "Jamais sous la tension minimale, ni en surcharge, ni perforé. Utilisez un **module de charge et de protection** ; une batterie gonflée se retire et se recycle."
+            "Jamais sous la tension minimale, ni en surcharge, ni perforé. Utilisez un **module de charge et de protection** ; une batterie gonflée se retire et se recycle.",
+            "## Estimer avant d’acheter",
+            "Un objet consomme 0,1 mA en moyenne. Avec deux piles AA d’environ 2000 mAh, le calcul donne 20 000 h, plus de deux ans. En pratique, gardez une marge : froid, autodécharge et tension de fin réduisent la capacité utile.",
+            "## Exemple de diviseur",
+            "Deux résistances de 1 MΩ sur une batterie de 4 V laissent fuir 2 µA et présentent 2 V au convertisseur. Avec des valeurs aussi élevées, ajoutez 100 nF sur l’entrée pour stabiliser la mesure."
           ],
           "approfondi": [
             "## Solaire",
@@ -1257,7 +1287,20 @@
             "| strict (*hard*) | défaillance grave (airbag) |",
             "| souple (*soft*) | gêne (vidéo) |",
             "## Latence et gigue",
-            "La **latence** est le délai de réaction ; la **gigue** (*jitter*) sa variation."
+            "La **latence** est le délai de réaction ; la **gigue** (*jitter*) sa variation.",
+            "## Exemple : clignoter sans bloquer",
+            "```",
+            "unsigned long dernier = 0;",
+            "void loop() {",
+            "  if (millis() - dernier >= 500) {",
+            "    dernier = millis();",
+            "    digitalWrite(13, !digitalRead(13));",
+            "  }",
+            "  lireBouton();",
+            "}",
+            "```",
+            "La boucle tourne des milliers de fois par seconde. La LED ne change que toutes les 500 ms, et le bouton est lu en permanence. Évitez aussi les boucles *while* qui attendent un événement : elles bloquent autant que *delay()*.",
+            "Pour mesurer la réactivité, comptez le temps entre deux passages dans la boucle : la plus longue durée observée indique le pire délai de réaction à un appui."
           ],
           "approfondi": [
             "## micros()",
@@ -1367,7 +1410,17 @@
             "## Exemple",
             "Une porte : fermée, en ouverture, ouverte, en fermeture, obstacle détecté.",
             "## Sûreté",
-            "En cas d’anomalie, revenir à un état qui ne met personne en danger : moteur arrêté, chauffage coupé."
+            "En cas d’anomalie, revenir à un état qui ne met personne en danger : moteur arrêté, chauffage coupé.",
+            "## Exemple : un portail",
+            "| État | Événement | État suivant |",
+            "|---|---|---|",
+            "| fermé | bouton | ouverture |",
+            "| ouverture | butée haute | ouvert |",
+            "| ouvert | 30 s écoulées | fermeture |",
+            "| fermeture | obstacle | ouverture |",
+            "| fermeture | butée basse | fermé |",
+            "Ce tableau se traduit presque ligne à ligne en code. Il fait aussi apparaître les oublis : que faire si la butée n’arrive jamais ? On ajoute une durée maximale qui mène à l’état d’erreur, moteur arrêté.",
+            "Ajoutez aussi un message sur le port série à chaque changement d’état : en lisant la suite des messages, on voit immédiatement quelle transition manque ou se produit trop tôt."
           ],
           "approfondi": [
             "## Actions d’entrée",
@@ -1478,7 +1531,11 @@
             "## Le chien de garde",
             "Le **watchdog** redémarre le système si le programme ne le « nourrit » plus : filet contre les blocages. On le nourrit depuis la boucle principale, jamais à l’aveugle depuis une interruption.",
             "## Faut-il un RTOS ?",
-            "Pour quelques tâches simples, une boucle non bloquante suffit."
+            "Pour quelques tâches simples, une boucle non bloquante suffit.",
+            "## Exemple à deux tâches",
+            "Une tâche lit un capteur toutes les secondes et dépose la valeur dans une **file**. Une seconde attend sur cette file et l’envoie par le réseau. Si le réseau traîne, la mesure continue à son rythme.",
+            "## Rester simple",
+            "Chaque tâche consomme de la mémoire pour sa pile. Commencez avec peu de tâches, partagez le moins de variables possible et préférez transmettre des copies par des files : la plupart des bugs d’accès concurrent disparaissent ainsi."
           ],
           "approfondi": [
             "## Inversion de priorité",
@@ -1653,7 +1710,11 @@
             "## Quartz",
             "Le placer contre les broches, pistes courtes.",
             "## Vérifier",
-            "Suivez du doigt le retour de chaque courant : s’il doit faire un long détour, revoyez le placement."
+            "Suivez du doigt le retour de chaque courant : s’il doit faire un long détour, revoyez le placement.",
+            "## Exemple : une carte alimentée en USB",
+            "À l’entrée : un fusible réarmable, une diode TVS, puis un régulateur 3,3 V avec 10 µF de chaque côté. Près du microcontrôleur, un 100 nF par broche d’alimentation.",
+            "## Pourquoi au plus près",
+            "Un centimètre de piste possède une petite inductance. Quand le circuit commute, elle freine le courant venu de loin ; le condensateur voisin le fournit immédiatement. Sans lui, la tension chute un instant et la carte redémarre de façon inexplicable."
           ],
           "approfondi": [
             "## Empilage",
@@ -1765,7 +1826,11 @@
             "## Radio",
             "Laisser la zone de l’antenne **sans cuivre**, en bord de carte, comme l’indique le fabricant du module.",
             "## CEM et normes",
-            "Un produit vendu doit respecter des exigences de compatibilité électromagnétique et de sécurité. Un module radio **certifié** simplifie beaucoup."
+            "Un produit vendu doit respecter des exigences de compatibilité électromagnétique et de sécurité. Un module radio **certifié** simplifie beaucoup.",
+            "## Exemple : fiabiliser un capteur déporté",
+            "Un câble de deux mètres sort du boîtier. On ajoute une diode de protection ESD au connecteur, une résistance série sur la ligne et un filtre adapté à la vitesse du signal. On choisit un connecteur détrompé et l’on imprime son nom à côté.",
+            "## Observer",
+            "Un oscilloscope montre les dépassements sur les fronts. Utilisez une masse de sonde très courte : un long fil de masse ajoute lui-même des oscillations qui n’existent pas sur la carte."
           ],
           "approfondi": [
             "## Simulation",
@@ -1872,7 +1937,16 @@
             "## Coût",
             "Moins de références différentes simplifie l’achat et l’assemblage.",
             "## Avant de commander",
-            "Commandez quelques exemplaires seulement pour la première version."
+            "Commandez quelques exemplaires seulement pour la première version.",
+            "## Exemple de fiche d’essai",
+            "| Étape | Attendu | Mesuré |",
+            "|---|---|---|",
+            "| résistance rail 3,3 V / masse | pas de court-circuit | à noter |",
+            "| courant à vide | quelques dizaines de mA | à noter |",
+            "| tension du rail | 3,3 V ± 5 % | à noter |",
+            "| programmation | réussie | à noter |",
+            "Remplir la même fiche pour chaque carte permet de repérer un défaut de série. Conservez-la avec les fichiers de la révision correspondante, pour savoir plus tard ce qui a réellement été fabriqué.",
+            "Une valeur hors tolérance arrête l’essai avant d’aller plus loin."
           ],
           "approfondi": [
             "## Température",

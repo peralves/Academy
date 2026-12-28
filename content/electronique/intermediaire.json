@@ -401,7 +401,11 @@
             "## Ondulation",
             "ΔU ≈ I / (f × C). Pour 100 mA, 100 Hz et 1000 µF : 0,1 / (100 × 0,001) = **1 V**.",
             "## Blocs modernes",
-            "Les chargeurs sont des **alimentations à découpage** : ils commutent à haute fréquence, d’où un transformateur minuscule et un bon rendement."
+            "Les chargeurs sont des **alimentations à découpage** : ils commutent à haute fréquence, d’où un transformateur minuscule et un bon rendement.",
+            "## Suivre le signal",
+            "Prenez un bloc de 12 V à l’ancienne : le transformateur abaisse les 230 V, le pont retourne les alternances négatives, le condensateur comble les creux et le régulateur efface ce qui reste d’ondulation.",
+            "## Dimensionner le condensateur",
+            "La formule montre que doubler la capacité divise l’ondulation par deux, tandis qu’un courant deux fois plus fort la double. La tension aux bornes du condensateur se rapproche de la crête : choisissez-le pour 25 V, et non 16, sur un secondaire de 12 V efficaces."
           ],
           "approfondi": [
             "## Décharge",
@@ -516,7 +520,12 @@
             "## Réglable",
             "Le **LM317** donne une sortie ajustable avec deux résistances : Vs ≈ 1,25 × (1 + R2/R1).",
             "## Quand le choisir",
-            "Faible courant, peu d’écart de tension, besoin d’une sortie peu bruitée."
+            "Faible courant, peu d’écart de tension, besoin d’une sortie peu bruitée.",
+            "## Calculer avec le LM317",
+            "On veut environ 9 V. Avec R1 = 240 Ω, il faut 1 + R2/240 = 9 / 1,25 = 7,2, soit R2 ≈ 1490 Ω : on prend 1,5 kΩ, ce qui donne environ 9,1 V.",
+            "## Faut-il un dissipateur ?",
+            "Calculez toujours la puissance avant de câbler. Au-delà d’environ 1 W, un boîtier à trois pattes nu devient brûlant. Vous pouvez aussi réduire la tension d’entrée : passer de 12 V à 9 V pour sortir 5 V diminue la chaleur de 7 W à 4 W par ampère.",
+            "Touchez un régulateur avec prudence après quelques minutes : il peut brûler."
           ],
           "approfondi": [
             "## Résistance thermique",
@@ -624,7 +633,11 @@
             "| fort écart, fort courant | découpage |",
             "| petit courant, signal sensible | linéaire |",
             "## Batteries",
-            "Les accumulateurs lithium exigent un **circuit de charge et de protection** dédié : mal chargés, ils peuvent s’enflammer."
+            "Les accumulateurs lithium exigent un **circuit de charge et de protection** dédié : mal chargés, ils peuvent s’enflammer.",
+            "## L’idée de la bobine",
+            "Le transistor relie la bobine à la source un court instant : le courant y monte et de l’énergie s’accumule. Puis il se coupe, et la bobine pousse ce courant vers la sortie. En réglant la durée de fermeture, le circuit règle la tension obtenue.",
+            "## Exemple chiffré",
+            "Abaisser 12 V en 5 V à 1 A fournit 5 W. Avec un rendement de 90 %, on ne prélève que 5,6 W, contre 12 W pour un régulateur linéaire : moins de chaleur et une batterie qui dure plus longtemps."
           ],
           "approfondi": [
             "## Enchaîner",
@@ -764,7 +777,11 @@
             "## La contre-réaction",
             "En renvoyant une partie de la sortie vers l’entrée **−**, on stabilise le montage. Règle pratique alors : **V+ ≈ V−**, tant que la sortie n’est pas saturée.",
             "## Alimentation",
-            "Symétrique (+12 / −12 V) ou simple (0 / 5 V). Un modèle *rail-to-rail* approche les deux bornes. Le LM358 est courant et fonctionne en alimentation simple."
+            "Symétrique (+12 / −12 V) ou simple (0 / 5 V). Un modèle *rail-to-rail* approche les deux bornes. Le LM358 est courant et fonctionne en alimentation simple.",
+            "## Comprendre V+ ≈ V−",
+            "Avec une contre-réaction, si l’entrée − devient trop basse, la sortie monte, ce qui relève l’entrée −. La sortie s’ajuste ainsi jusqu’à ce que les deux entrées soient presque égales. L’AOP « corrige » en permanence, comme un conducteur qui tient sa trajectoire.",
+            "## Sur la plaque",
+            "Le LM358 contient **deux** amplificateurs dans un boîtier de huit pattes. Reliez son alimentation, ajoutez un condensateur de 100 nF, et vérifiez le brochage dans la fiche technique avant de brancher les entrées."
           ],
           "approfondi": [
             "## Limites réelles",
@@ -869,7 +886,11 @@
             "## Choix des résistances",
             "Entre 1 kΩ et 100 kΩ en général.",
             "## En résumé",
-            "Choisissez le montage selon le besoin : amplifier sans inverser, inverser, ou simplement recopier la tension sans charger la source."
+            "Choisissez le montage selon le besoin : amplifier sans inverser, inverser, ou simplement recopier la tension sans charger la source.",
+            "## Faire le calcul dans les deux sens",
+            "Pour obtenir un gain de 5 en non inverseur, il faut R2 / R1 = 4 : par exemple R1 = 10 kΩ et R2 = 40 kΩ, approchée par 39 kΩ, ce qui donne 4,9.",
+            "## Exemple d’écrêtage",
+            "Avec une alimentation de 5 V, un signal de 1 V et un gain de 10, la sortie devrait valoir 10 V. Elle reste bloquée un peu sous 5 V : les mesures ne varient plus, ce qui peut faire croire à un capteur en panne."
           ],
           "approfondi": [
             "## Sommateur",
@@ -987,7 +1008,11 @@
             "## Comparateurs dédiés",
             "Le **LM393** est plus rapide qu’un AOP employé en comparateur. Sa sortie à **collecteur ouvert** exige une résistance de tirage.",
             "## Usages",
-            "Thermostat, détecteur d’obscurité, seuil de batterie faible."
+            "Thermostat, détecteur d’obscurité, seuil de batterie faible.",
+            "## Un thermostat en exemple",
+            "On veut chauffer sous 19 °C et arrêter à 21 °C. Les deux seuils évitent que le relais claque sans cesse autour de 20 °C. Plus l’écart est grand, moins il commute, mais plus la température oscille.",
+            "## Régler les seuils",
+            "La résistance de réaction fixe la largeur de l’hystérésis : **plus elle est grande**, plus la réaction est faible et plus les deux seuils se rapprochent. On peut aussi obtenir le même effet par logiciel, avec deux comparaisons et une variable d’état."
           ],
           "approfondi": [
             "## Largeur",
@@ -1156,7 +1181,11 @@
             "## Étalonner",
             "Comparer à une référence : glace fondante (0 °C), thermomètre de confiance.",
             "## Auto-échauffement",
-            "Le courant de mesure chauffe une CTN : garder ce courant faible."
+            "Le courant de mesure chauffe une CTN : garder ce courant faible.",
+            "## Du signal à la valeur",
+            "Avec un diviseur, la tension lue dépend de la résistance du capteur. Pour une CTN, la relation est courbe : on utilise la formule du fabricant ou un tableau de correspondance.",
+            "## Choisir son capteur",
+            "Pour une pièce, un DHT22 suffit et donne aussi l’humidité. Pour une sonde au bout de plusieurs mètres de câble, le DS18B20 est préférable : la mesure est faite sur place et voyage sous forme numérique, insensible à la résistance des fils. Une résistance de tirage de 4,7 kΩ est nécessaire sur sa ligne de données."
           ],
           "approfondi": [
             "## Moyenner",
@@ -1234,7 +1263,18 @@
             "## Câblage",
             "Le HC-SR04 sort en 5 V : avec une carte 3,3 V, ajoutez un diviseur sur la broche *Echo*.",
             "## Choisir",
-            "Pour une distance, ultrasons ; pour un passage, PIR ; pour une ouverture, contact magnétique."
+            "Pour une distance, ultrasons ; pour un passage, PIR ; pour une ouverture, contact magnétique.",
+            "## Le code de l’ultrason",
+            "```",
+            "digitalWrite(TRIG, HIGH); delayMicroseconds(10);",
+            "digitalWrite(TRIG, LOW);",
+            "long t = pulseIn(ECHO, HIGH);",
+            "float cm = t * 0.0343 / 2;",
+            "```",
+            "*pulseIn* mesure la durée de l’écho en microsecondes ; si aucun écho ne revient, elle renvoie 0, qu’il faut ignorer.",
+            "## Combiner",
+            "Un PIR allume la lumière à l’entrée dans la pièce ; un radar la maintient tant que quelqu’un reste assis. Associer deux principes compense les faiblesses de chacun.",
+            "Affichez la distance au moniteur série et comparez-la à une règle pour vérifier le montage."
           ],
           "approfondi": [
             "## Temps de vol optique",
@@ -1346,7 +1386,11 @@
             "## Longs câbles",
             "Préférer une sortie numérique ou différentielle, des fils torsadés, et une masse soignée.",
             "## L’optocoupleur",
-            "Une LED et un phototransistor dans un boîtier : le signal passe par la lumière, sans liaison électrique."
+            "Une LED et un phototransistor dans un boîtier : le signal passe par la lumière, sans liaison électrique.",
+            "## Une chaîne complète",
+            "Un capteur donne 0 à 100 mV et se trouve près d’un moteur. On l’amplifie par 50 pour occuper 0 à 5 V, on ajoute un filtre RC contre les parasites, puis on fait une moyenne dans le programme.",
+            "## Matériel ou logiciel ?",
+            "Le filtre logiciel est gratuit et modifiable, mais il ne répare pas un signal qui a déjà dépassé la plage de l’entrée. Protégez et mettez à l’échelle avec des composants, puis lissez avec le code. Affichez les mesures brutes pour juger de l’effet."
           ],
           "approfondi": [
             "## Boucle 4-20 mA",
@@ -1496,7 +1540,11 @@
             "## Premier projet",
             "Deux couches, composants traversants, grandes marges.",
             "## Commander",
-            "Les fabricants en ligne produisent de petites séries à prix modique : comptez le délai de fabrication et de livraison."
+            "Les fabricants en ligne produisent de petites séries à prix modique : comptez le délai de fabrication et de livraison.",
+            "## Un exemple de projet",
+            "Votre veilleuse fonctionne sur plaque : vous la dessinez dans KiCad, attribuez à chaque symbole son empreinte, placez le connecteur d’alimentation au bord, puis la LED et le capteur à l’opposé. Le routage se fait à la main, liaison par liaison, en suivant les fils fins affichés par le logiciel.",
+            "## Les erreurs de débutant",
+            "Connecteur inversé, trous trop petits, texte imprimé sur une pastille, oubli des trous de fixation. Une relecture le lendemain, ou par une autre personne, en trouve la plupart."
           ],
           "approfondi": [
             "## Nomenclature",
@@ -1613,7 +1661,11 @@
             "## Isolement",
             "Plus la tension est haute, plus l’écart entre pistes doit être grand. **Ne concevez pas de carte 230 V** sans formation : les distances et normes de sécurité sont strictes.",
             "## Repères",
-            "Indiquez la polarité, la broche 1 et le nom des connecteurs sur la sérigraphie."
+            "Indiquez la polarité, la broche 1 et le nom des connecteurs sur la sérigraphie.",
+            "## Exemple : une carte avec un moteur",
+            "Placez le moteur et son transistor d’un côté, le microcontrôleur et les capteurs de l’autre. Donnez au courant du moteur une piste large et directe vers le connecteur d’alimentation, sans traverser la zone des mesures.",
+            "## Vias et couches",
+            "Sur deux couches, routez surtout sur le dessus et gardez le dessous en plan de masse. Un via permet de passer sous une piste ; évitez de découper le plan en longues fentes, qui obligent le courant à faire un détour."
           ],
           "approfondi": [
             "## Points de test",
@@ -1720,7 +1772,13 @@
             "3. Alimentation avec **limitation de courant**.",
             "4. Mesure des tensions avant d’insérer les circuits sensibles.",
             "## Corriger",
-            "Pour reprendre une soudure, ajoutez un peu d’étain neuf puis retirez l’excès à la tresse."
+            "Pour reprendre une soudure, ajoutez un peu d’étain neuf puis retirez l’excès à la tresse.",
+            "## Le bon geste",
+            "1. Nettoyer la panne et l’étamer légèrement.",
+            "2. Chauffer **en même temps** la patte et la pastille, une ou deux secondes.",
+            "3. Apporter l’étain sur les pièces, pas sur le fer.",
+            "4. Retirer l’étain, puis le fer, sans bouger le composant.",
+            "Entraînez-vous sur une plaque à trous avec des résistances avant votre premier montage. Après le travail, laissez un peu d’étain sur la panne : elle s’oxyde moins et dure plus longtemps."
           ],
           "approfondi": [
             "## ESD",
