@@ -502,25 +502,1642 @@
       "id": "m2",
       "title": "Hipóteses",
       "summary": "Imparfait du subjonctif et conditionnel.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "L’imparfait du subjonctif",
+          "duration": 7,
+          "essentiel": [
+            "## La formation",
+            "On part de la 3e personne du pluriel du **pretérito perfeito**, on retire **-ram** et on ajoute **-sse, -sses, -sse, -ssemos, -ssem**.",
+            "| Infinitif | eles (passé) | eu |",
+            "|---|---|---|",
+            "| falar | falaram | falasse |",
+            "| comer | comeram | comesse |",
+            "| ter | tiveram | tivesse |",
+            "| ser / ir | foram | fosse |",
+            "| fazer | fizeram | fizesse |",
+            "| poder | puderam | pudesse |",
+            "| saber | souberam | soubesse |",
+            "La forme *nós* porte un accent : *falássemos, tivéssemos, fôssemos*.",
+            "## Les emplois",
+            "- Après un verbe au passé demandant le subjonctif : *Queria que viesses.* (Je voulais que tu viennes.)",
+            "- Après *se* irréel : *Se eu pudesse, ajudava.*",
+            "- Après *embora*, *para que*, au passé : *Embora fosse tarde, saímos.*",
+            "- Avec *como se* (comme si) : *Fala como se soubesse tudo.*",
+            "## La concordance",
+            "*Quero que venhas.* → *Queria que viesses.*",
+            "## En contexte",
+            "*O professor pediu que todos fizessem o exercício e que ninguém falasse.* (Le professeur a demandé que tous fassent l’exercice et que personne ne parle.)"
+          ],
+          "approfondi": [
+            "## Politesse",
+            "*Se não se importasse…* : « si cela ne vous dérangeait pas »."
+          ],
+          "keyPoints": [
+            "Base : *tiveram* → *tivesse*.",
+            "*Se eu fosse…*",
+            "*como se* + imparfait du subjonctif."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Se + imparfait du subjonctif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Base",
+                    "translation": "Ils eurent.",
+                    "tokens": [
+                      {
+                        "id": "tiveram1",
+                        "text": "tiveram",
+                        "role": "passé"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Radical",
+                    "translation": "Qu’ils aient.",
+                    "tokens": [
+                      {
+                        "id": "tive1",
+                        "text": "tive-",
+                        "role": "radical"
+                      },
+                      {
+                        "id": "ssem1",
+                        "text": "ssem",
+                        "role": "terminaison"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Emploi",
+                    "translation": "Si j’avais le temps, j’irais.",
+                    "tokens": [
+                      {
+                        "id": "se1",
+                        "text": "Se",
+                        "role": "liaison"
+                      },
+                      {
+                        "id": "tivesse1",
+                        "text": "tivesse",
+                        "role": "subjonctif"
+                      },
+                      {
+                        "id": "tempo1",
+                        "text": "tempo"
+                      },
+                      {
+                        "id": "x1",
+                        "text": "",
+                        "role": "nom"
+                      },
+                      {
+                        "id": "ia1",
+                        "text": "ia.",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Imparfait du subjonctif de *ter* (eu) :",
+              "ok": "tivesse",
+              "no": [
+                "tenha",
+                "tiver"
+              ],
+              "why": "Base tiveram."
+            },
+            {
+              "id": "m2q12",
+              "q": "*Queria que tu ___.*",
+              "ok": "viesses",
+              "no": [
+                "venhas",
+                "vens"
+              ],
+              "why": "Concordance."
+            },
+            {
+              "id": "m2q13",
+              "q": "*como se* est suivi :",
+              "ok": "de l’imparfait du subjonctif",
+              "no": [
+                "du présent de l’indicatif",
+                "de l’infinitif"
+              ],
+              "why": "Comparaison irréelle."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Hypothèses au présent et au futur",
+          "duration": 7,
+          "essentiel": [
+            "## Trois systèmes",
+            "| Type | Condition | Résultat |",
+            "|---|---|---|",
+            "| possible | se + **futur du subjonctif** | futur ou présent |",
+            "| irréelle | se + **imparfait du subjonctif** | conditionnel ou imparfait |",
+            "| passée irréelle | se + **tivesse** + participe | teria / tinha + participe |",
+            "## La condition possible",
+            "*Se puderes, vem.* *Se fizer sol, vamos à praia.*",
+            "## La condition irréelle",
+            "*Se eu ganhasse a lotaria, comprava uma casa.*",
+            "Au Portugal, à l’oral, l’**imparfait** remplace couramment le conditionnel : *comprava* = *compraria*.",
+            "## Ce qu’il ne faut pas faire",
+            "*Se eu teria…* est faux : jamais de conditionnel après *se* hypothétique.",
+            "## Autres introducteurs",
+            "| Expression | Sens | Mode |",
+            "|---|---|---|",
+            "| caso | au cas où | présent ou imparfait du subjonctif |",
+            "| desde que | pourvu que | subjonctif |",
+            "| a não ser que | à moins que | subjonctif |",
+            "*Caso chova, fica em casa.*",
+            "## La même idée, trois fois",
+            "*Se tiver dinheiro, viajo. Se tivesse dinheiro, viajava. Se tivesse tido dinheiro, tinha viajado.*"
+          ],
+          "approfondi": [
+            "## se interrogatif",
+            "*Não sei se ele vem.* (Je ne sais pas s’il vient.) : l’indicatif reste possible."
+          ],
+          "keyPoints": [
+            "*Se puder* / *Se pudesse*.",
+            "Oral : *comprava*.",
+            "*caso* + subjonctif."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Trois degrés",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "Réelle",
+                    "at": 70,
+                    "example": "Se chover, fico.",
+                    "translation": "S’il pleut, je reste."
+                  },
+                  {
+                    "label": "Irréelle",
+                    "at": 55,
+                    "example": "Se chovesse, ficava.",
+                    "translation": "S’il pleuvait, je resterais."
+                  },
+                  {
+                    "label": "Passée",
+                    "at": 25,
+                    "example": "Se tivesse chovido, teria ficado.",
+                    "translation": "S’il avait plu, je serais resté."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "*Se eu ___ rico, viajava.*",
+              "ok": "fosse",
+              "no": [
+                "for ontem",
+                "era de"
+              ],
+              "why": "Irréel."
+            },
+            {
+              "id": "m2q22",
+              "q": "*Se amanhã ___ sol, saímos.*",
+              "ok": "fizer",
+              "no": [
+                "fizesse",
+                "faria"
+              ],
+              "why": "Possible futur."
+            },
+            {
+              "id": "m2q23",
+              "q": "*Caso ___, avisa.*",
+              "ok": "venhas",
+              "no": [
+                "vens",
+                "virás"
+              ],
+              "why": "Subjonctif après caso."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Regrets et passé irréel",
+          "duration": 7,
+          "essentiel": [
+            "## La forme",
+            "**tivesse / tivesses / tivesse / tivéssemos / tivessem + participe passé**.",
+            "Participes : *falado, comido, partido* ; irréguliers : *feito, dito, visto, posto, escrito, aberto, vindo*.",
+            "## La phrase complète",
+            "*Se tivesse sabido, tinha vindo.* (Si j’avais su, je serais venu.)",
+            "*Se me tivesses avisado, não teria saído.*",
+            "La résultative utilise **teria + participe** (écrit) ou **tinha + participe** (oral).",
+            "## Le regret",
+            "| Formule | Sens |",
+            "|---|---|",
+            "| Quem me dera… | si seulement |",
+            "| Oxalá… | pourvu que |",
+            "| Se ao menos… | si au moins |",
+            "| Devia ter… | j’aurais dû |",
+            "| Podia ter… | j’aurais pu |",
+            "- *Devia ter ligado.* (J’aurais dû appeler.)",
+            "- *Quem me dera ter ido!*",
+            "## Oxalá",
+            "Avec le présent : *Oxalá venha.* Avec l’imparfait, souhait peu probable : *Oxalá fosse verdade.*",
+            "## En contexte",
+            "*Se não tivesse chovido, tínhamos ido à praia.* (S’il n’avait pas plu, nous serions allés à la plage.) *Podias ter avisado.* (Tu aurais pu prévenir.)"
+          ],
+          "approfondi": [
+            "## Mixte",
+            "*Se tivesse estudado, hoje seria médico.* : cause passée, effet présent."
+          ],
+          "keyPoints": [
+            "*tivesse* + participe.",
+            "*Devia ter* = j’aurais dû.",
+            "*feito, dito, visto*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le plus-que-parfait du subjonctif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Fait",
+                    "translation": "Je n’ai pas étudié.",
+                    "tokens": [
+                      {
+                        "id": "nao1",
+                        "text": "Não",
+                        "role": "négation"
+                      },
+                      {
+                        "id": "estudei1",
+                        "text": "estudei.",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Regret",
+                    "translation": "Si seulement j’avais étudié !",
+                    "tokens": [
+                      {
+                        "id": "quemmedera1",
+                        "text": "Quem me dera",
+                        "role": "formule"
+                      },
+                      {
+                        "id": "ter1",
+                        "text": "ter",
+                        "role": "auxiliaire"
+                      },
+                      {
+                        "id": "estudado1",
+                        "text": "estudado!",
+                        "role": "participe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Participe de *fazer* :",
+              "ok": "feito",
+              "no": [
+                "fazido",
+                "fizido"
+              ],
+              "why": "Irrégulier."
+            },
+            {
+              "id": "m2q32",
+              "q": "« J’aurais dû venir » :",
+              "ok": "Devia ter vindo.",
+              "no": [
+                "Devo vir.",
+                "Devia vir ter."
+              ],
+              "why": "devia ter + participe."
+            },
+            {
+              "id": "m2q33",
+              "q": "*Se ___ sabido, tinha ido.*",
+              "ok": "tivesse",
+              "no": [
+                "teria",
+                "tenho"
+              ],
+              "why": "Jamais conditionnel après se."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "Base de l’imparfait du subjonctif :",
+          "ok": "3e personne du pluriel du passé",
+          "no": [
+            "infinitif",
+            "1re personne du présent"
+          ],
+          "why": "falaram → falasse."
+        },
+        {
+          "id": "m2e2",
+          "q": "*Embora ___ cansado, continuou.*",
+          "ok": "estivesse",
+          "no": [
+            "esteja",
+            "estará"
+          ],
+          "why": "Passé."
+        },
+        {
+          "id": "m2e3",
+          "q": "*Se tu ___ cá, ajudas-me.* (possible)",
+          "ok": "estiveres",
+          "no": [
+            "estivesses",
+            "estarias"
+          ],
+          "why": "Futur du subjonctif."
+        },
+        {
+          "id": "m2e4",
+          "q": "*a não ser que* :",
+          "ok": "à moins que",
+          "no": [
+            "pourvu que",
+            "au cas où"
+          ],
+          "why": "Exception."
+        },
+        {
+          "id": "m2e5",
+          "q": "Participe de *ver* :",
+          "ok": "visto",
+          "no": [
+            "vido",
+            "veio"
+          ],
+          "why": "Irrégulier."
+        },
+        {
+          "id": "m2e6",
+          "q": "*Quem me dera* :",
+          "ok": "si seulement",
+          "no": [
+            "qui me donne l’heure",
+            "peu importe"
+          ],
+          "why": "Souhait."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Expressions idiomatiques",
       "summary": "Parler comme à Lisbonne et à Porto.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Le corps dans les expressions",
+          "duration": 8,
+          "essentiel": [
+            "## Les yeux, les mains, les pieds",
+            "| Expression | Sens |",
+            "|---|---|",
+            "| custar os olhos da cara | coûter les yeux de la tête |",
+            "| dar uma mão | aider |",
+            "| não ter pés nem cabeça | n’avoir ni queue ni tête |",
+            "| meter o pé na argola | gaffer |",
+            "| fazer ouvidos de mercador | faire la sourde oreille |",
+            "| meter o nariz onde não é chamado | se mêler de ce qui ne regarde pas |",
+            "| estar com o coração nas mãos | être très inquiet |",
+            "| ter a cabeça na lua | être distrait |",
+            "| estar de cabeça perdida | perdre son sang-froid |",
+            "| falar pelos cotovelos | parler sans arrêt |",
+            "| pôr as barbas de molho | se méfier, prendre ses précautions |",
+            "## Dar, fazer, meter",
+            "Beaucoup d’expressions utilisent ces verbes : *dar conta de* (s’apercevoir de), *fazer de conta* (faire semblant), *meter água* (échouer, faire une erreur).",
+            "## Usage",
+            "Elles appartiennent à la langue parlée et familière. Leur forme est figée : on ne remplace pas un mot."
+          ],
+          "approfondi": [
+            "## Comparaison",
+            "*custar os olhos da cara* se rapproche du français ; *falar pelos cotovelos* (par les coudes) n’a d’équivalent que « être un moulin à paroles »."
+          ],
+          "keyPoints": [
+            "*dar uma mão* = aider.",
+            "*falar pelos cotovelos* = bavarder.",
+            "*fazer de conta* = faire semblant."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Imagens",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "👁️",
+                    "word": "custar os olhos da cara",
+                    "translation": "coûter très cher"
+                  },
+                  {
+                    "icon": "🦵",
+                    "word": "não ter pés nem cabeça",
+                    "translation": "n’avoir aucun sens"
+                  },
+                  {
+                    "icon": "✋",
+                    "word": "dar uma mão",
+                    "translation": "donner un coup de main"
+                  },
+                  {
+                    "icon": "👂",
+                    "word": "fazer ouvidos de mercador",
+                    "translation": "faire la sourde oreille"
+                  },
+                  {
+                    "icon": "🫀",
+                    "word": "com o coração nas mãos",
+                    "translation": "très inquiet"
+                  },
+                  {
+                    "icon": "👃",
+                    "word": "meter o nariz",
+                    "translation": "se mêler"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "*falar pelos cotovelos* :",
+              "ok": "parler sans arrêt",
+              "no": [
+                "parler bas",
+                "se disputer"
+              ],
+              "why": "Bavard."
+            },
+            {
+              "id": "m3q12",
+              "q": "*fazer de conta* :",
+              "ok": "faire semblant",
+              "no": [
+                "faire les comptes",
+                "raconter"
+              ],
+              "why": "Simuler."
+            },
+            {
+              "id": "m3q13",
+              "q": "*não ter pés nem cabeça* :",
+              "ok": "n’avoir aucun sens",
+              "no": [
+                "être épuisé",
+                "être petit"
+              ],
+              "why": "Absurde."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Animaux et nourriture",
+          "duration": 7,
+          "essentiel": [
+            "## Les animaux",
+            "| Expression | Sens |",
+            "|---|---|",
+            "| como peixe na água | à l’aise |",
+            "| ter memória de elefante | avoir une grande mémoire |",
+            "| engolir um sapo | avaler une couleuvre |",
+            "| pagar o pato | payer les pots cassés |",
+            "| ter macacos no sótão | avoir une araignée au plafond |",
+            "| lágrimas de crocodilo | larmes de crocodile |",
+            "| tirar o cavalinho da chuva | ne pas compter là-dessus |",
+            "## La nourriture",
+            "| Expression | Sens |",
+            "|---|---|",
+            "| pão pão, queijo queijo | dire les choses clairement |",
+            "| estar com os azeites | être de mauvaise humeur |",
+            "| encher chouriços | meubler, faire du remplissage |",
+            "| ter a faca e o queijo na mão | avoir tous les atouts |",
+            "| puxar a brasa à sua sardinha | tirer la couverture à soi |",
+            "| é canja | c’est facile comme tout |",
+            "## Exemples",
+            "- *O teste foi canja.*",
+            "- *Ele puxa sempre a brasa à sua sardinha.*",
+            "- *Podes tirar o cavalinho da chuva!* (Tu peux toujours courir !)"
+          ],
+          "approfondi": [
+            "## Origine",
+            "*canja* est un bouillon de poule au riz : un plat simple, d’où « facile »."
+          ],
+          "keyPoints": [
+            "*é canja* = c’est facile.",
+            "*engolir um sapo*.",
+            "*puxar a brasa à sua sardinha*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Bichos e comida",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "🐘",
+                    "word": "memória de elefante",
+                    "translation": "mémoire d’éléphant"
+                  },
+                  {
+                    "icon": "🐟",
+                    "word": "como peixe na água",
+                    "translation": "comme un poisson dans l’eau"
+                  },
+                  {
+                    "icon": "🫏",
+                    "word": "cabeça de burro",
+                    "translation": "tête de mule"
+                  },
+                  {
+                    "icon": "🍍",
+                    "word": "descascar o abacaxi",
+                    "translation": "un problème épineux"
+                  },
+                  {
+                    "icon": "🫒",
+                    "word": "azeite",
+                    "translation": "huile d’olive"
+                  },
+                  {
+                    "icon": "🍞",
+                    "word": "pão pão, queijo queijo",
+                    "translation": "appeler un chat un chat"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "*É canja!* :",
+              "ok": "C’est facile !",
+              "no": [
+                "C’est chaud !",
+                "C’est fini !"
+              ],
+              "why": "Très simple."
+            },
+            {
+              "id": "m3q22",
+              "q": "*pagar o pato* :",
+              "ok": "payer les pots cassés",
+              "no": [
+                "inviter à dîner",
+                "acheter cher"
+              ],
+              "why": "Subir."
+            },
+            {
+              "id": "m3q23",
+              "q": "*engolir um sapo* :",
+              "ok": "avaler une couleuvre",
+              "no": [
+                "manger vite",
+                "mentir"
+              ],
+              "why": "Accepter à contrecœur."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Proverbes et conversation",
+          "duration": 8,
+          "essentiel": [
+            "## Les proverbes",
+            "| Provérbio | Équivalent |",
+            "|---|---|",
+            "| Devagar se vai ao longe. | Qui va doucement va loin. |",
+            "| Quem não arrisca, não petisca. | Qui ne risque rien n’a rien. |",
+            "| Mais vale tarde do que nunca. | Mieux vaut tard que jamais. |",
+            "| Em casa de ferreiro, espeto de pau. | Les cordonniers sont les plus mal chaussés. |",
+            "| Grão a grão, enche a galinha o papo. | Petit à petit, l’oiseau fait son nid. |",
+            "| Quem tem boca vai a Roma. | Qui demande trouve son chemin. |",
+            "| Cada macaco no seu galho. | Chacun à sa place. |",
+            "On note souvent le **futur du subjonctif** : *Quem viver, verá.* (Qui vivra verra.)",
+            "## Expressions de conversation",
+            "| Expression | Valeur |",
+            "|---|---|",
+            "| Pois é. | eh oui |",
+            "| Pois não. | certainement, je vous en prie |",
+            "| Se calhar. | peut-être |",
+            "| Que giro! | c’est sympa, joli ! |",
+            "| Fixe! | super ! |",
+            "| Deixa lá. | laisse tomber |",
+            "| Não me digas! | sans blague ! |",
+            "*giro* et *fixe* sont propres au Portugal.",
+            "## pois",
+            "*— Está frio. — Pois está.* : confirmation très fréquente, avec reprise du verbe."
+          ],
+          "approfondi": [
+            "## Répondre par le verbe",
+            "*— Queres? — Quero.* : plus naturel que *sim*."
+          ],
+          "keyPoints": [
+            "*Quem não arrisca, não petisca*.",
+            "*se calhar* = peut-être.",
+            "*fixe, giro* (Portugal)."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Un proverbe",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Proverbe",
+                    "translation": "Qui va doucement va loin.",
+                    "tokens": [
+                      {
+                        "id": "devagar1",
+                        "text": "Devagar",
+                        "role": "adverbe"
+                      },
+                      {
+                        "id": "sevai1",
+                        "text": "se vai",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "aolonge1",
+                        "text": "ao longe.",
+                        "role": "but"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "*se calhar* :",
+              "ok": "peut-être",
+              "no": [
+                "se taire",
+                "certainement pas"
+              ],
+              "why": "Éventualité."
+            },
+            {
+              "id": "m3q32",
+              "q": "*Mais vale tarde do que ___.*",
+              "ok": "nunca",
+              "no": [
+                "cedo",
+                "sempre"
+              ],
+              "why": "Proverbe."
+            },
+            {
+              "id": "m3q33",
+              "q": "*Que giro!* :",
+              "ok": "Que c’est sympa !",
+              "no": [
+                "Quel détour !",
+                "Quelle horreur !"
+              ],
+              "why": "Appréciation."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "*dar uma mão* :",
+          "ok": "aider",
+          "no": [
+            "saluer",
+            "frapper"
+          ],
+          "why": "Coup de main."
+        },
+        {
+          "id": "m3e2",
+          "q": "*como peixe na água* :",
+          "ok": "à l’aise",
+          "no": [
+            "mouillé",
+            "silencieux"
+          ],
+          "why": "Aisance."
+        },
+        {
+          "id": "m3e3",
+          "q": "*meter água* :",
+          "ok": "commettre une erreur",
+          "no": [
+            "arroser",
+            "boire"
+          ],
+          "why": "Échec."
+        },
+        {
+          "id": "m3e4",
+          "q": "*pão pão, queijo queijo* :",
+          "ok": "parler franchement",
+          "no": [
+            "commander au café",
+            "hésiter"
+          ],
+          "why": "Franchise."
+        },
+        {
+          "id": "m3e5",
+          "q": "*Devagar se vai ao ___.*",
+          "ok": "longe",
+          "no": [
+            "mar",
+            "fim"
+          ],
+          "why": "Proverbe."
+        },
+        {
+          "id": "m3e6",
+          "q": "*ter a cabeça na lua* :",
+          "ok": "être distrait",
+          "no": [
+            "être ambitieux",
+            "être fatigué"
+          ],
+          "why": "Distraction."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Registre soutenu",
       "summary": "Mésoclise, correspondance formelle.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "La lettre formelle",
+          "duration": 7,
+          "essentiel": [
+            "## Ouvrir",
+            "| Formule | Destinataire |",
+            "|---|---|",
+            "| Exmo. Senhor / Exma. Senhora | très formel (*Excelentíssimo*) |",
+            "| Caro Senhor / Cara Senhora | formel courant |",
+            "| Caro Rui | cordial |",
+            "## Dire l’objet",
+            "- *Venho por este meio solicitar…* (Je me permets de solliciter…)",
+            "- *Na sequência do seu e-mail…* (Suite à votre courriel…)",
+            "- *Junto envio…* / *Segue em anexo…* (Ci-joint)",
+            "## Demander",
+            "*Agradecia que me enviasse…* (Je vous serais reconnaissant de…) : imparfait + subjonctif imparfait.",
+            "*Solicito a V. Exa. …* : **V. Exa.** = *Vossa Excelência*, à la 3e personne.",
+            "## Conclure",
+            "- *Fico a aguardar a sua resposta.*",
+            "- *Sem outro assunto, subscrevo-me.*",
+            "- *Com os melhores cumprimentos,*",
+            "- *Atenciosamente,*",
+            "## Titres",
+            "Au Portugal les titres comptent : *Senhor Doutor*, *Senhora Engenheira*.",
+            "## Un exemple court",
+            "*Exma. Senhora, venho por este meio solicitar uma cópia do contrato. Fico a aguardar a sua resposta. Com os melhores cumprimentos.*"
+          ],
+          "approfondi": [
+            "## Abréviations",
+            "*V. Exa.*, *Dr.*, *Eng.º*, *c/c* (copie)."
+          ],
+          "keyPoints": [
+            "*Exmo. Senhor*.",
+            "*Venho por este meio*.",
+            "*Com os melhores cumprimentos*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La structure",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "👋",
+                    "label": "Saudação"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📝",
+                    "label": "Motivo"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🙏",
+                    "label": "Pedido"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "✍️",
+                    "label": "Despedida"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Venho por este meio…",
+                    "text": "On annonce l’objet."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Solicito…",
+                    "text": "On demande."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "Com os melhores cumprimentos",
+                    "text": "On clôt."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*Segue em anexo* :",
+              "ok": "ci-joint",
+              "no": [
+                "la suite demain",
+                "suivez l’annexe à pied"
+              ],
+              "why": "Pièce jointe."
+            },
+            {
+              "id": "m4q12",
+              "q": "*V. Exa.* se conjugue à :",
+              "ok": "la 3e personne",
+              "no": [
+                "la 1re personne",
+                "la 2e personne du singulier"
+              ],
+              "why": "Comme você."
+            },
+            {
+              "id": "m4q13",
+              "q": "Clôture formelle :",
+              "ok": "Com os melhores cumprimentos",
+              "no": [
+                "Beijinhos",
+                "Fixe!"
+              ],
+              "why": "Courtoisie."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Passif et tournures impersonnelles",
+          "duration": 7,
+          "essentiel": [
+            "## Le passif avec ser",
+            "**ser + participe**, accordé avec le sujet ; agent avec **por**.",
+            "- *A lei foi aprovada pelo parlamento.*",
+            "- *Os documentos serão enviados.*",
+            "## Participes doubles",
+            "| Verbe | avec ter | avec ser / estar |",
+            "|---|---|---|",
+            "| aceitar | aceitado | aceite |",
+            "| entregar | entregado | entregue |",
+            "| pagar | pagado / pago | pago |",
+            "| prender | prendido | preso |",
+            "| acender | acendido | aceso |",
+            "*aceite* est la forme européenne (*aceito* au Brésil).",
+            "*Tinha entregado o relatório.* / *O relatório foi entregue.*",
+            "## Le passif avec se",
+            "*Vendem-se casas.* *Alugam-se quartos.* Le verbe **s’accorde**.",
+            "## Impersonnels",
+            "| Tournure | Sens |",
+            "|---|---|",
+            "| Considera-se que… | on estime que |",
+            "| É de salientar que… | il convient de souligner |",
+            "| Cumpre informar que… | il y a lieu d’informer |",
+            "| Há que… | il faut |",
+            "## Le style nominal",
+            "*a aprovação do projeto* au lieu de *aprovaram o projeto*.",
+            "## Comparer",
+            "*Construíram a ponte em 1998. A ponte foi construída em 1998.* La seconde phrase met l’ouvrage au premier plan."
+          ],
+          "approfondi": [
+            "## estar + participe",
+            "*A porta está aberta.* : résultat, pas action."
+          ],
+          "keyPoints": [
+            "*ser* + participe accordé.",
+            "*foi entregue*, *tinha entregado*.",
+            "*Vendem-se casas*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Du actif au passif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Actif",
+                    "translation": "La mairie a approuvé le projet.",
+                    "tokens": [
+                      {
+                        "id": "acamara1",
+                        "text": "A câmara",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "aprovou1",
+                        "text": "aprovou",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "oprojeto1",
+                        "text": "o projeto.",
+                        "role": "objet"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Passif",
+                    "translation": "Le projet a été approuvé par la mairie.",
+                    "tokens": [
+                      {
+                        "id": "oprojeto1",
+                        "text": "O projeto",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "foiaprovado1",
+                        "text": "foi aprovado",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "pelacamara1",
+                        "text": "pela câmara.",
+                        "role": "agent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "*O prémio foi ___.*",
+              "ok": "entregue",
+              "no": [
+                "entregado",
+                "entregando"
+              ],
+              "why": "Forme courte avec ser."
+            },
+            {
+              "id": "m4q22",
+              "q": "*___-se casas.*",
+              "ok": "Vendem",
+              "no": [
+                "Vende a",
+                "Vendendo"
+              ],
+              "why": "Accord."
+            },
+            {
+              "id": "m4q23",
+              "q": "*A carta foi ___ ontem.* (aceitar, Portugal)",
+              "ok": "aceite",
+              "no": [
+                "aceito",
+                "aceitado"
+              ],
+              "why": "Européen."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Articuler un texte soutenu",
+          "duration": 7,
+          "essentiel": [
+            "## Les connecteurs",
+            "| Fonction | Connecteurs |",
+            "|---|---|",
+            "| ordonner | em primeiro lugar, seguidamente, por último |",
+            "| ajouter | além disso, acresce que, bem como |",
+            "| opposer | contudo, todavia, no entanto, porém |",
+            "| concéder | embora, ainda que, não obstante |",
+            "| cause | visto que, dado que, uma vez que |",
+            "| conséquence | por conseguinte, portanto, assim |",
+            "| conclure | em suma, em conclusão |",
+            "*embora* et *ainda que* demandent le **subjonctif** ; *visto que* l’indicatif.",
+            "*não obstante* + nom : *Não obstante as dificuldades, …*",
+            "## La mésoclise",
+            "À l’écrit soutenu, au futur et au conditionnel, le pronom se place au milieu : *realizar-se-á* (aura lieu), *dir-se-ia* (on dirait).",
+            "*A reunião realizar-se-á amanhã.*",
+            "## cujo",
+            "**cujo** (dont le) s’accorde avec ce qui suit : *o autor cuja obra estudamos*. Sans article après *cujo*.",
+            "## Registre",
+            "On évite *giro, fixe, a gente* ; on écrit *nós* ou la tournure impersonnelle."
+          ],
+          "approfondi": [
+            "## Onde",
+            "*onde* désigne un lieu ; ailleurs, préférer *em que*."
+          ],
+          "keyPoints": [
+            "*contudo, todavia* = cependant.",
+            "*realizar-se-á*.",
+            "*cujo* s’accorde avec la suite."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Argumenter",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "1️⃣",
+                    "label": "Em primeiro lugar"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚖️",
+                    "label": "Contudo"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏁",
+                    "label": "Em suma"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "no entanto",
+                    "text": "On nuance."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "assim",
+                    "text": "On conclut."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*contudo* :",
+              "ok": "cependant",
+              "no": [
+                "avec tout le reste",
+                "donc"
+              ],
+              "why": "Opposition."
+            },
+            {
+              "id": "m4q32",
+              "q": "*O escritor ___ livros li.*",
+              "ok": "cujos",
+              "no": [
+                "cujo os",
+                "que os dele"
+              ],
+              "why": "Accord avec livros."
+            },
+            {
+              "id": "m4q33",
+              "q": "« La réunion aura lieu » :",
+              "ok": "A reunião realizar-se-á.",
+              "no": [
+                "A reunião se realizará-se.",
+                "A reunião realizará-se."
+              ],
+              "why": "Mésoclise."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*Exmo.* abrège :",
+          "ok": "Excelentíssimo",
+          "no": [
+            "Exemplo",
+            "Exame"
+          ],
+          "why": "Formule."
+        },
+        {
+          "id": "m4e2",
+          "q": "*Agradecia que me ___ os dados.*",
+          "ok": "enviasse",
+          "no": [
+            "envia",
+            "enviará"
+          ],
+          "why": "Imparfait du subjonctif."
+        },
+        {
+          "id": "m4e3",
+          "q": "*As contas já estão ___.*",
+          "ok": "pagas",
+          "no": [
+            "pagadas de",
+            "pagado"
+          ],
+          "why": "Accord."
+        },
+        {
+          "id": "m4e4",
+          "q": "*por conseguinte* :",
+          "ok": "par conséquent",
+          "no": [
+            "par la suite du train",
+            "cependant"
+          ],
+          "why": "Conséquence."
+        },
+        {
+          "id": "m4e5",
+          "q": "*Embora ___ difícil, é útil.*",
+          "ok": "seja",
+          "no": [
+            "é",
+            "será"
+          ],
+          "why": "Subjonctif."
+        },
+        {
+          "id": "m4e6",
+          "q": "*Alugam-se ___.*",
+          "ok": "quartos",
+          "no": [
+            "quarto",
+            "um quarto"
+          ],
+          "why": "Pluriel."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Débattre",
       "summary": "Connecteurs et discours rapporté.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Donner son opinion",
+          "duration": 7,
+          "essentiel": [
+            "## Introduire",
+            "| Formule | Sens |",
+            "|---|---|",
+            "| Na minha opinião,… | à mon avis |",
+            "| A meu ver,… | à mes yeux |",
+            "| Acho que… | je trouve que |",
+            "| Penso que… | je pense que |",
+            "| Parece-me que… | il me semble que |",
+            "| Estou convencido de que… | je suis convaincu que |",
+            "## Le mode",
+            "Après une opinion **affirmée** : indicatif. *Acho que **é** verdade.*",
+            "Après sa **négation** : subjonctif. *Não acho que **seja** verdade.*",
+            "Après un doute : *Duvido que **tenha** razão.*",
+            "## Justifier",
+            "*porque, visto que, já que* (puisque). *O motivo é que…*",
+            "## Illustrer",
+            "*por exemplo, é o caso de, basta ver…*",
+            "## Généraliser ou limiter",
+            "*em geral*, *na maior parte dos casos*, *até certo ponto*, *em certa medida*.",
+            "## Insister",
+            "*O que é certo é que…* *Não há dúvida de que…* (indicatif).",
+            "## Un avis complet",
+            "*A meu ver, o teletrabalho é útil, porque poupa tempo. Não acho, porém, que sirva para todas as profissões.*"
+          ],
+          "approfondi": [
+            "## achar",
+            "*Acho-o simpático.* : « je le trouve sympathique »."
+          ],
+          "keyPoints": [
+            "*Acho que* + indicatif.",
+            "*Não acho que* + subjonctif.",
+            "*A meu ver*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Construire un avis",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "💭",
+                    "label": "Opinião"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧩",
+                    "label": "Argumento"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📌",
+                    "label": "Exemplo"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "porque",
+                    "text": "On justifie."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "por exemplo",
+                    "text": "On illustre."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*Não penso que ele ___ razão.*",
+              "ok": "tenha",
+              "no": [
+                "tem",
+                "terá"
+              ],
+              "why": "Négation → subjonctif."
+            },
+            {
+              "id": "m5q12",
+              "q": "*A meu ver* :",
+              "ok": "à mon avis",
+              "no": [
+                "à mon retour",
+                "à première vue seulement"
+              ],
+              "why": "Opinion."
+            },
+            {
+              "id": "m5q13",
+              "q": "*Acho que ___ possível.*",
+              "ok": "é",
+              "no": [
+                "seja",
+                "fosse de"
+              ],
+              "why": "Affirmation."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Accord et désaccord",
+          "duration": 7,
+          "essentiel": [
+            "## Approuver",
+            "| Formule | Sens |",
+            "|---|---|",
+            "| Concordo. | je suis d’accord |",
+            "| Tem toda a razão. | vous avez tout à fait raison |",
+            "| É isso mesmo. | c’est exactement ça |",
+            "| Sem dúvida. | sans aucun doute |",
+            "## Nuancer",
+            "| Formule | Sens |",
+            "|---|---|",
+            "| Percebo, mas… | je comprends, mais… |",
+            "| Até certo ponto, sim. | jusqu’à un certain point |",
+            "| Não é bem assim. | ce n’est pas tout à fait ça |",
+            "| Pode ser que sim, mas… | peut-être, mais… |",
+            "## S’opposer poliment",
+            "- *Lamento, mas não concordo.*",
+            "- *Vejo as coisas de outra forma.*",
+            "- *Permita-me discordar.*",
+            "**discordar de** = ne pas être d’accord avec.",
+            "## Céder ou prendre la parole",
+            "*Posso só acrescentar uma coisa?* *Deixe-me acabar.* (Laissez-moi finir.) *Como ia dizendo…* (Comme je disais…)",
+            "## Reformuler",
+            "*Ou seja,…* *Quer dizer,…* (c’est-à-dire)",
+            "## Un échange",
+            "*Os transportes deviam ser gratuitos. — Percebo a ideia, mas quem os paga? — Tem razão, é preciso pensar no custo.*"
+          ],
+          "approfondi": [
+            "## Ton",
+            "Au Portugal, le désaccord reste souvent indirect : *Se calhar não é bem assim.*"
+          ],
+          "keyPoints": [
+            "*Concordo* / *Discordo*.",
+            "*Não é bem assim*.",
+            "*ou seja* = c’est-à-dire."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un échange",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "A"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧑",
+                    "label": "B"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "É injusto.",
+                    "text": "A affirme."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Percebo, mas…",
+                    "text": "B nuance."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Tens razão.",
+                    "text": "A concède."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "*Não é bem assim* :",
+              "ok": "ce n’est pas tout à fait ça",
+              "no": [
+                "c’est exactement ça",
+                "ce n’est pas bien élevé"
+              ],
+              "why": "Nuance."
+            },
+            {
+              "id": "m5q22",
+              "q": "*ou seja* :",
+              "ok": "c’est-à-dire",
+              "no": [
+                "ou bien jamais",
+                "assieds-toi"
+              ],
+              "why": "Reformulation."
+            },
+            {
+              "id": "m5q23",
+              "q": "« Laissez-moi finir » :",
+              "ok": "Deixe-me acabar.",
+              "no": [
+                "Me deixa de falar.",
+                "Acabe-me."
+              ],
+              "why": "Formel."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Persuader et conclure",
+          "duration": 7,
+          "essentiel": [
+            "## Les procédés",
+            "| Procédé | Exemple |",
+            "|---|---|",
+            "| question rhétorique | Será que queremos isto? |",
+            "| concession | Embora seja verdade que…, … |",
+            "| hypothèse | Imaginemos que… |",
+            "| appel commun | Façamos um esforço. |",
+            "| gradation | Não só…, mas também… |",
+            "**Será que…?** introduit une question avec une nuance de doute.",
+            "## L’impératif « nous »",
+            "Il reprend le subjonctif : *Vejamos.* (Voyons.) *Pensemos nisto.* *Imaginemos.*",
+            "## Renforcer",
+            "*É precisamente por isso que…*",
+            "*Quanto mais…, mais…* : *Quanto mais cedo, melhor.* (Le plus tôt sera le mieux.)",
+            "## Concéder",
+            "*Por muito que se diga, …* (Quoi qu’on en dise) : subjonctif.",
+            "*Por mais que tente, não consigo.* (J’ai beau essayer…)",
+            "## Conclure",
+            "- *Em suma,…*",
+            "- *Resumindo,…*",
+            "- *Posto isto,…* (cela étant dit)",
+            "- *Termino com uma pergunta.*",
+            "## Une conclusion type",
+            "*Em suma, embora a mudança custe, não mudar custará ainda mais. Façamos, portanto, esse esforço.*",
+            "(En somme : ne rien changer coûterait davantage.)"
+          ],
+          "approfondi": [
+            "## Écoute",
+            "*Se bem percebi,…* (Si j’ai bien compris) permet de répondre avec justesse."
+          ],
+          "keyPoints": [
+            "*Será que…?*",
+            "*Por mais que* + subjonctif.",
+            "*Em suma* pour conclure."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La fin d’un débat",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "❓",
+                    "label": "Pergunta"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🤝",
+                    "label": "Concessão"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏁",
+                    "label": "Conclusão"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "embora",
+                    "text": "On concède."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "em suma",
+                    "text": "On conclut."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "*Por mais que ___, não percebo.*",
+              "ok": "leia",
+              "no": [
+                "leio",
+                "lerei"
+              ],
+              "why": "Subjonctif."
+            },
+            {
+              "id": "m5q32",
+              "q": "*Posto isto* :",
+              "ok": "cela étant dit",
+              "no": [
+                "mis à la poste",
+                "au poste"
+              ],
+              "why": "Transition."
+            },
+            {
+              "id": "m5q33",
+              "q": "« Voyons » (nous) :",
+              "ok": "Vejamos.",
+              "no": [
+                "Vemos-nos já.",
+                "Veremos ontem."
+              ],
+              "why": "Subjonctif."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*Duvido que ___ verdade.*",
+          "ok": "seja",
+          "no": [
+            "é",
+            "era"
+          ],
+          "why": "Doute."
+        },
+        {
+          "id": "m5e2",
+          "q": "*discordar ___ alguém*",
+          "ok": "de",
+          "no": [
+            "a",
+            "em com"
+          ],
+          "why": "discordar de."
+        },
+        {
+          "id": "m5e3",
+          "q": "*Concordo* :",
+          "ok": "je suis d’accord",
+          "no": [
+            "je conclus",
+            "je doute"
+          ],
+          "why": "Accord."
+        },
+        {
+          "id": "m5e4",
+          "q": "*Quanto mais cedo, ___.*",
+          "ok": "melhor",
+          "no": [
+            "mais bom",
+            "bem"
+          ],
+          "why": "Comparatif."
+        },
+        {
+          "id": "m5e5",
+          "q": "*Será que ele vem?* exprime :",
+          "ok": "une question avec doute",
+          "no": [
+            "un ordre",
+            "une certitude"
+          ],
+          "why": "Será que."
+        },
+        {
+          "id": "m5e6",
+          "q": "*Em suma* :",
+          "ok": "en somme",
+          "no": [
+            "en haut",
+            "en plus"
+          ],
+          "why": "Conclusion."
+        }
+      ]
     }
   ]
 }

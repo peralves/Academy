@@ -467,25 +467,1615 @@
       "id": "m2",
       "title": "Faire des projets",
       "summary": "Futur avec ir, conditionnel.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Le futur proche",
+          "duration": 7,
+          "essentiel": [
+            "## La forme la plus courante",
+            "À l’oral, l’avenir s’exprime avec **ir** au présent + **infinitif**, sans préposition.",
+            "| Pronom | ir | Exemple |",
+            "|---|---|---|",
+            "| eu | vou | Vou viajar. |",
+            "| tu | vais | Vais ficar? |",
+            "| ele | vai | Vai chover. |",
+            "| nós | vamos | Vamos jantar. |",
+            "| eles | vão | Vão chegar tarde. |",
+            "> Piège : *vou a estudar* est faux.",
+            "## Proposer",
+            "*Vamos ao cinema?* (On va au cinéma ?) *Vamos lá!* (Allons-y !)",
+            "## Le présent à sens futur",
+            "Avec un repère de temps : *Amanhã trabalho até tarde.* *Telefono-te logo.* (Je t’appelle tout à l’heure.)",
+            "## Les repères",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| amanhã | demain |",
+            "| depois de amanhã | après-demain |",
+            "| para a semana | la semaine prochaine |",
+            "| no próximo ano | l’an prochain |",
+            "| logo | tout à l’heure |",
+            "| daqui a dois dias | dans deux jours |",
+            "*para a semana* est typiquement européen.",
+            "## ir + ir",
+            "*Vou ao mercado* suffit : on évite *vou ir*."
+          ],
+          "approfondi": [
+            "## haver de",
+            "*Hei de lá ir.* exprime la détermination : « j’irai un jour »."
+          ],
+          "keyPoints": [
+            "*ir* + infinitif, sans préposition.",
+            "*para a semana* = la semaine prochaine.",
+            "*daqui a* = dans."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "ir + infinitif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Présent",
+                    "translation": "J’étudie le portugais.",
+                    "tokens": [
+                      {
+                        "id": "estudo1",
+                        "text": "Estudo",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "portugues1",
+                        "text": "português.",
+                        "role": "objet"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Futur proche",
+                    "translation": "Je vais étudier le portugais.",
+                    "tokens": [
+                      {
+                        "id": "vou1",
+                        "text": "Vou",
+                        "role": "auxiliaire"
+                      },
+                      {
+                        "id": "estudar1",
+                        "text": "estudar",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "portugues1",
+                        "text": "português.",
+                        "role": "objet"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "« Je vais partir » :",
+              "ok": "Vou partir.",
+              "no": [
+                "Vou a partir.",
+                "Vou partindo de."
+              ],
+              "why": "Sans préposition."
+            },
+            {
+              "id": "m2q12",
+              "q": "*depois de amanhã* :",
+              "ok": "après-demain",
+              "no": [
+                "avant-hier",
+                "demain matin"
+              ],
+              "why": "depois = après."
+            },
+            {
+              "id": "m2q13",
+              "q": "*daqui a uma hora* :",
+              "ok": "dans une heure",
+              "no": [
+                "depuis une heure",
+                "il y a une heure"
+              ],
+              "why": "Futur."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Le futur simple et le conditionnel",
+          "duration": 7,
+          "essentiel": [
+            "## Le futur simple",
+            "Il s’ajoute à l’**infinitif entier**. Surtout écrit : presse, annonces officielles.",
+            "| Pronom | Terminaison | falar |",
+            "|---|---|---|",
+            "| eu | -ei | falarei |",
+            "| tu | -ás | falarás |",
+            "| ele | -á | falará |",
+            "| nós | -emos | falaremos |",
+            "| eles | -ão | falarão |",
+            "Trois irréguliers : *fazer → farei*, *dizer → direi*, *trazer → trarei*.",
+            "## Exprimer un doute",
+            "*Onde estará o João?* (Où peut bien être João ?) Usage très vivant à l’oral.",
+            "## Le conditionnel",
+            "| Pronom | falar |",
+            "|---|---|",
+            "| eu | falaria |",
+            "| tu | falarias |",
+            "| ele | falaria |",
+            "| nós | falaríamos |",
+            "| eles | falariam |",
+            "Irréguliers : *faria, diria, traria*.",
+            "*Gostaria de ir.* (J’aimerais y aller.)",
+            "## À l’oral",
+            "Au Portugal, on remplace souvent le conditionnel par l’**imparfait** : *Gostava de ir.* *Podia ajudar-me?*",
+            "## Lire la presse",
+            "*O governo apresentará o plano na sexta-feira e os deputados votarão em junho.* (Le gouvernement présentera le plan vendredi et les députés voteront en juin.)"
+          ],
+          "approfondi": [
+            "## Pronom au milieu",
+            "*Dir-te-ei.* (Je te dirai.) *Far-se-ia.* Forme soutenue."
+          ],
+          "keyPoints": [
+            "Infinitif + -ei, -ás, -á, -emos, -ão.",
+            "*farei, direi, trarei*.",
+            "À l’oral : imparfait pour la politesse."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Deux temps de l’écrit et de la politesse",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "Annonce",
+                    "at": 75,
+                    "example": "O museu abrirá em maio.",
+                    "translation": "Le musée ouvrira en mai."
+                  },
+                  {
+                    "label": "Hypothèse",
+                    "at": 60,
+                    "example": "Gostaria de visitar.",
+                    "translation": "J’aimerais visiter."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Futur de *fazer* (eu) :",
+              "ok": "farei",
+              "no": [
+                "fazerei",
+                "fazei"
+              ],
+              "why": "Irrégulier."
+            },
+            {
+              "id": "m2q22",
+              "q": "*Onde estará?* exprime :",
+              "ok": "une supposition",
+              "no": [
+                "un ordre",
+                "un passé"
+              ],
+              "why": "Doute."
+            },
+            {
+              "id": "m2q23",
+              "q": "À l’oral, « j’aimerais » :",
+              "ok": "Gostava.",
+              "no": [
+                "Gostei.",
+                "Gosto de ontem."
+              ],
+              "why": "Imparfait de politesse."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Organiser un rendez-vous",
+          "duration": 7,
+          "essentiel": [
+            "## Proposer",
+            "- *Estás livre no sábado?*",
+            "- *Que tal jantarmos juntos?* (Et si on dînait ensemble ?)",
+            "- *Queres vir connosco?* (avec nous)",
+            "## Accepter ou refuser",
+            "| Portugais | Sens |",
+            "|---|---|",
+            "| Combinado! | c’est d’accord ! |",
+            "| Com todo o gosto. | avec grand plaisir |",
+            "| Pode ser. | pourquoi pas |",
+            "| Não posso, tenho um compromisso. | j’ai un engagement |",
+            "| Fica para a próxima. | ce sera pour une autre fois |",
+            "## Fixer",
+            "- *A que horas?* — *Às oito.*",
+            "- *Onde nos encontramos?* (Où se retrouve-t-on ?)",
+            "- *Vou ter contigo.* (Je te rejoins.)",
+            "## Avec moi, avec toi",
+            "*comigo, contigo, consigo, connosco.*",
+            "*connosco* prend deux n au Portugal (*conosco* au Brésil).",
+            "## Annuler",
+            "*Tenho de adiar.* (Je dois reporter.) *ter de + infinitif* = devoir.",
+            "## marcar",
+            "*marcar uma consulta* (prendre un rendez-vous chez le médecin), *marcar mesa*.",
+            "## Un échange",
+            "*Queres ir ao cinema? — Pode ser. Quando? — Na sexta. — Combinado!*"
+          ],
+          "approfondi": [
+            "## Au téléphone",
+            "*Está?* (Allô ?) *Quem fala?*"
+          ],
+          "keyPoints": [
+            "*Combinado!*",
+            "*comigo, contigo, connosco*.",
+            "*ter de* = devoir."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Fixer une date",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Ana"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧑",
+                    "label": "Rui"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Estás livre sábado?",
+                    "text": "Ana propose."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Só à tarde.",
+                    "text": "Rui précise."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Combinado!",
+                    "text": "L’accord est conclu."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "*Combinado!* :",
+              "ok": "D’accord !",
+              "no": [
+                "Impossible !",
+                "Combien ?"
+              ],
+              "why": "Accord."
+            },
+            {
+              "id": "m2q32",
+              "q": "« Avec toi » :",
+              "ok": "contigo",
+              "no": [
+                "com tu",
+                "consigo mesmo de ti"
+              ],
+              "why": "Forme soudée."
+            },
+            {
+              "id": "m2q33",
+              "q": "« Je dois reporter » :",
+              "ok": "Tenho de adiar.",
+              "no": [
+                "Tenho a adiar.",
+                "Devo de adiar muito."
+              ],
+              "why": "ter de."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "*Amanhã ___ estudar.*",
+          "ok": "vou",
+          "no": [
+            "vou a",
+            "vai"
+          ],
+          "why": "1re personne."
+        },
+        {
+          "id": "m2e2",
+          "q": "Futur de *dizer* (eu) :",
+          "ok": "direi",
+          "no": [
+            "dizerei",
+            "digarei"
+          ],
+          "why": "Irrégulier."
+        },
+        {
+          "id": "m2e3",
+          "q": "*para a semana* :",
+          "ok": "la semaine prochaine",
+          "no": [
+            "la semaine dernière",
+            "pendant la semaine"
+          ],
+          "why": "Européen."
+        },
+        {
+          "id": "m2e4",
+          "q": "*Que tal irmos?* sert à :",
+          "ok": "proposer",
+          "no": [
+            "refuser",
+            "saluer"
+          ],
+          "why": "Suggestion."
+        },
+        {
+          "id": "m2e5",
+          "q": "« Avec nous » (Portugal) :",
+          "ok": "connosco",
+          "no": [
+            "conosco",
+            "com nós"
+          ],
+          "why": "Deux n."
+        },
+        {
+          "id": "m2e6",
+          "q": "*Fica para a próxima* :",
+          "ok": "une autre fois",
+          "no": [
+            "reste près de moi",
+            "c’est la prochaine rue"
+          ],
+          "why": "Refus poli."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Donner des consignes",
       "summary": "Impératif et santé.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "L’impératif affirmatif",
+          "duration": 7,
+          "essentiel": [
+            "## Deux formes",
+            "Avec **tu**, à l’affirmatif : la 3e personne du présent. Avec le **vouvoiement** (você, o senhor) : la forme du subjonctif.",
+            "| Infinitif | tu | formel |",
+            "|---|---|---|",
+            "| falar | fala | fale |",
+            "| comer | come | coma |",
+            "| abrir | abre | abra |",
+            "| fazer | faz | faça |",
+            "| vir | vem | venha |",
+            "| ir | vai | vá |",
+            "| ser | sê | seja |",
+            "| estar | está | esteja |",
+            "| dar | dá | dê |",
+            "| dizer | diz | diga |",
+            "## Pluriel",
+            "*Falem.* *Venham.* *Façam.*",
+            "## Le pronom suit",
+            "*Senta-te.* *Diga-me.* *Dá-mo.*",
+            "## Adoucir",
+            "Un impératif nu peut sembler sec : on ajoute *por favor*, ou on transforme en question : *Pode fechar a porta?*",
+            "## Panneaux et recettes",
+            "*Empurre* (poussez), *Puxe* (tirez), *Não incomodar* (ne pas déranger : infinitif).",
+            "> *Puxe* ressemble à « push » mais signifie **tirez**.",
+            "## Exemples",
+            "*Vem cá.* (Viens ici.) *Tenha cuidado.* (Faites attention.) *Espera um momento.* (Attends un instant.) *Entre, faça favor.* (Entrez, je vous en prie.)"
+          ],
+          "approfondi": [
+            "## Avec -r, -s, -z",
+            "*Faz + o → fá-lo* (fais-le)."
+          ],
+          "keyPoints": [
+            "tu : *fala, come, faz*.",
+            "formel : *fale, coma, faça*.",
+            "*Puxe* = tirez, *Empurre* = poussez."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "tu ou formel",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "tu",
+                    "translation": "Parle plus fort.",
+                    "tokens": [
+                      {
+                        "id": "fala1",
+                        "text": "Fala",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "maisalto1",
+                        "text": "mais alto.",
+                        "role": "complément"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "formel",
+                    "translation": "Parlez plus fort, s’il vous plaît.",
+                    "tokens": [
+                      {
+                        "id": "fale1",
+                        "text": "Fale",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "maisalto1",
+                        "text": "mais alto"
+                      },
+                      {
+                        "id": "x1",
+                        "text": "",
+                        "role": "complément"
+                      },
+                      {
+                        "id": "porfavor1",
+                        "text": "por favor.",
+                        "role": "politesse"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "Formel de *fazer* :",
+              "ok": "faça",
+              "no": [
+                "faz",
+                "faze-se"
+              ],
+              "why": "Forme du subjonctif."
+            },
+            {
+              "id": "m3q12",
+              "q": "*Puxe* sur une porte :",
+              "ok": "tirez",
+              "no": [
+                "poussez",
+                "fermez"
+              ],
+              "why": "Faux ami visuel."
+            },
+            {
+              "id": "m3q13",
+              "q": "« Assieds-toi » :",
+              "ok": "Senta-te.",
+              "no": [
+                "Te senta.",
+                "Sente-te."
+              ],
+              "why": "Pronom après."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "L’impératif négatif",
+          "duration": 7,
+          "essentiel": [
+            "## Toujours le subjonctif",
+            "À la forme négative, toutes les personnes prennent la forme du **subjonctif présent**, y compris **tu**.",
+            "| tu affirmatif | tu négatif |",
+            "|---|---|",
+            "| fala | não fales |",
+            "| come | não comas |",
+            "| abre | não abras |",
+            "| faz | não faças |",
+            "| vai | não vás |",
+            "| sê | não sejas |",
+            "| diz | não digas |",
+            "Au formel rien ne change : *fale → não fale*.",
+            "## Le pronom passe devant",
+            "La négation attire le pronom : *Levanta-te.* mais *Não **te** levantes.*",
+            "*Não se preocupe.* (Ne vous inquiétez pas.)",
+            "## Exemples utiles",
+            "- *Não te esqueças!* (N’oublie pas !)",
+            "- *Não se esqueça do bilhete.*",
+            "- *Não mexas.* (Ne touche pas.)",
+            "- *Não faz mal.* (Ce n’est pas grave.)",
+            "## Les interdictions écrites",
+            "On préfère l’infinitif ou une formule : *Não fumar.* *Proibido estacionar.*",
+            "## Conseil",
+            "*É melhor não ires.* (Mieux vaut que tu n’y ailles pas.)"
+          ],
+          "approfondi": [
+            "## nunca",
+            "Même règle : *Nunca digas nunca.*"
+          ],
+          "keyPoints": [
+            "*não* + subjonctif.",
+            "Pronom devant : *não te levantes*.",
+            "*Proibido* + infinitif."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "La négation change la forme",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Affirmatif",
+                    "translation": "Parle !",
+                    "tokens": [
+                      {
+                        "id": "fala1",
+                        "text": "Fala!",
+                        "role": "verbe"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Négatif",
+                    "translation": "Ne parle pas !",
+                    "tokens": [
+                      {
+                        "id": "nao1",
+                        "text": "Não",
+                        "role": "négation"
+                      },
+                      {
+                        "id": "fales1",
+                        "text": "fales!",
+                        "role": "verbe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Négatif de *fala* :",
+              "ok": "não fales",
+              "no": [
+                "não fala",
+                "não falas tu"
+              ],
+              "why": "Subjonctif."
+            },
+            {
+              "id": "m3q22",
+              "q": "« Ne t’inquiète pas » :",
+              "ok": "Não te preocupes.",
+              "no": [
+                "Não preocupa-te.",
+                "Não preocupes-te."
+              ],
+              "why": "Pronom devant."
+            },
+            {
+              "id": "m3q23",
+              "q": "*Proibido estacionar* :",
+              "ok": "stationnement interdit",
+              "no": [
+                "interdit de fumer",
+                "station fermée"
+              ],
+              "why": "estacionar = stationner."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Recettes et modes d’emploi",
+          "duration": 8,
+          "essentiel": [
+            "## Les verbes de cuisine",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| cortar | couper |",
+            "| descascar | éplucher |",
+            "| juntar | ajouter |",
+            "| mexer | remuer |",
+            "| cozer | cuire à l’eau |",
+            "| fritar | frire |",
+            "| assar | rôtir |",
+            "| temperar | assaisonner |",
+            "| triturar | mixer |",
+            "*cozer* (cuire) et *coser* (coudre) se prononcent pareil.",
+            "## Trois manières de donner la consigne",
+            "| Style | Exemple |",
+            "|---|---|",
+            "| infinitif | Cortar a cebola. |",
+            "| impératif formel | Corte a cebola. |",
+            "| *se* impersonnel | Corta-se a cebola. |",
+            "Avec un pluriel, le verbe s’accorde : *Cortam-se as cebolas.*",
+            "## Les quantités",
+            "*uma colher de sopa* (cuillère à soupe), *uma colher de chá* (à café), *uma chávena* (tasse), *uma pitada* (pincée), *q.b.* (quantité suffisante).",
+            "## Organiser",
+            "*Primeiro…, de seguida…, entretanto* (pendant ce temps), *por fim…*",
+            "## Appareils",
+            "*ligar* (allumer), *desligar* (éteindre), *carregar no botão* (appuyer sur le bouton).",
+            "## Un exemple",
+            "*Descasca-se a batata, corta-se em pedaços e junta-se à água a ferver com sal.* (On épluche la pomme de terre, on la coupe et on l’ajoute à l’eau bouillante salée.)"
+          ],
+          "approfondi": [
+            "## Caldo verde",
+            "*Cozem-se as batatas, triturar e juntar a couve cortada fina.*"
+          ],
+          "keyPoints": [
+            "*juntar, mexer, cozer*.",
+            "*Corta-se / Cortam-se*.",
+            "*ligar* ≠ *desligar*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une soupe",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔪",
+                    "label": "Cortar"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🍲",
+                    "label": "Cozer"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🥄",
+                    "label": "Triturar"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "depois",
+                    "text": "On coupe puis on cuit."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "por fim",
+                    "text": "On mixe."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "*Cortam-se ___.*",
+              "ok": "as cebolas",
+              "no": [
+                "a cebola",
+                "o alho"
+              ],
+              "why": "Accord pluriel."
+            },
+            {
+              "id": "m3q32",
+              "q": "*desligar* :",
+              "ok": "éteindre",
+              "no": [
+                "allumer",
+                "remuer"
+              ],
+              "why": "Contraire de ligar."
+            },
+            {
+              "id": "m3q33",
+              "q": "*uma pitada* :",
+              "ok": "une pincée",
+              "no": [
+                "une tasse",
+                "une cuillère"
+              ],
+              "why": "Petite quantité."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Formel de *vir* :",
+          "ok": "venha",
+          "no": [
+            "vem",
+            "vinha"
+          ],
+          "why": "Subjonctif."
+        },
+        {
+          "id": "m3e2",
+          "q": "tu négatif de *vai* :",
+          "ok": "não vás",
+          "no": [
+            "não vai",
+            "não ides"
+          ],
+          "why": "Subjonctif."
+        },
+        {
+          "id": "m3e3",
+          "q": "*Empurre* :",
+          "ok": "poussez",
+          "no": [
+            "tirez",
+            "entrez"
+          ],
+          "why": "empurrar."
+        },
+        {
+          "id": "m3e4",
+          "q": "« N’oublie pas » :",
+          "ok": "Não te esqueças.",
+          "no": [
+            "Não esquece-te.",
+            "Não te esquece."
+          ],
+          "why": "Subjonctif."
+        },
+        {
+          "id": "m3e5",
+          "q": "*mexer* (en cuisine) :",
+          "ok": "remuer",
+          "no": [
+            "mixer",
+            "couper"
+          ],
+          "why": "Remuer."
+        },
+        {
+          "id": "m3e6",
+          "q": "*uma chávena* :",
+          "ok": "une tasse",
+          "no": [
+            "une clé",
+            "une assiette"
+          ],
+          "why": "Mesure."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Por ou para ?",
       "summary": "Prépositions et contractions.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "por : cause, moyen, passage",
+          "duration": 8,
+          "essentiel": [
+            "## Les grands emplois de por",
+            "| Emploi | Exemple | Sens |",
+            "|---|---|---|",
+            "| cause | Fechado **por** obras. | pour cause de travaux |",
+            "| moyen | Envio **por** correio. | par la poste |",
+            "| passage | Vou **pelo** centro. | je passe par le centre |",
+            "| échange | Paguei dez euros **por** isto. | en échange de |",
+            "| durée approximative | Fiquei lá **por** uns dias. | quelques jours |",
+            "| fréquence | duas vezes **por** semana | par semaine |",
+            "| pour quelqu’un (à sa place) | Fiz isto **por** ti. | par égard pour toi |",
+            "## Les contractions obligatoires",
+            "| por + | Forme |",
+            "|---|---|",
+            "| o | pelo |",
+            "| a | pela |",
+            "| os | pelos |",
+            "| as | pelas |",
+            "*pela rua*, *pelos campos*.",
+            "## L’agent du passif",
+            "*Escrito **por** Saramago.* *Visitado **pela** turma.*",
+            "## Expressions",
+            "*por favor, por exemplo, por acaso* (par hasard), *por isso* (c’est pourquoi), *pelo menos* (au moins), *por enquanto* (pour l’instant).",
+            "## En phrases",
+            "*Passei pela farmácia e perguntei pelo teu irmão.* (Je suis passé par la pharmacie et j’ai demandé des nouvelles de ton frère.)"
+          ],
+          "approfondi": [
+            "## Approximation",
+            "*pelas três horas* = vers trois heures."
+          ],
+          "keyPoints": [
+            "*por* : cause, moyen, passage, échange.",
+            "*pelo, pela*.",
+            "*por isso* = c’est pourquoi."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "por = à travers, par",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🏠",
+                    "label": "Casa"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌳",
+                    "label": "Parque"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏢",
+                    "label": "Escritório"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "pelo parque",
+                    "text": "On passe par le parc."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "por fim",
+                    "text": "On arrive."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*Vou ___ centro.* (par le)",
+              "ok": "pelo",
+              "no": [
+                "para o passar",
+                "por o"
+              ],
+              "why": "Contraction."
+            },
+            {
+              "id": "m4q12",
+              "q": "*por isso* :",
+              "ok": "c’est pourquoi",
+              "no": [
+                "pour l’instant",
+                "par hasard"
+              ],
+              "why": "Conséquence."
+            },
+            {
+              "id": "m4q13",
+              "q": "*duas vezes ___ dia*",
+              "ok": "por",
+              "no": [
+                "para",
+                "em cada de"
+              ],
+              "why": "Fréquence."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "para : but, destination, destinataire",
+          "duration": 7,
+          "essentiel": [
+            "## Les grands emplois de para",
+            "| Emploi | Exemple |",
+            "|---|---|",
+            "| but | Estudo **para** aprender. |",
+            "| destination | Vou **para** casa. |",
+            "| destinataire | Isto é **para** ti. |",
+            "| échéance | Preciso disso **para** sexta. |",
+            "| opinion | **Para** mim, é caro. |",
+            "| comparaison | Fala bem **para** um principiante. |",
+            "## para ou a",
+            "Pour un mouvement :",
+            "- *Vou **a** Lisboa.* : aller et revenir.",
+            "- *Vou **para** Lisboa.* : s’y installer ou y rester longtemps.",
+            "## À l’oral",
+            "*para* se prononce souvent « pra ».",
+            "## Formes avec pronoms",
+            "*para mim, para ti, para si, para nós.*",
+            "*para eu fazer* : quand le pronom est **sujet** d’un infinitif, on dit *eu* et non *mim*.",
+            "## estar para",
+            "*Está para chover.* = il va pleuvoir. *Não estou para isso.* = je n’ai pas envie de ça.",
+            "## Repère",
+            "**para** regarde en avant (but), **por** regarde l’origine ou le chemin (cause)."
+          ],
+          "approfondi": [
+            "## Exemple double",
+            "*Trabalho para uma empresa* (à son service) ; *Faço-o por dinheiro* (motif)."
+          ],
+          "keyPoints": [
+            "*para* : but, destination, destinataire, échéance.",
+            "*a* : aller-retour ; *para* : rester.",
+            "*para mim*, mais *para eu fazer*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "para = vers un but",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧳",
+                    "label": "Agora"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "✈️",
+                    "label": "Viagem"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏝️",
+                    "label": "Madeira"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "para viajar",
+                    "text": "Le but."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "para a Madeira",
+                    "text": "La destination."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "« C’est pour toi » :",
+              "ok": "É para ti.",
+              "no": [
+                "É por ti dar.",
+                "É a tu."
+              ],
+              "why": "Destinataire."
+            },
+            {
+              "id": "m4q22",
+              "q": "*Vou para o Brasil* suggère :",
+              "ok": "un séjour durable",
+              "no": [
+                "un aller-retour rapide",
+                "un passage"
+              ],
+              "why": "para = s’installer."
+            },
+            {
+              "id": "m4q23",
+              "q": "*___ eu saber*",
+              "ok": "Para",
+              "no": [
+                "Por mim",
+                "Pelo"
+              ],
+              "why": "But, sujet eu."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Choisir entre les deux",
+          "duration": 7,
+          "essentiel": [
+            "## La question à se poser",
+            "| Question | Préposition |",
+            "|---|---|",
+            "| Pour quoi faire ? Vers où ? Pour qui ? | **para** |",
+            "| À cause de quoi ? Par où ? En échange de quoi ? | **por** |",
+            "## Paires à comparer",
+            "| por | para |",
+            "|---|---|",
+            "| Passo **por** Coimbra. (je traverse) | Vou **para** Coimbra. (destination) |",
+            "| Obrigado **pela** ajuda. (cause) | É uma ajuda **para** ti. |",
+            "| Vendo **por** cem euros. (prix) | Preciso **para** amanhã. (échéance) |",
+            "| **Por** mim, tudo bem. (quant à moi, je ne m’y oppose pas) | **Para** mim, é difícil. (à mon avis) |",
+            "## Après merci et pardon",
+            "On emploie **por** : *Obrigado por vires.* *Desculpe pelo atraso.*",
+            "## porque, porquê",
+            "| Forme | Emploi |",
+            "|---|---|",
+            "| porque | parce que ; pourquoi (début de question) |",
+            "| porquê | pourquoi, seul ou en fin |",
+            "| o porquê | le motif |",
+            "*Porquê?* (Pourquoi ?) *Porque estou cansado.*",
+            "## Pièges français",
+            "« Pendant une heure » : *durante uma hora* ou *por uma hora*. « Pour toujours » : *para sempre*."
+          ],
+          "approfondi": [
+            "## por fazer",
+            "*Está por fazer.* = cela reste à faire."
+          ],
+          "keyPoints": [
+            "Merci pour : *obrigado por*.",
+            "*Por mim* ≠ *Para mim*.",
+            "*para sempre*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Comparer",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Cause",
+                    "translation": "Je le fais à cause de toi, pour toi.",
+                    "tokens": [
+                      {
+                        "id": "facoo1",
+                        "text": "Faço-o",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "por1",
+                        "text": "por",
+                        "role": "préposition"
+                      },
+                      {
+                        "id": "ti1",
+                        "text": "ti.",
+                        "role": "personne"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Destinataire",
+                    "translation": "Je le fais à ton intention.",
+                    "tokens": [
+                      {
+                        "id": "facoo1",
+                        "text": "Faço-o",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "para1",
+                        "text": "para",
+                        "role": "préposition"
+                      },
+                      {
+                        "id": "ti1",
+                        "text": "ti.",
+                        "role": "personne"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "*Obrigado ___ tua ajuda.*",
+              "ok": "pela",
+              "no": [
+                "para a",
+                "à"
+              ],
+              "why": "por + a."
+            },
+            {
+              "id": "m4q32",
+              "q": "*para sempre* :",
+              "ok": "pour toujours",
+              "no": [
+                "pour l’instant",
+                "par exemple"
+              ],
+              "why": "para."
+            },
+            {
+              "id": "m4q33",
+              "q": "« Pourquoi ? » seul :",
+              "ok": "Porquê?",
+              "no": [
+                "Porque?",
+                "Por que o?"
+              ],
+              "why": "Accent en finale."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*Fechado ___ férias.*",
+          "ok": "por",
+          "no": [
+            "para",
+            "a"
+          ],
+          "why": "Cause."
+        },
+        {
+          "id": "m4e2",
+          "q": "*Estudo ___ ser médico.*",
+          "ok": "para",
+          "no": [
+            "por",
+            "pelo"
+          ],
+          "why": "But."
+        },
+        {
+          "id": "m4e3",
+          "q": "*por + as* =",
+          "ok": "pelas",
+          "no": [
+            "pelos",
+            "para as"
+          ],
+          "why": "Contraction."
+        },
+        {
+          "id": "m4e4",
+          "q": "*Preciso disso ___ segunda.* (échéance)",
+          "ok": "para",
+          "no": [
+            "por causa",
+            "pela de"
+          ],
+          "why": "Délai."
+        },
+        {
+          "id": "m4e5",
+          "q": "*Vendi o carro ___ mil euros.*",
+          "ok": "por",
+          "no": [
+            "para",
+            "a fim de"
+          ],
+          "why": "Échange."
+        },
+        {
+          "id": "m4e6",
+          "q": "*pelo menos* :",
+          "ok": "au moins",
+          "no": [
+            "au plus",
+            "par hasard"
+          ],
+          "why": "Expression."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "La vie au Portugal",
       "summary": "Logement, administration, travail.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "La table et le café",
+          "duration": 7,
+          "essentiel": [
+            "## Le café, institution",
+            "*a bica* à Lisbonne, *o cimbalino* à Porto : un expresso, pris au comptoir (*ao balcão*) plusieurs fois par jour.",
+            "| Nom | Contenu |",
+            "|---|---|",
+            "| café cheio | expresso allongé |",
+            "| café curto | serré (*uma italiana*) |",
+            "| garoto | petit café au lait |",
+            "| galão | grand verre de café au lait |",
+            "## Les plats emblématiques",
+            "- *o bacalhau* : morue salée, aux « mille et une » recettes (*à Brás*, avec œufs et pommes paille).",
+            "- *as sardinhas assadas* : surtout en juin.",
+            "- *o caldo verde* : soupe de pomme de terre et chou.",
+            "- *a francesinha* : sandwich en sauce de Porto.",
+            "- *o pastel de nata* : flan feuilleté ; *os pastéis de Belém* désignent ceux d’une maison précise.",
+            "## Horaires",
+            "Le déjeuner se prend vers 13 h, le dîner vers 20 h.",
+            "## Usages",
+            "*Bom proveito!* (Bon appétit !) On dit aussi *Se faz favor* pour appeler le serveur."
+          ],
+          "approfondi": [
+            "## Vinho",
+            "*o vinho verde* vient du Nord ; *verde* évoque la jeunesse, pas la couleur."
+          ],
+          "keyPoints": [
+            "*a bica* = expresso.",
+            "*bacalhau*, *caldo verde*.",
+            "*Se faz favor*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Sabores de Portugal",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "☕",
+                    "word": "a bica",
+                    "translation": "l’expresso"
+                  },
+                  {
+                    "icon": "🥧",
+                    "word": "o pastel de nata",
+                    "translation": "le flan"
+                  },
+                  {
+                    "icon": "🐟",
+                    "word": "o bacalhau",
+                    "translation": "la morue"
+                  },
+                  {
+                    "icon": "🐠",
+                    "word": "a sardinha",
+                    "translation": "la sardine"
+                  },
+                  {
+                    "icon": "🍲",
+                    "word": "o caldo verde",
+                    "translation": "la soupe au chou"
+                  },
+                  {
+                    "icon": "🥪",
+                    "word": "a francesinha",
+                    "translation": "le sandwich de Porto"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*a bica* :",
+              "ok": "un expresso",
+              "no": [
+                "une bière",
+                "un gâteau"
+              ],
+              "why": "Lisbonne."
+            },
+            {
+              "id": "m5q12",
+              "q": "La morue :",
+              "ok": "o bacalhau",
+              "no": [
+                "a sardinha",
+                "o caldo"
+              ],
+              "why": "bacalhau."
+            },
+            {
+              "id": "m5q13",
+              "q": "La francesinha est associée à :",
+              "ok": "Porto",
+              "no": [
+                "Faro",
+                "Évora"
+              ],
+              "why": "Spécialité portuense."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Fêtes et traditions",
+          "duration": 7,
+          "essentiel": [
+            "## Les dates",
+            "| Fête | Date | Sens |",
+            "|---|---|---|",
+            "| 25 de Abril | 25 avril | Révolution des Œillets, 1974 : fin de la dictature |",
+            "| Dia de Portugal | 10 juin | fête nationale, associée à Camões |",
+            "| Santo António | 13 juin | fête de Lisbonne |",
+            "| São João | 24 juin | fête de Porto |",
+            "| Natal | 25 décembre | Noël |",
+            "## Les Santos Populares",
+            "En juin : *arraiais* (fêtes de quartier), *marchas populares* (défilés à Lisbonne), sardines grillées, et à Porto les petits marteaux en plastique de la Saint-Jean.",
+            "## Le fado",
+            "Chant accompagné à la **guitare portugaise**, associé à Lisbonne et Coimbra. Son thème célèbre : la **saudade**, mélange de manque et de nostalgie.",
+            "## Les vœux",
+            "- *Feliz Natal!*",
+            "- *Feliz Ano Novo!*",
+            "- *Parabéns!* (Félicitations, joyeux anniversaire)",
+            "- *Boas festas!*",
+            "## Raconter",
+            "*No Natal, a família junta-se à mesa na noite de 24, a consoada, e come-se bacalhau cozido.*"
+          ],
+          "approfondi": [
+            "## Feriado",
+            "*um feriado* = un jour férié ; *fazer ponte* = faire le pont."
+          ],
+          "keyPoints": [
+            "25 avril 1974 : Œillets.",
+            "São João à Porto, Santo António à Lisbonne.",
+            "*Parabéns!*"
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "L’année",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "25 de Abril",
+                    "at": 30,
+                    "example": "Celebra-se a liberdade.",
+                    "translation": "On célèbre la liberté."
+                  },
+                  {
+                    "label": "Santos Populares",
+                    "at": 48,
+                    "example": "Em junho há festas.",
+                    "translation": "En juin il y a des fêtes."
+                  },
+                  {
+                    "label": "Natal",
+                    "at": 95,
+                    "example": "No Natal come-se bacalhau.",
+                    "translation": "À Noël on mange de la morue."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Le 25 avril célèbre :",
+              "ok": "la Révolution des Œillets",
+              "no": [
+                "la fête des sardines",
+                "la naissance de Camões"
+              ],
+              "why": "1974."
+            },
+            {
+              "id": "m5q22",
+              "q": "Pour un anniversaire :",
+              "ok": "Parabéns!",
+              "no": [
+                "Feliz Natal!",
+                "Boa viagem!"
+              ],
+              "why": "Félicitations."
+            },
+            {
+              "id": "m5q23",
+              "q": "La grande fête de Porto :",
+              "ok": "São João",
+              "no": [
+                "Santo António",
+                "Carnaval de Veneza"
+              ],
+              "why": "24 juin."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Démarches du quotidien",
+          "duration": 7,
+          "essentiel": [
+            "## Les lieux",
+            "| Portugais | Rôle |",
+            "|---|---|",
+            "| as Finanças | le service des impôts |",
+            "| a Segurança Social | la sécurité sociale |",
+            "| o centro de saúde | centre de santé |",
+            "| a Loja do Cidadão | guichets administratifs regroupés |",
+            "| a Junta de Freguesia | mairie de quartier |",
+            "## Les documents",
+            "*o NIF* : numéro d’identification fiscale, demandé presque partout (*Quer fatura com contribuinte?* = voulez-vous la facture à votre numéro ?).",
+            "*o cartão de cidadão* : carte d’identité. *o comprovativo de morada* : justificatif de domicile.",
+            "## Au guichet",
+            "- *Tem de tirar uma senha.* (ticket d’attente)",
+            "- *Queria marcar uma consulta.*",
+            "- *Onde assino?* (Où dois-je signer ?)",
+            "- *Falta um documento.* (Il manque un document.)",
+            "## Registre",
+            "On vouvoie : *o senhor*, *a senhora*.",
+            "## Au logement",
+            "*a renda* (loyer), *o contrato*, *o senhorio* (propriétaire), *as contas* (charges, factures).",
+            "## Un échange",
+            "*Bom dia, queria pedir o número de contribuinte. — Trouxe o passaporte e o comprovativo de morada? — Sim, aqui estão.*"
+          ],
+          "approfondi": [
+            "## Faux amis",
+            "*a morada* = l’adresse. *utente* = usager."
+          ],
+          "keyPoints": [
+            "*tirar uma senha*.",
+            "*NIF* = numéro fiscal.",
+            "*morada* = adresse."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une démarche",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Utente"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🎫",
+                    "label": "Senha"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🪟",
+                    "label": "Balcão"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "tirar senha",
+                    "text": "On prend un ticket."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "número 23",
+                    "text": "On est appelé."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "*a senha* au guichet :",
+              "ok": "le ticket d’attente",
+              "no": [
+                "la signature",
+                "la facture"
+              ],
+              "why": "Prendre son tour."
+            },
+            {
+              "id": "m5q32",
+              "q": "*a morada* :",
+              "ok": "l’adresse",
+              "no": [
+                "la mort",
+                "le loyer"
+              ],
+              "why": "Faux ami."
+            },
+            {
+              "id": "m5q33",
+              "q": "*a renda* (logement) :",
+              "ok": "le loyer",
+              "no": [
+                "le revenu fiscal",
+                "la caution"
+              ],
+              "why": "Loyer."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*o galão* :",
+          "ok": "un grand café au lait",
+          "no": [
+            "un expresso serré",
+            "un vin"
+          ],
+          "why": "En verre."
+        },
+        {
+          "id": "m5e2",
+          "q": "La fête nationale :",
+          "ok": "10 juin",
+          "no": [
+            "14 juillet",
+            "1er mai"
+          ],
+          "why": "Dia de Portugal."
+        },
+        {
+          "id": "m5e3",
+          "q": "Le fado s’accompagne :",
+          "ok": "à la guitare portugaise",
+          "no": [
+            "à l’accordéon seul",
+            "au tambour"
+          ],
+          "why": "Tradition."
+        },
+        {
+          "id": "m5e4",
+          "q": "*Bom proveito* :",
+          "ok": "bon appétit",
+          "no": [
+            "bonne chance",
+            "bon voyage"
+          ],
+          "why": "À table."
+        },
+        {
+          "id": "m5e5",
+          "q": "*o NIF* sert :",
+          "ok": "à l’identification fiscale",
+          "no": [
+            "à voter",
+            "à prendre le train"
+          ],
+          "why": "Impôts."
+        },
+        {
+          "id": "m5e6",
+          "q": "*o senhorio* :",
+          "ok": "le propriétaire bailleur",
+          "no": [
+            "le seigneur du quartier seul",
+            "le locataire"
+          ],
+          "why": "Logement."
+        }
+      ]
     }
   ]
 }

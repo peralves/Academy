@@ -491,25 +491,1735 @@
       "id": "m2",
       "title": "La famille et la maison",
       "summary": "Possessifs, estar, prépositions.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "La famille",
+          "duration": 8,
+          "essentiel": [
+            "## Les membres",
+            "| Masculin | Féminin | Sens |",
+            "|---|---|---|",
+            "| o pai | a mãe | père, mère |",
+            "| o filho | a filha | fils, fille |",
+            "| o irmão | a irmã | frère, sœur |",
+            "| o avô | a avó | grand-père, grand-mère |",
+            "| o tio | a tia | oncle, tante |",
+            "| o primo | a prima | cousin, cousine |",
+            "**os pais** signifie « les parents » (père et mère) ; « les parents » au sens de la famille se dit **os parentes**.",
+            "Attention à l’accent : **avô** (grand-père, son fermé) et **avó** (grand-mère, son ouvert).",
+            "## Les possessifs",
+            "| | masculin | féminin |",
+            "|---|---|---|",
+            "| mon, ma | o meu | a minha |",
+            "| ton, ta | o teu | a tua |",
+            "| son, sa (vouvoiement) | o seu | a sua |",
+            "| notre | o nosso | a nossa |",
+            "Au Portugal, le possessif est précédé de l’**article** : *a minha mãe*, *o meu irmão*.",
+            "Il s’accorde avec la chose possédée : *a minha irmã*.",
+            "## dele, dela",
+            "Pour « son » à lui ou à elle, on dit souvent : *o pai **dele*** (son père à lui), *o pai **dela*** (à elle).",
+            "## Présenter",
+            "*Este é o meu pai.* (Voici mon père.) *Esta é a minha irmã.*",
+            "*Tenho dois irmãos.* (J’ai deux frères et sœurs.)"
+          ],
+          "approfondi": [
+            "## Le verbe ter",
+            "*tenho, tens, tem, temos, têm.* L’accent circonflexe marque le pluriel : *ele tem*, *eles têm*.",
+            "## L’âge",
+            "*Tenho trinta anos.* (J’ai trente ans.) : avec **ter**, comme en français."
+          ],
+          "keyPoints": [
+            "*os pais* = les parents.",
+            "Article + possessif : *a minha mãe*.",
+            "*avô* ≠ *avó*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "A família",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "👩",
+                    "word": "a mãe",
+                    "translation": "la mère"
+                  },
+                  {
+                    "icon": "👨",
+                    "word": "o pai",
+                    "translation": "le père"
+                  },
+                  {
+                    "icon": "👧",
+                    "word": "a irmã",
+                    "translation": "la sœur"
+                  },
+                  {
+                    "icon": "👦",
+                    "word": "o irmão",
+                    "translation": "le frère"
+                  },
+                  {
+                    "icon": "👵",
+                    "word": "a avó",
+                    "translation": "la grand-mère"
+                  },
+                  {
+                    "icon": "👴",
+                    "word": "o avô",
+                    "translation": "le grand-père"
+                  },
+                  {
+                    "icon": "👶",
+                    "word": "o bebé",
+                    "translation": "le bébé"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "« Ma mère » (au Portugal) :",
+              "ok": "a minha mãe",
+              "no": [
+                "o meu mãe",
+                "a mim mãe"
+              ],
+              "why": "Article et possessif féminins."
+            },
+            {
+              "id": "m2q12",
+              "q": "*a avó* est :",
+              "ok": "la grand-mère",
+              "no": [
+                "le grand-père",
+                "la tante"
+              ],
+              "why": "Son ouvert."
+            },
+            {
+              "id": "m2q13",
+              "q": "*os pais* signifie :",
+              "ok": "le père et la mère",
+              "no": [
+                "les pays",
+                "les cousins"
+              ],
+              "why": "Sens courant."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "La maison",
+          "duration": 8,
+          "essentiel": [
+            "## Les pièces",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| a casa | la maison |",
+            "| o apartamento | l’appartement |",
+            "| o quarto | la chambre |",
+            "| a sala | le salon |",
+            "| a cozinha | la cuisine |",
+            "| a casa de banho | la salle de bains, les toilettes |",
+            "| o jardim | le jardin |",
+            "| a varanda | le balcon |",
+            "## Le mobilier",
+            "*a mesa* (table), *a cadeira* (chaise), *a cama* (lit), *o sofá* (canapé), *o frigorífico* (réfrigérateur), *o fogão* (cuisinière).",
+            "Au Brésil on dit *geladeira* pour le réfrigérateur et *banheiro* pour la salle de bains.",
+            "## Il y a",
+            "**há** = il y a, invariable.",
+            "- *Há uma varanda.*",
+            "- *Há três quartos.*",
+            "## Situer",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| em cima de | sur |",
+            "| debaixo de | sous |",
+            "| dentro de | dans |",
+            "| ao lado de | à côté de |",
+            "| atrás de | derrière |",
+            "| à frente de | devant |",
+            "*A chave está **em cima da** mesa.* (de + a = da)",
+            "## ser ou estar",
+            "Pour situer un objet : **estar** (*estou, estás, está, estamos, estão*). *O gato está debaixo da cama.*"
+          ],
+          "approfondi": [
+            "## Décrire",
+            "*A minha casa é pequena mas luminosa.* (petite mais lumineuse)",
+            "## Logements",
+            "*um T2* désigne un appartement avec deux chambres : on compte les chambres, pas le salon."
+          ],
+          "keyPoints": [
+            "*a cozinha, o quarto, a sala*.",
+            "*há* = il y a.",
+            "*estar* pour situer."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "A casa",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "🛏️",
+                    "word": "o quarto",
+                    "translation": "la chambre"
+                  },
+                  {
+                    "icon": "🛋️",
+                    "word": "a sala",
+                    "translation": "le salon"
+                  },
+                  {
+                    "icon": "🍳",
+                    "word": "a cozinha",
+                    "translation": "la cuisine"
+                  },
+                  {
+                    "icon": "🚿",
+                    "word": "a casa de banho",
+                    "translation": "la salle de bains"
+                  },
+                  {
+                    "icon": "🪟",
+                    "word": "a janela",
+                    "translation": "la fenêtre"
+                  },
+                  {
+                    "icon": "🚪",
+                    "word": "a porta",
+                    "translation": "la porte"
+                  },
+                  {
+                    "icon": "🌳",
+                    "word": "o jardim",
+                    "translation": "le jardin"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "La chambre :",
+              "ok": "o quarto",
+              "no": [
+                "a sala",
+                "a cozinha"
+              ],
+              "why": "quarto = chambre."
+            },
+            {
+              "id": "m2q22",
+              "q": "*___ duas janelas.* (il y a)",
+              "ok": "Há",
+              "no": [
+                "Está",
+                "É"
+              ],
+              "why": "há est invariable."
+            },
+            {
+              "id": "m2q23",
+              "q": "*em cima da mesa* :",
+              "ok": "sur la table",
+              "no": [
+                "sous la table",
+                "derrière la table"
+              ],
+              "why": "em cima de = sur."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Décrire et accorder",
+          "duration": 7,
+          "essentiel": [
+            "## L’adjectif s’accorde",
+            "| Masculin | Féminin | Sens |",
+            "|---|---|---|",
+            "| alto | alta | grand |",
+            "| baixo | baixa | petit (taille) |",
+            "| novo | nova | neuf, jeune |",
+            "| velho | velha | vieux |",
+            "| bonito | bonita | joli |",
+            "| simpático | simpática | sympathique |",
+            "Les adjectifs en **-e** ou en **-l** ont souvent une seule forme : *grande*, *inteligente*, *azul*, *fácil*.",
+            "## Le pluriel",
+            "On ajoute **-s** : *casas novas*. Après -l : *azul → azuis* ; après -r : *-es*.",
+            "## La place",
+            "L’adjectif se met généralement **après** le nom : *uma casa bonita*.",
+            "## ser ou estar",
+            "| ser : caractéristique | estar : état passager |",
+            "|---|---|",
+            "| Ela é alta. | Ela está cansada. (fatiguée) |",
+            "| A sopa é boa. (en général) | A sopa está fria. (froide) |",
+            "## L’intensité",
+            "*muito* (très) est invariable devant un adjectif : *muito bonitas*. *um pouco* = un peu.",
+            "## Couleurs",
+            "*branco, preto, vermelho, verde, amarelo, azul, castanho* (marron, pour les yeux et cheveux aussi)."
+          ],
+          "approfondi": [
+            "## demonstratifs",
+            "*este* (ce …-ci, près de moi), *esse* (près de toi), *aquele* (là-bas). Féminins : *esta, essa, aquela*."
+          ],
+          "keyPoints": [
+            "L’adjectif s’accorde et suit le nom.",
+            "*ser* durable, *estar* passager.",
+            "*muito* invariable devant adjectif."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "L’accord de l’adjectif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Masculin",
+                    "translation": "Ma chambre est petite.",
+                    "tokens": [
+                      {
+                        "id": "omeu1",
+                        "text": "O meu",
+                        "role": "possessif"
+                      },
+                      {
+                        "id": "quarto1",
+                        "text": "quarto",
+                        "role": "nom"
+                      },
+                      {
+                        "id": "e1",
+                        "text": "é",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "pequeno1",
+                        "text": "pequeno.",
+                        "role": "adjectif"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Féminin",
+                    "translation": "Ma maison est petite.",
+                    "tokens": [
+                      {
+                        "id": "aminha1",
+                        "text": "A minha",
+                        "role": "possessif"
+                      },
+                      {
+                        "id": "casa1",
+                        "text": "casa",
+                        "role": "nom"
+                      },
+                      {
+                        "id": "e1",
+                        "text": "é",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "pequena1",
+                        "text": "pequena.",
+                        "role": "adjectif"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "*A casa é ___.*",
+              "ok": "bonita",
+              "no": [
+                "bonito",
+                "bonitos"
+              ],
+              "why": "Féminin singulier."
+            },
+            {
+              "id": "m2q32",
+              "q": "*Hoje ela ___ cansada.*",
+              "ok": "está",
+              "no": [
+                "é",
+                "há"
+              ],
+              "why": "État passager."
+            },
+            {
+              "id": "m2q33",
+              "q": "Pluriel de *azul* :",
+              "ok": "azuis",
+              "no": [
+                "azuls",
+                "azules"
+              ],
+              "why": "-l → -is."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "« Mon frère » :",
+          "ok": "o meu irmão",
+          "no": [
+            "a minha irmão",
+            "o meu irmã"
+          ],
+          "why": "Masculin."
+        },
+        {
+          "id": "m2e2",
+          "q": "*o avô* :",
+          "ok": "le grand-père",
+          "no": [
+            "la grand-mère",
+            "l’oncle"
+          ],
+          "why": "Son fermé."
+        },
+        {
+          "id": "m2e3",
+          "q": "La cuisine :",
+          "ok": "a cozinha",
+          "no": [
+            "o quarto",
+            "o jardim"
+          ],
+          "why": "cozinha."
+        },
+        {
+          "id": "m2e4",
+          "q": "*A chave ___ na sala.*",
+          "ok": "está",
+          "no": [
+            "é",
+            "há de"
+          ],
+          "why": "Situer avec estar."
+        },
+        {
+          "id": "m2e5",
+          "q": "*Elas são muito ___.*",
+          "ok": "simpáticas",
+          "no": [
+            "simpática",
+            "simpáticos"
+          ],
+          "why": "Féminin pluriel."
+        },
+        {
+          "id": "m2e6",
+          "q": "*Eles ___ dois filhos.*",
+          "ok": "têm",
+          "no": [
+            "tem",
+            "temos"
+          ],
+          "why": "Accent au pluriel."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "En ville",
       "summary": "Demander son chemin, verbe ir, transports.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Demander son chemin",
+          "duration": 7,
+          "essentiel": [
+            "## Aborder",
+            "*Desculpe, onde fica a estação?* (Excusez-moi, où se trouve la gare ?)",
+            "**ficar** sert à situer un lieu fixe : *O banco fica na praça.*",
+            "*Há uma farmácia aqui perto?*",
+            "## Les indications",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| Siga em frente. | Allez tout droit. |",
+            "| Vire à direita. | Tournez à droite. |",
+            "| Vire à esquerda. | Tournez à gauche. |",
+            "| a primeira rua | la première rue |",
+            "| Atravesse a praça. | Traversez la place. |",
+            "| perto / longe | près / loin |",
+            "| ao fundo | au bout |",
+            "Ces formes sont l’impératif de politesse.",
+            "## Les lieux",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| a praça | la place |",
+            "| a rua | la rue |",
+            "| a esquina | le coin |",
+            "| a farmácia | la pharmacie |",
+            "| os correios | la poste |",
+            "| a câmara municipal | la mairie |",
+            "| o multibanco | le distributeur |",
+            "## Les ordinaux",
+            "*primeiro, segundo, terceiro* : ils s’accordent (*a segunda rua*).",
+            "## Faire répéter",
+            "*Pode repetir, por favor?* *Mais devagar, por favor.* (Plus lentement.)"
+          ],
+          "approfondi": [
+            "## Distances",
+            "*Fica a cinco minutos a pé.* = à cinq minutes à pied.",
+            "## Azulejos",
+            "Les noms de rue sont souvent indiqués sur des carreaux de faïence."
+          ],
+          "keyPoints": [
+            "*Onde fica…?*",
+            "*Vire à direita / à esquerda*, *siga em frente*.",
+            "*perto* ≠ *longe*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Trouver la gare",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧍",
+                    "label": "Você"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "👮",
+                    "label": "Transeunte"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🚉",
+                    "label": "Estação"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Desculpe…",
+                    "text": "On aborde poliment."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Vire à esquerda.",
+                    "text": "La personne indique."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n3",
+                    "message": "Obrigado!",
+                    "text": "Vous arrivez."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "« Tournez à gauche » :",
+              "ok": "Vire à esquerda.",
+              "no": [
+                "Vire à direita.",
+                "Siga em frente."
+              ],
+              "why": "esquerda = gauche."
+            },
+            {
+              "id": "m3q12",
+              "q": "*o multibanco* :",
+              "ok": "le distributeur",
+              "no": [
+                "la banque centrale",
+                "le bureau de poste"
+              ],
+              "why": "Terme portugais."
+            },
+            {
+              "id": "m3q13",
+              "q": "*longe* signifie :",
+              "ok": "loin",
+              "no": [
+                "près",
+                "long"
+              ],
+              "why": "Contraire de perto."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Les transports",
+          "duration": 7,
+          "essentiel": [
+            "## Le vocabulaire européen",
+            "| Portugal | Brésil | Sens |",
+            "|---|---|---|",
+            "| o comboio | o trem | train |",
+            "| o autocarro | o ônibus | bus |",
+            "| o elétrico | o bonde | tramway |",
+            "| a paragem | o ponto | arrêt |",
+            "| a casa de banho | o banheiro | toilettes |",
+            "## Au guichet",
+            "- *Um bilhete para Coimbra, por favor.*",
+            "- *Só ida ou ida e volta?* (Aller simple ou aller-retour ?)",
+            "- *A que horas parte o próximo comboio?*",
+            "- *De que linha?* (De quelle voie ?)",
+            "## Se déplacer",
+            "| Expression | Sens |",
+            "|---|---|",
+            "| de comboio | en train |",
+            "| de autocarro | en bus |",
+            "| a pé | à pied |",
+            "*apanhar* = prendre (un transport) : *Apanho o autocarro às oito.*",
+            "*sair* = descendre, sortir : *Saio na próxima paragem.*",
+            "## Le verbe ir",
+            "*vou, vais, vai, vamos, vão.* *Vou a Lisboa de comboio.*",
+            "## Un incident",
+            "*O comboio está atrasado.* (Le train est en retard.) *Há greve.* (Il y a grève.)"
+          ],
+          "approfondi": [
+            "## Cartes",
+            "À Lisbonne et Porto, des cartes rechargeables se valident à chaque trajet : *validar o bilhete*.",
+            "## apanhar",
+            "Au sens premier : ramasser, attraper."
+          ],
+          "keyPoints": [
+            "*comboio, autocarro, paragem*.",
+            "*apanhar* un transport.",
+            "*ida e volta* = aller-retour."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Os transportes",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "🚆",
+                    "word": "o comboio",
+                    "translation": "le train"
+                  },
+                  {
+                    "icon": "🚌",
+                    "word": "o autocarro",
+                    "translation": "le bus"
+                  },
+                  {
+                    "icon": "🚇",
+                    "word": "o metro",
+                    "translation": "le métro"
+                  },
+                  {
+                    "icon": "🚋",
+                    "word": "o elétrico",
+                    "translation": "le tramway"
+                  },
+                  {
+                    "icon": "✈️",
+                    "word": "o avião",
+                    "translation": "l’avion"
+                  },
+                  {
+                    "icon": "🎫",
+                    "word": "o bilhete",
+                    "translation": "le billet"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Au Portugal, le bus est :",
+              "ok": "o autocarro",
+              "no": [
+                "o ônibus",
+                "o comboio"
+              ],
+              "why": "Usage européen."
+            },
+            {
+              "id": "m3q22",
+              "q": "*ida e volta* :",
+              "ok": "aller-retour",
+              "no": [
+                "aller simple",
+                "correspondance"
+              ],
+              "why": "volta = retour."
+            },
+            {
+              "id": "m3q23",
+              "q": "« Je prends le train » :",
+              "ok": "Apanho o comboio.",
+              "no": [
+                "Pego o trem.",
+                "Tomo o navio."
+              ],
+              "why": "apanhar."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Au magasin",
+          "duration": 7,
+          "essentiel": [
+            "## Entrer et chercher",
+            "*Posso ajudar?* (Puis-je vous aider ?) — *Estou só a ver, obrigado.* (Je regarde seulement.)",
+            "*Queria uma camisola.* (Je voudrais un pull.)",
+            "## Les vêtements",
+            "*a camisa* (chemise), *as calças* (pantalon), *a saia* (jupe), *o casaco* (veste), *os sapatos* (chaussures), *a camisola* (pull).",
+            "## Le prix",
+            "*Quanto custa?* / *Quanto custam?* (pluriel).",
+            "*É caro.* (C’est cher.) *É barato.* (C’est bon marché.)",
+            "## Les nombres",
+            "| 11 | onze | 20 | vinte |",
+            "|---|---|---|---|",
+            "| 12 | doze | 30 | trinta |",
+            "| 13 | treze | 40 | quarenta |",
+            "| 14 | catorze | 50 | cinquenta |",
+            "| 15 | quinze | 100 | cem |",
+            "| 16 | dezasseis | 17 | dezassete |",
+            "On relie dizaines et unités avec **e** : *vinte e cinco* (25).",
+            "Au Brésil : *dezesseis*, *dezessete*.",
+            "## Payer",
+            "*Posso experimentar?* (Puis-je essayer ?) *Vou levar.* (Je le prends.) *Posso pagar com cartão?* *o troco* (la monnaie), *o talão* (le ticket de caisse).",
+            "## Un échange complet",
+            "*Bom dia, posso ajudar? — Queria uma camisola azul. — Temos esta. Quer experimentar? — Sim, por favor. Quanto custa? — Vinte e cinco euros. — Está bem, vou levar.*"
+          ],
+          "approfondi": [
+            "## Tailles",
+            "*o tamanho* pour les vêtements, *o número* pour les chaussures.",
+            "## Soldes",
+            "*os saldos* au Portugal."
+          ],
+          "keyPoints": [
+            "*Quanto custa?*",
+            "*barato* / *caro*.",
+            "*vinte e cinco* avec *e*."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Acheter un vêtement",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧍",
+                    "label": "Cliente"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🛍️",
+                    "label": "Empregado"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Quanto custa?",
+                    "text": "On demande le prix."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Vinte euros.",
+                    "text": "Le vendeur répond."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Vou levar.",
+                    "text": "On achète."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "25 se dit :",
+              "ok": "vinte e cinco",
+              "no": [
+                "vinte cinco",
+                "dois cinco"
+              ],
+              "why": "Liaison avec e."
+            },
+            {
+              "id": "m3q32",
+              "q": "*barato* signifie :",
+              "ok": "bon marché",
+              "no": [
+                "cher",
+                "cassé"
+              ],
+              "why": "Contraire de caro."
+            },
+            {
+              "id": "m3q33",
+              "q": "« Je regarde seulement » :",
+              "ok": "Estou só a ver.",
+              "no": [
+                "Estou vendendo só.",
+                "Vou levar."
+              ],
+              "why": "estar a + infinitif."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "*Onde ___ o museu?*",
+          "ok": "fica",
+          "no": [
+            "há",
+            "tem de"
+          ],
+          "why": "Situer un lieu."
+        },
+        {
+          "id": "m3e2",
+          "q": "*Siga em ___.*",
+          "ok": "frente",
+          "no": [
+            "fundo",
+            "cima"
+          ],
+          "why": "Tout droit."
+        },
+        {
+          "id": "m3e3",
+          "q": "L’arrêt de bus (Portugal) :",
+          "ok": "a paragem",
+          "no": [
+            "o ponto",
+            "a estação aérea"
+          ],
+          "why": "paragem."
+        },
+        {
+          "id": "m3e4",
+          "q": "*Vou ___ comboio.*",
+          "ok": "de",
+          "no": [
+            "em cima",
+            "por"
+          ],
+          "why": "de + transport."
+        },
+        {
+          "id": "m3e5",
+          "q": "16 au Portugal :",
+          "ok": "dezasseis",
+          "no": [
+            "dezesseis",
+            "seis dez"
+          ],
+          "why": "Orthographe européenne."
+        },
+        {
+          "id": "m3e6",
+          "q": "*o troco* :",
+          "ok": "la monnaie",
+          "no": [
+            "le ticket",
+            "le prix"
+          ],
+          "why": "Argent rendu."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Le temps qui passe",
       "summary": "Heures, jours, verbes en -er et -ir.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "L’heure",
+          "duration": 7,
+          "essentiel": [
+            "## Demander",
+            "*Que horas são?* (Quelle heure est-il ?)",
+            "| Réponse | Sens |",
+            "|---|---|",
+            "| **É** uma hora. | Il est 1 h. |",
+            "| **São** três horas. | Il est 3 h. |",
+            "| **É** meio-dia. | Il est midi. |",
+            "*É* avec une heure, midi et minuit ; *são* pour le reste.",
+            "## Les minutes",
+            "| Portugais | Heure |",
+            "|---|---|",
+            "| três e dez | 3 h 10 |",
+            "| três e um quarto | 3 h 15 |",
+            "| três e meia | 3 h 30 |",
+            "| um quarto para as quatro | 3 h 45 |",
+            "| quatro menos um quarto | 3 h 45 |",
+            "*hora* est féminin : *duas horas*, et non *dois*.",
+            "## À quelle heure",
+            "*A que horas abres?* — *Às nove.*",
+            "**à** (a + a) devant une heure, **às** au pluriel, **ao** avec *meio-dia* : *à uma, às duas, ao meio-dia*.",
+            "## Les moments",
+            "*de manhã* (le matin), *à tarde* (l’après-midi), *à noite* (le soir).",
+            "## Expressions",
+            "*cedo* (tôt), *tarde* (tard), *a tempo* (à temps), *atrasado* (en retard)."
+          ],
+          "approfondi": [
+            "## Ponctualité",
+            "*Desculpe o atraso.* = Excusez mon retard.",
+            "## Format",
+            "Les horaires officiels s’écrivent sur 24 heures : *18h30*."
+          ],
+          "keyPoints": [
+            "*É* une heure/midi ; *São* au-delà.",
+            "*meia* = 30, *um quarto* = 15.",
+            "*às nove*, *ao meio-dia*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "As horas",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "🕐",
+                    "word": "uma hora",
+                    "translation": "une heure"
+                  },
+                  {
+                    "icon": "🕒",
+                    "word": "três horas",
+                    "translation": "trois heures"
+                  },
+                  {
+                    "icon": "🕕",
+                    "word": "seis e meia",
+                    "translation": "six heures trente"
+                  },
+                  {
+                    "icon": "🕛",
+                    "word": "meio-dia",
+                    "translation": "midi"
+                  },
+                  {
+                    "icon": "🌙",
+                    "word": "meia-noite",
+                    "translation": "minuit"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "*___ cinco horas.*",
+              "ok": "São",
+              "no": [
+                "É",
+                "Há"
+              ],
+              "why": "Pluriel."
+            },
+            {
+              "id": "m4q12",
+              "q": "3 h 30 :",
+              "ok": "três e meia",
+              "no": [
+                "três menos meia",
+                "meia para três"
+              ],
+              "why": "e meia."
+            },
+            {
+              "id": "m4q13",
+              "q": "*___ meio-dia* (à midi)",
+              "ok": "ao",
+              "no": [
+                "às",
+                "à"
+              ],
+              "why": "a + o."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Les jours, les mois, la météo",
+          "duration": 7,
+          "essentiel": [
+            "## Les jours",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| segunda-feira | lundi |",
+            "| terça-feira | mardi |",
+            "| quarta-feira | mercredi |",
+            "| quinta-feira | jeudi |",
+            "| sexta-feira | vendredi |",
+            "| sábado | samedi |",
+            "| domingo | dimanche |",
+            "La semaine commence à **segunda** (la « deuxième »). À l’oral on omet *-feira*.",
+            "*na segunda* (lundi), *no sábado* (samedi).",
+            "## Les mois",
+            "*janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro.* Ils s’écrivent avec une minuscule au Portugal.",
+            "*em julho* (en juillet). La date : *dia 3 de maio*.",
+            "## Les saisons",
+            "*a primavera, o verão, o outono, o inverno.*",
+            "## La météo",
+            "| Phrase | Sens |",
+            "|---|---|",
+            "| Que tempo faz? | Quel temps fait-il ? |",
+            "| Está sol. | Il y a du soleil. |",
+            "| Está calor / frio. | Il fait chaud / froid. |",
+            "| Está a chover. | Il pleut. |",
+            "On utilise surtout **estar** pour le temps du moment.",
+            "## Repères",
+            "*hoje* (aujourd’hui), *amanhã* (demain), *ontem* (hier).",
+            "## Un échange",
+            "*Que tempo faz hoje? — Está frio e está a chover. — E amanhã? — Amanhã vai estar sol.*"
+          ],
+          "approfondi": [
+            "## ter calor",
+            "*Tenho frio* = j’ai froid (personne) ; *Está frio* = il fait froid."
+          ],
+          "keyPoints": [
+            "*segunda* = lundi.",
+            "*Está calor, está a chover*.",
+            "*hoje, amanhã, ontem*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "O tempo",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "☀️",
+                    "word": "está sol",
+                    "translation": "il y a du soleil"
+                  },
+                  {
+                    "icon": "🌧️",
+                    "word": "está a chover",
+                    "translation": "il pleut"
+                  },
+                  {
+                    "icon": "❄️",
+                    "word": "está frio",
+                    "translation": "il fait froid"
+                  },
+                  {
+                    "icon": "🔥",
+                    "word": "está calor",
+                    "translation": "il fait chaud"
+                  },
+                  {
+                    "icon": "💨",
+                    "word": "está vento",
+                    "translation": "il y a du vent"
+                  },
+                  {
+                    "icon": "☁️",
+                    "word": "está nublado",
+                    "translation": "c’est nuageux"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "*quinta-feira* :",
+              "ok": "jeudi",
+              "no": [
+                "vendredi",
+                "cinquième jour = mercredi"
+              ],
+              "why": "quinta = jeudi."
+            },
+            {
+              "id": "m4q22",
+              "q": "« Il pleut » :",
+              "ok": "Está a chover.",
+              "no": [
+                "É chuva.",
+                "Há chover."
+              ],
+              "why": "estar a + infinitif."
+            },
+            {
+              "id": "m4q23",
+              "q": "*amanhã* :",
+              "ok": "demain",
+              "no": [
+                "hier",
+                "matin"
+              ],
+              "why": "Ne pas confondre avec a manhã."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Sa routine",
+          "duration": 7,
+          "essentiel": [
+            "## Les verbes pronominaux",
+            "| Verbe | eu | Sens |",
+            "|---|---|---|",
+            "| levantar-se | levanto-me | se lever |",
+            "| deitar-se | deito-me | se coucher |",
+            "| vestir-se | visto-me | s’habiller |",
+            "| lavar-se | lavo-me | se laver |",
+            "Pronoms : *me, te, se, nos, se*. En phrase affirmative au Portugal, ils suivent le verbe : *Levanto-me cedo.*",
+            "Avec une négation ils passent devant : *Não **me** levanto cedo.*",
+            "## Les activités",
+            "*acordar* (se réveiller), *tomar o pequeno-almoço*, *ir para o trabalho*, *almoçar*, *voltar para casa*, *jantar*, *dormir*.",
+            "## La fréquence",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| sempre | toujours |",
+            "| normalmente | d’habitude |",
+            "| às vezes | parfois |",
+            "| nunca | jamais |",
+            "| todos os dias | tous les jours |",
+            "## Enchaîner",
+            "*primeiro, depois, a seguir, por fim.*",
+            "## Exemple",
+            "*Acordo às sete. Depois tomo um duche e visto-me. Ao meio-dia almoço na cantina.*",
+            "## Le week-end",
+            "*Ao sábado levanto-me tarde. Às vezes vou ao mercado e nunca trabalho. À noite janto com os amigos e deito-me depois da meia-noite.*"
+          ],
+          "approfondi": [
+            "## nós",
+            "À la 1re personne du pluriel, le -s tombe devant *nos* : *levantamo-nos*."
+          ],
+          "keyPoints": [
+            "*levanto-me*, mais *não me levanto*.",
+            "*sempre, às vezes, nunca*.",
+            "*depois* = ensuite."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "O meu dia",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "Manhã",
+                    "at": 15,
+                    "example": "Levanto-me às sete.",
+                    "translation": "Je me lève à sept heures."
+                  },
+                  {
+                    "label": "Tarde",
+                    "at": 55,
+                    "example": "Trabalho até às seis.",
+                    "translation": "Je travaille jusqu’à six heures."
+                  },
+                  {
+                    "label": "Noite",
+                    "at": 85,
+                    "example": "Deito-me às onze.",
+                    "translation": "Je me couche à onze heures."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "« Je me lève » :",
+              "ok": "Levanto-me.",
+              "no": [
+                "Me levanto.",
+                "Levanto-se."
+              ],
+              "why": "Ordre européen."
+            },
+            {
+              "id": "m4q32",
+              "q": "*às vezes* :",
+              "ok": "parfois",
+              "no": [
+                "toujours",
+                "deux fois"
+              ],
+              "why": "Fréquence."
+            },
+            {
+              "id": "m4q33",
+              "q": "« Je ne me couche pas tard » :",
+              "ok": "Não me deito tarde.",
+              "no": [
+                "Não deito-me tarde.",
+                "Me não deito tarde."
+              ],
+              "why": "La négation attire le pronom."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "*___ uma hora.*",
+          "ok": "É",
+          "no": [
+            "São",
+            "Estão"
+          ],
+          "why": "Singulier."
+        },
+        {
+          "id": "m4e2",
+          "q": "*segunda-feira* :",
+          "ok": "lundi",
+          "no": [
+            "mardi",
+            "dimanche"
+          ],
+          "why": "Deuxième jour."
+        },
+        {
+          "id": "m4e3",
+          "q": "*um quarto para as seis* :",
+          "ok": "5 h 45",
+          "no": [
+            "6 h 15",
+            "6 h 45"
+          ],
+          "why": "Un quart d’heure avant six."
+        },
+        {
+          "id": "m4e4",
+          "q": "*Está ___.* (il fait chaud)",
+          "ok": "calor",
+          "no": [
+            "quente de",
+            "sol-pôr"
+          ],
+          "why": "está calor."
+        },
+        {
+          "id": "m4e5",
+          "q": "« Nous nous levons » :",
+          "ok": "levantamo-nos",
+          "no": [
+            "levantamos-nos",
+            "nos levantamos-se"
+          ],
+          "why": "Le s tombe."
+        },
+        {
+          "id": "m4e6",
+          "q": "*ontem* :",
+          "ok": "hier",
+          "no": [
+            "demain",
+            "aujourd’hui"
+          ],
+          "why": "Passé."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "À table",
       "summary": "Au restaurant, goûts et préférences.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Au restaurant",
+          "duration": 7,
+          "essentiel": [
+            "## Arriver",
+            "*Boa noite. Uma mesa para dois, por favor.*",
+            "*Tenho uma reserva.* (J’ai une réservation.)",
+            "## La carte",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| a ementa | la carte, le menu |",
+            "| as entradas | les entrées |",
+            "| o prato principal | le plat principal |",
+            "| a sobremesa | le dessert |",
+            "| a bebida | la boisson |",
+            "| o prato do dia | le plat du jour |",
+            "| o couvert | pain, olives… servis d’office |",
+            "Au Portugal le **couvert** est **payant** si on le consomme ; on peut le refuser.",
+            "## Commander",
+            "- *Queria o bacalhau.* (la morue)",
+            "- *Para mim, a sopa.*",
+            "- *O que recomenda?*",
+            "- *Para beber, uma água sem gás.* (eau plate)",
+            "## La cuisson",
+            "*bem passado* (bien cuit), *médio*, *mal passado* (saignant).",
+            "## Régimes et allergies",
+            "*Sou vegetariano.* *Tenho alergia a marisco.* (allergie aux fruits de mer)",
+            "## Payer",
+            "*A conta, por favor.* *Podemos pagar separadamente?*",
+            "## Apprécier",
+            "*Está delicioso.* *Está muito bom.*"
+          ],
+          "approfondi": [
+            "## Pourboire",
+            "La *gorjeta* est facultative et modeste.",
+            "## Meia dose",
+            "De nombreuses maisons proposent une demi-portion."
+          ],
+          "keyPoints": [
+            "*a ementa*, *a sobremesa*.",
+            "Le *couvert* se paie.",
+            "*mal passado* = saignant."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un repas",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🧑",
+                    "label": "Cliente"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🤵",
+                    "label": "Empregado"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "👨‍🍳",
+                    "label": "Cozinha"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "Uma mesa para dois.",
+                    "text": "On demande une table."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "Um bacalhau!",
+                    "text": "La commande part."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n2",
+                    "message": "Pronto.",
+                    "text": "Le plat sort."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "Bom apetite!",
+                    "text": "On sert."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "La carte se dit :",
+              "ok": "a ementa",
+              "no": [
+                "a conta",
+                "a entrada"
+              ],
+              "why": "ementa."
+            },
+            {
+              "id": "m5q12",
+              "q": "*mal passado* :",
+              "ok": "saignant",
+              "no": [
+                "trop cuit",
+                "mal préparé"
+              ],
+              "why": "Cuisson."
+            },
+            {
+              "id": "m5q13",
+              "q": "Le *couvert* non consommé :",
+              "ok": "n’est pas à payer",
+              "no": [
+                "est toujours gratuit",
+                "est le dessert"
+              ],
+              "why": "On paie ce qu’on consomme."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Au marché",
+          "duration": 7,
+          "essentiel": [
+            "## Les quantités",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| um quilo de | un kilo de |",
+            "| meio quilo de | une livre de |",
+            "| duzentos gramas de | 200 g de |",
+            "| uma dúzia de | une douzaine de |",
+            "| um litro de | un litre de |",
+            "| uma garrafa de | une bouteille de |",
+            "| uma fatia de | une tranche de |",
+            "*o grama* (unité de poids) est **masculin** : *duzentos gramas*.",
+            "## Demander",
+            "*Queria um quilo de maçãs.*",
+            "*Quanto custa o quilo?*",
+            "*Mais alguma coisa?* (Autre chose ?) — *É tudo.* (C’est tout.)",
+            "## Les produits",
+            "*a fruta, os legumes, o peixe, a carne, o pão, os ovos* (œufs), *o queijo*.",
+            "## Le pluriel en -ão",
+            "| Singulier | Pluriel |",
+            "|---|---|",
+            "| o limão | os limões |",
+            "| o pão | os pães |",
+            "| a mão | as mãos |",
+            "Trois pluriels différents : à apprendre avec le mot.",
+            "## Qualité",
+            "*maduro* (mûr), *fresco* (frais), *da época* (de saison)."
+          ],
+          "approfondi": [
+            "## Lieux",
+            "*o mercado*, *a mercearia* (épicerie), *o talho* (boucherie), *a padaria* (boulangerie). Au Brésil, la boucherie est *o açougue*."
+          ],
+          "keyPoints": [
+            "*meio quilo*, *uma dúzia*.",
+            "*duzentos gramas*.",
+            "*pão → pães*, *limão → limões*."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "No mercado",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "icon": "🍎",
+                    "word": "a maçã",
+                    "translation": "la pomme"
+                  },
+                  {
+                    "icon": "🍊",
+                    "word": "a laranja",
+                    "translation": "l’orange"
+                  },
+                  {
+                    "icon": "🍅",
+                    "word": "o tomate",
+                    "translation": "la tomate"
+                  },
+                  {
+                    "icon": "🥔",
+                    "word": "a batata",
+                    "translation": "la pomme de terre"
+                  },
+                  {
+                    "icon": "🧅",
+                    "word": "a cebola",
+                    "translation": "l’oignon"
+                  },
+                  {
+                    "icon": "🐟",
+                    "word": "o peixe",
+                    "translation": "le poisson"
+                  },
+                  {
+                    "icon": "🍓",
+                    "word": "o morango",
+                    "translation": "la fraise"
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Pluriel de *pão* :",
+              "ok": "pães",
+              "no": [
+                "pões",
+                "pãos"
+              ],
+              "why": "Forme en -ães."
+            },
+            {
+              "id": "m5q22",
+              "q": "*uma dúzia* :",
+              "ok": "douze",
+              "no": [
+                "deux",
+                "vingt"
+              ],
+              "why": "Douzaine."
+            },
+            {
+              "id": "m5q23",
+              "q": "La boucherie au Portugal :",
+              "ok": "o talho",
+              "no": [
+                "o açougue",
+                "a padaria"
+              ],
+              "why": "talho."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Ses goûts",
+          "duration": 7,
+          "essentiel": [
+            "## Aimer",
+            "**gostar de** : *Gosto de fruta.* *Gosto muito da sopa.* (de + a)",
+            "| Forme | Exemple |",
+            "|---|---|",
+            "| gosto | Gosto de café. |",
+            "| gostas | Gostas de queijo? |",
+            "| gosta | Ela gosta de cozinhar. |",
+            "| gostamos | Gostamos do restaurante. |",
+            "## Nuancer",
+            "| Portugais | Degré |",
+            "|---|---|",
+            "| Adoro | j’adore |",
+            "| Gosto muito de | j’aime beaucoup |",
+            "| Não gosto muito de | je n’aime pas trop |",
+            "| Detesto | je déteste |",
+            "## Préférer",
+            "**preferir** est irrégulier à la 1re personne : *prefiro*, puis *preferes, prefere*.",
+            "*Prefiro chá a café.* (Je préfère le thé au café.)",
+            "## Avoir faim",
+            "*Tenho fome.* (faim) *Tenho sede.* (soif) *Apetece-me um gelado.* (J’ai envie d’une glace.)",
+            "## Les saveurs",
+            "*doce* (sucré), *salgado* (salé), *amargo* (amer), *azedo* (acide), *picante* (piquant).",
+            "## Un échange",
+            "*Gostas de peixe? — Gosto muito, mas prefiro carne. E tu? — Eu adoro sardinhas.*",
+            "*Também gosto muito de pastéis de nata.*"
+          ],
+          "approfondi": [
+            "## apetecer",
+            "La chose désirée est le sujet : *Apetecem-me cerejas.*"
+          ],
+          "keyPoints": [
+            "*gostar de* + nom ou infinitif.",
+            "*prefiro*.",
+            "*Tenho fome / sede*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le verbe gostar",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Affirmation",
+                    "translation": "J’aime le poisson.",
+                    "tokens": [
+                      {
+                        "id": "gosto1",
+                        "text": "Gosto",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "de1",
+                        "text": "de",
+                        "role": "préposition"
+                      },
+                      {
+                        "id": "peixe1",
+                        "text": "peixe.",
+                        "role": "objet"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Négation",
+                    "translation": "Je n’aime pas le poisson.",
+                    "tokens": [
+                      {
+                        "id": "nao1",
+                        "text": "Não",
+                        "role": "négation"
+                      },
+                      {
+                        "id": "gosto1",
+                        "text": "gosto",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "de1",
+                        "text": "de",
+                        "role": "préposition"
+                      },
+                      {
+                        "id": "peixe1",
+                        "text": "peixe.",
+                        "role": "objet"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "Préférence",
+                    "translation": "Je préfère la viande.",
+                    "tokens": [
+                      {
+                        "id": "prefiro1",
+                        "text": "Prefiro",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "carne1",
+                        "text": "carne.",
+                        "role": "objet"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "*Gosto ___ sopa.* (la soupe)",
+              "ok": "da",
+              "no": [
+                "a",
+                "na"
+              ],
+              "why": "de + a."
+            },
+            {
+              "id": "m5q32",
+              "q": "« Je préfère » :",
+              "ok": "prefiro",
+              "no": [
+                "prefero",
+                "preferio"
+              ],
+              "why": "Irrégulier."
+            },
+            {
+              "id": "m5q33",
+              "q": "*Tenho sede* :",
+              "ok": "j’ai soif",
+              "no": [
+                "j’ai faim",
+                "j’ai froid"
+              ],
+              "why": "sede = soif."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "*a sobremesa* :",
+          "ok": "le dessert",
+          "no": [
+            "l’entrée",
+            "la nappe"
+          ],
+          "why": "Fin de repas."
+        },
+        {
+          "id": "m5e2",
+          "q": "« L’addition » :",
+          "ok": "a conta",
+          "no": [
+            "a ementa",
+            "a gorjeta"
+          ],
+          "why": "conta."
+        },
+        {
+          "id": "m5e3",
+          "q": "*meio quilo* :",
+          "ok": "500 g",
+          "no": [
+            "250 g",
+            "2 kg"
+          ],
+          "why": "Moitié."
+        },
+        {
+          "id": "m5e4",
+          "q": "Pluriel de *limão* :",
+          "ok": "limões",
+          "no": [
+            "limães",
+            "limãos"
+          ],
+          "why": "-ões."
+        },
+        {
+          "id": "m5e5",
+          "q": "*salgado* :",
+          "ok": "salé",
+          "no": [
+            "sucré",
+            "amer"
+          ],
+          "why": "sal = sel."
+        },
+        {
+          "id": "m5e6",
+          "q": "*Adoro* signifie :",
+          "ok": "j’adore",
+          "no": [
+            "je déteste",
+            "je dors"
+          ],
+          "why": "Goût fort."
+        }
+      ]
     }
   ]
 }
