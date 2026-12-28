@@ -547,7 +547,12 @@
             "- **Durée maximale** de chauffe.",
             "- Le thermostat d’origine garde sa protection.",
             "## Matériel",
-            "Vérifiez que l’actionneur supporte la charge ; l’installation chaudière ou radiateurs relève d’un professionnel."
+            "Vérifiez que l’actionneur supporte la charge ; l’installation chaudière ou radiateurs relève d’un professionnel.",
+            "## Exemple avec hystérésis",
+            "Consigne 20 °C, *cold_tolerance* 0,3 et *hot_tolerance* 0,3 : le chauffage démarre à 19,7 °C et s’arrête à 20,3 °C. Avec des tolérances nulles, il commuterait sans cesse au moindre écart.",
+            "## Observer avant de régler",
+            "Affichez sur un même graphique la mesure, la consigne et l’état du chauffage pendant deux jours. Si la température dépasse largement la consigne après l’arrêt, c’est l’**inertie** : on coupe un peu plus tôt ou l’on passe à une régulation TPI.",
+            "Changez un seul réglage à la fois, puis attendez une journée."
           ],
           "approfondi": [
             "## Anticipation",
@@ -659,7 +664,11 @@
             "## Commande manuelle",
             "Gardez l’interrupteur.",
             "## Exemple",
-            "Au coucher du soleil, fermer les volets, sauf celui de la terrasse tant que sa porte est ouverte."
+            "Au coucher du soleil, fermer les volets, sauf celui de la terrasse tant que sa porte est ouverte.",
+            "## Étalonner un volet",
+            "Chronométrez la montée complète puis la descente complète, et saisissez ces durées dans le réglage du module. Les deux diffèrent souvent, car le poids aide à descendre. Refaites l’opération si la position affichée s’écarte de la réalité.",
+            "## Règle d’été",
+            "Quand la température extérieure dépasse 25 °C et que le soleil est à l’azimut de la façade sud, baisser à 40 %. Quand le soleil a passé, rouvrir. Une notification au lieu d’un mouvement automatique convient à la pièce où l’on travaille."
           ],
           "approfondi": [
             "## Azimut",
@@ -765,7 +774,11 @@
             "## Observer",
             "Les graphiques permettent d’ajuster les seuils après quelques jours.",
             "## Exemple",
-            "S’il fait beau l’hiver, ouvrir au sud le matin puis refermer à la tombée de la nuit."
+            "S’il fait beau l’hiver, ouvrir au sud le matin puis refermer à la tombée de la nuit.",
+            "## Mettre en place la priorité",
+            "Créez un interrupteur virtuel « manuel ». Quand une personne actionne un volet ou le thermostat, on l’active pour deux heures. Chaque règle de confort vérifie d’abord qu’il est éteint ; les règles de sécurité, comme remonter les stores par grand vent, l’ignorent.",
+            "## Raisonner sur une journée",
+            "Matin d’hiver : la météo annonce du soleil, les volets sud s’ouvrent. L’après-midi, la pièce atteint la consigne grâce au soleil et le chauffage reste éteint. Le soir, fermer les volets retient la chaleur."
           ],
           "approfondi": [
             "## Hystérésis météo",
@@ -939,7 +952,11 @@
             "## Vie privée",
             "La localisation est une donnée sensible : **informez** les habitants et obtenez leur accord, conservez peu d’historique.",
             "## Invités",
-            "Ils n’ont pas de téléphone suivi : ne coupez pas tout sur la seule absence des résidents ; ajoutez un mode invité."
+            "Ils n’ont pas de téléphone suivi : ne coupez pas tout sur la seule absence des résidents ; ajoutez un mode invité.",
+            "## Exemple : deux sources",
+            "La personne est considérée à la maison si le téléphone est **connecté au Wi-Fi** ou si sa position GPS est dans la zone du domicile. Le Wi-Fi donne une réponse rapide à l’arrivée ; le GPS évite de conclure au départ quand le téléphone s’endort.",
+            "## Commencer par la pièce",
+            "Pour l’éclairage, l’occupation suffit : un capteur de mouvement ne dit pas **qui** est là, mais il n’exige aucune donnée personnelle. Réservez la localisation aux fonctions qui en ont réellement besoin."
           ],
           "approfondi": [
             "## Adresse aléatoire",
@@ -1042,7 +1059,19 @@
             "## Groupes",
             "Un **groupe** de personnes simplifie les règles.",
             "## Actions à risque",
-            "Ne déverrouillez jamais une porte sur la seule géolocalisation : exigez une confirmation."
+            "Ne déverrouillez jamais une porte sur la seule géolocalisation : exigez une confirmation.",
+            "## Écrire le délai",
+            "```",
+            "triggers:",
+            "  - trigger: state",
+            "    entity_id: person.alex",
+            "    to: \"not_home\"",
+            "    for: \"00:10:00\"",
+            "```",
+            "La règle ne part que si la personne reste absente dix minutes. Un bref décrochage annule le compte à rebours.",
+            "## Chercher les faux départs",
+            "Après une semaine, ouvrez l’historique de l’entité *person*. Des absences de deux minutes en pleine nuit révèlent un téléphone en veille : allongez le délai ou ajoutez une seconde source.",
+            "Gardez une trace de chaque réglage modifié et de son effet sur les jours suivants."
           ],
           "approfondi": [
             "## Capteur bayésien",
@@ -1161,7 +1190,11 @@
             "## Journal",
             "Vérifiez l’historique des arrivées : il révèle les téléphones capricieux.",
             "## Commencer simple",
-            "Une seule règle de départ et une de retour suffisent au début."
+            "Une seule règle de départ et une de retour suffisent au début.",
+            "## Exemple complet de départ",
+            "Déclencheur : la maison est vide depuis dix minutes. Condition : le mode invité est désactivé. Actions : éteindre les lumières, passer le chauffage en *absent*, puis envoyer la liste des fenêtres encore ouvertes.",
+            "## Au retour",
+            "Quand la première personne entre dans la zone élargie, repasser en *confort*. Quand la porte d’entrée s’ouvre et qu’il fait nuit, allumer l’entrée. Séparer ces deux moments évite d’éclairer une maison encore vide et rend chaque règle plus facile à corriger."
           ],
           "approfondi": [
             "## Animaux",
@@ -1345,7 +1378,11 @@
             "## Matériel prudent",
             "Alimentation 5 V USB de qualité. **Ne jamais** brancher l’USB sur un montage relié au secteur.",
             "## Après le flash",
-            "Home Assistant propose d’ajouter l’appareil détecté : on saisit la clé de chiffrement, puis ses entités apparaissent."
+            "Home Assistant propose d’ajouter l’appareil détecté : on saisit la clé de chiffrement, puis ses entités apparaissent.",
+            "## De quoi avez-vous besoin ?",
+            "Une carte ESP32, un câble USB qui transporte les **données**, et un ordinateur pour le premier flash. Certains câbles ne servent qu’à la charge : si la carte n’apparaît pas, essayez-en un autre.",
+            "## Lire les messages",
+            "La commande *Logs* affiche en direct la connexion au Wi-Fi puis les valeurs mesurées. Une erreur de mot de passe ou une indentation incorrecte dans le YAML s’y voit immédiatement. Le YAML est sensible aux **espaces** : n’utilisez pas de tabulations."
           ],
           "approfondi": [
             "## Point d’accès de secours",
@@ -1462,7 +1499,15 @@
             "## Déboguer",
             "Les **logs** montrent les lectures et les erreurs de câblage.",
             "## Vérifier",
-            "Comparez la première mesure à un thermomètre de la pièce : un écart important signale un mauvais placement ou un mauvais câblage."
+            "Comparez la première mesure à un thermomètre de la pièce : un écart important signale un mauvais placement ou un mauvais câblage.",
+            "## Un capteur de porte de garage",
+            "Un contact magnétique se branche entre GPIO5 et la masse. La résistance de tirage interne maintient la broche à l’état haut ; l’aimant ferme le contact. Selon le sens, ajustez *inverted* pour que « ouvert » corresponde bien à *on*.",
+            "## Ajouter la classe",
+            "```",
+            "    device_class: garage_door",
+            "```",
+            "Home Assistant choisit alors la bonne icône et les bons mots. Pour une température, les filtres et l’unité sont gérés de la même manière, directement dans le fichier.",
+            "Testez la porte plusieurs fois."
           ],
           "approfondi": [
             "## I²C",
@@ -1564,7 +1609,11 @@
             "## Documentation",
             "Gardez le YAML sauvegardé et versionné.",
             "## Tester",
-            "Coupez la box et le Wi-Fi, puis vérifiez que les fonctions essentielles répondent encore."
+            "Coupez la box et le Wi-Fi, puis vérifiez que les fonctions essentielles répondent encore.",
+            "## Exemple : une pompe de cuve",
+            "Au démarrage, la pompe est éteinte. Elle s’arrête d’elle-même après dix minutes, même si l’ordre d’arrêt n’arrive jamais. Un bouton sur le boîtier permet de la commander sans réseau.",
+            "## Penser à la panne",
+            "Posez-vous la question pour chaque appareil : coupure de courant, Wi-Fi absent, capteur débranché. Dans chaque cas, l’état obtenu doit rester sans danger. Si vous ne pouvez pas le garantir, ce montage ne doit pas remplacer une protection matérielle."
           ],
           "approfondi": [
             "## Diagnostic",
@@ -1738,7 +1787,11 @@
             "## Avant toute grosse modification",
             "Faire une sauvegarde manuelle.",
             "## Exemple",
-            "Une copie sur la box, une sur un disque réseau et une chez un service chiffré hors de la maison."
+            "Une copie sur la box, une sur un disque réseau et une chez un service chiffré hors de la maison.",
+            "## Vérifier concrètement",
+            "Une fois par trimestre, téléchargez la dernière sauvegarde et regardez sa date et sa taille. Une taille soudain très petite ou très grande mérite une explication.",
+            "## Restaurer sur une machine neuve",
+            "Au premier démarrage, Home Assistant propose de partir d’une sauvegarde : on fournit le fichier et la clé, puis on attend. Il reste à vérifier la clé radio branchée et les automatisations. Notez cette procédure sur papier, avec l’emplacement de la clé."
           ],
           "approfondi": [
             "## Git",
@@ -1843,7 +1896,12 @@
             "## Automatiser ?",
             "Pratique pour les correctifs de sécurité du système, risqué pour le cœur : préférez la décision manuelle.",
             "## Obsolescence",
-            "Remplacez les appareils qui ne reçoivent plus de correctifs."
+            "Remplacez les appareils qui ne reçoivent plus de correctifs.",
+            "## Lire une note de version",
+            "Cherchez le nom des intégrations que **vous** utilisez. Une ligne comme « l’option change de nom » peut arrêter silencieusement une règle. Notez ce qu’il faudra adapter avant de cliquer.",
+            "## Après la mise à jour",
+            "Parcourez les réparations proposées par le système et les journaux, puis testez les fonctions qui comptent : lumière de l’entrée, chauffage, alerte de fuite. Cinq minutes de vérification évitent de découvrir la panne en pleine nuit, plusieurs jours plus tard.",
+            "Gardez la sauvegarde précédente quelques jours."
           ],
           "approfondi": [
             "## Journal",
@@ -1952,7 +2010,11 @@
             "## Vérifier la configuration",
             "L’outil de développement contrôle le YAML avant redémarrage.",
             "## Exemple",
-            "Un capteur ne répond plus : regarder sa pile, puis sa distance au relais le plus proche, puis les journaux."
+            "Un capteur ne répond plus : regarder sa pile, puis sa distance au relais le plus proche, puis les journaux.",
+            "## Exemple : alerte d’indisponibilité",
+            "Déclencheur : un capteur critique reste *unavailable* pendant une heure. Action : notification avec le nom de l’appareil. Le délai ignore les redémarrages et les coupures brèves.",
+            "## Tenir un journal",
+            "Notez la date, le symptôme, la cause trouvée et le remède. La deuxième fois que le même capteur disparaît, vous saurez s’il s’agit de la pile, de la distance ou d’une mise à jour. Ce carnet aide aussi la personne qui devra dépanner à votre place."
           ],
           "approfondi": [
             "## Communauté",

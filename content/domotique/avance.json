@@ -497,7 +497,11 @@
             "## Suivre par poste",
             "*utility_meter* découpe par jour, mois ou tarif.",
             "## Interpréter",
-            "Le **talon** de consommation nocturne révèle les appareils qui tournent en permanence."
+            "Le **talon** de consommation nocturne révèle les appareils qui tournent en permanence.",
+            "## Exemple d’intégration",
+            "Une prise indique une puissance en watts. L’aide *Intégrale*, avec le préfixe **k** et l’unité de temps **heure**, produit un compteur en kWh. 500 W pendant deux heures donnent bien 1 kWh.",
+            "## Trouver le talon",
+            "Regardez la puissance entre 2 h et 5 h du matin : supposons 180 W. Sur une année, cela représente environ 1577 kWh. Coupez les circuits non essentiels un à un depuis les appareils eux-mêmes, et notez la baisse pour identifier les responsables."
           ],
           "approfondi": [
             "## Précision",
@@ -602,7 +606,12 @@
             "## Prévision",
             "Des intégrations estiment la production du lendemain.",
             "## Règles de raccordement",
-            "L’installation photovoltaïque est encadrée : démarches et installateur qualifié."
+            "L’installation photovoltaïque est encadrée : démarches et installateur qualifié.",
+            "## Une règle de surplus",
+            "Si l’injection dépasse 1600 W pendant cinq minutes, démarrer un appareil de 1500 W. L’arrêter seulement quand le réseau fournit plus de 200 W pendant cinq minutes. Entre ces deux seuils, rien ne change.",
+            "## Deux indicateurs, deux leçons",
+            "Une petite installation atteint facilement un taux d’autoconsommation élevé, mais couvre peu la consommation. Une grande couvre davantage, mais injecte plus. Aucun des deux chiffres, seul, ne dit si l’installation est bien dimensionnée.",
+            "Commencez par observer une semaine ensoleillée avant d’automatiser."
           ],
           "approfondi": [
             "## Batterie",
@@ -701,7 +710,12 @@
             "## Fiabilité",
             "Le délestage de protection doit rester assuré par les **dispositifs électriques** ; la domotique est un confort, pas un disjoncteur.",
             "## Commande",
-            "Les fortes charges passent par des **contacteurs** posés au tableau."
+            "Les fortes charges passent par des **contacteurs** posés au tableau.",
+            "## Exemple : abonnement de 6 kVA",
+            "La maison consomme déjà 4,2 kW et le four ajoute 2 kW : la limite serait dépassée. La règle, active au-delà de 5,4 kW, suspend la recharge puis le chauffe-eau.",
+            "## La reprise",
+            "Avant de rallumer une charge de 2 kW, il faut que la marge disponible la dépasse largement pendant quelques minutes. Sans cette précaution, le système rallume, redépasse, coupe de nouveau et use les contacteurs. Informez aussi les habitants qu’une charge a été suspendue et pourquoi.",
+            "Testez la règle avec un seuil bas."
           ],
           "approfondi": [
             "## Véhicule",
@@ -881,7 +895,11 @@
             "## Limiter",
             "N’exposez à la voix que les entités nécessaires ; pas de déverrouillage sans code.",
             "## Exemple",
-            "« Éteins la cuisine » : le texte est reconnu, l’intention *éteindre* vise la zone *cuisine*, puis l’assistant confirme."
+            "« Éteins la cuisine » : le texte est reconnu, l’intention *éteindre* vise la zone *cuisine*, puis l’assistant confirme.",
+            "## Choisir sa machine",
+            "La transcription locale demande de la puissance. Sur une petite carte, une réponse peut prendre plusieurs secondes ; un mini-PC récent est bien plus confortable. Testez avec quelques phrases courtes en français avant d’équiper toute la maison.",
+            "## Trouver le maillon faible",
+            "Home Assistant permet de relire les étapes d’une demande : texte compris, intention choisie, réponse. Si le texte est faux, le problème vient du micro ou de la transcription. S’il est juste mais que rien ne se passe, ce sont les noms ou les zones."
           ],
           "approfondi": [
             "## Accessibilité",
@@ -999,7 +1017,11 @@
             "## Se séparer d’un appareil",
             "Réinitialiser et retirer du compte.",
             "## Réseau",
-            "Bloquer l’accès Internet des appareils qui n’en ont pas besoin."
+            "Bloquer l’accès Internet des appareils qui n’en ont pas besoin.",
+            "## Un inventaire utile",
+            "Pour chaque appareil connecté, notez : quelles données il recueille, où elles vont, combien de temps elles restent et qui y accède. Si vous ne savez pas répondre, c’est déjà une information.",
+            "## Réduire sans renoncer",
+            "Désactiver le micro d’une enceinte inutilisée, limiter l’historique à quelques jours, exclure les capteurs de présence de la conservation longue, couper le cloud d’un appareil qui fonctionne en local : chaque geste est simple et conserve le confort. Activez aussi l’authentification à deux facteurs."
           ],
           "approfondi": [
             "## Sauvegardes",
@@ -1111,7 +1133,11 @@
             "## Enfants",
             "Attention aux commandes qu’ils peuvent lancer.",
             "## Exemple",
-            "« Bonne nuit » peut éteindre les lumières et fermer les volets, sans jamais déverrouiller quoi que ce soit."
+            "« Bonne nuit » peut éteindre les lumières et fermer les volets, sans jamais déverrouiller quoi que ce soit.",
+            "## Tester avec des variantes",
+            "Essayez « allume le salon », « allume la lumière du salon » et « mets de la lumière au salon ». Ajoutez un alias ou une phrase personnalisée pour les formulations qui échouent, au lieu de demander à la famille d’apprendre un langage.",
+            "## Une réponse utile",
+            "Après « ferme les volets », répondre « Trois volets fermés, celui de la terrasse reste ouvert » informe vraiment. La personne n’a pas besoin de regarder son téléphone pour vérifier, et découvre tout de suite l’exception."
           ],
           "approfondi": [
             "## Zones",
@@ -1295,7 +1321,11 @@
             "## Bonnes pratiques",
             "Fixer les versions, éviter le mode *privileged* sans raison, ne pas publier de ports inutiles, sauvegarder les volumes.",
             "## Home Assistant en conteneur",
-            "Pas de modules complémentaires : on gère chaque service soi-même."
+            "Pas de modules complémentaires : on gère chaque service soi-même.",
+            "## Pourquoi un volume",
+            "Imaginez le conteneur comme un appartement meublé que l’on remplace à chaque mise à jour, et le volume comme un coffre gardé à l’extérieur. Le nouveau conteneur retrouve le coffre au même endroit.",
+            "## Diagnostiquer",
+            "*docker compose ps* montre l’état des services, et *docker compose logs -f mosquitto* suit leurs messages. Le format *\"1883:1883\"* se lit « port de la machine : port du conteneur ». Si le premier est déjà pris, le service ne démarre pas."
           ],
           "approfondi": [
             "## Matériel USB",
@@ -1402,7 +1432,12 @@
             "## Redémarrage",
             "*restart: unless-stopped* relance après incident, mais ne corrige pas la cause.",
             "## Accès",
-            "Les tableaux de bord techniques restent sur le réseau interne ou derrière le VPN."
+            "Les tableaux de bord techniques restent sur le réseau interne ou derrière le VPN.",
+            "## Une alerte bien écrite",
+            "« Disque de la box plein à 90 % depuis une heure. Vérifier les sauvegardes locales. » Elle dit quoi, depuis quand et par quoi commencer.",
+            "## Commencer petit",
+            "Surveillez d’abord quatre choses : la box répond, le disque n’est pas plein, la dernière sauvegarde date de moins de deux jours, le courtier MQTT fonctionne. Testez chaque alerte en provoquant la condition : une alerte jamais essayée n’est qu’une supposition.",
+            "Notez la date du test."
           ],
           "approfondi": [
             "## SMART",
@@ -1505,7 +1540,15 @@
             "## Sobriété",
             "Chaque service ajouté doit être maintenu : retirez ce qui ne sert plus.",
             "## Sécurité",
-            "Ne jamais donner à un conteneur l’accès à la prise Docker sans nécessité : c’est quasiment un accès administrateur."
+            "Ne jamais donner à un conteneur l’accès à la prise Docker sans nécessité : c’est quasiment un accès administrateur.",
+            "## Une mise à jour maîtrisée",
+            "1. Lire les notes de la nouvelle version.",
+            "2. Sauvegarder les volumes.",
+            "3. Changer le numéro dans le fichier Compose et valider le commit.",
+            "4. Lancer *docker compose up -d*.",
+            "5. Vérifier les journaux.",
+            "En cas de problème, on remet l’ancien numéro. Attention : certaines applications modifient leur base au démarrage ; revenir en arrière exige alors la sauvegarde des données, pas seulement l’ancienne image.",
+            "Choisissez un moment calme pour le faire."
           ],
           "approfondi": [
             "## Proxy inverse",
@@ -1681,7 +1724,17 @@
             "## Lisibilité",
             "Un gabarit trop long mérite d’être découpé.",
             "## Exemple",
-            "La moyenne de deux pièces : on convertit chaque état en nombre, on additionne puis on divise par deux."
+            "La moyenne de deux pièces : on convertit chaque état en nombre, on additionne puis on divise par deux.",
+            "## Construire un calcul",
+            "```",
+            "{% set a = states('sensor.salon') | float(0) %}",
+            "{% set b = states('sensor.chambre') | float(0) %}",
+            "{{ ((a + b) / 2) | round(1) }}",
+            "```",
+            "On lit, on convertit, on calcule, puis on arrondit.",
+            "## Éviter la fausse moyenne",
+            "Si le second capteur tombe en panne, la valeur de secours 0 divise le résultat par deux. Déclarez l’entité disponible seulement lorsque les deux le sont : mieux vaut « indisponible » qu’un chiffre faux qui déclenche le chauffage.",
+            "Testez le résultat dans l’outil Modèle en remplaçant un identifiant par un nom qui n’existe pas : vous verrez ce que produit la panne."
           ],
           "approfondi": [
             "## trigger.to_state",
@@ -1782,7 +1835,12 @@
             "## Quand éviter",
             "Pour une règle unique, un blueprint complique.",
             "## Exemple",
-            "Le même modèle « lumière sur mouvement » sert au couloir, à l’entrée et au garage, avec des durées différentes."
+            "Le même modèle « lumière sur mouvement » sert au couloir, à l’entrée et au garage, avec des durées différentes.",
+            "## Utiliser un blueprint",
+            "Dans *Automatisations → Blueprints*, on choisit le modèle, puis on remplit les champs proposés : capteur, lumière, durée. On obtient une automatisation ordinaire, avec son nom et son historique.",
+            "## Concevoir les paramètres",
+            "Ne demandez que ce qui change d’un endroit à l’autre, et donnez une valeur par défaut raisonnable pour le reste. Un modèle avec quinze réglages est plus difficile à utiliser que trois automatisations écrites à la main.",
+            "Relisez ce modèle après quelques mois."
           ],
           "approfondi": [
             "## Sélecteurs",
@@ -1892,7 +1950,11 @@
             "## Tests",
             "Vérifier le cas où tout échoue.",
             "## Exemple",
-            "Fuite détectée : fermer la vanne, attendre qu’elle se déclare fermée, sinon envoyer une alerte urgente."
+            "Fuite détectée : fermer la vanne, attendre qu’elle se déclare fermée, sinon envoyer une alerte urgente.",
+            "## Dérouler les pannes",
+            "Pour la fuite d’eau, demandez-vous : et si le capteur n’a plus de pile ? si la vanne est bloquée ? si la box redémarre à ce moment ? Chaque réponse ajoute une protection : alerte de batterie, vérification de l’état, règle au démarrage.",
+            "## Garder une trace",
+            "Envoyez un message qui dit ce qui a été fait et ce qui a échoué : « Fuite à la buanderie, vanne non confirmée fermée, coupez l’arrivée à la main. » La personne sait exactement quoi faire."
           ],
           "approfondi": [
             "## choose et if",

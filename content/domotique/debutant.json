@@ -462,7 +462,11 @@
             "## Le coût réel",
             "Ajoutez au prix : la box, la clé radio, les piles et le temps de réglage.",
             "## Les habitants",
-            "Une automatisation doit convenir à tous ceux qui vivent là. Si l’on doit expliquer comment allumer la lumière, c’est raté."
+            "Une automatisation doit convenir à tous ceux qui vivent là. Si l’on doit expliquer comment allumer la lumière, c’est raté.",
+            "## Un exemple pas à pas",
+            "Besoin : « ne plus oublier la lumière de la cave ». On le découpe en trois éléments. **Capteur** : un détecteur de mouvement dans la cave. **Règle** : sans mouvement depuis cinq minutes, éteindre. **Actionneur** : une prise ou une ampoule connectée. Aucun travaux, et le résultat est visible tout de suite.",
+            "## Se poser la question inverse",
+            "Que se passe-t-il si le système tombe en panne ? Pour la cave, rien de grave : l’interrupteur reste utilisable. Pour le chauffage ou une alarme, la réponse compte beaucoup plus, et elle doit être prévue avant l’achat."
           ],
           "approfondi": [
             "## Cahier de bord",
@@ -569,7 +573,11 @@
             "## Sécurité",
             "Un détecteur de fumée doit être **certifié** et fonctionner **sans domotique** : son alarme sonore reste la protection principale.",
             "## Faux positifs",
-            "Un animal, un rideau ou un courant d’air peuvent déclencher : testez avant de relier une sirène."
+            "Un animal, un rideau ou un courant d’air peuvent déclencher : testez avant de relier une sirène.",
+            "## Deux familles de capteurs",
+            "Certains donnent **deux états** (ouvert ou fermé, mouvement ou rien), d’autres une **mesure** (21,3 °C, 55 % d’humidité). Les premiers déclenchent facilement une règle ; les seconds demandent un seuil, par exemple « au-dessus de 65 % d’humidité, lancer la ventilation ».",
+            "## Avant de coller un capteur",
+            "Posez-le quelques jours avec un adhésif repositionnable. Observez l’historique : se déclenche-t-il quand il faut, et seulement quand il faut ? Vérifiez aussi que le signal radio arrive jusqu’à la box. Ensuite seulement, fixez-le définitivement."
           ],
           "approfondi": [
             "## Capteur de présence",
@@ -680,7 +688,11 @@
             "## Sécurité 230 V",
             "**Coupez le disjoncteur**, **vérifiez l’absence de tension**, et faites appel à un électricien si vous n’êtes pas sûr. Une erreur peut électrocuter ou provoquer un incendie.",
             "## Ampoule ou interrupteur",
-            "Une ampoule connectée coupée au mur devient injoignable : préférer un module derrière l’interrupteur ou un bouton sans fil."
+            "Une ampoule connectée coupée au mur devient injoignable : préférer un module derrière l’interrupteur ou un bouton sans fil.",
+            "## Calculer si la prise suffit",
+            "La puissance se lit sur l’appareil. Le courant vaut la puissance divisée par la tension : un radiateur de 2000 W demande 2000 / 230 ≈ 8,7 A, en continu et pendant des heures. Une prise annoncée pour 10 A serait très sollicitée ; il faut une marge, et respecter la notice.",
+            "## Par où commencer",
+            "Les appareils à brancher ou à visser ne demandent aucun câblage : commencez par eux. Les modules encastrés viendront ensuite, une fois vos habitudes connues, et avec l’aide nécessaire pour le 230 V."
           ],
           "approfondi": [
             "## Couleurs",
@@ -864,7 +876,11 @@
             "## Adresse fixe",
             "Réservez l’adresse IP de la box dans le routeur.",
             "## Prudence",
-            "N’exposez pas l’interface sur Internet sans protection."
+            "N’exposez pas l’interface sur Internet sans protection.",
+            "## Au premier démarrage",
+            "L’installation peut prendre plusieurs minutes : ne débranchez pas la machine, même si la page ne répond pas encore. Si l’adresse *homeassistant.local* ne fonctionne pas, cherchez l’adresse IP de la box dans la liste des appareils du routeur et ouvrez-la suivie de *:8123*.",
+            "## Les premières heures",
+            "Renommez les appareils détectés, créez les pièces, puis faites une **première sauvegarde** et copiez-la sur votre ordinateur. Vous pourrez expérimenter ensuite sans crainte : en cas d’erreur, vous revenez à cet état propre."
           ],
           "approfondi": [
             "## Application mobile",
@@ -977,7 +993,13 @@
             "## Nommer",
             "Des noms cohérents (*pièce_objet_fonction*) évitent la confusion.",
             "## Un exemple complet",
-            "L’intégration Zigbee apporte une prise (appareil), qui fournit un interrupteur et une mesure de puissance (entités), rangés dans la zone *Salon*."
+            "L’intégration Zigbee apporte une prise (appareil), qui fournit un interrupteur et une mesure de puissance (entités), rangés dans la zone *Salon*.",
+            "## Pourquoi cette distinction compte",
+            "Les règles agissent sur les **entités**, pas sur les appareils. Pour alerter quand la machine à laver a fini, on utilise l’entité de puissance de la prise, et non son interrupteur.",
+            "## Renommer sans tout casser",
+            "Chaque entité possède un nom affiché et un **identifiant**, comme *sensor.salon_temperature*. Choisissez les identifiants tôt : les changer après coup oblige à vérifier les automatisations qui les citent.",
+            "## Regarder les états",
+            "Dans *Outils de développement → États*, on voit toutes les entités, leur valeur actuelle et leurs attributs : c’est le premier endroit où chercher quand une règle ne réagit pas."
           ],
           "approfondi": [
             "## HACS",
@@ -1074,7 +1096,11 @@
             "## Scripts",
             "Une suite d’actions **sans déclencheur**, qu’on lance à la main ou depuis une règle.",
             "## Bonne pratique",
-            "Une règle = un objectif, avec une description."
+            "Une règle = un objectif, avec une description.",
+            "## Construire la règle du couloir",
+            "Déclencheur : le capteur de mouvement passe à *on*. Condition : le soleil est sous l’horizon. Actions : allumer la lumière, attendre que le capteur soit revenu à *off* pendant deux minutes, puis éteindre.",
+            "## Le réglage important",
+            "Choisissez le mode **redémarrer** : chaque nouveau mouvement relance la règle depuis le début, et la lumière ne s’éteint pas pendant que vous êtes encore là. Observez quelques soirées, puis ajustez la durée selon votre usage réel plutôt que selon votre première idée."
           ],
           "approfondi": [
             "## Aperçu",
@@ -1254,7 +1280,14 @@
             "## Conseil",
             "Peu de scènes, aux noms évidents. Évitez d’y mettre des appareils de chauffage sans limite.",
             "## Un exemple",
-            "Une règle « au coucher du soleil » peut activer la scène *Soirée* : on change l’ambiance sans réécrire la règle."
+            "Une règle « au coucher du soleil » peut activer la scène *Soirée* : on change l’ambiance sans réécrire la règle.",
+            "## Créer la scène « Soirée »",
+            "1. Mettez les lumières dans l’état voulu : salon à 40 %, lampe d’angle allumée, plafonnier éteint.",
+            "2. Créez la scène et sélectionnez ces trois appareils.",
+            "3. Enregistrez leur état actuel.",
+            "4. Testez : changez tout, puis activez la scène.",
+            "## Ce qu’une scène ne fait pas",
+            "Elle n’attend pas et ne vérifie rien. Pour « baisser la lumière, patienter dix secondes, puis fermer le volet », il faut un **script**. Pour que cela arrive tout seul, une automatisation."
           ],
           "approfondi": [
             "## Transition",
@@ -1366,7 +1399,11 @@
             "## Utiliser les conditions",
             "N’afficher l’alerte de fuite ou la pile faible **que lorsqu’elles existent**.",
             "## Méthode",
-            "Commencez par noter les cinq gestes les plus fréquents de la maison, puis placez leurs cartes en premier et retirez le reste."
+            "Commencez par noter les cinq gestes les plus fréquents de la maison, puis placez leurs cartes en premier et retirez le reste.",
+            "## Un exemple de vue « Quotidien »",
+            "En haut, trois tuiles : entrée, salon, tout éteindre. En dessous, le thermostat et les volets. Plus bas, une carte conditionnelle qui n’apparaît que si une porte reste ouverte.",
+            "## Faire tester",
+            "Donnez le téléphone à une autre personne et demandez-lui d’éteindre la chambre, sans explication. Si elle hésite, renommez la carte ou déplacez-la. Ce test de deux minutes vaut mieux que des heures de décoration. Revoyez le tableau après un mois d’usage."
           ],
           "approfondi": [
             "## Cartes communautaires",
@@ -1475,7 +1512,11 @@
             "## Panne",
             "Gardez un moyen manuel pour l’éclairage et le chauffage.",
             "## Choisir le geste",
-            "Réservez l’appui simple à l’action la plus courante, et l’appui long à une action rare."
+            "Réservez l’appui simple à l’action la plus courante, et l’appui long à une action rare.",
+            "## Exemple : un bouton à l’entrée",
+            "Un appui : éclairer l’entrée et le couloir. Deux appuis : scène *Départ*, qui éteint tout. Appui long : scène *Soirée*. Écrivez ces trois gestes sur une petite étiquette pendant les premières semaines.",
+            "## Notifications utiles",
+            "Bons exemples : « Fuite détectée sous l’évier » ou « La porte du garage est restée ouverte, la fermer ? ». Mauvais exemple : un message à chaque mouvement. La première catégorie appelle une action ; la seconde ne fait que du bruit et finit par être désactivée."
           ],
           "approfondi": [
             "## NFC",
@@ -1651,7 +1692,11 @@
             "## La box aussi consomme",
             "Un mini-PC à 6 W représente environ 50 kWh par an.",
             "## Méthode",
-            "Relevez la consommation la nuit, puis débranchez les appareils un à un pour voir ce que chacun pèse."
+            "Relevez la consommation la nuit, puis débranchez les appareils un à un pour voir ce que chacun pèse.",
+            "## Exemple chiffré",
+            "Un ancien meuble télé consomme 18 W en veille. Sur une année : 18 × 8760 / 1000 ≈ **158 kWh**, soit environ 32 € au prix d’exemple de 0,20 € le kWh. Une prise commandée qui coupe la nuit, huit heures, économise le tiers de ce total.",
+            "## Lire l’étiquette avec prudence",
+            "La puissance inscrite sur un appareil est souvent un **maximum**. La consommation réelle se mesure : un réfrigérateur, par exemple, s’arrête et redémarre tout au long de la journée. Mesurez sur plusieurs jours."
           ],
           "approfondi": [
             "## Énergie dans Home Assistant",
@@ -1751,7 +1796,11 @@
             "## Mesurer",
             "Comparez à météo semblable pour juger d’un réglage.",
             "## Inertie",
-            "Un plancher chauffant réagit en heures : les variations brusques sont inutiles."
+            "Un plancher chauffant réagit en heures : les variations brusques sont inutiles.",
+            "## Une semaine type",
+            "En semaine : confort de 6 h 30 à 8 h, réduit dans la journée, confort de 17 h à 22 h, puis nuit plus fraîche. Le week-end suit un autre planning.",
+            "## Les erreurs fréquentes",
+            "Monter fortement la consigne ne chauffe pas plus vite : la pièce met le même temps et finit trop chaude. Placer le capteur près d’un radiateur ou d’une fenêtre fausse toute la régulation. Et un réglage trop compliqué finit contourné à la main : gardez peu de modes, faciles à comprendre par tous."
           ],
           "approfondi": [
             "## Confort",
@@ -1856,7 +1905,11 @@
             "## Surveillance",
             "Une règle prévient quand un cycle est fini : la puissance retombe sous quelques watts pendant plusieurs minutes.",
             "## Calculer le gain",
-            "Énergie déplacée × différence de prix. Parfois quelques euros par an : la prise peut coûter plus."
+            "Énergie déplacée × différence de prix. Parfois quelques euros par an : la prise peut coûter plus.",
+            "## Décider appareil par appareil",
+            "Faites un petit tableau avec trois colonnes : appareil, puissance en veille, peut-on le couper ? Une console ou une imprimante, oui. Un enregistreur qui doit fonctionner la nuit, non.",
+            "## La règle « machine terminée »",
+            "Quand la puissance dépasse 10 W, on note que le cycle a commencé. Quand elle reste ensuite sous 5 W pendant cinq minutes, on envoie « La lessive est prête ». La durée évite une fausse alerte pendant les pauses du programme. Les seuils se règlent d’après les mesures."
           ],
           "approfondi": [
             "## Ballon",
