@@ -1353,7 +1353,8 @@
             "}",
             "```",
             "Trois tests suffisent à décrire ce comportement : 50 reste 50, 100 devient 90, et −1 lève une erreur, vérifiée avec *assert.throws*. Relus plus tard, ils documentent la règle mieux qu’un commentaire.",
-            "Lancez-les après chaque changement."
+            "Lancez-les après chaque changement.",
+            "Gardez ces tests rapides et lisibles."
           ],
           "approfondi": [
             "## Couverture",

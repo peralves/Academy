@@ -861,7 +861,8 @@
             "<textarea id=\"msg\" name=\"msg\" rows=\"5\"></textarea>",
             "```",
             "À l’envoi, le serveur reçoit les paires *sujet=aide* et *msg=…*, identifiées par les attributs *name*. L’attribut *id* sert à la page ; *name* sert aux données.",
-            "Vérifiez l’envoi dans l’onglet Réseau des outils de développement."
+            "Vérifiez l’envoi dans l’onglet Réseau des outils de développement.",
+            "Recommencez avec vos propres champs."
           ],
           "approfondi": [
             "## autocomplete",
@@ -1045,7 +1046,8 @@
             "Le lecteur d’écran annonce l’étiquette, puis le message.",
             "## Se mettre à la place",
             "Essayez votre formulaire sur un téléphone, d’une main, puis sans souris sur ordinateur. Chaque hésitation révèle une étiquette floue, un champ inutile ou un bouton mal placé. Demander moins d’informations augmente souvent le nombre de formulaires terminés.",
-            "Corrigez un problème à la fois, puis refaites l’essai."
+            "Corrigez un problème à la fois, puis refaites l’essai.",
+            "Notez ce qui a changé entre les deux essais."
           ],
           "approfondi": [
             "## Autocomplétion",
