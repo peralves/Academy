@@ -522,25 +522,1576 @@
       "id": "m2",
       "title": "Chauffage et volets",
       "summary": "Planification et présence.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Réguler le chauffage",
+          "duration": 7,
+          "essentiel": [
+            "## Consigne et mesure",
+            "La **consigne** est la température voulue ; la régulation compare la mesure à cette consigne.",
+            "## Trois méthodes",
+            "| Méthode | Principe |",
+            "|---|---|",
+            "| tout ou rien avec **hystérésis** | deux seuils |",
+            "| TPI | chauffer une fraction de chaque cycle selon l’écart |",
+            "| PID | corrige écart, cumul et vitesse |",
+            "## Thermostat Home Assistant",
+            "L’intégration *generic thermostat* associe un capteur et un interrupteur, avec des tolérances *cold_tolerance* et *hot_tolerance*.",
+            "## Modes",
+            "*Confort, éco, absent, hors-gel* : des consignes prédéfinies que les règles sélectionnent.",
+            "## Planning",
+            "Une entité *schedule* définit les plages ; les automatisations changent de mode aux bons moments.",
+            "## Sécurités",
+            "- Capteur **indisponible** : couper ou revenir à un réglage sûr.",
+            "- **Durée maximale** de chauffe.",
+            "- Le thermostat d’origine garde sa protection.",
+            "## Matériel",
+            "Vérifiez que l’actionneur supporte la charge ; l’installation chaudière ou radiateurs relève d’un professionnel."
+          ],
+          "approfondi": [
+            "## Anticipation",
+            "Certaines règles démarrent plus tôt selon l’inertie observée."
+          ],
+          "keyPoints": [
+            "Consigne contre mesure.",
+            "Hystérésis ou TPI.",
+            "Prévoir la panne du capteur."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Deux seuils",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "t",
+                    "label": "Température",
+                    "type": "range",
+                    "min": 16,
+                    "max": 23,
+                    "value": 18,
+                    "unit": " °C"
+                  },
+                  {
+                    "id": "p",
+                    "label": "Quelqu’un à la maison",
+                    "type": "toggle",
+                    "value": true
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "c",
+                    "icon": "🔥",
+                    "label": "Chauffage",
+                    "when": [
+                      {
+                        "input": "t",
+                        "op": "<",
+                        "value": 19
+                      },
+                      {
+                        "input": "p",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "La consigne est :",
+              "ok": "la température souhaitée",
+              "no": [
+                "la température extérieure",
+                "la puissance"
+              ],
+              "why": "Objectif."
+            },
+            {
+              "id": "m2q12",
+              "q": "Si le capteur devient indisponible :",
+              "ok": "revenir à un état sûr",
+              "no": [
+                "chauffer sans limite",
+                "ignorer"
+              ],
+              "why": "Sécurité."
+            },
+            {
+              "id": "m2q13",
+              "q": "Le TPI :",
+              "ok": "module la durée de chauffe par cycle",
+              "no": [
+                "coupe définitivement",
+                "mesure l’humidité"
+              ],
+              "why": "Proportionnel."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Commander les volets",
+          "duration": 7,
+          "essentiel": [
+            "## L’entité cover",
+            "Un volet accepte *ouvrir*, *fermer*, *stop* et souvent une **position** en pourcentage (0 = fermé, 100 = ouvert).",
+            "## Position",
+            "Sans capteur, la position est **estimée** par la durée de course : il faut un **étalonnage**.",
+            "## Règles utiles",
+            "| Déclencheur | Action |",
+            "|---|---|",
+            "| lever du soleil + décalage | ouvrir |",
+            "| coucher du soleil | fermer |",
+            "| été, soleil fort côté sud | baisser à moitié |",
+            "| hiver, plein soleil | ouvrir pour chauffer |",
+            "| vent fort | remonter les stores extérieurs |",
+            "## Sécurité mécanique",
+            "Ne fermez pas sur une porte-fenêtre par laquelle on peut sortir : vérifier le **capteur d’ouverture** pour éviter de s’enfermer dehors.",
+            "## Électricité",
+            "Un module de volet commande un moteur 230 V à deux sens : il faut **interdire les deux sens simultanés** et un câblage par une personne compétente, disjoncteur coupé.",
+            "## Commande manuelle",
+            "Gardez l’interrupteur.",
+            "## Exemple",
+            "Au coucher du soleil, fermer les volets, sauf celui de la terrasse tant que sa porte est ouverte."
+          ],
+          "approfondi": [
+            "## Azimut",
+            "L’entité *sun.sun* donne la direction et la hauteur du soleil."
+          ],
+          "keyPoints": [
+            "cover : position 0 à 100.",
+            "Étalonner la course.",
+            "Ne pas s’enfermer dehors."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Volet au soleil",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "☀️",
+                    "label": "Soleil"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🪟",
+                    "label": "Volet"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "fort",
+                    "text": "L’été, le soleil frappe."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "50 %",
+                    "text": "Le volet se baisse à moitié."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "La position 0 d’un cover signifie en général :",
+              "ok": "fermé",
+              "no": [
+                "ouvert",
+                "en panne"
+              ],
+              "why": "Convention."
+            },
+            {
+              "id": "m2q22",
+              "q": "Avant de fermer une porte-fenêtre :",
+              "ok": "vérifier qu’elle n’est pas ouverte",
+              "no": [
+                "couper la box",
+                "monter le chauffage"
+              ],
+              "why": "Éviter de bloquer."
+            },
+            {
+              "id": "m2q23",
+              "q": "L’été, côté soleil :",
+              "ok": "baisser les volets",
+              "no": [
+                "tout ouvrir à midi",
+                "chauffer"
+              ],
+              "why": "Fraîcheur."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Coordonner chauffage, volets et météo",
+          "duration": 7,
+          "essentiel": [
+            "## Faire coopérer",
+            "| Situation | Volets | Chauffage |",
+            "|---|---|---|",
+            "| hiver, soleil | ouvrir côté sud | baisser la consigne |",
+            "| hiver, nuit | fermer | normal |",
+            "| canicule | fermer le jour | éteint |",
+            "| fenêtre ouverte | inchangé | couper la pièce |",
+            "## Données météo",
+            "Une intégration fournit température prévue, vent, ensoleillement. C’est une **prévision** : gardez des capteurs locaux pour décider.",
+            "## Éviter les conflits",
+            "Deux règles qui commandent le même appareil peuvent se contredire. Définissez une **priorité** : sécurité, puis manuel, puis confort, puis économie.",
+            "## Respecter l’action manuelle",
+            "Si quelqu’un ferme un volet, ne le rouvrez pas une minute après : suspendez la règle un moment (entité *timer* ou interrupteur virtuel).",
+            "## Mode vacances",
+            "Un seul interrupteur virtuel modifie les consignes et simule une présence.",
+            "## Observer",
+            "Les graphiques permettent d’ajuster les seuils après quelques jours.",
+            "## Exemple",
+            "S’il fait beau l’hiver, ouvrir au sud le matin puis refermer à la tombée de la nuit."
+          ],
+          "approfondi": [
+            "## Hystérésis météo",
+            "Attendre que la condition dure avant d’agir évite les va-et-vient."
+          ],
+          "keyPoints": [
+            "Priorités claires.",
+            "Respecter le manuel.",
+            "Attendre une condition stable."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une journée d’hiver",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🌤️",
+                    "label": "Météo"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏠",
+                    "label": "Maison"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "prévision",
+                    "text": "La box lit la météo."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "ajuste",
+                    "text": "Elle règle volets et consigne."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Deux règles contradictoires se règlent par :",
+              "ok": "des priorités",
+              "no": [
+                "plus de règles aléatoires",
+                "la suppression de la box"
+              ],
+              "why": "Ordre."
+            },
+            {
+              "id": "m2q32",
+              "q": "Après une action manuelle :",
+              "ok": "suspendre la règle un moment",
+              "no": [
+                "l’annuler aussitôt",
+                "couper le courant"
+              ],
+              "why": "Confort."
+            },
+            {
+              "id": "m2q33",
+              "q": "La météo en ligne est :",
+              "ok": "une prévision",
+              "no": [
+                "une mesure exacte chez vous",
+                "un actionneur"
+              ],
+              "why": "Compléter localement."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "*cold_tolerance* concerne :",
+          "ok": "un seuil du thermostat",
+          "no": [
+            "la couleur",
+            "le Wi-Fi"
+          ],
+          "why": "Hystérésis."
+        },
+        {
+          "id": "m2e2",
+          "q": "*generic thermostat* associe :",
+          "ok": "un capteur et un interrupteur",
+          "no": [
+            "deux caméras",
+            "un volet et la voix"
+          ],
+          "why": "Intégration."
+        },
+        {
+          "id": "m2e3",
+          "q": "Sans capteur de position, un volet :",
+          "ok": "estime par la durée",
+          "no": [
+            "mesure au laser",
+            "ne bouge pas"
+          ],
+          "why": "Étalonnage."
+        },
+        {
+          "id": "m2e4",
+          "q": "Moteur de volet : interdire :",
+          "ok": "les deux sens en même temps",
+          "no": [
+            "le stop",
+            "la fermeture"
+          ],
+          "why": "Court-circuit moteur."
+        },
+        {
+          "id": "m2e5",
+          "q": "*sun.sun* fournit :",
+          "ok": "la position du soleil",
+          "no": [
+            "la facture",
+            "l’humidité"
+          ],
+          "why": "Intégré."
+        },
+        {
+          "id": "m2e6",
+          "q": "Ordre de priorité :",
+          "ok": "la sécurité d’abord",
+          "no": [
+            "l’économie avant la sécurité",
+            "aucun"
+          ],
+          "why": "Protection."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Présence",
       "summary": "Détecter qui est là, sans fausses alertes.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Détecter la présence",
+          "duration": 7,
+          "essentiel": [
+            "## Plusieurs sources",
+            "| Méthode | Force | Faiblesse |",
+            "|---|---|---|",
+            "| position GPS (application) | loin ou proche | batterie, vie privée |",
+            "| Wi-Fi du routeur | simple | téléphone endormi |",
+            "| Bluetooth | précis par pièce | portée variable |",
+            "| capteurs de mouvement | sans téléphone | immobile invisible |",
+            "| radar mmWave | détecte l’immobile | placement délicat |",
+            "## Présence ou occupation",
+            "**Présence** : quelqu’un est au domicile. **Occupation** : quelqu’un est dans **cette pièce**.",
+            "## Zones",
+            "Home Assistant définit des **zones** (maison, travail) ; une personne passe d’*home* à *not_home*.",
+            "## Combiner",
+            "Une entité *person* réunit plusieurs sources ; on est plus fiable à deux qu’à une.",
+            "## Vie privée",
+            "La localisation est une donnée sensible : **informez** les habitants et obtenez leur accord, conservez peu d’historique.",
+            "## Invités",
+            "Ils n’ont pas de téléphone suivi : ne coupez pas tout sur la seule absence des résidents ; ajoutez un mode invité."
+          ],
+          "approfondi": [
+            "## Adresse aléatoire",
+            "Les téléphones peuvent changer d’adresse Wi-Fi : désactivez cette option pour le réseau domestique."
+          ],
+          "keyPoints": [
+            "Combiner les sources.",
+            "Présence ≠ occupation.",
+            "Consentement des habitants."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Qui est là ?",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📱",
+                    "label": "Téléphone"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📶",
+                    "label": "Réseau"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "connexion",
+                    "text": "Le téléphone apparaît."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "à la maison",
+                    "text": "La box en déduit la présence."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "L’occupation désigne :",
+              "ok": "quelqu’un dans une pièce",
+              "no": [
+                "un contrat de location",
+                "la puissance"
+              ],
+              "why": "Échelle de la pièce."
+            },
+            {
+              "id": "m3q12",
+              "q": "Un capteur PIR peut manquer :",
+              "ok": "une personne immobile",
+              "no": [
+                "un mouvement rapide",
+                "toute chaleur"
+              ],
+              "why": "Variation."
+            },
+            {
+              "id": "m3q13",
+              "q": "La localisation exige :",
+              "ok": "l’accord des personnes",
+              "no": [
+                "aucune précaution",
+                "la publication"
+              ],
+              "why": "Vie privée."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Fiabiliser la présence",
+          "duration": 7,
+          "essentiel": [
+            "## Les erreurs typiques",
+            "- Un téléphone en veille « part » puis « revient ».",
+            "- Une batterie vide fait croire à une absence.",
+            "- Un invité est oublié.",
+            "## Temporiser",
+            "N’agir que si l’état dure : *absent depuis 10 minutes*. En YAML, l’option *for* du déclencheur fait cela.",
+            "## Arrivée rapide, départ lent",
+            "On réagit **tout de suite** à l’arrivée et **avec délai** au départ : le coût d’une erreur n’est pas le même.",
+            "## Tout le monde",
+            "La maison est vide quand **toutes** les personnes sont absentes : condition **ET**, et pas de mode invité.",
+            "## Confirmer",
+            "Avant d’armer une alarme ou de couper : porte fermée, aucun mouvement, notification de confirmation.",
+            "## Groupes",
+            "Un **groupe** de personnes simplifie les règles.",
+            "## Actions à risque",
+            "Ne déverrouillez jamais une porte sur la seule géolocalisation : exigez une confirmation."
+          ],
+          "approfondi": [
+            "## Capteur bayésien",
+            "Il combine des indices pondérés en une probabilité."
+          ],
+          "keyPoints": [
+            "*for:* pour temporiser.",
+            "Arrivée immédiate, départ différé.",
+            "Pas de serrure sur le seul GPS."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Vraiment partis ?",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "a",
+                    "label": "Téléphone A absent",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "b",
+                    "label": "Téléphone B absent",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "g",
+                    "label": "Mode invité désactivé",
+                    "type": "toggle",
+                    "value": true
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "x",
+                    "icon": "🏠",
+                    "label": "Maison vide",
+                    "when": [
+                      {
+                        "input": "a",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "b",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "g",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Pour éviter les faux départs :",
+              "ok": "attendre que l’absence dure",
+              "no": [
+                "réagir à la seconde",
+                "ignorer les téléphones"
+              ],
+              "why": "Temporisation."
+            },
+            {
+              "id": "m3q22",
+              "q": "Maison vide signifie :",
+              "ok": "toutes les personnes absentes",
+              "no": [
+                "une seule absente",
+                "la nuit"
+              ],
+              "why": "ET."
+            },
+            {
+              "id": "m3q23",
+              "q": "Déverrouiller sur GPS seul :",
+              "ok": "est risqué",
+              "no": [
+                "est recommandé",
+                "est obligatoire"
+              ],
+              "why": "Confirmation nécessaire."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Présence et automatisations",
+          "duration": 7,
+          "essentiel": [
+            "## Scénarios",
+            "| Événement | Actions |",
+            "|---|---|",
+            "| tout le monde part | éteindre, baisser le chauffage, vérifier les fenêtres |",
+            "| premier retour | lumière d’entrée s’il fait nuit, confort |",
+            "| proche du domicile | préchauffer |",
+            "| pièce vide depuis 5 min | éteindre |",
+            "## Zone élargie",
+            "Une zone de quelques kilomètres permet d’anticiper le chauffage.",
+            "## Simulation de présence",
+            "En vacances, allumer quelques lampes à des heures variées.",
+            "## Vérifications au départ",
+            "Envoyer la liste des fenêtres ouvertes plutôt que d’agir aveuglément.",
+            "## Dormir n’est pas partir",
+            "La nuit, les capteurs de mouvement ne voient rien : un mode *nuit* évite que la maison se croie vide.",
+            "## Tester",
+            "Simulez les états dans les outils de développement avant de vous fier à la règle.",
+            "## Journal",
+            "Vérifiez l’historique des arrivées : il révèle les téléphones capricieux.",
+            "## Commencer simple",
+            "Une seule règle de départ et une de retour suffisent au début."
+          ],
+          "approfondi": [
+            "## Animaux",
+            "Ils déclenchent les détecteurs : réglez la hauteur."
+          ],
+          "keyPoints": [
+            "Anticiper avec une zone large.",
+            "Prévoir la nuit.",
+            "Lister plutôt que forcer."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Retour",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🚗",
+                    "label": "Approche"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌡️",
+                    "label": "Confort"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "zone",
+                    "text": "On entre dans la zone."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "prépare",
+                    "text": "Chauffage et lumière."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Au départ, pour les fenêtres ouvertes :",
+              "ok": "envoyer la liste",
+              "no": [
+                "les fermer à la force",
+                "ne rien dire"
+              ],
+              "why": "Information utile."
+            },
+            {
+              "id": "m3q32",
+              "q": "La nuit, pour ne pas couper à tort :",
+              "ok": "un mode nuit",
+              "no": [
+                "plus de sirènes",
+                "supprimer la présence"
+              ],
+              "why": "Immobilité."
+            },
+            {
+              "id": "m3q33",
+              "q": "Préchauffer avant l’arrivée utilise :",
+              "ok": "une zone élargie",
+              "no": [
+                "le voisin",
+                "un fusible"
+              ],
+              "why": "Anticipation."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "État d’une personne hors de la maison :",
+          "ok": "not_home",
+          "no": [
+            "off-line obligatoire",
+            "closed"
+          ],
+          "why": "Convention."
+        },
+        {
+          "id": "m3e2",
+          "q": "Présence par Wi-Fi : faiblesse :",
+          "ok": "téléphone endormi",
+          "no": [
+            "trop précise",
+            "sans routeur"
+          ],
+          "why": "Sommeil."
+        },
+        {
+          "id": "m3e3",
+          "q": "*for:* sert à :",
+          "ok": "exiger une durée",
+          "no": [
+            "boucler sans fin",
+            "nommer"
+          ],
+          "why": "Temporisation."
+        },
+        {
+          "id": "m3e4",
+          "q": "Mode invité :",
+          "ok": "évite de couper quand un invité est là",
+          "no": [
+            "supprime les règles de sécurité",
+            "augmente la facture"
+          ],
+          "why": "Exception."
+        },
+        {
+          "id": "m3e5",
+          "q": "Radar mmWave :",
+          "ok": "détecte une personne immobile",
+          "no": [
+            "lit le visage",
+            "remplace le routeur"
+          ],
+          "why": "Sensibilité."
+        },
+        {
+          "id": "m3e6",
+          "q": "Arrivée : réaction :",
+          "ok": "rapide",
+          "no": [
+            "après une heure",
+            "jamais"
+          ],
+          "why": "Confort."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Appareils DIY avec ESPHome",
       "summary": "ESP32 et capteurs.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "ESP32 et ESPHome",
+          "duration": 7,
+          "essentiel": [
+            "## ESPHome",
+            "Il transforme un fichier **YAML** en programme pour ESP32 ou ESP8266, sans écrire de C++, et s’intègre à Home Assistant.",
+            "## L’ESP32",
+            "Microcontrôleur avec Wi-Fi et Bluetooth, **3,3 V** sur ses broches.",
+            "## Étapes",
+            "1. Installer le module complémentaire ESPHome.",
+            "2. Créer un appareil et saisir le Wi-Fi.",
+            "3. **Premier flash par USB**.",
+            "4. Mises à jour ensuite **par les airs** (OTA).",
+            "## Un exemple minimal",
+            "```",
+            "esphome:",
+            "  name: capteur-salon",
+            "esp32:",
+            "  board: esp32dev",
+            "wifi:",
+            "  ssid: !secret wifi_ssid",
+            "  password: !secret wifi_password",
+            "api:",
+            "ota:",
+            "  - platform: esphome",
+            "```",
+            "## Secrets",
+            "Les mots de passe vont dans **secrets.yaml**, appelés avec *!secret*, et ne se publient jamais.",
+            "## Matériel prudent",
+            "Alimentation 5 V USB de qualité. **Ne jamais** brancher l’USB sur un montage relié au secteur.",
+            "## Après le flash",
+            "Home Assistant propose d’ajouter l’appareil détecté : on saisit la clé de chiffrement, puis ses entités apparaissent."
+          ],
+          "approfondi": [
+            "## Point d’accès de secours",
+            "Si le Wi-Fi échoue, l’appareil peut en créer un pour le reconfigurer."
+          ],
+          "keyPoints": [
+            "YAML → programme.",
+            "Premier flash USB, puis OTA.",
+            "*!secret* pour les mots de passe."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Fabriquer un capteur",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📝",
+                    "label": "YAML"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⚙️",
+                    "label": "Compilation"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📶",
+                    "label": "ESP32"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "config",
+                    "text": "On décrit l’appareil."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "flash",
+                    "text": "Le programme est installé."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n1",
+                    "message": "mesures",
+                    "text": "Home Assistant le reçoit."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "ESPHome configure un appareil avec :",
+              "ok": "du YAML",
+              "no": [
+                "de l’assembleur",
+                "une feuille de calcul"
+              ],
+              "why": "Déclaratif."
+            },
+            {
+              "id": "m4q12",
+              "q": "Les broches de l’ESP32 travaillent en :",
+              "ok": "3,3 V",
+              "no": [
+                "230 V",
+                "12 V"
+              ],
+              "why": "Attention au 5 V."
+            },
+            {
+              "id": "m4q13",
+              "q": "Les mots de passe se rangent :",
+              "ok": "dans secrets.yaml",
+              "no": [
+                "dans le nom de l’appareil",
+                "en public"
+              ],
+              "why": "Protection."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Ajouter des capteurs",
+          "duration": 7,
+          "essentiel": [
+            "## La structure",
+            "Chaque bloc déclare un composant : *sensor*, *binary_sensor*, *switch*, *light*.",
+            "## Exemple température",
+            "Un capteur DHT22 se relie à 3,3 V, GND et une broche de données.",
+            "## Bouton ou contact",
+            "```",
+            "binary_sensor:",
+            "  - platform: gpio",
+            "    pin:",
+            "      number: GPIO5",
+            "      mode: INPUT_PULLUP",
+            "      inverted: true",
+            "    name: \"Porte garage\"",
+            "```",
+            "## Filtres",
+            "*sliding_window_moving_average* lisse les mesures ; *delayed_on* élimine les rebonds.",
+            "## Choisir les broches",
+            "Certaines broches servent au démarrage (GPIO0, 2, 12, 15) et certaines sont en entrée seule (34 à 39) : consultez le brochage de votre carte.",
+            "## Fréquence",
+            "Une mesure par minute suffit pour une température ; trop rapide, elle encombre la base de données.",
+            "## Déboguer",
+            "Les **logs** montrent les lectures et les erreurs de câblage.",
+            "## Vérifier",
+            "Comparez la première mesure à un thermomètre de la pièce : un écart important signale un mauvais placement ou un mauvais câblage."
+          ],
+          "approfondi": [
+            "## I²C",
+            "Déclarez le bus puis les capteurs qui le partagent."
+          ],
+          "keyPoints": [
+            "Un bloc par composant.",
+            "Filtres pour lisser.",
+            "Attention aux broches de démarrage."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un capteur DHT",
+              "params": {
+                "code": [
+                  "sensor:",
+                  "  - platform: dht",
+                  "    pin: GPIO4",
+                  "    temperature:",
+                  "      name: \"Température salon\"",
+                  "    update_interval: 60s"
+                ],
+                "steps": [
+                  {
+                    "line": 2,
+                    "text": "Le type de capteur."
+                  },
+                  {
+                    "line": 3,
+                    "text": "La broche utilisée."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Le nom visible dans Home Assistant."
+                  },
+                  {
+                    "line": 6,
+                    "text": "La fréquence de mesure."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "*update_interval: 60s* règle :",
+              "ok": "la fréquence de mesure",
+              "no": [
+                "la durée de vie",
+                "le Wi-Fi"
+              ],
+              "why": "Toutes les minutes."
+            },
+            {
+              "id": "m4q22",
+              "q": "Pour lisser des mesures :",
+              "ok": "un filtre",
+              "no": [
+                "un second Wi-Fi",
+                "du ruban"
+              ],
+              "why": "Moyenne."
+            },
+            {
+              "id": "m4q23",
+              "q": "Les broches 34 à 39 d’un ESP32 sont :",
+              "ok": "en entrée seulement",
+              "no": [
+                "des sorties 230 V",
+                "inexistantes"
+              ],
+              "why": "Limite matérielle."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Des appareils sûrs et robustes",
+          "duration": 7,
+          "essentiel": [
+            "## Logique locale",
+            "ESPHome exécute des automatisations **dans l’appareil** : un bouton commande un relais même si la box est éteinte.",
+            "```",
+            "on_press:",
+            "  - switch.toggle: relais",
+            "```",
+            "## Redémarrage sûr",
+            "*restore_mode* fixe l’état au démarrage : **éteint** pour un appareil chauffant ou une pompe.",
+            "## Sécurité intégrée",
+            "Une coupure automatique après une durée maximale, écrite dans l’appareil, ne dépend pas du réseau.",
+            "## Connexion",
+            "*api* chiffrée avec une clé, *ota* protégé par mot de passe.",
+            "## Le 230 V",
+            "Les relais nus sur des cartes de prototypage sont **dangereux** sur le secteur. Utilisez des modules **certifiés**, en boîtier, ou restez en basse tension. Faites-vous aider par un électricien.",
+            "## Boîtier",
+            "Ventilé, sans humidité, capteur de température éloigné de la puce qui chauffe.",
+            "## Documentation",
+            "Gardez le YAML sauvegardé et versionné.",
+            "## Tester",
+            "Coupez la box et le Wi-Fi, puis vérifiez que les fonctions essentielles répondent encore."
+          ],
+          "approfondi": [
+            "## Diagnostic",
+            "Un capteur *uptime* et *wifi_signal* aide à repérer les problèmes."
+          ],
+          "keyPoints": [
+            "Logique critique dans l’appareil.",
+            "Redémarrage éteint.",
+            "Pas de relais nu sur le secteur."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Autonomie locale",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔘",
+                    "label": "Bouton"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📶",
+                    "label": "ESP32"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💡",
+                    "label": "Relais"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "appui",
+                    "text": "L’événement reste dans l’appareil."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "action",
+                    "text": "Le relais bascule même sans box."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Une sécurité indépendante du réseau se place :",
+              "ok": "dans l’appareil",
+              "no": [
+                "sur un site web",
+                "dans le téléphone"
+              ],
+              "why": "Autonomie."
+            },
+            {
+              "id": "m4q32",
+              "q": "Au redémarrage d’un chauffage :",
+              "ok": "état éteint",
+              "no": [
+                "état au hasard",
+                "pleine puissance"
+              ],
+              "why": "restore_mode."
+            },
+            {
+              "id": "m4q33",
+              "q": "Sur le secteur, on utilise :",
+              "ok": "un module certifié en boîtier",
+              "no": [
+                "une breadboard",
+                "des fils nus"
+              ],
+              "why": "Danger."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Mise à jour sans câble :",
+          "ok": "OTA",
+          "no": [
+            "SPI",
+            "CAN"
+          ],
+          "why": "Over the air."
+        },
+        {
+          "id": "m4e2",
+          "q": "*!secret* :",
+          "ok": "appelle une valeur de secrets.yaml",
+          "no": [
+            "chiffre la maison",
+            "efface"
+          ],
+          "why": "Référence."
+        },
+        {
+          "id": "m4e3",
+          "q": "*binary_sensor* GPIO convient à :",
+          "ok": "un contact de porte",
+          "no": [
+            "une température précise",
+            "une caméra"
+          ],
+          "why": "Deux états."
+        },
+        {
+          "id": "m4e4",
+          "q": "*inverted: true* :",
+          "ok": "inverse la logique lue",
+          "no": [
+            "inverse les fils secteur",
+            "coupe le Wi-Fi"
+          ],
+          "why": "Logique."
+        },
+        {
+          "id": "m4e5",
+          "q": "Premier flash :",
+          "ok": "par USB",
+          "no": [
+            "par infrarouge",
+            "impossible"
+          ],
+          "why": "Initialisation."
+        },
+        {
+          "id": "m4e6",
+          "q": "La logique locale fonctionne :",
+          "ok": "sans la box",
+          "no": [
+            "seulement avec le cloud",
+            "jamais"
+          ],
+          "why": "Autonomie."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Sauvegardes et maintenance",
       "summary": "Garder une installation saine.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Sauvegarder",
+          "duration": 7,
+          "essentiel": [
+            "## Pourquoi",
+            "Un disque lâche, une mise à jour casse, une erreur efface. Sans sauvegarde, des semaines de réglages disparaissent.",
+            "## La règle 3-2-1",
+            "**3** copies, sur **2** supports différents, dont **1 hors de la maison**.",
+            "## Dans Home Assistant",
+            "*Paramètres → Système → Sauvegardes* : planifier des sauvegardes automatiques, avec une destination externe.",
+            "## Clé de chiffrement",
+            "Les sauvegardes peuvent être chiffrées : **conservez la clé** ailleurs, sinon elles sont inutilisables.",
+            "## Que sauvegarder",
+            "Configuration, base de données, modules complémentaires, et aussi : la **clé Zigbee** et les fichiers ESPHome.",
+            "## Tester",
+            "Une restauration d’essai sur une autre machine prouve que la sauvegarde fonctionne.",
+            "## Rétention",
+            "Garder plusieurs versions : une erreur peut n’être découverte que des jours après.",
+            "## Avant toute grosse modification",
+            "Faire une sauvegarde manuelle.",
+            "## Exemple",
+            "Une copie sur la box, une sur un disque réseau et une chez un service chiffré hors de la maison."
+          ],
+          "approfondi": [
+            "## Git",
+            "Versionner les fichiers YAML permet de comparer et revenir en arrière, sans publier les secrets."
+          ],
+          "keyPoints": [
+            "3-2-1.",
+            "Garder la clé.",
+            "Tester la restauration."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La règle 3-2-1",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "💾",
+                    "label": "Disque"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "☁️",
+                    "label": "Hors site"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "copie",
+                    "text": "Une copie locale."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "copie",
+                    "text": "Une copie ailleurs."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "Dans 3-2-1, le « 1 » est :",
+              "ok": "une copie hors site",
+              "no": [
+                "un seul exemplaire",
+                "une version unique"
+              ],
+              "why": "Sinistre."
+            },
+            {
+              "id": "m5q12",
+              "q": "Sans la clé de chiffrement :",
+              "ok": "la sauvegarde est inutilisable",
+              "no": [
+                "elle s’ouvre quand même",
+                "elle grossit"
+              ],
+              "why": "Conserver."
+            },
+            {
+              "id": "m5q13",
+              "q": "Avant une grosse modification :",
+              "ok": "sauvegarder",
+              "no": [
+                "supprimer les anciennes",
+                "débrancher le routeur"
+              ],
+              "why": "Retour possible."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Mettre à jour",
+          "duration": 7,
+          "essentiel": [
+            "## Pourquoi mettre à jour",
+            "Corrections de **sécurité**, de bugs, nouvelles fonctions. Ne jamais mettre à jour laisse des failles.",
+            "## La méthode",
+            "1. Lire les **notes de version**, en particulier *Breaking changes*.",
+            "2. **Sauvegarder**.",
+            "3. Mettre à jour un élément à la fois.",
+            "4. Vérifier les automatisations importantes.",
+            "5. Restaurer si nécessaire.",
+            "## Quand",
+            "Pas la veille d’un départ ni le soir d’un grand froid. Attendre la première correction d’une version majeure est prudent.",
+            "## Quoi",
+            "Système, Home Assistant, modules complémentaires, micrologiciels des appareils, routeur.",
+            "## Micrologiciels",
+            "Une mise à jour d’appareil radio interrompue peut le rendre inutilisable : pile neuve, alimentation stable, patience.",
+            "## Automatiser ?",
+            "Pratique pour les correctifs de sécurité du système, risqué pour le cœur : préférez la décision manuelle.",
+            "## Obsolescence",
+            "Remplacez les appareils qui ne reçoivent plus de correctifs."
+          ],
+          "approfondi": [
+            "## Journal",
+            "Notez la version et la date de chaque mise à jour."
+          ],
+          "keyPoints": [
+            "Lire, sauvegarder, mettre à jour, vérifier.",
+            "Choisir le bon moment.",
+            "Ne pas couper pendant un micrologiciel."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Mise à jour prudente",
+              "params": {
+                "code": [
+                  "1. Lire les notes",
+                  "2. Sauvegarder",
+                  "3. Mettre à jour",
+                  "4. Vérifier",
+                  "5. Revenir si besoin"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Chercher les changements cassants."
+                  },
+                  {
+                    "line": 2,
+                    "text": "Point de retour."
+                  },
+                  {
+                    "line": 3,
+                    "text": "Une chose à la fois."
+                  },
+                  {
+                    "line": 4,
+                    "text": "Tester les règles clés."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Restaurer la sauvegarde."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Avant de mettre à jour :",
+              "ok": "lire les notes et sauvegarder",
+              "no": [
+                "débrancher les capteurs",
+                "rien"
+              ],
+              "why": "Prudence."
+            },
+            {
+              "id": "m5q22",
+              "q": "*Breaking changes* :",
+              "ok": "des changements qui cassent une config",
+              "no": [
+                "une panne électrique",
+                "une promotion"
+              ],
+              "why": "À lire."
+            },
+            {
+              "id": "m5q23",
+              "q": "Pendant la mise à jour d’un micrologiciel :",
+              "ok": "ne pas couper l’alimentation",
+              "no": [
+                "retirer la pile",
+                "redémarrer sans cesse"
+              ],
+              "why": "Risque."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Surveiller et dépanner",
+          "duration": 7,
+          "essentiel": [
+            "## Être prévenu",
+            "| Surveiller | Alerte |",
+            "|---|---|",
+            "| batteries | sous 20 % |",
+            "| appareils indisponibles | depuis plus d’une heure |",
+            "| espace disque | presque plein |",
+            "| sauvegarde | en échec ou trop ancienne |",
+            "## Dépanner avec méthode",
+            "1. Qu’est-ce qui a **changé** récemment ?",
+            "2. Lire les **journaux** (*Paramètres → Système → Journaux*).",
+            "3. Isoler : appareil, réseau, ou règle ?",
+            "4. Une modification à la fois.",
+            "## Réseau radio",
+            "La carte Zigbee montre les liens faibles ; ajouter un appareil sur secteur comme relais.",
+            "## Base de données",
+            "L’enregistreur peut grossir vite : exclure les entités bavardes, réduire la conservation.",
+            "## Mode sans échec",
+            "Home Assistant peut démarrer en mode sécurisé si une configuration bloque.",
+            "## Documentation",
+            "Une fiche « si la box tombe en panne » pour les autres habitants.",
+            "## Vérifier la configuration",
+            "L’outil de développement contrôle le YAML avant redémarrage.",
+            "## Exemple",
+            "Un capteur ne répond plus : regarder sa pile, puis sa distance au relais le plus proche, puis les journaux."
+          ],
+          "approfondi": [
+            "## Communauté",
+            "Décrire le problème avec les journaux, **sans publier de secrets**."
+          ],
+          "keyPoints": [
+            "Alerter sur piles et indisponibles.",
+            "Journaux d’abord.",
+            "Une modification à la fois."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Alerte d’entretien",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "b",
+                    "label": "Batterie",
+                    "type": "range",
+                    "min": 0,
+                    "max": 100,
+                    "value": 60,
+                    "unit": " %"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "icon": "🪫",
+                    "label": "Changer la pile",
+                    "when": [
+                      {
+                        "input": "b",
+                        "op": "<",
+                        "value": 20
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Première question en dépannage :",
+              "ok": "qu’est-ce qui a changé ?",
+              "no": [
+                "quelle couleur ?",
+                "qui a acheté ?"
+              ],
+              "why": "Cause probable."
+            },
+            {
+              "id": "m5q32",
+              "q": "Base de données trop grosse :",
+              "ok": "exclure des entités et réduire la durée",
+              "no": [
+                "ajouter des capteurs bavards",
+                "ignorer"
+              ],
+              "why": "Recorder."
+            },
+            {
+              "id": "m5q33",
+              "q": "Avant de redémarrer après édition YAML :",
+              "ok": "vérifier la configuration",
+              "no": [
+                "effacer les sauvegardes",
+                "couper le secteur"
+              ],
+              "why": "Contrôle."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "Une copie sur la même carte SD :",
+          "ok": "n’est pas une vraie protection",
+          "no": [
+            "suffit",
+            "est hors site"
+          ],
+          "why": "Même support."
+        },
+        {
+          "id": "m5e2",
+          "q": "La clé Zigbee du réseau :",
+          "ok": "fait partie des données à préserver",
+          "no": [
+            "est inutile",
+            "change seule chaque jour"
+          ],
+          "why": "Réappairage évité."
+        },
+        {
+          "id": "m5e3",
+          "q": "Mettre à jour juste avant des vacances :",
+          "ok": "à éviter",
+          "no": [
+            "recommandé",
+            "obligatoire"
+          ],
+          "why": "Risque sans présence."
+        },
+        {
+          "id": "m5e4",
+          "q": "Alerte batterie utile :",
+          "ok": "sous un seuil comme 20 %",
+          "no": [
+            "à 100 %",
+            "jamais"
+          ],
+          "why": "Anticiper."
+        },
+        {
+          "id": "m5e5",
+          "q": "Les journaux servent à :",
+          "ok": "comprendre les erreurs",
+          "no": [
+            "stocker des photos",
+            "chauffer"
+          ],
+          "why": "Diagnostic."
+        },
+        {
+          "id": "m5e6",
+          "q": "Des identifiants dans un message d’aide :",
+          "ok": "à retirer avant publication",
+          "no": [
+            "à laisser",
+            "à mettre en titre"
+          ],
+          "why": "Secrets."
+        }
+      ]
     }
   ]
 }

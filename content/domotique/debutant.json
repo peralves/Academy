@@ -438,25 +438,1570 @@
       "id": "m2",
       "title": "Choisir son matériel",
       "summary": "Éclairage, volets, chauffage, budget.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Partir de ses besoins",
+          "duration": 8,
+          "essentiel": [
+            "## Le besoin d’abord",
+            "Avant de regarder les produits, écrivez ce que vous voulez obtenir : « allumer l’entrée quand je rentre », « être prévenu d’une fuite ».",
+            "Un besoin clair désigne un capteur, une règle et un actionneur.",
+            "## Les contraintes",
+            "| Question | Pourquoi |",
+            "|---|---|",
+            "| Suis-je locataire ? | pas de travaux : appareils à brancher |",
+            "| Y a-t-il un fil neutre ? | exigé par beaucoup de modules encastrés |",
+            "| Quelle puissance ? | la prise doit la supporter |",
+            "| Fonctionne-t-il sans Internet ? | fiabilité |",
+            "| Est-il compatible avec ma box ? | éviter l’achat inutile |",
+            "## Prioriser",
+            "Commencez par ce qui apporte **sécurité** ou **confort quotidien**, pas par le gadget.",
+            "## Commencer petit",
+            "Une pièce, deux ou trois appareils, une semaine d’usage, puis on étend.",
+            "## Le coût réel",
+            "Ajoutez au prix : la box, la clé radio, les piles et le temps de réglage.",
+            "## Les habitants",
+            "Une automatisation doit convenir à tous ceux qui vivent là. Si l’on doit expliquer comment allumer la lumière, c’est raté."
+          ],
+          "approfondi": [
+            "## Cahier de bord",
+            "Notez chaque appareil, son emplacement et la date de changement de pile."
+          ],
+          "keyPoints": [
+            "Besoin avant produit.",
+            "Vérifier neutre, puissance, compatibilité.",
+            "Commencer petit."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La démarche",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🤔",
+                    "label": "Besoin"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📋",
+                    "label": "Contraintes"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🛒",
+                    "label": "Achat"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "précis",
+                    "text": "On formule le besoin."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "compatible",
+                    "text": "On vérifie avant d’acheter."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "La première étape est :",
+              "ok": "formuler le besoin",
+              "no": [
+                "acheter une box chère",
+                "tirer des câbles"
+              ],
+              "why": "Il guide le choix."
+            },
+            {
+              "id": "m2q12",
+              "q": "Un locataire privilégie :",
+              "ok": "les appareils à brancher",
+              "no": [
+                "les travaux au tableau",
+                "les saignées"
+              ],
+              "why": "Sans modification."
+            },
+            {
+              "id": "m2q13",
+              "q": "Avant un module encastré, vérifier :",
+              "ok": "la présence du neutre",
+              "no": [
+                "la couleur du mur",
+                "la marque du disjoncteur seule"
+              ],
+              "why": "Souvent exigé."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Les capteurs courants",
+          "duration": 7,
+          "essentiel": [
+            "## Les plus utiles",
+            "| Capteur | Usage |",
+            "|---|---|",
+            "| ouverture (porte, fenêtre) | sécurité, chauffage coupé fenêtre ouverte |",
+            "| mouvement | éclairage automatique |",
+            "| température et humidité | confort, ventilation |",
+            "| fuite d’eau | sous l’évier, près du lave-linge |",
+            "| fumée | sécurité des personnes |",
+            "| luminosité | allumer seulement s’il fait sombre |",
+            "| consommation | suivre l’énergie |",
+            "## Placement",
+            "- **Mouvement** : dans un angle, face au passage ; loin d’un radiateur.",
+            "- **Température** : à hauteur d’homme, hors soleil direct.",
+            "- **Fuite** : au sol, au point le plus bas.",
+            "## L’alimentation",
+            "Les capteurs sur pile durent souvent de un à deux ans ; ils envoient un niveau de batterie à surveiller.",
+            "## Sécurité",
+            "Un détecteur de fumée doit être **certifié** et fonctionner **sans domotique** : son alarme sonore reste la protection principale.",
+            "## Faux positifs",
+            "Un animal, un rideau ou un courant d’air peuvent déclencher : testez avant de relier une sirène."
+          ],
+          "approfondi": [
+            "## Capteur de présence",
+            "Les modèles radar détectent une personne immobile."
+          ],
+          "keyPoints": [
+            "Placement déterminant.",
+            "Surveiller les piles.",
+            "Fumée : certifié et autonome."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Capteurs et alertes",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "fuite",
+                    "label": "Eau détectée",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "porte",
+                    "label": "Porte ouverte",
+                    "type": "toggle"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "icon": "🚰",
+                    "label": "Alerte fuite",
+                    "when": [
+                      {
+                        "input": "fuite",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b",
+                    "icon": "🔔",
+                    "label": "Carillon",
+                    "when": [
+                      {
+                        "input": "porte",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "Un détecteur de fuite se place :",
+              "ok": "au sol, point bas",
+              "no": [
+                "au plafond",
+                "près d’une fenêtre"
+              ],
+              "why": "L’eau descend."
+            },
+            {
+              "id": "m2q22",
+              "q": "Un capteur de température évite :",
+              "ok": "le soleil direct",
+              "no": [
+                "le mur intérieur",
+                "une hauteur moyenne"
+              ],
+              "why": "Mesure faussée."
+            },
+            {
+              "id": "m2q23",
+              "q": "Un détecteur de fumée connecté doit :",
+              "ok": "sonner même sans box",
+              "no": [
+                "dépendre du Wi-Fi",
+                "rester muet la nuit"
+              ],
+              "why": "Autonomie."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Les actionneurs et le neutre",
+          "duration": 8,
+          "essentiel": [
+            "## Les actionneurs",
+            "| Appareil | Installation |",
+            "|---|---|",
+            "| prise connectée | à brancher |",
+            "| ampoule connectée | à visser |",
+            "| télécommande infrarouge | pour télévision, climatisation |",
+            "| module d’interrupteur encastré | câblage 230 V |",
+            "| module de volet | câblage 230 V |",
+            "| tête thermostatique | sur la vanne du radiateur |",
+            "## La puissance",
+            "Vérifiez l’intensité maximale (souvent 16 A sur les bonnes prises, moins sur d’autres) et la **nature** de la charge : moteurs et appareils chauffants sont exigeants.",
+            "## Le fil neutre",
+            "Un module a besoin d’être alimenté en permanence. Beaucoup exigent le **neutre** dans la boîte, absent derrière de nombreux interrupteurs anciens. Il existe des modules « sans neutre », avec des limites.",
+            "## Sécurité 230 V",
+            "**Coupez le disjoncteur**, **vérifiez l’absence de tension**, et faites appel à un électricien si vous n’êtes pas sûr. Une erreur peut électrocuter ou provoquer un incendie.",
+            "## Ampoule ou interrupteur",
+            "Une ampoule connectée coupée au mur devient injoignable : préférer un module derrière l’interrupteur ou un bouton sans fil."
+          ],
+          "approfondi": [
+            "## Couleurs",
+            "La couleur d’un fil ne dispense jamais de mesurer."
+          ],
+          "keyPoints": [
+            "Puissance et type de charge.",
+            "Neutre souvent nécessaire.",
+            "Disjoncteur coupé et tension vérifiée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Commander un appareil",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🔌",
+                    "label": "Prise"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🪔",
+                    "label": "Lampe"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "ON",
+                    "text": "L’ordre est envoyé."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "230 V",
+                    "text": "La prise alimente."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n1",
+                    "message": "état",
+                    "text": "Elle confirme et mesure."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Installation sans câblage :",
+              "ok": "une ampoule connectée",
+              "no": [
+                "un module de volet",
+                "un module encastré"
+              ],
+              "why": "À visser."
+            },
+            {
+              "id": "m2q32",
+              "q": "Beaucoup de modules exigent :",
+              "ok": "le neutre",
+              "no": [
+                "le triphasé",
+                "une antenne filaire"
+              ],
+              "why": "Alimentation permanente."
+            },
+            {
+              "id": "m2q33",
+              "q": "Avant de câbler :",
+              "ok": "couper et vérifier l’absence de tension",
+              "no": [
+                "éteindre l’interrupteur suffit",
+                "porter des chaussettes"
+              ],
+              "why": "Sécurité."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "« Être prévenu d’une fuite » demande :",
+          "ok": "un capteur de fuite et une notification",
+          "no": [
+            "une ampoule",
+            "un volet"
+          ],
+          "why": "Besoin → matériel."
+        },
+        {
+          "id": "m2e2",
+          "q": "Un capteur d’ouverture peut :",
+          "ok": "couper le chauffage fenêtre ouverte",
+          "no": [
+            "mesurer les watts",
+            "sentir la fumée"
+          ],
+          "why": "Usage."
+        },
+        {
+          "id": "m2e3",
+          "q": "Une tête thermostatique se monte :",
+          "ok": "sur la vanne du radiateur",
+          "no": [
+            "sur le tableau",
+            "sur la porte"
+          ],
+          "why": "Chauffage."
+        },
+        {
+          "id": "m2e4",
+          "q": "Un radiateur sur une prise connectée :",
+          "ok": "exige de vérifier la puissance",
+          "no": [
+            "est toujours sans risque",
+            "ne consomme rien"
+          ],
+          "why": "Charge forte."
+        },
+        {
+          "id": "m2e5",
+          "q": "Un détecteur de mouvement près d’un radiateur :",
+          "ok": "risque des faux positifs",
+          "no": [
+            "fonctionne mieux",
+            "devient un thermomètre"
+          ],
+          "why": "Chaleur."
+        },
+        {
+          "id": "m2e6",
+          "q": "Le matériel 230 V encastré :",
+          "ok": "peut nécessiter un électricien",
+          "no": [
+            "se pose sous tension",
+            "est sans danger"
+          ],
+          "why": "Sécurité."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Installer Home Assistant",
       "summary": "Matériel, premier démarrage, intégrations.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Installer la box",
+          "duration": 7,
+          "essentiel": [
+            "## Home Assistant",
+            "Un logiciel **libre** qui fonctionne **chez vous** et réunit des appareils de nombreuses marques.",
+            "## Les formes d’installation",
+            "| Forme | Pour qui |",
+            "|---|---|",
+            "| Home Assistant OS | le plus simple et complet |",
+            "| boîtier officiel | prêt à brancher |",
+            "| conteneur Docker | utilisateurs avertis, sans modules complémentaires |",
+            "## Le matériel",
+            "Un Raspberry Pi récent ou un mini-PC. Préférez un **SSD** ou un support fiable à une carte SD bas de gamme.",
+            "## Les étapes",
+            "1. Écrire l’image sur le support.",
+            "2. Brancher en **Ethernet**.",
+            "3. Démarrer et patienter.",
+            "4. Ouvrir **http://homeassistant.local:8123** depuis le même réseau.",
+            "5. Créer le compte administrateur avec un mot de passe unique.",
+            "## Après l’installation",
+            "Définir la localisation (soleil, météo), faire les mises à jour, activer les **sauvegardes** automatiques.",
+            "## Adresse fixe",
+            "Réservez l’adresse IP de la box dans le routeur.",
+            "## Prudence",
+            "N’exposez pas l’interface sur Internet sans protection."
+          ],
+          "approfondi": [
+            "## Application mobile",
+            "Elle fournit les notifications et, si on l’autorise, la position."
+          ],
+          "keyPoints": [
+            "Home Assistant : local et libre.",
+            "Port 8123.",
+            "Sauvegardes dès le départ."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Mise en route",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "💾",
+                    "label": "Image"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Machine"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌐",
+                    "label": "Navigateur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "écriture",
+                    "text": "On installe le système."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "réseau",
+                    "text": "On ouvre l’interface."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "L’interface s’ouvre sur le port :",
+              "ok": "8123",
+              "no": [
+                "80000",
+                "22 uniquement"
+              ],
+              "why": "Port par défaut."
+            },
+            {
+              "id": "m3q12",
+              "q": "L’installation la plus complète et simple :",
+              "ok": "Home Assistant OS",
+              "no": [
+                "un fichier texte",
+                "une feuille de calcul"
+              ],
+              "why": "Système dédié."
+            },
+            {
+              "id": "m3q13",
+              "q": "Après l’installation, penser aux :",
+              "ok": "sauvegardes automatiques",
+              "no": [
+                "redirections de port",
+                "mots de passe partagés"
+              ],
+              "why": "Protection."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Intégrations, appareils, entités",
+          "duration": 7,
+          "essentiel": [
+            "## Trois niveaux",
+            "| Niveau | Définition | Exemple |",
+            "|---|---|---|",
+            "| **intégration** | le lien avec un système | Zigbee, météo |",
+            "| **appareil** | l’objet physique | une prise |",
+            "| **entité** | une fonction ou mesure | son interrupteur, sa puissance |",
+            "## Les domaines",
+            "| Préfixe | Nature |",
+            "|---|---|",
+            "| light. | lumière |",
+            "| switch. | interrupteur |",
+            "| sensor. | mesure chiffrée ou texte |",
+            "| binary_sensor. | oui / non |",
+            "| climate. | chauffage |",
+            "| cover. | volet |",
+            "Exemple : *binary_sensor.porte_entree*.",
+            "## Les états",
+            "Chaque entité a un **état** (*on*, *off*, 21.3, *unavailable*) et des **attributs** (unité, luminosité).",
+            "## Les zones",
+            "On range les appareils par **pièce** : les commandes « éteins le salon » deviennent possibles.",
+            "## Ajouter un appareil",
+            "*Paramètres → Appareils et services → Ajouter une intégration.* Beaucoup sont détectés automatiquement.",
+            "## Nommer",
+            "Des noms cohérents (*pièce_objet_fonction*) évitent la confusion.",
+            "## Un exemple complet",
+            "L’intégration Zigbee apporte une prise (appareil), qui fournit un interrupteur et une mesure de puissance (entités), rangés dans la zone *Salon*."
+          ],
+          "approfondi": [
+            "## HACS",
+            "Une boutique d’extensions communautaires : utiles, mais à installer avec discernement."
+          ],
+          "keyPoints": [
+            "Intégration → appareil → entité.",
+            "binary_sensor = oui/non.",
+            "Ranger par zones."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "La hiérarchie",
+              "params": {
+                "root": {
+                  "tag": "Intégration",
+                  "info": "Relie Home Assistant à une marque ou un protocole.",
+                  "children": [
+                    {
+                      "tag": "Appareil",
+                      "text": "prise",
+                      "info": "L’objet physique.",
+                      "children": [
+                        {
+                          "tag": "switch",
+                          "text": "allumer",
+                          "info": "Entité qui commande."
+                        },
+                        {
+                          "tag": "sensor",
+                          "text": "puissance",
+                          "info": "Entité qui mesure."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "Une prise qui mesure sa puissance crée :",
+              "ok": "plusieurs entités",
+              "no": [
+                "une seule entité obligatoire",
+                "aucune"
+              ],
+              "why": "Fonctions distinctes."
+            },
+            {
+              "id": "m3q22",
+              "q": "Une porte ouverte/fermée est un :",
+              "ok": "binary_sensor",
+              "no": [
+                "light",
+                "climate"
+              ],
+              "why": "Deux états."
+            },
+            {
+              "id": "m3q23",
+              "q": "*unavailable* signifie :",
+              "ok": "l’appareil ne répond pas",
+              "no": [
+                "il est éteint volontairement",
+                "tout va bien"
+              ],
+              "why": "Indisponible."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Le premier tableau de bord et la première règle",
+          "duration": 7,
+          "essentiel": [
+            "## Le tableau de bord",
+            "L’écran d’accueil affiche des **cartes** : lumière, thermostat, capteurs. On le personnalise avec *Modifier le tableau de bord*.",
+            "## Bien le composer",
+            "Mettez en haut ce qu’on utilise chaque jour ; un tableau par usage (quotidien, maintenance) reste lisible.",
+            "## Créer une automatisation",
+            "*Paramètres → Automatisations et scènes → Créer.*",
+            "1. **Quand** : mouvement détecté.",
+            "2. **Et si** : le soleil est couché.",
+            "3. **Alors** : allumer la lumière.",
+            "4. Ajouter une attente puis l’extinction.",
+            "## Tester",
+            "Le bouton *Exécuter les actions* lance la règle sans attendre le déclencheur. Les conditions sont alors ignorées : testez aussi en conditions réelles.",
+            "## Comprendre",
+            "L’historique et les **traces** montrent ce qui s’est passé.",
+            "## Scripts",
+            "Une suite d’actions **sans déclencheur**, qu’on lance à la main ou depuis une règle.",
+            "## Bonne pratique",
+            "Une règle = un objectif, avec une description."
+          ],
+          "approfondi": [
+            "## Aperçu",
+            "Les entités indisponibles se repèrent vite avec une carte dédiée."
+          ],
+          "keyPoints": [
+            "Quand, si, alors.",
+            "Tester en réel.",
+            "Script : sans déclencheur."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Première automatisation",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "m",
+                    "label": "Mouvement",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "n",
+                    "label": "Il fait nuit",
+                    "type": "toggle"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "l",
+                    "icon": "💡",
+                    "label": "Couloir",
+                    "when": [
+                      {
+                        "input": "m",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "n",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Un *script* se distingue car il :",
+              "ok": "n’a pas de déclencheur",
+              "no": [
+                "ne fait rien",
+                "remplace la box"
+              ],
+              "why": "Lancé à la demande."
+            },
+            {
+              "id": "m3q32",
+              "q": "Pour diagnostiquer une règle :",
+              "ok": "consulter les traces",
+              "no": [
+                "redémarrer la maison",
+                "changer d’ampoule au hasard"
+              ],
+              "why": "Détail des étapes."
+            },
+            {
+              "id": "m3q33",
+              "q": "*Exécuter les actions* :",
+              "ok": "ignore les conditions",
+              "no": [
+                "vérifie toutes les conditions",
+                "supprime la règle"
+              ],
+              "why": "Test direct."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "Home Assistant fonctionne :",
+          "ok": "en local",
+          "no": [
+            "uniquement chez un fabricant",
+            "sans électricité"
+          ],
+          "why": "Local."
+        },
+        {
+          "id": "m3e2",
+          "q": "Entité de mesure chiffrée :",
+          "ok": "sensor",
+          "no": [
+            "cover",
+            "light"
+          ],
+          "why": "Capteur."
+        },
+        {
+          "id": "m3e3",
+          "q": "Un volet est un :",
+          "ok": "cover",
+          "no": [
+            "climate",
+            "sensor"
+          ],
+          "why": "Domaine."
+        },
+        {
+          "id": "m3e4",
+          "q": "Au premier démarrage, on crée :",
+          "ok": "un compte administrateur",
+          "no": [
+            "une redirection de port",
+            "un VLAN obligatoire"
+          ],
+          "why": "Accès."
+        },
+        {
+          "id": "m3e5",
+          "q": "Une zone correspond à :",
+          "ok": "une pièce",
+          "no": [
+            "un protocole",
+            "une panne"
+          ],
+          "why": "Organisation."
+        },
+        {
+          "id": "m3e6",
+          "q": "Support de stockage recommandé :",
+          "ok": "un SSD fiable",
+          "no": [
+            "une disquette",
+            "aucune sauvegarde"
+          ],
+          "why": "Durabilité."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Scènes et tableaux de bord",
       "summary": "Piloter simplement.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Les scènes",
+          "duration": 7,
+          "essentiel": [
+            "## Une ambiance en un geste",
+            "Une **scène** mémorise l’état voulu de plusieurs appareils et l’applique d’un coup.",
+            "| Scène | Contenu |",
+            "|---|---|",
+            "| Cinéma | lumières à 10 %, volet fermé |",
+            "| Lever | volets ouverts, café allumé |",
+            "| Départ | tout éteint |",
+            "| Nuit | veilleuse faible, portes vérifiées |",
+            "## Scène, script, automatisation",
+            "| Outil | Rôle |",
+            "|---|---|",
+            "| scène | un **état** à obtenir |",
+            "| script | une **suite** d’actions, avec délais |",
+            "| automatisation | un **déclencheur** qui lance |",
+            "## Créer",
+            "*Automatisations et scènes → Scènes* : choisir les appareils, les régler, enregistrer.",
+            "## Activer",
+            "Depuis le tableau de bord, un bouton sans fil, la voix ou une automatisation.",
+            "## Revenir en arrière",
+            "Une scène ne « s’annule » pas : créez la scène inverse (*Cinéma fin*).",
+            "## Conseil",
+            "Peu de scènes, aux noms évidents. Évitez d’y mettre des appareils de chauffage sans limite.",
+            "## Un exemple",
+            "Une règle « au coucher du soleil » peut activer la scène *Soirée* : on change l’ambiance sans réécrire la règle."
+          ],
+          "approfondi": [
+            "## Transition",
+            "Certaines lumières acceptent une durée de fondu."
+          ],
+          "keyPoints": [
+            "Scène = état de plusieurs appareils.",
+            "Script = séquence.",
+            "Prévoir la scène inverse."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Scène cinéma",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "c",
+                    "label": "Lancer « cinéma »",
+                    "type": "toggle"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "icon": "🔅",
+                    "label": "Lumière tamisée",
+                    "when": [
+                      {
+                        "input": "c",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "b",
+                    "icon": "🪟",
+                    "label": "Volet fermé",
+                    "when": [
+                      {
+                        "input": "c",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Une scène définit :",
+              "ok": "un état à obtenir",
+              "no": [
+                "un déclencheur horaire",
+                "un protocole"
+              ],
+              "why": "Ambiance."
+            },
+            {
+              "id": "m4q12",
+              "q": "Des actions avec délais relèvent d’un :",
+              "ok": "script",
+              "no": [
+                "capteur",
+                "broker"
+              ],
+              "why": "Séquence."
+            },
+            {
+              "id": "m4q13",
+              "q": "Pour annuler « Cinéma » :",
+              "ok": "activer une scène de retour",
+              "no": [
+                "débrancher la box",
+                "attendre toujours"
+              ],
+              "why": "Pas d’annulation."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Tableaux de bord",
+          "duration": 7,
+          "essentiel": [
+            "## Les cartes",
+            "| Carte | Montre |",
+            "|---|---|",
+            "| tuile / bouton | commander un appareil |",
+            "| jauge | une valeur sur une échelle |",
+            "| historique | l’évolution |",
+            "| thermostat | consigne et température |",
+            "| conditionnelle | seulement si une condition est vraie |",
+            "## Les vues",
+            "On crée des onglets par pièce ou par usage.",
+            "## Principes de lisibilité",
+            "- L’essentiel visible **sans défiler** sur téléphone.",
+            "- Regrouper par pièce.",
+            "- Des icônes cohérentes.",
+            "- Pas plus d’informations que nécessaire.",
+            "## Pour les autres",
+            "Un tableau simple pour la famille, un autre technique (piles, mises à jour) pour vous.",
+            "## Une tablette murale",
+            "Pratique dans l’entrée ; prévoir son alimentation et un compte aux droits limités.",
+            "## Utiliser les conditions",
+            "N’afficher l’alerte de fuite ou la pile faible **que lorsqu’elles existent**.",
+            "## Méthode",
+            "Commencez par noter les cinq gestes les plus fréquents de la maison, puis placez leurs cartes en premier et retirez le reste."
+          ],
+          "approfondi": [
+            "## Cartes communautaires",
+            "Plus jolies, mais à maintenir lors des mises à jour."
+          ],
+          "keyPoints": [
+            "Une vue par usage.",
+            "L’essentiel d’abord.",
+            "Alertes conditionnelles."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "De l’entité à l’écran",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔢",
+                    "label": "Entité"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🃏",
+                    "label": "Carte"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "📱",
+                    "label": "Tableau"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "affiche",
+                    "text": "Une carte présente l’entité."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "range",
+                    "text": "Les cartes forment la vue."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Pour montrer une évolution :",
+              "ok": "une carte historique",
+              "no": [
+                "un bouton",
+                "une scène"
+              ],
+              "why": "Courbe."
+            },
+            {
+              "id": "m4q22",
+              "q": "Une alerte visible seulement si nécessaire :",
+              "ok": "carte conditionnelle",
+              "no": [
+                "jauge permanente",
+                "protocole"
+              ],
+              "why": "Clarté."
+            },
+            {
+              "id": "m4q23",
+              "q": "Pour la famille, préférer :",
+              "ok": "un tableau simple",
+              "no": [
+                "toutes les entités en vrac",
+                "les journaux"
+              ],
+              "why": "Usage."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Boutons et commandes",
+          "duration": 7,
+          "essentiel": [
+            "## Commander sans téléphone",
+            "Une maison agréable se pilote sans sortir son téléphone.",
+            "| Moyen | Atout |",
+            "|---|---|",
+            "| bouton sans fil | posé où l’on veut |",
+            "| interrupteur mural conservé | naturel pour tous |",
+            "| voix | mains libres |",
+            "| télécommande | plusieurs fonctions |",
+            "## Plusieurs gestes",
+            "Beaucoup de boutons distinguent **simple appui**, **double appui** et **appui long** : trois actions différentes.",
+            "## Exemple",
+            "Un bouton près du lit : un appui éteint tout ; long appui : veilleuse.",
+            "## Notifications",
+            "La box peut prévenir sur le téléphone, avec des **actions** (« Fermer le volet ? »).",
+            "## Ne pas saturer",
+            "Une notification inutile finit par être ignorée : réservez-les à ce qui demande une réaction.",
+            "## Invités",
+            "Prévoyez des commandes évidentes et étiquetées ; pas besoin de compte.",
+            "## Panne",
+            "Gardez un moyen manuel pour l’éclairage et le chauffage.",
+            "## Choisir le geste",
+            "Réservez l’appui simple à l’action la plus courante, et l’appui long à une action rare."
+          ],
+          "approfondi": [
+            "## NFC",
+            "Une étiquette peut lancer une scène avec un téléphone."
+          ],
+          "keyPoints": [
+            "Trois gestes par bouton.",
+            "Notifications utiles seulement.",
+            "Commande manuelle conservée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un bouton sans fil",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🔘",
+                    "label": "Bouton"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🎬",
+                    "label": "Scène"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "appui",
+                    "text": "L’événement arrive."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "active",
+                    "text": "La scène s’applique."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Un bouton sans fil peut distinguer :",
+              "ok": "simple, double et appui long",
+              "no": [
+                "la couleur du doigt",
+                "la météo"
+              ],
+              "why": "Gestes."
+            },
+            {
+              "id": "m4q32",
+              "q": "Trop de notifications :",
+              "ok": "finissent ignorées",
+              "no": [
+                "sont toujours lues",
+                "économisent la pile"
+              ],
+              "why": "Lassitude."
+            },
+            {
+              "id": "m4q33",
+              "q": "Pour les invités :",
+              "ok": "des commandes physiques évidentes",
+              "no": [
+                "le mot de passe administrateur",
+                "aucune lumière"
+              ],
+              "why": "Simplicité."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Scène « Départ » :",
+          "ok": "éteint tout en une fois",
+          "no": [
+            "mesure la température",
+            "installe la box"
+          ],
+          "why": "Ambiance."
+        },
+        {
+          "id": "m4e2",
+          "q": "Une jauge montre :",
+          "ok": "une valeur sur une échelle",
+          "no": [
+            "une vidéo",
+            "un câble"
+          ],
+          "why": "Carte."
+        },
+        {
+          "id": "m4e3",
+          "q": "Déclencheur + action =",
+          "ok": "automatisation",
+          "no": [
+            "scène",
+            "vue"
+          ],
+          "why": "Définition."
+        },
+        {
+          "id": "m4e4",
+          "q": "Sur téléphone, l’essentiel doit être :",
+          "ok": "visible sans défiler",
+          "no": [
+            "caché dans un menu",
+            "en bas de dix écrans"
+          ],
+          "why": "Lisibilité."
+        },
+        {
+          "id": "m4e5",
+          "q": "Appui long :",
+          "ok": "peut avoir sa propre action",
+          "no": [
+            "est impossible",
+            "redémarre toujours tout"
+          ],
+          "why": "Gestes."
+        },
+        {
+          "id": "m4e6",
+          "q": "Une tablette murale doit avoir :",
+          "ok": "un compte limité",
+          "no": [
+            "les droits administrateur",
+            "aucun code jamais"
+          ],
+          "why": "Sécurité."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Économies d’énergie",
       "summary": "Mesurer et automatiser.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Comprendre sa consommation",
+          "duration": 7,
+          "essentiel": [
+            "## Puissance et énergie",
+            "| Grandeur | Unité | Sens |",
+            "|---|---|---|",
+            "| puissance | watt (W) | à un instant |",
+            "| énergie | kilowattheure (kWh) | sur une durée |",
+            "**kWh = kW × heures.** Un appareil de 100 W pendant 10 h consomme 1 kWh.",
+            "## La veille",
+            "10 W en permanence = 10 × 8760 h = **87,6 kWh par an**.",
+            "## Le coût",
+            "Coût = kWh × prix du kWh de votre contrat. À 0,20 € (valeur d’exemple), 87,6 kWh coûtent environ 17,5 €.",
+            "## Mesurer",
+            "- Une **prise avec mesure** pour un appareil.",
+            "- Un capteur au **tableau** pour la maison (pose par un électricien).",
+            "- Le compteur communicant, selon votre fournisseur.",
+            "## Trouver les gros postes",
+            "Chauffage, eau chaude, puis électroménager. La domotique doit viser d’abord ces postes.",
+            "## La box aussi consomme",
+            "Un mini-PC à 6 W représente environ 50 kWh par an.",
+            "## Méthode",
+            "Relevez la consommation la nuit, puis débranchez les appareils un à un pour voir ce que chacun pèse."
+          ],
+          "approfondi": [
+            "## Énergie dans Home Assistant",
+            "Un tableau dédié cumule les compteurs."
+          ],
+          "keyPoints": [
+            "kWh = kW × h.",
+            "La veille compte sur l’année.",
+            "Viser les gros postes."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Appareil qui veille",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "w",
+                    "label": "Puissance en veille",
+                    "type": "range",
+                    "min": 0,
+                    "max": 50,
+                    "value": 5,
+                    "unit": " W"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "icon": "⚠️",
+                    "label": "Veille excessive",
+                    "when": [
+                      {
+                        "input": "w",
+                        "op": ">",
+                        "value": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "1 kW pendant 3 h :",
+              "ok": "3 kWh",
+              "no": [
+                "1 kWh",
+                "0,3 kWh"
+              ],
+              "why": "Produit."
+            },
+            {
+              "id": "m5q12",
+              "q": "Le kWh mesure :",
+              "ok": "une énergie",
+              "no": [
+                "une puissance instantanée",
+                "une tension"
+              ],
+              "why": "Durée incluse."
+            },
+            {
+              "id": "m5q13",
+              "q": "Premier poste à étudier en général :",
+              "ok": "le chauffage",
+              "no": [
+                "la LED de la télé",
+                "le chargeur vide"
+              ],
+              "why": "Plus gros."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Chauffage malin",
+          "duration": 7,
+          "essentiel": [
+            "## Les gains simples",
+            "| Règle | Effet |",
+            "|---|---|",
+            "| baisser la nuit et en absence | moins de pertes |",
+            "| couper quand une fenêtre est ouverte | pas de chaleur perdue |",
+            "| consigne par pièce | chauffer ce qui est occupé |",
+            "| anticiper le retour | confort sans chauffer en continu |",
+            "## Ordre de grandeur",
+            "Un degré de moins en consigne économise souvent **quelques pour cent** du chauffage, de l’ordre de 7 % selon les logements.",
+            "## Outils",
+            "Thermostat connecté, têtes thermostatiques, capteurs d’ouverture et de température.",
+            "## Précautions",
+            "- Garder un **hors-gel**.",
+            "- Ne pas trop baisser dans un logement humide (moisissures).",
+            "- Les radiateurs électriques se pilotent avec des modules **adaptés**, souvent par fil pilote, posés par un professionnel.",
+            "## Mesurer",
+            "Comparez à météo semblable pour juger d’un réglage.",
+            "## Inertie",
+            "Un plancher chauffant réagit en heures : les variations brusques sont inutiles."
+          ],
+          "approfondi": [
+            "## Confort",
+            "L’humidité et les parois froides jouent sur le ressenti."
+          ],
+          "keyPoints": [
+            "Baisser en absence.",
+            "Fenêtre ouverte : couper.",
+            "Toujours un hors-gel."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Chauffage et fenêtre",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "t",
+                    "label": "Température",
+                    "type": "range",
+                    "min": 14,
+                    "max": 24,
+                    "value": 17,
+                    "unit": " °C"
+                  },
+                  {
+                    "id": "f",
+                    "label": "Fenêtre fermée",
+                    "type": "toggle",
+                    "value": true
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "c",
+                    "icon": "🔥",
+                    "label": "Chauffage",
+                    "when": [
+                      {
+                        "input": "t",
+                        "op": "<",
+                        "value": 19
+                      },
+                      {
+                        "input": "f",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Fenêtre ouverte, on :",
+              "ok": "coupe le chauffage de la pièce",
+              "no": [
+                "monte la consigne",
+                "ne fait rien jamais"
+              ],
+              "why": "Perte évitée."
+            },
+            {
+              "id": "m5q22",
+              "q": "Un plancher chauffant :",
+              "ok": "réagit lentement",
+              "no": [
+                "réagit en secondes",
+                "ne chauffe pas"
+              ],
+              "why": "Inertie."
+            },
+            {
+              "id": "m5q23",
+              "q": "En absence prolongée :",
+              "ok": "garder un hors-gel",
+              "no": [
+                "tout couper en plein gel",
+                "chauffer à fond"
+              ],
+              "why": "Protection."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Veilles et heures creuses",
+          "duration": 7,
+          "essentiel": [
+            "## Couper les veilles",
+            "Une prise commandée peut alimenter un meuble télé ou un bureau seulement quand on les utilise.",
+            "**Ne coupez jamais** : réfrigérateur, congélateur, box Internet si la sécurité en dépend, appareils médicaux.",
+            "## Heures creuses",
+            "Certains contrats offrent un prix réduit à certaines heures. On y déplace ce qui peut attendre : ballon d’eau chaude, lave-linge, recharge.",
+            "## Attention aux charges fortes",
+            "Un chauffe-eau se commande avec un **contacteur** adapté au tableau, posé par un électricien, jamais avec une petite prise.",
+            "## Lessive",
+            "Beaucoup de machines ont un départ différé ; une prise coupée puis rallumée ne relance pas forcément un programme.",
+            "## Surveillance",
+            "Une règle prévient quand un cycle est fini : la puissance retombe sous quelques watts pendant plusieurs minutes.",
+            "## Calculer le gain",
+            "Énergie déplacée × différence de prix. Parfois quelques euros par an : la prise peut coûter plus."
+          ],
+          "approfondi": [
+            "## Ballon",
+            "La température doit rester assez haute pour l’hygiène : suivez le réglage du fabricant."
+          ],
+          "keyPoints": [
+            "Ne pas couper le froid ni le médical.",
+            "Contacteur pour les fortes charges.",
+            "Calculer le gain réel."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Décaler un usage",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🕒",
+                    "label": "Heure chère"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "⏳",
+                    "label": "Attente"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🌙",
+                    "label": "Heure creuse"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "report",
+                    "text": "On attend."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "démarre",
+                    "text": "L’appareil fonctionne."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "On ne coupe pas automatiquement :",
+              "ok": "le congélateur",
+              "no": [
+                "une enceinte en veille",
+                "une lampe de bureau"
+              ],
+              "why": "Aliments."
+            },
+            {
+              "id": "m5q32",
+              "q": "Un chauffe-eau se pilote avec :",
+              "ok": "un contacteur adapté",
+              "no": [
+                "une prise à bas coût",
+                "une ampoule"
+              ],
+              "why": "Puissance."
+            },
+            {
+              "id": "m5q33",
+              "q": "Fin de cycle détectée par :",
+              "ok": "la puissance qui reste basse",
+              "no": [
+                "la couleur du linge",
+                "le mouvement"
+              ],
+              "why": "Mesure."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "100 W × 24 h =",
+          "ok": "2,4 kWh",
+          "no": [
+            "24 kWh",
+            "0,24 kWh"
+          ],
+          "why": "0,1 × 24."
+        },
+        {
+          "id": "m5e2",
+          "q": "Le watt mesure :",
+          "ok": "une puissance",
+          "no": [
+            "une énergie cumulée",
+            "un prix"
+          ],
+          "why": "Instant."
+        },
+        {
+          "id": "m5e3",
+          "q": "Heures creuses :",
+          "ok": "prix réduit à certaines heures",
+          "no": [
+            "coupure de courant",
+            "nuit sans compteur"
+          ],
+          "why": "Contrat."
+        },
+        {
+          "id": "m5e4",
+          "q": "Une box de 10 W par an :",
+          "ok": "environ 88 kWh",
+          "no": [
+            "10 kWh",
+            "8760 kWh"
+          ],
+          "why": "0,01 × 8760."
+        },
+        {
+          "id": "m5e5",
+          "q": "Un capteur au tableau se pose :",
+          "ok": "par un électricien",
+          "no": [
+            "sous tension par soi-même",
+            "avec du ruban"
+          ],
+          "why": "230 V."
+        },
+        {
+          "id": "m5e6",
+          "q": "Un logement humide trop froid :",
+          "ok": "risque des moisissures",
+          "no": [
+            "sèche seul",
+            "consomme de l’eau"
+          ],
+          "why": "Condensation."
+        }
+      ]
     }
   ]
 }

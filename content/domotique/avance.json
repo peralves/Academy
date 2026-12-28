@@ -474,25 +474,1570 @@
       "id": "m2",
       "title": "Énergie",
       "summary": "Tableau énergie, solaire, délestage.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m2l1",
+          "title": "Mesurer l’énergie de la maison",
+          "duration": 7,
+          "essentiel": [
+            "> Sécurité : toute intervention dans le **tableau électrique** relève d’un électricien. Des parties restent sous tension même disjoncteurs abaissés.",
+            "## Les moyens",
+            "| Moyen | Apport |",
+            "|---|---|",
+            "| sortie télé-information du compteur | index et puissance apparente |",
+            "| pince ampèremétrique (TI) | mesure par circuit |",
+            "| module sur rail | mesure et parfois commande |",
+            "| prise avec mesure | un appareil |",
+            "## Puissance active et apparente",
+            "La puissance **active** (W) produit un travail et est facturée aux particuliers ; l’**apparente** (VA) = tension × courant. Une pince sans mesure de tension ne donne qu’une estimation.",
+            "## Tableau Énergie",
+            "Home Assistant attend des compteurs en **kWh** croissants (*state_class: total_increasing*) : consommation réseau, production, injection, batterie, appareils.",
+            "## Intégrer une puissance",
+            "Un capteur en watts devient des kWh avec l’aide *Intégrale* (somme de Riemann).",
+            "## Suivre par poste",
+            "*utility_meter* découpe par jour, mois ou tarif.",
+            "## Interpréter",
+            "Le **talon** de consommation nocturne révèle les appareils qui tournent en permanence."
+          ],
+          "approfondi": [
+            "## Précision",
+            "Un compteur fiscal reste la référence."
+          ],
+          "keyPoints": [
+            "kWh croissants pour le tableau Énergie.",
+            "W actifs ≠ VA.",
+            "Étudier le talon."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Flux d’énergie",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "⚡",
+                    "label": "Réseau"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📟",
+                    "label": "Mesure"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "courant",
+                    "text": "Des pinces entourent les conducteurs."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "kWh",
+                    "text": "Les valeurs sont enregistrées."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q11",
+              "q": "Le tableau Énergie utilise :",
+              "ok": "des compteurs en kWh",
+              "no": [
+                "des pourcentages de pile",
+                "des booléens"
+              ],
+              "why": "Cumul."
+            },
+            {
+              "id": "m2q12",
+              "q": "Le talon de consommation est :",
+              "ok": "la puissance permanente de fond",
+              "no": [
+                "la facture annuelle",
+                "le pic du four"
+              ],
+              "why": "Nuit."
+            },
+            {
+              "id": "m2q13",
+              "q": "Poser des pinces au tableau :",
+              "ok": "revient à un électricien",
+              "no": [
+                "se fait sans précaution",
+                "se fait à l’eau"
+              ],
+              "why": "Danger."
+            }
+          ]
+        },
+        {
+          "id": "m2l2",
+          "title": "Autoconsommation solaire",
+          "duration": 7,
+          "essentiel": [
+            "## Le principe",
+            "Des panneaux produisent quand il y a du soleil. **Autoconsommer**, c’est utiliser cette énergie sur place plutôt que l’injecter.",
+            "## Deux indicateurs",
+            "| Indicateur | Calcul |",
+            "|---|---|",
+            "| taux d’autoconsommation | énergie consommée sur place / production |",
+            "| taux d’autoproduction | énergie solaire consommée / consommation totale |",
+            "Exemple : 10 kWh produits, 4 consommés sur place, 12 kWh de consommation totale : autoconsommation 40 %, autoproduction 33 %.",
+            "## Piloter le surplus",
+            "Quand l’injection dépasse la puissance d’un appareil, on le démarre : ballon d’eau chaude, lave-vaisselle, recharge.",
+            "## Éviter le battement",
+            "Exiger un surplus **pendant plusieurs minutes**, garder une durée minimale de marche, hystérésis entre démarrage et arrêt.",
+            "## Modulation",
+            "Un **routeur solaire** dose la puissance envoyée au chauffe-eau ; installation professionnelle.",
+            "## Prévision",
+            "Des intégrations estiment la production du lendemain.",
+            "## Règles de raccordement",
+            "L’installation photovoltaïque est encadrée : démarches et installateur qualifié."
+          ],
+          "approfondi": [
+            "## Batterie",
+            "Son intérêt dépend du prix et des pertes."
+          ],
+          "keyPoints": [
+            "Consommer quand on produit.",
+            "Deux taux distincts.",
+            "Temporiser les démarrages."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Surplus solaire",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "s",
+                    "label": "Surplus injecté",
+                    "type": "range",
+                    "min": 0,
+                    "max": 3000,
+                    "value": 500,
+                    "unit": " W"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "e",
+                    "icon": "🚿",
+                    "label": "Chauffer l’eau",
+                    "when": [
+                      {
+                        "input": "s",
+                        "op": ">",
+                        "value": 1500
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q21",
+              "q": "6 kWh consommés sur 10 produits : autoconsommation :",
+              "ok": "60 %",
+              "no": [
+                "40 %",
+                "6 %"
+              ],
+              "why": "6/10."
+            },
+            {
+              "id": "m2q22",
+              "q": "Un nuage bref ne doit pas couper l’appareil :",
+              "ok": "temporiser et imposer une durée minimale",
+              "no": [
+                "réagir à la seconde",
+                "couper la box"
+              ],
+              "why": "Stabilité."
+            },
+            {
+              "id": "m2q23",
+              "q": "Une installation solaire exige :",
+              "ok": "un installateur qualifié et des démarches",
+              "no": [
+                "un simple prolongateur",
+                "rien"
+              ],
+              "why": "Réglementation."
+            }
+          ]
+        },
+        {
+          "id": "m2l3",
+          "title": "Délestage et tarifs",
+          "duration": 7,
+          "essentiel": [
+            "## La puissance souscrite",
+            "Le contrat fixe une puissance maximale (par exemple 6 kVA). La dépasser fait disjoncter.",
+            "## Le délestage",
+            "Couper temporairement des charges **non prioritaires** quand le total approche la limite.",
+            "| Priorité | Exemples |",
+            "|---|---|",
+            "| à garder | réfrigérateur, médical, éclairage, réseau |",
+            "| reportable | chauffe-eau, recharge, sèche-linge |",
+            "## Logique",
+            "- Seuil de coupure à environ **90 %** de la puissance.",
+            "- Délester dans l’ordre des priorités.",
+            "- Rétablir **un par un**, seulement si la marge suffit, après un délai.",
+            "## Tarifs variables",
+            "Certains contrats changent de prix selon l’heure ou le jour ; une intégration ou la télé-information donne la période en cours.",
+            "## Fiabilité",
+            "Le délestage de protection doit rester assuré par les **dispositifs électriques** ; la domotique est un confort, pas un disjoncteur.",
+            "## Commande",
+            "Les fortes charges passent par des **contacteurs** posés au tableau."
+          ],
+          "approfondi": [
+            "## Véhicule",
+            "Les bornes compatibles modulent le courant de recharge."
+          ],
+          "keyPoints": [
+            "Seuil avant la limite.",
+            "Priorités.",
+            "Reprise progressive."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Délester",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📈",
+                    "label": "Puissance"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🖥️",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔌",
+                    "label": "Charge"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "trop haute",
+                    "text": "On approche de l’abonnement."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "coupe",
+                    "text": "On suspend le moins urgent."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m2q31",
+              "q": "Délester signifie :",
+              "ok": "couper provisoirement des charges non prioritaires",
+              "no": [
+                "augmenter l’abonnement",
+                "vider le ballon"
+              ],
+              "why": "Puissance."
+            },
+            {
+              "id": "m2q32",
+              "q": "Après délestage, on rétablit :",
+              "ok": "progressivement",
+              "no": [
+                "tout d’un coup",
+                "jamais"
+              ],
+              "why": "Éviter la surcharge."
+            },
+            {
+              "id": "m2q33",
+              "q": "La protection électrique repose sur :",
+              "ok": "les disjoncteurs",
+              "no": [
+                "l’automatisation seule",
+                "le téléphone"
+              ],
+              "why": "Sécurité."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m2e1",
+          "q": "La puissance apparente s’exprime en :",
+          "ok": "VA",
+          "no": [
+            "kWh",
+            "°C"
+          ],
+          "why": "U × I."
+        },
+        {
+          "id": "m2e2",
+          "q": "*state_class: total_increasing* désigne :",
+          "ok": "un compteur qui cumule",
+          "no": [
+            "une température",
+            "un interrupteur"
+          ],
+          "why": "Énergie."
+        },
+        {
+          "id": "m2e3",
+          "q": "Autoproduction = solaire consommé /",
+          "ok": "consommation totale",
+          "no": [
+            "production",
+            "surface"
+          ],
+          "why": "Définition."
+        },
+        {
+          "id": "m2e4",
+          "q": "Priorité à conserver :",
+          "ok": "le réfrigérateur",
+          "no": [
+            "le sèche-linge",
+            "la recharge"
+          ],
+          "why": "Essentiel."
+        },
+        {
+          "id": "m2e5",
+          "q": "*Intégrale* transforme :",
+          "ok": "des watts en kWh",
+          "no": [
+            "des kWh en volts",
+            "du texte en image"
+          ],
+          "why": "Temps."
+        },
+        {
+          "id": "m2e6",
+          "q": "Intervention au tableau :",
+          "ok": "par un professionnel",
+          "no": [
+            "en touchant pour vérifier",
+            "sous la pluie"
+          ],
+          "why": "230 V."
+        }
+      ]
     },
     {
       "id": "m3",
       "title": "Voix et vie privée",
       "summary": "Assistants locaux.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m3l1",
+          "title": "Comment fonctionne un assistant vocal",
+          "duration": 7,
+          "essentiel": [
+            "## Les étapes",
+            "| Étape | Rôle |",
+            "|---|---|",
+            "| mot d’éveil | détecter « dis… » |",
+            "| **STT** | parole → texte |",
+            "| intention | comprendre la demande |",
+            "| exécution | agir sur les appareils |",
+            "| **TTS** | texte → parole |",
+            "## Cloud ou local",
+            "| | Cloud | Local |",
+            "|---|---|---|",
+            "| reconnaissance | très bonne | dépend de la machine |",
+            "| données | envoyées au fournisseur | restent chez vous |",
+            "| panne Internet | muet | fonctionne |",
+            "## Home Assistant Assist",
+            "L’assistant intégré peut fonctionner localement, avec **Whisper** (STT) et **Piper** (TTS). Les petites machines sont lentes : choisir un modèle adapté.",
+            "## Les satellites",
+            "Des micros-haut-parleurs répartis dans les pièces envoient l’audio à la box.",
+            "## Bien nommer",
+            "Des noms et **zones** clairs, et des **alias**, améliorent la compréhension.",
+            "## Limiter",
+            "N’exposez à la voix que les entités nécessaires ; pas de déverrouillage sans code.",
+            "## Exemple",
+            "« Éteins la cuisine » : le texte est reconnu, l’intention *éteindre* vise la zone *cuisine*, puis l’assistant confirme."
+          ],
+          "approfondi": [
+            "## Accessibilité",
+            "La voix aide beaucoup les personnes à mobilité réduite."
+          ],
+          "keyPoints": [
+            "STT, intention, TTS.",
+            "Local : données chez soi.",
+            "N’exposer que le nécessaire."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "La chaîne",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🎙️",
+                    "label": "Mot d’éveil"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📝",
+                    "label": "Transcription"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🧠",
+                    "label": "Intention"
+                  },
+                  {
+                    "id": "n4",
+                    "icon": "🔊",
+                    "label": "Réponse"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "audio",
+                    "text": "Après le mot d’éveil, la phrase est captée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "texte",
+                    "text": "La parole devient texte."
+                  },
+                  {
+                    "from": "n3",
+                    "to": "n4",
+                    "message": "action",
+                    "text": "L’intention est exécutée."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q11",
+              "q": "STT signifie :",
+              "ok": "parole vers texte",
+              "no": [
+                "texte vers parole",
+                "un protocole radio"
+              ],
+              "why": "Speech to text."
+            },
+            {
+              "id": "m3q12",
+              "q": "En local, sans Internet, l’assistant :",
+              "ok": "peut continuer à fonctionner",
+              "no": [
+                "devient toujours muet",
+                "envoie au cloud"
+              ],
+              "why": "Traitement sur place."
+            },
+            {
+              "id": "m3q13",
+              "q": "La serrure à la voix :",
+              "ok": "exige une protection",
+              "no": [
+                "sans aucun contrôle",
+                "est conseillée ouverte"
+              ],
+              "why": "Sécurité."
+            }
+          ]
+        },
+        {
+          "id": "m3l2",
+          "title": "Protéger sa vie privée",
+          "duration": 7,
+          "essentiel": [
+            "## Ce que révèlent les données",
+            "Heures de lever, absences, habitudes, voix, images : un portrait précis du foyer.",
+            "## Principes",
+            "| Principe | Application |",
+            "|---|---|",
+            "| minimisation | ne collecter que l’utile |",
+            "| local d’abord | traiter sur place |",
+            "| durée limitée | purger l’historique |",
+            "| transparence | informer les occupants |",
+            "| contrôle d’accès | un compte par personne |",
+            "## Les caméras",
+            "Elles ne doivent **pas filmer la voie publique ni les voisins**. Informez les visiteurs, et employés à domicile : la loi (RGPD et droit national) peut s’appliquer.",
+            "## Les micros",
+            "Bouton de coupure physique, emplacement réfléchi, pas dans les chambres si possible.",
+            "## Avant d’acheter",
+            "Lire la politique de données : compte obligatoire ? fonctionnement sans cloud ? durée de conservation ?",
+            "## Se séparer d’un appareil",
+            "Réinitialiser et retirer du compte.",
+            "## Réseau",
+            "Bloquer l’accès Internet des appareils qui n’en ont pas besoin."
+          ],
+          "approfondi": [
+            "## Sauvegardes",
+            "Elles contiennent aussi ces données : chiffrez-les."
+          ],
+          "keyPoints": [
+            "Collecter le minimum.",
+            "Caméras : pas la rue.",
+            "Réinitialiser avant de céder."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Où vont les données",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🏠",
+                    "label": "Maison"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🌐",
+                    "label": "Internet"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🏢",
+                    "label": "Fournisseur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "audio/vidéo",
+                    "text": "Des données sortent."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "stockage",
+                    "text": "Elles sont conservées hors de votre contrôle."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q21",
+              "q": "La minimisation consiste à :",
+              "ok": "ne collecter que l’utile",
+              "no": [
+                "tout enregistrer",
+                "publier"
+              ],
+              "why": "Principe."
+            },
+            {
+              "id": "m3q22",
+              "q": "Une caméra domestique ne doit pas filmer :",
+              "ok": "la voie publique",
+              "no": [
+                "son propre salon vide",
+                "la box"
+              ],
+              "why": "Droit des tiers."
+            },
+            {
+              "id": "m3q23",
+              "q": "Avant de revendre un appareil :",
+              "ok": "réinitialiser et dissocier",
+              "no": [
+                "laisser le compte",
+                "noter le mot de passe dessus"
+              ],
+              "why": "Données."
+            }
+          ]
+        },
+        {
+          "id": "m3l3",
+          "title": "Concevoir de bonnes commandes vocales",
+          "duration": 7,
+          "essentiel": [
+            "## Des phrases naturelles",
+            "Une intention associe un **verbe** et une **cible** : *allumer* + *salon*.",
+            "## Nommer pour la voix",
+            "- Des noms courts et distincts.",
+            "- Pas deux « lampe » ambiguës : *lampe canapé*, *lampe bureau*.",
+            "- Des **alias** pour les façons de parler de chacun.",
+            "## Phrases personnalisées",
+            "Une automatisation peut avoir un déclencheur *conversation* :",
+            "```",
+            "triggers:",
+            "  - trigger: conversation",
+            "    command: \"bonne nuit\"",
+            "```",
+            "## Répondre",
+            "Une confirmation courte rassure ; un long discours lasse.",
+            "## Actions sensibles",
+            "Demander un code ou une confirmation, ou ne pas les exposer : serrure, alarme, garage.",
+            "## Prévoir l’échec",
+            "La voix se trompe : toute fonction doit rester possible autrement.",
+            "## Tester",
+            "Essayez avec plusieurs personnes, du bruit, et depuis différentes pièces.",
+            "## Enfants",
+            "Attention aux commandes qu’ils peuvent lancer.",
+            "## Exemple",
+            "« Bonne nuit » peut éteindre les lumières et fermer les volets, sans jamais déverrouiller quoi que ce soit."
+          ],
+          "approfondi": [
+            "## Zones",
+            "« Éteins la lumière » agit sur la pièce du satellite."
+          ],
+          "keyPoints": [
+            "Noms distincts et alias.",
+            "Déclencheur *conversation*.",
+            "Toujours une autre commande possible."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une phrase claire",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🗣️",
+                    "label": "Demande"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🧩",
+                    "label": "Intention"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💡",
+                    "label": "Appareil"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "« allume le salon »",
+                    "text": "La phrase est analysée."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "light.turn_on",
+                    "text": "La bonne action s’exécute."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m3q31",
+              "q": "Pour une phrase sur mesure :",
+              "ok": "un déclencheur conversation",
+              "no": [
+                "un VLAN",
+                "un fusible"
+              ],
+              "why": "Automatisation."
+            },
+            {
+              "id": "m3q32",
+              "q": "Deux appareils nommés « lampe » :",
+              "ok": "créent une ambiguïté",
+              "no": [
+                "sont idéaux",
+                "économisent"
+              ],
+              "why": "Nommer distinctement."
+            },
+            {
+              "id": "m3q33",
+              "q": "La voix échoue parfois :",
+              "ok": "garder un autre moyen",
+              "no": [
+                "supprimer les interrupteurs",
+                "crier"
+              ],
+              "why": "Robustesse."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m3e1",
+          "q": "TTS signifie :",
+          "ok": "texte vers parole",
+          "no": [
+            "parole vers texte",
+            "temps total"
+          ],
+          "why": "Text to speech."
+        },
+        {
+          "id": "m3e2",
+          "q": "Le mot d’éveil :",
+          "ok": "déclenche l’écoute",
+          "no": [
+            "coupe le réseau",
+            "chiffre"
+          ],
+          "why": "Détection."
+        },
+        {
+          "id": "m3e3",
+          "q": "Whisper sert à :",
+          "ok": "la transcription",
+          "no": [
+            "la synthèse solaire",
+            "le Zigbee"
+          ],
+          "why": "STT."
+        },
+        {
+          "id": "m3e4",
+          "q": "Durée de conservation :",
+          "ok": "à limiter",
+          "no": [
+            "infinie par principe",
+            "sans importance"
+          ],
+          "why": "Vie privée."
+        },
+        {
+          "id": "m3e5",
+          "q": "Alias :",
+          "ok": "autre nom reconnu pour une entité",
+          "no": [
+            "mot de passe",
+            "protocole"
+          ],
+          "why": "Voix."
+        },
+        {
+          "id": "m3e6",
+          "q": "Micro avec bouton physique :",
+          "ok": "permet de le couper",
+          "no": [
+            "augmente la portée",
+            "est interdit"
+          ],
+          "why": "Contrôle."
+        }
+      ]
     },
     {
       "id": "m4",
       "title": "Conteneurs et supervision",
       "summary": "Docker, journaux, alertes.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m4l1",
+          "title": "Conteneurs et Docker",
+          "duration": 7,
+          "essentiel": [
+            "## Le concept",
+            "Un **conteneur** isole une application avec ses dépendances, en partageant le noyau de l’hôte. Il est plus léger qu’une machine virtuelle.",
+            "| Terme | Sens |",
+            "|---|---|",
+            "| image | modèle en lecture seule |",
+            "| conteneur | instance en marche |",
+            "| volume | données persistantes |",
+            "| port | publication d’un service |",
+            "## Persistance",
+            "Les données écrites **dans** le conteneur disparaissent quand on le recrée. On monte un **volume**.",
+            "## Docker Compose",
+            "```",
+            "services:",
+            "  mosquitto:",
+            "    image: eclipse-mosquitto:2",
+            "    restart: unless-stopped",
+            "    ports:",
+            "      - \"1883:1883\"",
+            "    volumes:",
+            "      - ./mosquitto:/mosquitto",
+            "```",
+            "La commande *docker compose up -d* lance l’ensemble.",
+            "## Mise à jour",
+            "*docker compose pull* puis *up -d* : le conteneur est recréé, les volumes restent.",
+            "## Bonnes pratiques",
+            "Fixer les versions, éviter le mode *privileged* sans raison, ne pas publier de ports inutiles, sauvegarder les volumes.",
+            "## Home Assistant en conteneur",
+            "Pas de modules complémentaires : on gère chaque service soi-même."
+          ],
+          "approfondi": [
+            "## Matériel USB",
+            "Une clé Zigbee se transmet avec l’option *devices*."
+          ],
+          "keyPoints": [
+            "Image, conteneur, volume.",
+            "Sans volume, données perdues.",
+            "Compose décrit la pile."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "D’une image à un service",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📦",
+                    "label": "Image"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "▶️",
+                    "label": "Conteneur"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "💾",
+                    "label": "Volume"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "run",
+                    "text": "On lance un conteneur."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "écrit",
+                    "text": "Les données sont gardées à part."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q11",
+              "q": "Les données persistantes vont dans :",
+              "ok": "un volume",
+              "no": [
+                "l’image",
+                "la mémoire vive"
+              ],
+              "why": "Survivre à la recréation."
+            },
+            {
+              "id": "m4q12",
+              "q": "*docker compose up -d* :",
+              "ok": "lance les services en arrière-plan",
+              "no": [
+                "supprime tout",
+                "éteint la box"
+              ],
+              "why": "Détaché."
+            },
+            {
+              "id": "m4q13",
+              "q": "Un conteneur, par rapport à une VM :",
+              "ok": "partage le noyau de l’hôte",
+              "no": [
+                "embarque un PC physique",
+                "est plus lourd"
+              ],
+              "why": "Légèreté."
+            }
+          ]
+        },
+        {
+          "id": "m4l2",
+          "title": "Superviser son installation",
+          "duration": 7,
+          "essentiel": [
+            "## Quoi surveiller",
+            "| Élément | Signal |",
+            "|---|---|",
+            "| processeur, mémoire | saturation |",
+            "| disque | remplissage, santé |",
+            "| température | surchauffe |",
+            "| services | arrêt, redémarrages en boucle |",
+            "| sauvegardes | âge de la dernière réussie |",
+            "## Les outils",
+            "*Uptime Kuma* teste si un service répond ; *Prometheus* collecte des métriques et *Grafana* les affiche ; Home Assistant intègre aussi des capteurs système.",
+            "## Surveillance externe",
+            "Une box en panne ne peut pas prévenir de sa panne : un service **extérieur** ou un « battement de cœur » attendu détecte le silence.",
+            "## Alertes utiles",
+            "Une alerte doit être **actionnable**, avec un seuil et une durée pour éviter le bruit.",
+            "## Journaux",
+            "Centraliser et limiter leur taille pour ne pas remplir le disque.",
+            "## Redémarrage",
+            "*restart: unless-stopped* relance après incident, mais ne corrige pas la cause.",
+            "## Accès",
+            "Les tableaux de bord techniques restent sur le réseau interne ou derrière le VPN."
+          ],
+          "approfondi": [
+            "## SMART",
+            "Il annonce certaines défaillances de disque."
+          ],
+          "keyPoints": [
+            "Disque, services, sauvegardes.",
+            "Un guetteur externe.",
+            "Alertes actionnables."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Surveillance",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "🖥️",
+                    "label": "Services"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "📊",
+                    "label": "Mesures"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔔",
+                    "label": "Alerte"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "collecte",
+                    "text": "Les métriques sont relevées."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "seuil",
+                    "text": "Une alerte est envoyée."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q21",
+              "q": "Qui prévient si la box meurt ?",
+              "ok": "une surveillance externe",
+              "no": [
+                "la box elle-même éteinte",
+                "personne ne le peut jamais"
+              ],
+              "why": "Battement de cœur."
+            },
+            {
+              "id": "m4q22",
+              "q": "Une bonne alerte est :",
+              "ok": "actionnable et peu bruyante",
+              "no": [
+                "envoyée chaque seconde",
+                "sans seuil"
+              ],
+              "why": "Utilité."
+            },
+            {
+              "id": "m4q23",
+              "q": "*Grafana* sert à :",
+              "ok": "visualiser des métriques",
+              "no": [
+                "couper le courant",
+                "appairer le Zigbee"
+              ],
+              "why": "Graphiques."
+            }
+          ]
+        },
+        {
+          "id": "m4l3",
+          "title": "Gérer sa pile avec méthode",
+          "duration": 7,
+          "essentiel": [
+            "## L’infrastructure décrite en fichiers",
+            "Garder les fichiers Compose et la configuration dans un dépôt **Git privé** : on sait ce qui a changé et on peut reconstruire.",
+            "## Les secrets",
+            "Mots de passe dans un fichier *.env* **exclu** du dépôt. Un secret publié doit être **changé**, pas seulement supprimé.",
+            "## Versions",
+            "Épingler les images (*:2.1* plutôt que *:latest*) pour des mises à jour choisies.",
+            "## Machine virtuelle ou conteneur",
+            "Un hyperviseur (Proxmox) héberge des VM, dont Home Assistant OS, et des conteneurs, avec des **instantanés** avant modification.",
+            "## Instantané ≠ sauvegarde",
+            "Il reste sur le même disque.",
+            "## Reconstruire",
+            "L’objectif : réinstaller la maison sur une machine neuve en suivant une procédure écrite.",
+            "## Sobriété",
+            "Chaque service ajouté doit être maintenu : retirez ce qui ne sert plus.",
+            "## Sécurité",
+            "Ne jamais donner à un conteneur l’accès à la prise Docker sans nécessité : c’est quasiment un accès administrateur."
+          ],
+          "approfondi": [
+            "## Proxy inverse",
+            "Il centralise les noms et le chiffrement HTTPS internes."
+          ],
+          "keyPoints": [
+            "Git privé, secrets exclus.",
+            "Versions épinglées.",
+            "Procédure de reconstruction."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Changer sans casser",
+              "params": {
+                "code": [
+                  "1. Modifier le fichier",
+                  "2. Versionner",
+                  "3. Appliquer",
+                  "4. Vérifier",
+                  "5. Revenir en arrière"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Tout est décrit en texte."
+                  },
+                  {
+                    "line": 2,
+                    "text": "On garde l’historique."
+                  },
+                  {
+                    "line": 3,
+                    "text": "docker compose up -d."
+                  },
+                  {
+                    "line": 4,
+                    "text": "On teste le service."
+                  },
+                  {
+                    "line": 5,
+                    "text": "On revient à la version précédente."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m4q31",
+              "q": "Un mot de passe publié par erreur :",
+              "ok": "doit être changé",
+              "no": [
+                "suffit d’être effacé du fichier",
+                "est sans risque"
+              ],
+              "why": "Historique."
+            },
+            {
+              "id": "m4q32",
+              "q": "*:latest* :",
+              "ok": "rend les mises à jour imprévisibles",
+              "no": [
+                "fige la version",
+                "est plus sûr"
+              ],
+              "why": "Épingler."
+            },
+            {
+              "id": "m4q33",
+              "q": "Un instantané :",
+              "ok": "ne remplace pas une sauvegarde externe",
+              "no": [
+                "est hors site",
+                "protège du vol"
+              ],
+              "why": "Même disque."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m4e1",
+          "q": "Une image est :",
+          "ok": "un modèle en lecture seule",
+          "no": [
+            "une photo",
+            "un volume"
+          ],
+          "why": "Base."
+        },
+        {
+          "id": "m4e2",
+          "q": "Sans volume, à la recréation :",
+          "ok": "les données sont perdues",
+          "no": [
+            "elles se dupliquent",
+            "rien ne change"
+          ],
+          "why": "Éphémère."
+        },
+        {
+          "id": "m4e3",
+          "q": "Le fichier *.env* :",
+          "ok": "reste hors du dépôt",
+          "no": [
+            "doit être public",
+            "est une image"
+          ],
+          "why": "Secrets."
+        },
+        {
+          "id": "m4e4",
+          "q": "*restart: unless-stopped* :",
+          "ok": "relance automatiquement",
+          "no": [
+            "sauvegarde",
+            "met à jour"
+          ],
+          "why": "Politique."
+        },
+        {
+          "id": "m4e5",
+          "q": "Accès à la socket Docker :",
+          "ok": "quasi administrateur",
+          "no": [
+            "anodin",
+            "en lecture des LED"
+          ],
+          "why": "Privilège."
+        },
+        {
+          "id": "m4e6",
+          "q": "Uptime Kuma :",
+          "ok": "vérifie la disponibilité",
+          "no": [
+            "chauffe",
+            "compile"
+          ],
+          "why": "Supervision."
+        }
+      ]
     },
     {
       "id": "m5",
       "title": "Automatisations avancées",
       "summary": "Gabarits, blueprints, Node-RED.",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "m5l1",
+          "title": "Gabarits et variables",
+          "duration": 7,
+          "essentiel": [
+            "## Jinja",
+            "Home Assistant évalue des expressions entre **{{ }}** pour calculer des valeurs.",
+            "## Lire un état",
+            "```",
+            "{{ states('sensor.salon') }}",
+            "{{ state_attr('light.salon', 'brightness') }}",
+            "{{ is_state('binary_sensor.porte', 'on') }}",
+            "```",
+            "## Les types",
+            "*states()* renvoie du **texte** : convertir avec *| float(0)* ou *| int(0)* avant de calculer ou comparer. La valeur entre parenthèses sert de secours si l’état est indisponible.",
+            "## Attention au défaut",
+            "*float(0)* peut faire croire à 0 °C : vérifier d’abord que l’entité est disponible, avec *has_value()*.",
+            "## Variables",
+            "Le bloc *variables* évite de répéter un calcul.",
+            "## Capteur gabarit",
+            "Une entité *template* calcule une valeur, par exemple la moyenne de deux pièces.",
+            "## Tester",
+            "*Outils de développement → Modèle* évalue en direct.",
+            "## Lisibilité",
+            "Un gabarit trop long mérite d’être découpé.",
+            "## Exemple",
+            "La moyenne de deux pièces : on convertit chaque état en nombre, on additionne puis on divise par deux."
+          ],
+          "approfondi": [
+            "## trigger.to_state",
+            "L’automatisation connaît l’entité qui l’a déclenchée."
+          ],
+          "keyPoints": [
+            "{{ }} évalue.",
+            "states() renvoie du texte.",
+            "Gérer l’indisponibilité."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un gabarit",
+              "params": {
+                "code": [
+                  "variables:",
+                  "  temp: \"{{ states('sensor.salon') | float(0) }}\"",
+                  "conditions:",
+                  "  - \"{{ temp < 19 }}\""
+                ],
+                "steps": [
+                  {
+                    "line": 2,
+                    "text": "On lit l’état et on le convertit en nombre."
+                  },
+                  {
+                    "line": 4,
+                    "text": "La condition compare la variable."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q11",
+              "q": "*states()* renvoie :",
+              "ok": "du texte",
+              "no": [
+                "toujours un nombre",
+                "une image"
+              ],
+              "why": "Convertir."
+            },
+            {
+              "id": "m5q12",
+              "q": "*float(0)* fournit :",
+              "ok": "une valeur de secours",
+              "no": [
+                "une erreur",
+                "un délai"
+              ],
+              "why": "Défaut."
+            },
+            {
+              "id": "m5q13",
+              "q": "Pour tester un gabarit :",
+              "ok": "l’outil Modèle",
+              "no": [
+                "couper le courant",
+                "le routeur"
+              ],
+              "why": "En direct."
+            }
+          ]
+        },
+        {
+          "id": "m5l2",
+          "title": "Blueprints et réutilisation",
+          "duration": 7,
+          "essentiel": [
+            "## Le principe",
+            "Un **blueprint** est une automatisation **paramétrable** : on choisit les entités et les durées, la logique est partagée.",
+            "## Structure",
+            "```",
+            "blueprint:",
+            "  name: Lumière sur mouvement",
+            "  domain: automation",
+            "  input:",
+            "    capteur:",
+            "      selector:",
+            "        entity: { domain: binary_sensor }",
+            "triggers:",
+            "  - trigger: state",
+            "    entity_id: !input capteur",
+            "    to: \"on\"",
+            "```",
+            "*!input* insère le paramètre.",
+            "## Avantages",
+            "Une correction profite à toutes les règles qui l’utilisent.",
+            "## Scripts avec champs",
+            "Un script peut recevoir des données (*fields*) : une « notification » générique appelée partout.",
+            "## Partage",
+            "On peut importer des blueprints de la communauté : **lire le code** avant, comme tout programme externe.",
+            "## Organiser",
+            "*packages*, étiquettes et catégories regroupent les fichiers par fonction.",
+            "## Quand éviter",
+            "Pour une règle unique, un blueprint complique.",
+            "## Exemple",
+            "Le même modèle « lumière sur mouvement » sert au couloir, à l’entrée et au garage, avec des durées différentes."
+          ],
+          "approfondi": [
+            "## Sélecteurs",
+            "Ils proposent le bon type d’entité dans l’interface."
+          ],
+          "keyPoints": [
+            "Blueprint = modèle paramétré.",
+            "!input.",
+            "Relire avant d’importer."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Un modèle réutilisable",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "📐",
+                    "label": "Blueprint"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "🏠",
+                    "label": "Couloir"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🚪",
+                    "label": "Garage"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "paramètres",
+                    "text": "Une automatisation est créée."
+                  },
+                  {
+                    "from": "n1",
+                    "to": "n3",
+                    "message": "paramètres",
+                    "text": "Une autre, avec d’autres entités."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q21",
+              "q": "Un blueprint permet de :",
+              "ok": "réutiliser une logique avec des paramètres",
+              "no": [
+                "souder",
+                "chiffrer le Wi-Fi"
+              ],
+              "why": "Modèle."
+            },
+            {
+              "id": "m5q22",
+              "q": "*!input* :",
+              "ok": "insère un paramètre",
+              "no": [
+                "lit un secret",
+                "redémarre"
+              ],
+              "why": "Substitution."
+            },
+            {
+              "id": "m5q23",
+              "q": "Un blueprint externe :",
+              "ok": "se relit avant usage",
+              "no": [
+                "est toujours sûr",
+                "n’a pas de code"
+              ],
+              "why": "Prudence."
+            }
+          ]
+        },
+        {
+          "id": "m5l3",
+          "title": "Des automatisations robustes",
+          "duration": 7,
+          "essentiel": [
+            "## Ne pas supposer le succès",
+            "Envoyer un ordre ne garantit pas son exécution. Pour les actions importantes (vanne d’eau, serrure), **vérifier l’état** ensuite et alerter.",
+            "```",
+            "- wait_template: \"{{ is_state('valve.eau','closed') }}\"",
+            "  timeout: \"00:00:30\"",
+            "  continue_on_timeout: true",
+            "```",
+            "## Ensuite",
+            "Tester *wait.completed* : faux signifie que le délai a expiré.",
+            "## Attendre proprement",
+            "*wait_for_trigger* avec délai, plutôt que des pauses arbitraires.",
+            "## Redémarrage",
+            "Une attente en cours **disparaît** au redémarrage : pour les durées longues, utiliser un **timer** avec restauration et une règle au démarrage.",
+            "## Modes",
+            "*single, restart, queued, parallel* : choisir selon le besoin.",
+            "## Indisponibilité",
+            "Déclencher aussi sur *unavailable* pour les capteurs critiques.",
+            "## Boucles",
+            "Éviter qu’une règle déclenche une autre qui la redéclenche : conditions et *mode: single*.",
+            "## Tests",
+            "Vérifier le cas où tout échoue.",
+            "## Exemple",
+            "Fuite détectée : fermer la vanne, attendre qu’elle se déclare fermée, sinon envoyer une alerte urgente."
+          ],
+          "approfondi": [
+            "## choose et if",
+            "Ils structurent les variantes dans une seule règle."
+          ],
+          "keyPoints": [
+            "Vérifier l’effet.",
+            "Attentes avec délai.",
+            "Penser au redémarrage."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Gérer l’échec",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n1",
+                    "icon": "▶️",
+                    "label": "Action"
+                  },
+                  {
+                    "id": "n2",
+                    "icon": "❓",
+                    "label": "Vérification"
+                  },
+                  {
+                    "id": "n3",
+                    "icon": "🔔",
+                    "label": "Alerte"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n1",
+                    "to": "n2",
+                    "message": "ordre",
+                    "text": "On agit."
+                  },
+                  {
+                    "from": "n2",
+                    "to": "n3",
+                    "message": "pas d’effet",
+                    "text": "On signale."
+                  }
+                ]
+              }
+            }
+          ],
+          "quiz": [
+            {
+              "id": "m5q31",
+              "q": "Après avoir fermé la vanne :",
+              "ok": "vérifier l’état et alerter sinon",
+              "no": [
+                "supposer que c’est fait",
+                "rouvrir"
+              ],
+              "why": "Confirmation."
+            },
+            {
+              "id": "m5q32",
+              "q": "Au redémarrage, une attente en cours :",
+              "ok": "est perdue",
+              "no": [
+                "continue toujours",
+                "double"
+              ],
+              "why": "Utiliser un timer."
+            },
+            {
+              "id": "m5q33",
+              "q": "Un délai de sécurité sur une attente :",
+              "ok": "timeout",
+              "no": [
+                "topic",
+                "retain"
+              ],
+              "why": "Ne pas bloquer."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {
+          "id": "m5e1",
+          "q": "Convertir en nombre :",
+          "ok": "| float",
+          "no": [
+            "| texte",
+            "| couleur"
+          ],
+          "why": "Filtre."
+        },
+        {
+          "id": "m5e2",
+          "q": "*is_state* renvoie :",
+          "ok": "vrai ou faux",
+          "no": [
+            "une liste",
+            "une durée"
+          ],
+          "why": "Test."
+        },
+        {
+          "id": "m5e3",
+          "q": "Un capteur gabarit :",
+          "ok": "calcule une valeur dérivée",
+          "no": [
+            "est matériel",
+            "chauffe"
+          ],
+          "why": "Template."
+        },
+        {
+          "id": "m5e4",
+          "q": "*continue_on_timeout* :",
+          "ok": "poursuit après expiration",
+          "no": [
+            "annule la box",
+            "ignore le délai"
+          ],
+          "why": "Comportement."
+        },
+        {
+          "id": "m5e5",
+          "q": "*has_value()* vérifie :",
+          "ok": "que l’état est disponible",
+          "no": [
+            "le prix",
+            "le Wi-Fi"
+          ],
+          "why": "Disponibilité."
+        },
+        {
+          "id": "m5e6",
+          "q": "Une règle qui se redéclenche sans fin :",
+          "ok": "est une boucle à éviter",
+          "no": [
+            "est souhaitable",
+            "économise"
+          ],
+          "why": "Conception."
+        }
+      ]
     }
   ]
 }
