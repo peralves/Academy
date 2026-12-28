@@ -1,0 +1,70 @@
+{
+  "title": "Anglais — nuance et style",
+  "description": "Structures qui permettent de nuancer, d’insister et d’écrire avec aisance.",
+  "modules": [
+    {
+      "id": "m1", "title": "Nuancer et insister", "summary": "Conditionnels avancés, passif et inversion.",
+      "lessons": [
+        {
+          "id": "l1", "title": "Troisième conditionnel et formes mixtes", "duration": 12,
+          "essentiel": ["## Réécrire le passé", "**If + past perfect, would have + participe** : *If I had known, I would have called.*", "## Forme mixte", "Cause passée, conséquence présente : *If I had studied medicine, I would be a doctor now.*"],
+          "approfondi": ["## Variantes", "- *could have* (possibilité) et *might have* (éventualité) remplacent *would have*.", "- Mixte inverse : *If I weren’t so shy, I would have spoken up.* (trait permanent, conséquence passée)", "- Registre soutenu, sans *if* : *Had I known, I would have called.*"],
+          "keyPoints": ["Passé irréel : had + pp / would have + pp.", "Mixte : had + pp / would + base.", "*Had I known* = *If I had known*."],
+          "visuals": [{ "type": "timeline", "title": "Où se situent la cause et la conséquence", "params": { "lang": "en-GB", "items": [
+            { "label": "3e conditionnel : tout dans le passé", "at": 15, "to": 35, "example": "If we had left earlier, we would have caught the train.", "translation": "Si nous étions partis plus tôt, nous aurions eu le train." },
+            { "label": "Mixte : passé → présent", "at": 20, "to": 50, "example": "If I had slept well, I would not be tired now.", "translation": "Si j’avais bien dormi, je ne serais pas fatigué(e)." },
+            { "label": "Mixte : permanent → passé", "at": 30, "to": 75, "example": "If she spoke German, she would have got the job.", "translation": "Si elle parlait allemand, elle aurait eu le poste." }
+          ] } }],
+          "quiz": [
+            { "id": "q11", "q": "*If he ___ me, I would have helped.*", "ok": "had asked", "no": ["would have asked", "asked"], "why": "Pas de *would* dans la proposition en *if*." },
+            { "id": "q12", "q": "*If I had taken that job, I ___ in Berlin now.*", "ok": "would be living", "no": ["would have lived", "had lived"], "why": "Conséquence présente : forme mixte." },
+            { "id": "q13", "q": "Équivalent de *If I had seen it* :", "ok": "Had I seen it", "no": ["Have I seen it", "Did I see it"], "why": "Inversion soutenue sans *if*." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Passif et tournures impersonnelles", "duration": 11,
+          "essentiel": ["## Mettre l’accent sur le résultat", "**be** (au temps voulu) **+ participe passé** : *The bridge was built in 1890.*", "## Rapporter sans source", "- *It is said that the company is in trouble.*", "- *The company is said to be in trouble.*"],
+          "approfondi": ["## Fait passé rapporté", "*He is believed to have left the country.* (on pense qu’il est parti)", "## Le causatif", "**have something done** : *I had my car repaired* (quelqu’un l’a réparée pour moi). Plus familier : *get something done*."],
+          "keyPoints": ["be + participe passé.", "*is said to have + pp* pour un fait antérieur.", "*have something done* : faire faire."],
+          "visuals": [{ "type": "builder", "title": "Transformer en passif", "params": { "lang": "en-GB", "states": [
+            { "label": "Voix active", "tokens": [{ "id": "a", "text": "People", "role": "agent" }, { "id": "v", "text": "believe", "role": "verbe" }, { "id": "t", "text": "that", "role": "lien" }, { "id": "s", "text": "he", "role": "sujet" }, { "id": "c", "text": "left.", "role": "fait" }], "translation": "On pense qu’il est parti." },
+            { "label": "Passif impersonnel", "tokens": [{ "id": "i", "text": "It", "role": "impersonnel" }, { "id": "v", "text": "is believed", "role": "passif" }, { "id": "t", "text": "that", "role": "lien" }, { "id": "s", "text": "he", "role": "sujet" }, { "id": "c", "text": "left.", "role": "fait" }], "translation": "Il est admis qu’il est parti." },
+            { "label": "Passif personnel", "tokens": [{ "id": "s", "text": "He", "role": "sujet" }, { "id": "v", "text": "is believed", "role": "passif" }, { "id": "c", "text": "to have left.", "role": "infinitif passé" }], "translation": "Il serait parti." }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "*The report ___ tomorrow.*", "ok": "will be published", "no": ["will publish", "is publishing by"], "why": "Passif futur : will be + participe." },
+            { "id": "q22", "q": "*She is thought ___ a fortune last year.*", "ok": "to have made", "no": ["to make", "that she made"], "why": "Fait antérieur : infinitif passé." },
+            { "id": "q23", "q": "*I had my hair ___.*", "ok": "cut", "no": ["cutting", "to cut"], "why": "have + objet + participe passé." }
+          ]
+        },
+        {
+          "id": "l3", "title": "L’inversion emphatique", "duration": 10,
+          "essentiel": ["## Insister à l’écrit", "Après certaines expressions négatives placées en tête, on inverse comme dans une question.", "- *Never have I seen such a mess.*", "- *Rarely do we get this chance.*", "- *Not only did he lie, but he also stole.*"],
+          "approfondi": ["## Autres déclencheurs", "- *No sooner had we sat down than the alarm rang.*", "- *Hardly had she arrived when it started.*", "- *Only then did I understand.*", "- *Under no circumstances should you open it.*", "Attention : *no sooner … than*, mais *hardly … when*."],
+          "keyPoints": ["Négatif en tête → auxiliaire avant le sujet.", "no sooner … than / hardly … when."],
+          "visuals": [{ "type": "builder", "title": "Déplacer le mot fort en tête", "params": { "lang": "en-GB", "states": [
+            { "label": "Neutre", "tokens": [{ "id": "s", "text": "I", "role": "sujet" }, { "id": "a", "text": "have", "role": "auxiliaire" }, { "id": "n", "text": "never", "role": "négatif" }, { "id": "v", "text": "seen that.", "role": "reste" }], "translation": "Je n’ai jamais vu ça." },
+            { "label": "Emphatique", "tokens": [{ "id": "n", "text": "Never", "role": "négatif" }, { "id": "a", "text": "have", "role": "auxiliaire" }, { "id": "s", "text": "I", "role": "sujet" }, { "id": "v", "text": "seen that.", "role": "reste" }], "translation": "Jamais je n’ai vu une chose pareille." }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "*Rarely ___ such talent.*", "ok": "have I seen", "no": ["I have seen", "I saw"], "why": "Inversion après *rarely* en tête." },
+            { "id": "q32", "q": "*No sooner had I left ___ it rained.*", "ok": "than", "no": ["when", "that"], "why": "*no sooner … than*." },
+            { "id": "q33", "q": "*Only later ___ the truth.*", "ok": "did she learn", "no": ["she learned", "learned she"], "why": "Auxiliaire *did* + sujet + base." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "*If you had warned me, I ___ that mistake.*", "ok": "wouldn’t have made", "no": ["won’t make", "didn’t make"], "why": "3e conditionnel." },
+        { "id": "e2", "q": "*___ it not been for you, we’d have failed.*", "ok": "Had", "no": ["Has", "If"], "why": "*Had it not been for* = sans." },
+        { "id": "e3", "q": "*The suspect is reported ___ abroad.*", "ok": "to have fled", "no": ["that he fled", "having flee"], "why": "Passif personnel + infinitif passé." },
+        { "id": "e4", "q": "*We’re having the house ___.*", "ok": "painted", "no": ["paint", "to paint"], "why": "Causatif." },
+        { "id": "e5", "q": "*Not only ___ late, he was rude.*", "ok": "was he", "no": ["he was", "he did be"], "why": "Inversion après *not only*." },
+        { "id": "e6", "q": "*Hardly had we started ___ the power failed.*", "ok": "when", "no": ["than", "then"], "why": "*hardly … when*." }
+      ]
+    },
+    { "id": "m2", "title": "Modaux et degrés de certitude", "summary": "must have, might well, bound to.", "lessons": [] },
+    { "id": "m3", "title": "Verbes à particule", "summary": "Sens figurés et registres.", "lessons": [] },
+    { "id": "m4", "title": "Argumenter à l’écrit", "summary": "Connecteurs, concession, prudence académique.", "lessons": [] },
+    { "id": "m5", "title": "Idiomes et registre", "summary": "Adapter son langage à la situation.", "lessons": [] }
+  ]
+}

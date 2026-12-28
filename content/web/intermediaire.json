@@ -1,0 +1,72 @@
+{
+  "title": "Web — JavaScript interactif",
+  "description": "Manipuler des données, le DOM et des API.",
+  "modules": [
+    {
+      "id": "m1", "title": "Données et interactions", "summary": "Tableaux, DOM et requêtes asynchrones.",
+      "lessons": [
+        {
+          "id": "l1", "title": "map, filter, reduce", "duration": 11,
+          "essentiel": ["## Transformer sans boucle manuelle", "- `map` : transforme chaque élément", "- `filter` : garde ceux qui conviennent", "- `reduce` : réduit à une seule valeur", "Aucune de ces méthodes ne modifie le tableau d’origine."],
+          "approfondi": ["## Pièges", "`sort` et `splice`, eux, **modifient** le tableau ; `toSorted` et `toSpliced` renvoient une copie.", "`sort()` sans fonction compare des chaînes : `[10, 2].sort()` donne `[10, 2]`. Écrivez `sort((a, b) => a - b)`.", "Donnez toujours une valeur initiale à `reduce`."],
+          "keyPoints": ["map transforme, filter sélectionne, reduce cumule.", "sort modifie le tableau."],
+          "visuals": [{ "type": "steps", "title": "Un panier calculé pas à pas", "params": { "code": ["const prix = [5, 12, 8];", "const chers = prix.filter(p => p > 6);", "const ttc = chers.map(p => p * 1.2);", "const total = ttc.reduce((s, p) => s + p, 0);", "console.log(total);"], "steps": [
+            { "line": 1, "text": "Trois prix de départ.", "vars": { "prix": "[5, 12, 8]" } },
+            { "line": 2, "text": "filter garde les prix supérieurs à 6.", "vars": { "chers": "[12, 8]" } },
+            { "line": 3, "text": "map applique la taxe à chacun.", "vars": { "ttc": "[14.4, 9.6]" } },
+            { "line": 4, "text": "reduce additionne en partant de 0.", "vars": { "total": 24 } },
+            { "line": 5, "text": "Résultat affiché.", "output": "24" }
+          ] } }],
+          "quiz": [
+            { "id": "q11", "q": "`[1,2,3].map(x => x * 2)` donne :", "ok": "[2,4,6]", "no": ["12", "[1,2,3]"], "why": "Chaque élément est doublé." },
+            { "id": "q12", "q": "`[1,2,3,4].filter(x => x % 2 === 0)` :", "ok": "[2,4]", "no": ["[1,3]", "[true,false]"], "why": "Les pairs sont conservés." },
+            { "id": "q13", "q": "Laquelle modifie le tableau ?", "ok": "sort", "no": ["map", "filter"], "why": "sort trie sur place." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Le DOM et la délégation", "duration": 11,
+          "essentiel": ["## Créer des éléments", "`document.createElement`, puis `append`.", "## Délégation", "Un seul écouteur sur le parent gère tous les enfants, même ajoutés plus tard : les événements **remontent**."],
+          "approfondi": ["## Formulaires", "Écoutez l’événement `submit` du formulaire plutôt que le clic du bouton, et appelez `event.preventDefault()` pour éviter le rechargement.", "`event.target` est l’élément d’origine, `event.currentTarget` celui qui écoute. `closest('li')` retrouve l’ancêtre voulu."],
+          "keyPoints": ["Les événements remontent.", "Un écouteur sur le parent suffit.", "preventDefault sur submit."],
+          "visuals": [{ "type": "livecode", "title": "Liste de courses", "params": { "html": ["<form><input placeholder=\"Article\" required> <button>Ajouter</button></form>", "<p>Cliquez un article pour le retirer.</p>", "<ul></ul>"], "js": ["const liste = document.querySelector('ul');", "document.querySelector('form').addEventListener('submit', e => {", "  e.preventDefault();", "  const li = document.createElement('li');", "  li.textContent = e.target.querySelector('input').value;", "  liste.append(li);", "  e.target.reset();", "});", "liste.addEventListener('click', e => e.target.closest('li')?.remove());"] } }],
+          "quiz": [
+            { "id": "q21", "q": "La délégation d’événements repose sur :", "ok": "la remontée des événements", "no": ["la duplication des écouteurs", "le rechargement"], "why": "L’événement traverse les parents." },
+            { "id": "q22", "q": "`preventDefault()` sur submit :", "ok": "empêche le rechargement de la page", "no": ["vide le formulaire", "valide les champs"], "why": "Il annule l’action par défaut." },
+            { "id": "q23", "q": "`event.target` désigne :", "ok": "l’élément à l’origine de l’événement", "no": ["toujours le document", "l’écouteur"], "why": "currentTarget est l’écouteur." }
+          ]
+        },
+        {
+          "id": "l3", "title": "fetch et async / await", "duration": 12,
+          "essentiel": ["## Attendre sans bloquer", "```", "async function charger() {", "  const reponse = await fetch('/api/livres');", "  if (!reponse.ok) throw new Error(reponse.status);", "  return await reponse.json();", "}", "```", "`fetch` ne rejette pas sur une erreur 404 : vérifiez `ok`."],
+          "approfondi": ["## Gérer les erreurs", "Entourez l’appel de `try / catch` et montrez un message à l’utilisateur.", "Pour plusieurs requêtes indépendantes : `await Promise.all([...])` les lance en parallèle.", "Un autre domaine doit autoriser votre page via **CORS**. Ne placez jamais de clé secrète dans le code envoyé au navigateur."],
+          "keyPoints": ["await dans une fonction async.", "Vérifier response.ok.", "Promise.all pour paralléliser."],
+          "visuals": [{ "type": "flow", "title": "Une requête de bout en bout", "params": { "nodes": [
+            { "id": "p", "icon": "🖥️", "label": "Page" }, { "id": "n", "icon": "🌐", "label": "Réseau" }, { "id": "s", "icon": "🗄️", "label": "Serveur" }
+          ], "steps": [
+            { "from": "p", "to": "n", "message": "GET /api/livres", "text": "fetch envoie la requête et renvoie une promesse." },
+            { "from": "n", "to": "s", "message": "requête", "text": "Pendant ce temps, la page reste réactive." },
+            { "from": "s", "to": "n", "message": "200 + JSON", "text": "Le serveur répond avec un code d’état et des données." },
+            { "from": "n", "to": "p", "message": "réponse", "text": "await reprend ; response.json() transforme le texte en objet." }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "Sur une réponse 404, `fetch` :", "ok": "réussit, avec ok à false", "no": ["lève une exception", "réessaie seul"], "why": "Seules les erreurs réseau rejettent." },
+            { "id": "q32", "q": "Lancer deux requêtes en parallèle :", "ok": "Promise.all", "no": ["deux await successifs", "setTimeout"], "why": "Les await successifs s’enchaînent." },
+            { "id": "q33", "q": "Une clé d’API secrète :", "ok": "reste côté serveur", "no": ["se met dans le JavaScript du navigateur", "se met dans l’URL"], "why": "Tout code client est lisible." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "`[2,3].reduce((s,x) => s + x, 10)` :", "ok": "15", "no": ["5", "60"], "why": "10 + 2 + 3." },
+        { "id": "e2", "q": "`[10,9,1].sort()` sans comparateur :", "ok": "[1,10,9]", "no": ["[1,9,10]", "[10,9,1]"], "why": "Tri alphabétique." },
+        { "id": "e3", "q": "Créer un élément :", "ok": "document.createElement('li')", "no": ["new li()", "document.make('li')"], "why": "API standard." },
+        { "id": "e4", "q": "`await` s’utilise dans :", "ok": "une fonction async ou un module", "no": ["une feuille CSS", "uniquement une boucle"], "why": "Règle du langage." },
+        { "id": "e5", "q": "`response.json()` renvoie :", "ok": "une promesse", "no": ["une chaîne immédiate", "un booléen"], "why": "La lecture du corps est asynchrone." },
+        { "id": "e6", "q": "CORS est appliqué par :", "ok": "le navigateur", "no": ["le câble réseau", "la feuille de style"], "why": "Selon les en-têtes du serveur." }
+      ]
+    },
+    { "id": "m2", "title": "Modules et outils", "summary": "import, export, npm.", "lessons": [] },
+    { "id": "m3", "title": "Stockage", "summary": "localStorage et IndexedDB.", "lessons": [] },
+    { "id": "m4", "title": "Accessibilité", "summary": "Clavier, lecteurs d’écran, contrastes.", "lessons": [] },
+    { "id": "m5", "title": "Un premier serveur", "summary": "Node.js et une API.", "lessons": [] }
+  ]
+}

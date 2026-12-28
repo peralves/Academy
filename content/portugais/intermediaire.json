@@ -1,0 +1,71 @@
+{
+  "title": "Portugais — contar e conversar",
+  "description": "Raconter au passé et placer correctement les pronoms.",
+  "modules": [
+    {
+      "id": "m1", "title": "Raconter", "summary": "Passé simple, imparfait et place des pronoms.",
+      "lessons": [
+        {
+          "id": "l1", "title": "O pretérito perfeito simples", "duration": 10,
+          "essentiel": ["## Une action achevée", "Il correspond souvent au passé composé français : *Ontem falei com ela.* (Hier j’ai parlé avec elle.)", "| | falar | comer | abrir |", "|---|---|---|---|", "| eu | falei | comi | abri |", "| tu | falaste | comeste | abriste |", "| ele | falou | comeu | abriu |", "| nós | falámos | comemos | abrimos |", "| eles | falaram | comeram | abriram |"],
+          "approfondi": ["## Une particularité européenne", "Au Portugal, on écrit **falámos** (passé) avec accent, distinct de **falamos** (présent).", "## Irréguliers fréquents", "- *ser / ir* : fui, foste, foi, fomos, foram", "- *ter* : tive, tiveste, teve, tivemos, tiveram", "- *fazer* : fiz, fizeste, fez, fizemos, fizeram"],
+          "keyPoints": ["Action terminée → pretérito perfeito.", "falámos (passé) ≠ falamos (présent).", "ser et ir partagent la même forme : fui."],
+          "visuals": [{ "type": "timeline", "title": "Des actions terminées", "params": { "lang": "pt-PT", "items": [
+            { "label": "No ano passado", "at": 15, "example": "No ano passado fui ao Algarve.", "translation": "L’an dernier je suis allé(e) en Algarve." },
+            { "label": "Na semana passada", "at": 30, "example": "Na semana passada comemos bacalhau.", "translation": "La semaine dernière nous avons mangé de la morue." },
+            { "label": "Ontem", "at": 42, "example": "Ontem falei com o meu vizinho.", "translation": "Hier j’ai parlé à mon voisin." }
+          ] } }],
+          "quiz": [
+            { "id": "q11", "q": "*Ontem nós ___ com o professor.* (falar, Portugal)", "ok": "falámos", "no": ["falamos", "falaram"], "why": "L’accent marque le passé en portugais européen." },
+            { "id": "q12", "q": "*Ela ___ ao mercado.* (ir)", "ok": "foi", "no": ["fui", "vai"], "why": "ele/ela → foi." },
+            { "id": "q13", "q": "*Tu ___ o jantar?* (fazer)", "ok": "fizeste", "no": ["fizeste-te", "fez"], "why": "tu → fizeste." }
+          ]
+        },
+        {
+          "id": "l2", "title": "O pretérito imperfeito", "duration": 10,
+          "essentiel": ["## Le décor et les habitudes", "- *Quando era criança, brincava na rua.* Quand j’étais enfant, je jouais dans la rue.", "- Verbes en -ar : **-ava** (*falava*)", "- Verbes en -er / -ir : **-ia** (*comia, abria*)", "Irréguliers principaux : *ser → era*, *ter → tinha*, *vir → vinha*, *pôr → punha*."],
+          "approfondi": ["## La politesse", "Au Portugal, l’imparfait adoucit une demande : *Queria um café.* *Podia ajudar-me?*", "Il remplace aussi souvent le conditionnel à l’oral : *Gostava de ir.* (J’aimerais y aller.)", "## Action en cours", "*estar a* + infinitif est la forme européenne : *Estava a ler quando ligaste.*"],
+          "keyPoints": ["-ava / -ia.", "Habitude ou décor → imparfait.", "estar a + infinitif (Portugal)."],
+          "visuals": [{ "type": "timeline", "title": "Décor contre événement", "params": { "lang": "pt-PT", "items": [
+            { "label": "Habitude", "at": 8, "to": 40, "example": "Antigamente morava no campo.", "translation": "Autrefois j’habitais à la campagne." },
+            { "label": "Action en cours", "at": 25, "to": 42, "example": "Estava a dormir.", "translation": "J’étais en train de dormir." },
+            { "label": "Événement", "at": 36, "example": "O telefone tocou.", "translation": "Le téléphone a sonné.", "note": "pretérito perfeito" }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "*Quando era pequeno, ___ muito.* (brincar)", "ok": "brincava", "no": ["brinquei", "brinco"], "why": "Habitude passée." },
+            { "id": "q22", "q": "« J’étais en train de lire » au Portugal :", "ok": "Estava a ler.", "no": ["Estava lendo.", "Estava de ler."], "why": "*Estava lendo* est surtout brésilien." },
+            { "id": "q23", "q": "Imparfait de *ter* (eu) :", "ok": "tinha", "no": ["tive", "tenho"], "why": "*tive* est le passé simple." }
+          ]
+        },
+        {
+          "id": "l3", "title": "Placer les pronoms : ênclise et próclise", "duration": 11,
+          "essentiel": ["## Règle de base au Portugal", "Dans une phrase affirmative, le pronom suit le verbe : *Vi-o ontem.* (Je l’ai vu hier.) *Ela telefonou-me.*", "Certains mots l’attirent **devant** le verbe : *não, nunca, já, também, só, que, quando*, les mots interrogatifs.", "- *Não o vi.*", "- *Já me disseste.*", "- *Quem te disse?*"],
+          "approfondi": ["## Formes qui changent", "Après une forme en -r, -s ou -z, les pronoms o/a deviennent **-lo / -la** : *fazer + o → fazê-lo*, *comes + a → come-la*.", "Après une nasale (-m, -ão), ils deviennent **-no / -na** : *viram + o → viram-no*.", "## Mésoclise", "Au futur et au conditionnel, à l’écrit soutenu : *dir-te-ei* (je te dirai)."],
+          "keyPoints": ["Affirmative : verbe-pronom.", "não, já, que… → pronom devant.", "-r/-s/-z + o → -lo."],
+          "visuals": [{ "type": "builder", "title": "Le pronom qui change de place", "params": { "lang": "pt-PT", "states": [
+            { "label": "Affirmative : après", "tokens": [{ "id": "v", "text": "Disse", "role": "verbe" }, { "id": "p", "text": "-me", "role": "pronom" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il m’a tout dit." },
+            { "label": "Avec não : devant", "tokens": [{ "id": "n", "text": "Não", "role": "attracteur" }, { "id": "p", "text": "me", "role": "pronom" }, { "id": "v", "text": "disse", "role": "verbe" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il ne m’a pas tout dit." },
+            { "label": "Avec já : devant", "tokens": [{ "id": "j", "text": "Já", "role": "attracteur" }, { "id": "p", "text": "me", "role": "pronom" }, { "id": "v", "text": "disse", "role": "verbe" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il m’a déjà tout dit." }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "Phrase correcte au Portugal :", "ok": "Não me lembro.", "no": ["Não lembro-me.", "Me não lembro."], "why": "*não* attire le pronom." },
+            { "id": "q32", "q": "*Quero ver + o* donne :", "ok": "vê-lo", "no": ["ver-o", "ver-no"], "why": "Le -r tombe, le pronom devient -lo." },
+            { "id": "q33", "q": "*Eles chamaram + a* donne :", "ok": "chamaram-na", "no": ["chamaram-a", "chamaram-la"], "why": "Après une nasale : -na." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "*Ontem eu ___ cedo.* (chegar)", "ok": "cheguei", "no": ["chegei", "chegava"], "why": "g → gu devant e." },
+        { "id": "e2", "q": "*Antigamente eles ___ aqui.* (viver)", "ok": "viviam", "no": ["viveram", "vivem"], "why": "Habitude passée." },
+        { "id": "e3", "q": "*Nós ___ um bom filme ontem.* (ver)", "ok": "vimos", "no": ["vemos", "viemos"], "why": "*viemos* vient de *vir*." },
+        { "id": "e4", "q": "Phrase correcte :", "ok": "Ela ajudou-me.", "no": ["Ela me ajudou.", "Me ela ajudou."], "why": "Ênclise en phrase affirmative au Portugal." },
+        { "id": "e5", "q": "« Quand m’as-tu vu ? »", "ok": "Quando me viste?", "no": ["Quando viste-me?", "Quando viste mim?"], "why": "*Quando* interrogatif : próclise." },
+        { "id": "e6", "q": "Demande polie :", "ok": "Podia dizer-me as horas?", "no": ["Diz as horas!", "Quero as horas."], "why": "L’imparfait adoucit la demande." }
+      ]
+    },
+    { "id": "m2", "title": "Faire des projets", "summary": "Futur avec ir, conditionnel.", "lessons": [] },
+    { "id": "m3", "title": "Donner des consignes", "summary": "Impératif et santé.", "lessons": [] },
+    { "id": "m4", "title": "Por ou para ?", "summary": "Prépositions et contractions.", "lessons": [] },
+    { "id": "m5", "title": "La vie au Portugal", "summary": "Logement, administration, travail.", "lessons": [] }
+  ]
+}

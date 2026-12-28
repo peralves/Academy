@@ -1,0 +1,71 @@
+{
+  "title": "Anglais — raconter et échanger",
+  "description": "Maîtriser les temps du passé pour raconter avec précision.",
+  "modules": [
+    {
+      "id": "m1", "title": "Parler du passé", "summary": "Prétérit, present perfect et prétérit continu.",
+      "lessons": [
+        {
+          "id": "l1", "title": "Le prétérit simple", "duration": 10,
+          "essentiel": ["## Une action terminée, à un moment passé", "Verbes réguliers : **-ed** (*worked, played*). Verbes irréguliers à apprendre : *go → went*, *see → saw*, *buy → bought*.", "- *I visited Rome last year.*", "- *Did you see the film?*", "- *I didn’t go.*", "Avec **did**, le verbe revient à sa base."],
+          "approfondi": ["## Prononcer -ed", "- /t/ après un son sourd : *worked*", "- /d/ après un son sonore : *played*", "- /ɪd/ après t ou d : *wanted*", "Les marqueurs typiques sont *yesterday*, *last week*, *in 2019*, *two days ago*."],
+          "keyPoints": ["Moment passé précis → prétérit.", "did + base verbale pour question et négation."],
+          "visuals": [{ "type": "timeline", "title": "Des points dans le passé", "params": { "lang": "en-GB", "items": [
+            { "label": "Il y a longtemps", "at": 10, "example": "I was born in June.", "translation": "Je suis né(e) en juin." },
+            { "label": "L’an dernier", "at": 25, "example": "We moved to Nantes last year.", "translation": "Nous avons déménagé à Nantes l’an dernier." },
+            { "label": "Hier", "at": 42, "example": "I bought a new bike yesterday.", "translation": "J’ai acheté un vélo hier." }
+          ] } }],
+          "quiz": [
+            { "id": "q11", "q": "Prétérit de *buy* :", "ok": "bought", "no": ["buyed", "brought"], "why": "*brought* est le passé de *bring* (apporter)." },
+            { "id": "q12", "q": "*Did you ___ him yesterday?*", "ok": "see", "no": ["saw", "seen"], "why": "Après *did*, base verbale." },
+            { "id": "q13", "q": "Quel *-ed* se prononce /ɪd/ ?", "ok": "wanted", "no": ["worked", "played"], "why": "Après un t, on ajoute une syllabe." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Le present perfect", "duration": 10,
+          "essentiel": ["## Un passé relié au présent", "Forme : **have / has + participe passé**.", "- Expérience : *I have been to Japan.*", "- Résultat visible : *She has lost her keys.*", "- Situation qui continue : *I have lived here for five years.*", "Si la date est précisée, on repasse au prétérit."],
+          "approfondi": ["## for, since, ago", "- **for** + durée : *for three weeks*", "- **since** + point de départ : *since Monday*", "- **ago** + prétérit : *I arrived three weeks ago*", "*gone* ou *been* ? *He has gone to Paris* (il y est) ; *He has been to Paris* (il y est allé et revenu)."],
+          "keyPoints": ["have/has + participe passé.", "for = durée, since = point de départ.", "Date précise → prétérit."],
+          "visuals": [{ "type": "timeline", "title": "Du passé jusqu’à maintenant", "params": { "lang": "en-GB", "items": [
+            { "label": "Prétérit : terminé", "at": 20, "example": "I lived in Lyon in 2018.", "translation": "J’ai habité à Lyon en 2018.", "note": "c’est fini et daté" },
+            { "label": "Present perfect : continue", "at": 20, "to": 50, "example": "I have lived here since 2020.", "translation": "J’habite ici depuis 2020." },
+            { "label": "Present perfect : résultat", "at": 40, "to": 50, "example": "I have just finished.", "translation": "Je viens de finir." }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "*I have known her ___ ten years.*", "ok": "for", "no": ["since", "ago"], "why": "Dix ans est une durée." },
+            { "id": "q22", "q": "Phrase correcte :", "ok": "I saw him yesterday.", "no": ["I have seen him yesterday.", "I have saw him yesterday."], "why": "*yesterday* impose le prétérit." },
+            { "id": "q23", "q": "*She has ___ to London* (elle n’est pas revenue) :", "ok": "gone", "no": ["been", "went"], "why": "*gone* : partie et toujours là-bas." }
+          ]
+        },
+        {
+          "id": "l3", "title": "Le prétérit continu", "duration": 9,
+          "essentiel": ["## Le décor d’une histoire", "Forme : **was / were + verbe-ing**.", "- *At 8 pm I was cooking.*", "- *I was reading when the phone rang.*", "L’action longue est au continu, l’action qui l’interrompt au prétérit simple."],
+          "approfondi": ["## while et when", "**while** introduce souvent l’action longue : *While I was sleeping, it snowed.* Deux actions simultanées prennent toutes deux le continu : *She was working while he was cooking.*", "> Les verbes d’état (*know, like, want*) ne se mettent généralement pas en -ing."],
+          "keyPoints": ["was/were + -ing.", "Action longue interrompue : continu + prétérit."],
+          "visuals": [{ "type": "builder", "title": "Construire le décor et l’événement", "params": { "lang": "en-GB", "states": [
+            { "label": "Action longue", "tokens": [{ "id": "a", "text": "I", "role": "sujet" }, { "id": "b", "text": "was reading", "role": "continu" }], "translation": "Je lisais." },
+            { "label": "Interruption", "tokens": [{ "id": "a", "text": "I", "role": "sujet" }, { "id": "b", "text": "was reading", "role": "continu" }, { "id": "c", "text": "when", "role": "lien" }, { "id": "d", "text": "you called.", "role": "prétérit" }], "translation": "Je lisais quand tu as appelé." },
+            { "label": "Ordre inversé", "tokens": [{ "id": "c", "text": "When", "role": "lien" }, { "id": "d", "text": "you called,", "role": "prétérit" }, { "id": "a", "text": "I", "role": "sujet" }, { "id": "b", "text": "was reading.", "role": "continu" }], "translation": "Quand tu as appelé, je lisais." }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "*They ___ TV when I arrived.*", "ok": "were watching", "no": ["watched", "was watching"], "why": "Action en cours : were + -ing." },
+            { "id": "q32", "q": "*I was walking when it ___ to rain.*", "ok": "started", "no": ["was starting", "has started"], "why": "L’événement soudain est au prétérit simple." },
+            { "id": "q33", "q": "Quel verbe évite la forme en -ing ?", "ok": "know", "no": ["run", "cook"], "why": "*know* décrit un état." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "Prétérit de *go* :", "ok": "went", "no": ["gone", "goed"], "why": "go, went, gone." },
+        { "id": "e2", "q": "*___ you ever eaten sushi?*", "ok": "Have", "no": ["Did", "Are"], "why": "*ever* + participe : present perfect." },
+        { "id": "e3", "q": "*He left two hours ___.*", "ok": "ago", "no": ["since", "for"], "why": "*ago* accompagne le prétérit." },
+        { "id": "e4", "q": "*While I ___, someone knocked.*", "ok": "was showering", "no": ["have showered", "am showering"], "why": "Action longue dans le passé." },
+        { "id": "e5", "q": "*We have been friends ___ school.*", "ok": "since", "no": ["for", "during"], "why": "Point de départ." },
+        { "id": "e6", "q": "*I didn’t ___ the bus.*", "ok": "take", "no": ["took", "taken"], "why": "Base verbale après *didn’t*." }
+      ]
+    },
+    { "id": "m2", "title": "Se projeter", "summary": "will, going to, présent continu à valeur future.", "lessons": [] },
+    { "id": "m3", "title": "Hypothèses", "summary": "Conditionnels 0, 1 et 2.", "lessons": [] },
+    { "id": "m4", "title": "Au travail", "summary": "Réunions, courriels, appels.", "lessons": [] },
+    { "id": "m5", "title": "Rapporter des paroles", "summary": "Discours indirect.", "lessons": [] }
+  ]
+}

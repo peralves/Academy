@@ -1,0 +1,72 @@
+{
+  "title": "Portugais — primeiros passos",
+  "description": "Saluer, commander au café et décrire ses activités, au Portugal.",
+  "modules": [
+    {
+      "id": "m1", "title": "Premiers pas", "summary": "Salutations, au café, verbes en -ar.",
+      "lessons": [
+        {
+          "id": "l1", "title": "Saluer et se présenter (ser)", "duration": 8,
+          "essentiel": ["## Saluer", "- *Bom dia* (le matin), *Boa tarde* (l’après-midi), *Boa noite* (le soir).", "- *Olá* : salut. *Adeus* : au revoir.", "- *Obrigado* (dit un homme), *Obrigada* (dit une femme) : merci.", "## Le verbe *ser*", "| Personne | ser |", "|---|---|", "| eu | sou |", "| tu | és |", "| ele / ela / você | é |", "| nós | somos |", "| eles / elas / vocês | são |"],
+          "approfondi": ["## Tu ou você ?", "Au Portugal, **tu** s’emploie avec les proches. Pour vouvoyer, on utilise souvent la 3e personne sans pronom, ou *o senhor* / *a senhora*. Dire *você* directement peut paraître abrupt.", "## Se présenter", "*Chamo-me Alex.* (Je m’appelle Alex.) *Sou de França.* *Muito prazer.* (Enchanté.)", "> Au Portugal le pronom se place après le verbe avec un trait d’union : *chamo-me*."],
+          "keyPoints": ["Bom dia / Boa tarde / Boa noite.", "obrigado (homme), obrigada (femme).", "eu sou, tu és, ele é."],
+          "visuals": [{ "type": "timeline", "title": "Saluer au fil de la journée", "params": { "lang": "pt-PT", "items": [
+            { "label": "Matin", "at": 10, "to": 30, "example": "Bom dia!", "translation": "Bonjour !" },
+            { "label": "Après-midi", "at": 40, "to": 65, "example": "Boa tarde!", "translation": "Bon après-midi !" },
+            { "label": "Soir et nuit", "at": 75, "to": 92, "example": "Boa noite!", "translation": "Bonsoir ! / Bonne nuit !" }
+          ] } }],
+          "quiz": [
+            { "id": "q11", "q": "Une femme remercie en disant :", "ok": "Obrigada", "no": ["Obrigado", "Olá"], "why": "Le mot s’accorde avec la personne qui parle." },
+            { "id": "q12", "q": "*Nós ___ franceses.*", "ok": "somos", "no": ["são", "sou"], "why": "nós → somos." },
+            { "id": "q13", "q": "« Je m’appelle Ana » au Portugal :", "ok": "Chamo-me Ana.", "no": ["Me chamo Ana.", "Eu chama Ana."], "why": "En portugais européen, le pronom suit le verbe." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Au café : articles et commande", "duration": 9,
+          "essentiel": ["## Les articles", "| | masculin | féminin |", "|---|---|---|", "| le / la | o | a |", "| un / une | um | uma |", "## Commander", "- *Queria um café, por favor.* Je voudrais un café.", "- *Quanto é?* C’est combien ?"],
+          "approfondi": ["## Le vocabulaire de Lisbonne", "- *uma bica* : un expresso (à Lisbonne ; à Porto on dit *um cimbalino* ou simplement *um café*)", "- *uma meia de leite* : un café au lait en tasse", "- *um galão* : café au lait dans un grand verre", "- *o pequeno-almoço* : le petit-déjeuner", "- *a casa de banho* : les toilettes"],
+          "keyPoints": ["o/a = le/la, um/uma = un/une.", "*Queria…* pour commander poliment."],
+          "visuals": [{ "type": "scene", "title": "Sur le comptoir", "params": { "lang": "pt-PT", "items": [
+            { "icon": "☕", "word": "um café", "translation": "un café" }, { "icon": "🥛", "word": "o leite", "translation": "le lait" },
+            { "icon": "🍞", "word": "o pão", "translation": "le pain" }, { "icon": "🧀", "word": "o queijo", "translation": "le fromage" },
+            { "icon": "🍊", "word": "um sumo de laranja", "translation": "un jus d’orange" }, { "icon": "💧", "word": "uma água", "translation": "une eau" },
+            { "icon": "🥮", "word": "um pastel de nata", "translation": "un flan pâtissier portugais" }, { "icon": "🧾", "word": "a conta", "translation": "l’addition" }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "*___ conta, por favor.*", "ok": "A", "no": ["O", "Um"], "why": "*conta* est féminin." },
+            { "id": "q22", "q": "Au Portugal, le jus se dit :", "ok": "sumo", "no": ["suco", "molho"], "why": "*suco* est le mot brésilien ; *molho* est une sauce." },
+            { "id": "q23", "q": "*o pequeno-almoço* est :", "ok": "le petit-déjeuner", "no": ["le déjeuner léger", "le goûter"], "why": "Le déjeuner se dit *o almoço*." }
+          ]
+        },
+        {
+          "id": "l3", "title": "Les verbes en -ar au présent", "duration": 10,
+          "essentiel": ["## Le modèle *falar* (parler)", "| Personne | falar |", "|---|---|", "| eu | falo |", "| tu | falas |", "| ele / ela | fala |", "| nós | falamos |", "| eles / elas | falam |", "Le pronom sujet est souvent omis : *Falo português.*"],
+          "approfondi": ["## Mêmes terminaisons", "*morar* (habiter), *trabalhar* (travailler), *gostar de* (aimer), *estudar* (étudier).", "*gostar* demande **de** : *Gosto de música.* Avec l’article : *Gosto do café* (de + o).", "Négation : **não** devant le verbe : *Não falo alemão.*"],
+          "keyPoints": ["-o, -as, -a, -amos, -am.", "gostar de.", "não + verbe."],
+          "visuals": [{ "type": "builder", "title": "Affirmer puis nier", "params": { "lang": "pt-PT", "states": [
+            { "label": "Affirmation", "tokens": [{ "id": "v", "text": "Falo", "role": "verbe (je)" }, { "id": "o", "text": "português.", "role": "complément" }], "translation": "Je parle portugais." },
+            { "label": "Négation", "tokens": [{ "id": "n", "text": "Não", "role": "négation" }, { "id": "v", "text": "falo", "role": "verbe (je)" }, { "id": "o", "text": "português.", "role": "complément" }], "translation": "Je ne parle pas portugais." },
+            { "label": "Question", "tokens": [{ "id": "v", "text": "Falas", "role": "verbe (tu)" }, { "id": "o", "text": "português?", "role": "complément" }], "translation": "Tu parles portugais ?" }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "*Tu ___ em Lisboa?* (morar)", "ok": "moras", "no": ["mora", "moro"], "why": "tu → -as." },
+            { "id": "q32", "q": "*Gosto ___ Porto.*", "ok": "do", "no": ["o", "no"], "why": "gostar de + o = do." },
+            { "id": "q33", "q": "*Eles ___ muito.* (trabalhar)", "ok": "trabalham", "no": ["trabalhamos", "trabalha"], "why": "eles → -am." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "On salue à 9 h par :", "ok": "Bom dia", "no": ["Boa noite", "Boa tarde"], "why": "*Bom dia* le matin." },
+        { "id": "e2", "q": "*Eu ___ de França.*", "ok": "sou", "no": ["és", "é"], "why": "eu → sou." },
+        { "id": "e3", "q": "*___ água, por favor.* (une)", "ok": "Uma", "no": ["Um", "O"], "why": "*água* est féminin." },
+        { "id": "e4", "q": "« C’est combien ? » :", "ok": "Quanto é?", "no": ["Onde é?", "Quem é?"], "why": "*onde* = où, *quem* = qui." },
+        { "id": "e5", "q": "*Nós ___ francês.* (falar)", "ok": "falamos", "no": ["falam", "falo"], "why": "nós → -amos." },
+        { "id": "e6", "q": "*a casa de banho* désigne :", "ok": "les toilettes", "no": ["la maison de vacances", "la piscine"], "why": "Expression courante au Portugal." }
+      ]
+    },
+    { "id": "m2", "title": "La famille et la maison", "summary": "Possessifs, estar, prépositions.", "lessons": [] },
+    { "id": "m3", "title": "En ville", "summary": "Demander son chemin, verbe ir, transports.", "lessons": [] },
+    { "id": "m4", "title": "Le temps qui passe", "summary": "Heures, jours, verbes en -er et -ir.", "lessons": [] },
+    { "id": "m5", "title": "À table", "summary": "Au restaurant, goûts et préférences.", "lessons": [] }
+  ]
+}

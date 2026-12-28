@@ -1,0 +1,74 @@
+{
+  "title": "Électronique — systèmes embarqués",
+  "description": "Acquérir, communiquer et réagir en temps réel.",
+  "modules": [
+    {
+      "id": "m1", "title": "Du capteur au microcontrôleur", "summary": "Conversion analogique-numérique, bus I²C, interruptions.",
+      "lessons": [
+        {
+          "id": "l1", "title": "Conversion analogique-numérique", "duration": 12,
+          "essentiel": ["## Découper en niveaux et en instants", "Un CAN de **n bits** dispose de 2ⁿ niveaux. Sa résolution (pas) vaut **Vref / 2ⁿ**.", "10 bits sous 5 V : 1024 niveaux, pas d’environ 4,9 mV.", "**Shannon** : échantillonner à plus de deux fois la fréquence maximale du signal."],
+          "approfondi": ["## Ce qui limite la précision", "- La qualité de la référence de tension, souvent plus que le nombre de bits.", "- Le **repliement** : un filtre passe-bas avant le CAN supprime les fréquences trop élevées.", "- Le bruit : moyenner 4ᵏ mesures peut apporter k bits, si le bruit est suffisant et aléatoire.", "- L’impédance de la source : sur beaucoup de microcontrôleurs, rester sous environ 10 kΩ."],
+          "keyPoints": ["Pas = Vref / 2ⁿ.", "fe > 2 × fmax.", "Filtre anti-repliement avant le CAN."],
+          "visuals": [{ "type": "signal", "title": "Effet de la résolution", "params": { "mode": "adc" } }],
+          "quiz": [
+            { "id": "q11", "q": "Combien de niveaux pour 12 bits ?", "ok": "4096", "no": ["1200", "1024"], "why": "2¹² = 4096." },
+            { "id": "q12", "q": "Signal jusqu’à 1 kHz : fréquence d’échantillonnage ?", "ok": "plus de 2 kHz", "no": ["exactement 500 Hz", "1 kHz suffit"], "why": "Théorème de Shannon." },
+            { "id": "q13", "q": "Un filtre anti-repliement est :", "ok": "un passe-bas avant le CAN", "no": ["un passe-haut après le CAN", "un amplificateur de sortie"], "why": "Il faut agir avant l’échantillonnage." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Le bus I²C", "duration": 12,
+          "essentiel": ["## Deux fils, plusieurs composants", "- **SDA** : données. **SCL** : horloge.", "- Sorties à drain ouvert : des **résistances de tirage** (souvent 4,7 kΩ) sont nécessaires.", "- Chaque esclave a une adresse sur 7 bits.", "Échange : départ, adresse + lecture/écriture, accusé de réception (ACK), données, arrêt."],
+          "approfondi": ["## Débits et pièges", "100 kHz (standard), 400 kHz (rapide). La capacité du câblage limite la longueur : l’I²C est fait pour quelques dizaines de centimètres.", "Deux capteurs à la même adresse entrent en conflit : changer une broche d’adresse ou utiliser un multiplexeur.", "Mélanger 3,3 V et 5 V demande un adaptateur de niveaux."],
+          "keyPoints": ["SDA + SCL + tirages.", "Adresse 7 bits, ACK.", "Courtes distances."],
+          "visuals": [{ "type": "flow", "title": "Lire un capteur de température", "params": { "nodes": [
+            { "id": "m", "icon": "🧠", "label": "Maître" }, { "id": "bus", "icon": "🛤️", "label": "Bus SDA/SCL" }, { "id": "s", "icon": "🌡️", "label": "Capteur 0x48" }
+          ], "steps": [
+            { "from": "m", "to": "bus", "message": "START", "text": "SDA descend pendant que SCL reste haut : condition de départ." },
+            { "from": "m", "to": "s", "message": "0x48 + W", "text": "Le maître appelle le capteur en écriture." },
+            { "from": "s", "to": "m", "message": "ACK", "text": "Le capteur répond présent." },
+            { "from": "m", "to": "s", "message": "registre 0x00", "text": "Le maître indique le registre à lire, puis relance en lecture." },
+            { "from": "s", "to": "m", "message": "données", "text": "Le capteur envoie les octets de température." },
+            { "from": "m", "to": "bus", "message": "STOP", "text": "Le maître libère le bus." }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "Sans résistances de tirage, le bus :", "ok": "ne fonctionne pas de façon fiable", "no": ["va deux fois plus vite", "consomme le capteur"], "why": "Les sorties ne savent que tirer vers le bas." },
+            { "id": "q22", "q": "Combien de fils de signal ?", "ok": "2", "no": ["1", "4"], "why": "SDA et SCL, plus la masse commune." },
+            { "id": "q23", "q": "Qui génère l’horloge ?", "ok": "le maître", "no": ["chaque esclave à tour de rôle", "la résistance de tirage"], "why": "Le maître rythme SCL (un esclave peut la maintenir basse pour patienter)." }
+          ]
+        },
+        {
+          "id": "l3", "title": "Interruptions et anti-rebond", "duration": 12,
+          "essentiel": ["## Réagir sans attendre", "Une **interruption** suspend le programme pour exécuter une courte routine.", "Règles : routine brève, variables partagées **volatile**, pas de `delay()`.", "Un bouton mécanique **rebondit** quelques millisecondes : on ignore les fronts trop rapprochés."],
+          "approfondi": ["## Accès atomique", "Sur un microcontrôleur 8 bits, lire une variable de plusieurs octets modifiée par une interruption peut donner une valeur incohérente : désactiver brièvement les interruptions pendant la copie.", "Anti-rebond matériel possible : réseau RC suivi d’une bascule de Schmitt."],
+          "keyPoints": ["Routine courte.", "volatile pour les variables partagées.", "Filtrer les rebonds."],
+          "visuals": [{ "type": "steps", "title": "Un appui avec anti-rebond", "params": { "code": ["volatile bool appui = false;", "volatile unsigned long dernier = 0;", "void surAppui() {", "  unsigned long t = millis();", "  if (t - dernier > 30) appui = true;", "  dernier = t;", "}", "void loop() {", "  if (appui) { appui = false; basculer(); }", "}"], "steps": [
+            { "line": 3, "text": "Le bouton est pressé : la routine d’interruption démarre.", "vars": { "t": 1000, "dernier": 0 } },
+            { "line": 5, "text": "Plus de 30 ms depuis le dernier front : appui accepté.", "vars": { "appui": "true" } },
+            { "line": 3, "text": "Rebond 2 ms plus tard : la routine redémarre.", "vars": { "t": 1002, "dernier": 1000 } },
+            { "line": 5, "text": "Seulement 2 ms d’écart : ignoré.", "vars": { "appui": "true" } },
+            { "line": 9, "text": "La boucle principale traite l’appui une seule fois.", "vars": { "appui": "false" } }
+          ] } }],
+          "quiz": [
+            { "id": "q31", "q": "Le mot-clé *volatile* indique que la variable :", "ok": "peut changer hors du flux normal", "no": ["est effacée à chaque boucle", "est stockée en flash"], "why": "Le compilateur doit la relire à chaque fois." },
+            { "id": "q32", "q": "Dans une routine d’interruption, on évite :", "ok": "les attentes longues", "no": ["d’affecter un booléen", "de lire une broche"], "why": "Elle bloque le reste du programme." },
+            { "id": "q33", "q": "Le rebond est :", "ok": "une série de contacts rapides à l’appui", "no": ["une surtension secteur", "un défaut du compilateur"], "why": "Phénomène mécanique." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "Pas d’un CAN 10 bits sous 3,3 V :", "ok": "environ 3,2 mV", "no": ["environ 33 mV", "environ 0,3 mV"], "why": "3,3 / 1024." },
+        { "id": "e2", "q": "Échantillonner trop lentement provoque :", "ok": "du repliement", "no": ["une saturation", "un court-circuit"], "why": "De fausses fréquences apparaissent." },
+        { "id": "e3", "q": "Les adresses I²C standard font :", "ok": "7 bits", "no": ["16 bits", "32 bits"], "why": "Jusqu’à 128 combinaisons, certaines réservées." },
+        { "id": "e4", "q": "Après chaque octet, le récepteur envoie :", "ok": "un ACK ou NACK", "no": ["un STOP", "son adresse"], "why": "Accusé de réception." },
+        { "id": "e5", "q": "Une variable *long* partagée sur 8 bits doit être lue :", "ok": "interruptions brièvement désactivées", "no": ["avec delay() avant", "deux fois plus vite"], "why": "Éviter une lecture à moitié mise à jour." },
+        { "id": "e6", "q": "Anti-rebond matériel :", "ok": "RC et bascule de Schmitt", "no": ["diode de roue libre", "quartz"], "why": "Le filtre lisse, la bascule redonne un front net." }
+      ]
+    },
+    { "id": "m2", "title": "UART et SPI", "summary": "Liaisons série et débits élevés.", "lessons": [] },
+    { "id": "m3", "title": "Basse consommation", "summary": "Modes de veille et budget d’énergie.", "lessons": [] },
+    { "id": "m4", "title": "Temps réel", "summary": "Tâches, priorités, FreeRTOS.", "lessons": [] },
+    { "id": "m5", "title": "Conception de carte", "summary": "Plans de masse, CEM, tests.", "lessons": [] }
+  ]
+}

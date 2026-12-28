@@ -1,0 +1,66 @@
+{
+  "title": "Électronique — composants et signaux",
+  "description": "Temporiser, commuter et piloter la puissance.",
+  "modules": [
+    {
+      "id": "m1", "title": "Commander et temporiser", "summary": "Condensateur, transistor et PWM.",
+      "lessons": [
+        {
+          "id": "l1", "title": "Le condensateur et la constante RC", "duration": 11,
+          "essentiel": ["## Un petit réservoir", "Un condensateur stocke des charges. Capacité en farads (F), en pratique µF, nF, pF.", "Chargé à travers une résistance, il monte progressivement.", "**τ = R × C** (secondes)", "- après τ : 63 % de la tension", "- après 5 τ : pratiquement chargé"],
+          "approfondi": ["## Usages", "- **Découplage** : 100 nF au plus près de l’alimentation de chaque circuit intégré.", "- **Lissage** après un redresseur.", "- **Filtre passe-bas** : fréquence de coupure f = 1 / (2πRC).", "Les condensateurs électrolytiques sont polarisés et ont une tension maximale à respecter. Un gros condensateur peut rester chargé après coupure."],
+          "keyPoints": ["τ = R × C.", "63 % à τ, chargé à 5 τ.", "Électrolytique : respecter la polarité."],
+          "visuals": [{ "type": "signal", "title": "Courbe de charge", "params": { "mode": "rc" } }],
+          "quiz": [
+            { "id": "q11", "q": "R = 10 kΩ, C = 100 µF : τ = ?", "ok": "1 s", "no": ["0,1 s", "10 s"], "why": "10 000 × 0,0001 = 1." },
+            { "id": "q12", "q": "À t = τ, le condensateur est chargé à environ :", "ok": "63 %", "no": ["50 %", "100 %"], "why": "1 − 1/e ≈ 0,63." },
+            { "id": "q13", "q": "Un condensateur de découplage se place :", "ok": "près des broches d’alimentation du circuit", "no": ["n’importe où", "en série avec l’alimentation"], "why": "Il fournit localement les pointes de courant." }
+          ]
+        },
+        {
+          "id": "l2", "title": "Le transistor en interrupteur", "duration": 12,
+          "essentiel": ["## Un petit courant en commande un grand", "Une sortie de microcontrôleur fournit peu de courant. Le transistor sert d’intermédiaire.", "- **NPN bipolaire** : base, collecteur, émetteur.", "- Toujours une résistance sur la base (souvent 1 kΩ).", "- Charge inductive (moteur, relais) : **diode de roue libre** obligatoire."],
+          "approfondi": ["## Bipolaire ou MOSFET ?", "Le MOSFET se commande en tension et chauffe peu pour les forts courants. Choisir un modèle *logic level* pour 3,3 ou 5 V, et ajouter une résistance de rappel (10 kΩ) sur la grille.", "## Dimensionner la base", "Pour saturer : Ib ≈ Ic / 10. Avec Ic = 100 mA, Ib = 10 mA : R = (5 − 0,7) / 0,01 = 430 Ω.", "La masse du microcontrôleur et celle de la puissance doivent être reliées."],
+          "keyPoints": ["Résistance de base.", "Diode de roue libre sur les bobines.", "Masses communes."],
+          "visuals": [{ "type": "flow", "title": "De la broche au moteur", "params": { "nodes": [
+            { "id": "mcu", "icon": "🧠", "label": "Microcontrôleur" }, { "id": "r", "icon": "〰️", "label": "Résistance" }, { "id": "t", "icon": "🔀", "label": "Transistor" }, { "id": "m", "icon": "⚙️", "label": "Moteur" }
+          ], "steps": [
+            { "from": "mcu", "to": "r", "message": "5 V", "text": "La broche passe à l’état haut." },
+            { "from": "r", "to": "t", "message": "≈ 4 mA", "text": "Un petit courant entre dans la base, limité par la résistance." },
+            { "from": "t", "to": "m", "message": "≈ 200 mA", "text": "Le transistor conduit : le moteur reçoit le courant de sa propre alimentation." },
+            { "from": "m", "to": "t", "message": "surtension", "text": "À la coupure, la bobine renvoie une surtension : la diode de roue libre l’absorbe." }
+          ] } }],
+          "quiz": [
+            { "id": "q21", "q": "La diode de roue libre protège contre :", "ok": "la surtension à la coupure d’une bobine", "no": ["l’inversion des piles", "l’électricité statique du boîtier"], "why": "L’inductance s’oppose à la variation du courant." },
+            { "id": "q22", "q": "Pourquoi ne pas brancher un moteur sur une broche ?", "ok": "Elle ne fournit pas assez de courant", "no": ["La tension est trop élevée", "Le moteur ne tourne qu’en alternatif"], "why": "Une broche délivre quelques dizaines de mA au maximum." },
+            { "id": "q23", "q": "Un MOSFET se commande principalement par :", "ok": "la tension de grille", "no": ["un fort courant de grille", "la lumière"], "why": "La grille est isolée." }
+          ]
+        },
+        {
+          "id": "l3", "title": "La PWM (modulation de largeur d’impulsion)", "duration": 9,
+          "essentiel": ["## Faire « à moitié » avec du tout ou rien", "La sortie bascule très vite entre 0 et 5 V. La part du temps passée à l’état haut est le **rapport cyclique**.", "**U moyenne = rapport cyclique × U**", "Usages : luminosité d’une LED, vitesse d’un moteur, position d’un servomoteur."],
+          "approfondi": ["## Sur Arduino", "```", "analogWrite(9, 128); // environ 50 %", "```", "La valeur va de 0 à 255. La fréquence par défaut sur un Uno est d’environ 490 Hz (980 Hz sur les broches 5 et 6).", "Un servomoteur attend une impulsion de 1 à 2 ms répétée toutes les 20 ms : la largeur code l’angle."],
+          "keyPoints": ["Rapport cyclique = temps haut / période.", "analogWrite : 0 à 255."],
+          "visuals": [{ "type": "signal", "title": "Réglez le rapport cyclique", "params": { "mode": "pwm" } }],
+          "quiz": [
+            { "id": "q31", "q": "25 % de rapport cyclique sur 5 V donne une moyenne de :", "ok": "1,25 V", "no": ["2,5 V", "4 V"], "why": "0,25 × 5." },
+            { "id": "q32", "q": "analogWrite(9, 255) correspond à :", "ok": "100 %", "no": ["50 %", "25 %"], "why": "255 est le maximum." },
+            { "id": "q33", "q": "La PWM est un signal :", "ok": "numérique à deux niveaux", "no": ["sinusoïdal", "continu variable"], "why": "Seule la durée de chaque niveau change." }
+          ]
+        }
+      ],
+      "exam": [
+        { "id": "e1", "q": "τ pour 1 kΩ et 1000 µF :", "ok": "1 s", "no": ["1 ms", "1000 s"], "why": "1000 × 0,001." },
+        { "id": "e2", "q": "Valeur typique de découplage :", "ok": "100 nF", "no": ["100 F", "1 pF"], "why": "Valeur usuelle en céramique." },
+        { "id": "e3", "q": "Les trois bornes d’un MOSFET :", "ok": "grille, drain, source", "no": ["base, collecteur, émetteur", "anode, cathode, gâchette"], "why": "Base/collecteur/émetteur : bipolaire." },
+        { "id": "e4", "q": "Un relais sans diode de roue libre risque de :", "ok": "détruire le transistor", "no": ["consommer moins", "inverser la tension d’alimentation durablement"], "why": "Surtension à la coupure." },
+        { "id": "e5", "q": "Pour environ 75 %, analogWrite vaut :", "ok": "191", "no": ["75", "750"], "why": "0,75 × 255." },
+        { "id": "e6", "q": "Un condensateur électrolytique :", "ok": "a un sens de branchement", "no": ["est toujours non polarisé", "ne stocke pas d’énergie"], "why": "Monté à l’envers, il peut éclater." }
+      ]
+    },
+    { "id": "m2", "title": "Alimentations", "summary": "Régulateurs linéaires et à découpage.", "lessons": [] },
+    { "id": "m3", "title": "Amplificateurs opérationnels", "summary": "Comparateur, suiveur, gain.", "lessons": [] },
+    { "id": "m4", "title": "Capteurs", "summary": "Température, lumière, distance.", "lessons": [] },
+    { "id": "m5", "title": "Du montage au circuit imprimé", "summary": "Schéma et routage avec KiCad.", "lessons": [] }
+  ]
+}
