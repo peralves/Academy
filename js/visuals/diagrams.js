@@ -2,39 +2,38 @@
 import { h, s, player, slider, loop, reducedMotion } from './core.js';
 
 export function flow(el, { nodes, steps }) {
-  const W = 640, gap = W / nodes.length, y = 62;
-  const x = Object.fromEntries(nodes.map((n, i) => [n.id, gap * i + gap / 2]));
-  const svg = s('svg', { viewBox: `0 0 ${W} 150`, role: 'img', 'aria-label': 'Schéma des échanges' });
-  svg.append(s('line', { x1: x[nodes[0].id], x2: x[nodes.at(-1).id], y1: y, y2: y, class: 'wire' }));
-  const boxes = {};
-  for (const n of nodes) {
-    boxes[n.id] = s('g', { class: 'node' },
-      s('circle', { cx: x[n.id], cy: y, r: 36 }),
-      s('text', { x: x[n.id], y: y + 10, class: 'icon' }, n.icon),
-      s('text', { x: x[n.id], y: y + 62, class: 'label' }, n.label));
-    svg.append(boxes[n.id]);
-  }
-  const dot = s('circle', { r: 9, cy: y - 44, class: 'packet' });
-  const msg = s('text', { y: 12, class: 'label strong' });
-  svg.append(dot, msg);
+  // Centre de chaque élément, en % de la largeur.
+  const at = Object.fromEntries(nodes.map((n, i) => [n.id, ((i + 0.5) / nodes.length) * 100]));
+  const boxes = Object.fromEntries(nodes.map(n => [n.id, h('div', { class: 'flow-node' },
+    h('span', { class: 'flow-icon', 'aria-hidden': 'true' }, n.icon), h('span', { class: 'flow-label' }, n.label))]));
+  const bubble = h('span', { class: 'flow-bubble' });
+  const dot = h('span', { class: 'flow-dot' });
+  const track = h('div', { class: 'flow-track' }, Object.values(boxes));
+  track.style.setProperty('--n', nodes.length);
   const text = h('p', { class: 'caption' });
   let anim = 0;
+  // La bulle se décale d'autant qu'elle avance : elle ne sort jamais du cadre.
+  const place = percent => {
+    bubble.style.left = `${percent}%`;
+    bubble.style.transform = `translateX(-${percent}%)`;
+    dot.style.left = `${percent}%`;
+  };
   const p = player(steps.length, i => {
     const st = steps[i];
-    for (const [id, g] of Object.entries(boxes)) g.classList.toggle('active', id === st.from || id === st.to);
+    for (const [id, box] of Object.entries(boxes)) box.classList.toggle('active', id === st.from || id === st.to);
     text.textContent = st.text;
-    msg.textContent = st.message ?? '';
-    msg.setAttribute('x', Math.min(W - 90, Math.max(90, (x[st.from] + x[st.to]) / 2)));
+    bubble.textContent = st.message ?? '';
+    bubble.hidden = !st.message;
     cancelAnimationFrame(anim);
     const start = performance.now(), duration = reducedMotion() ? 0 : 900;
     const move = now => {
-      const k = duration ? Math.min(1, (now - start) / duration) : 1;
-      dot.setAttribute('cx', x[st.from] + (x[st.to] - x[st.from]) * k);
+      const k = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
+      place(at[st.from] + (at[st.to] - at[st.from]) * k);
       if (k < 1) anim = requestAnimationFrame(move);
     };
     move(start);
   }, { delay: 3200 });
-  el.append(svg, text, p.bar);
+  el.append(h('div', { class: 'flow' }, h('div', { class: 'flow-lane' }, bubble, dot), track), text, p.bar);
   return () => { p.stop(); cancelAnimationFrame(anim); };
 }
 

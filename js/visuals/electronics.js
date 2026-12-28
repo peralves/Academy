@@ -11,6 +11,12 @@ function battery(x, y) {
     s('text', { x: x + 28, y: y - 4, class: 'label start' }, '+'));
 }
 
+function uprightResistor(x, y, label) {
+  return s('g', {},
+    s('rect', { x: x - 13, y: y - 34, width: 26, height: 68, rx: 4, class: 'part-box' }),
+    s('text', { x: x - 20, y: y + 5, class: 'label end' }, label));
+}
+
 function resistor(x, y, label) {
   return s('g', {},
     s('rect', { x: x - 34, y: y - 13, width: 68, height: 26, rx: 4, class: 'part-box' }),
@@ -47,7 +53,7 @@ export function circuit(el, { mode }) {
     svg.append(led, s('path', { d: 'M376 103 L404 103 L390 127 Z', class: 'part-box' }), s('line', { x1: 376, x2: 404, y1: 127, y2: 127, class: 'part thick' }), s('text', { x: 350, y: 120, class: 'label' }, 'LED'));
   }
   if (mode === 'series') { add(resistor(150, 40, 'R1')); add(resistor(300, 40, 'R2')); }
-  if (mode === 'parallel') { add(resistor(230, 115, 'R1')); add(resistor(390, 115, 'R2')); }
+  if (mode === 'parallel') { add(uprightResistor(230, 115, 'R1')); add(uprightResistor(390, 115, 'R2')); }
   const setLabel = (i, text) => { labels[i].querySelector('text').textContent = text; };
 
   function update() {

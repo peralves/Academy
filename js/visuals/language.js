@@ -1,32 +1,24 @@
 // Illustrations pour les langues : frise des temps, scène de vocabulaire, phrase mobile.
-import { h, s, player, speak, reducedMotion } from './core.js';
+import { h, player, speak, reducedMotion } from './core.js';
 
 export function timeline(el, { items, lang = 'en-GB' }) {
-  const W = 600, X = at => 30 + (at / 100) * (W - 60);
-  const svg = s('svg', { viewBox: `0 0 ${W} 120`, role: 'img', 'aria-label': 'Frise du temps' });
-  svg.append(
-    s('line', { x1: 20, x2: W - 20, y1: 70, y2: 70, class: 'wire' }),
-    s('path', { d: `M${W - 20} 62 l14 8 -14 8z`, class: 'arrow' }),
-    s('line', { x1: X(50), x2: X(50), y1: 30, y2: 96, class: 'now' }),
-    s('text', { x: X(50), y: 114, class: 'label' }, 'maintenant'),
-    s('text', { x: X(8), y: 114, class: 'label' }, 'passé'),
-    s('text', { x: X(92), y: 114, class: 'label' }, 'futur'));
-  const span = s('rect', { y: 58, height: 24, rx: 12, class: 'span' });
-  svg.append(span);
+  const span = h('span', { class: 'tl-span' });
+  const track = h('div', { class: 'tl', role: 'img', 'aria-label': 'Frise du temps' },
+    h('div', { class: 'tl-track' }, span, h('span', { class: 'tl-now' })),
+    h('div', { class: 'tl-legend' }, h('span', {}, 'passé'), h('span', {}, 'maintenant'), h('span', {}, 'futur')));
   const sentence = h('p', { class: 'example', lang });
   const translation = h('p', { class: 'caption' });
   const tag = h('strong', {});
   const listen = h('button', { type: 'button', class: 'btn small ghost', onclick: () => speak(sentence.textContent, lang) }, '🔊 Écouter');
   const p = player(items.length, i => {
     const it = items[i];
-    const from = X(it.at) - 12, to = X(it.to ?? it.at) + 12;
-    span.style.x = `${from}px`;
-    span.style.width = `${to - from}px`;
+    span.style.left = `${it.at}%`;
+    span.style.width = `${(it.to ?? it.at) - it.at}%`;
     tag.textContent = it.label;
     sentence.textContent = it.example;
     translation.textContent = [it.translation, it.note].filter(Boolean).join(' — ');
   }, { delay: 3800 });
-  el.append(svg, tag, sentence, translation, listen, p.bar);
+  el.append(track, tag, sentence, translation, listen, p.bar);
   return p.stop;
 }
 
@@ -62,6 +54,7 @@ export function builder(el, { lang, states }) {
       chip.children[1].textContent = t.role ?? '';
       return chip;
     });
+    chips.forEach(chip => chip.getAnimations().forEach(a => a.cancel()));
     line.replaceChildren(...nodes);
     tag.textContent = st.label;
     translation.textContent = st.translation ?? '';

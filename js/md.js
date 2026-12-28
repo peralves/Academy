@@ -17,7 +17,6 @@ export function markdown(source) {
   const lines = (Array.isArray(source) ? source.join('\n') : String(source ?? '')).split('\n');
   const out = [];
   let i = 0;
-  const isBlockStart = l => /^(#{2,4} |- |\d+\. |\||```|> )/.test(l);
   const cells = l => l.replace(/^\||\|$/g, '').split('|').map(c => inline(c.trim()));
   while (i < lines.length) {
     const line = lines[i];
@@ -54,9 +53,9 @@ export function markdown(source) {
       out.push(`<${tag}>${items.map(t => `<li>${inline(t)}</li>`).join('')}</${tag}>`);
       continue;
     }
-    const para = [line];
-    for (i++; i < lines.length && lines[i].trim() && !isBlockStart(lines[i]); i++) para.push(lines[i]);
-    out.push(`<p>${inline(para.join(' '))}</p>`);
+    // Chaque ligne du contenu est un paragraphe.
+    out.push(`<p>${inline(line)}</p>`);
+    i++;
   }
   return out.join('\n');
 }

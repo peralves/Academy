@@ -2,8 +2,8 @@
   "levels": { "debutant": "Débutant", "intermediaire": "Intermédiaire", "avance": "Avancé" },
   "categories": [
     { "id": "langues", "name": "Langues", "icon": "🌍", "subjects": [
-      { "id": "anglais", "name": "Anglais", "icon": "🇬🇧", "description": "Comprendre et parler au quotidien.", "levels": ["debutant", "intermediaire", "avance"] },
-      { "id": "portugais", "name": "Portugais", "icon": "🇵🇹", "description": "Portugais européen, celui du Portugal.", "levels": ["debutant", "intermediaire", "avance"] }
+      { "id": "anglais", "name": "Anglais", "icon": "EN", "description": "Comprendre et parler au quotidien.", "levels": ["debutant", "intermediaire", "avance"] },
+      { "id": "portugais", "name": "Portugais", "icon": "PT", "description": "Portugais européen, celui du Portugal.", "levels": ["debutant", "intermediaire", "avance"] }
     ] },
     { "id": "electronique", "name": "Électronique", "icon": "⚡", "subjects": [
       { "id": "electronique", "name": "Électronique", "icon": "🔌", "description": "Des lois de base aux montages avec microcontrôleur.", "levels": ["debutant", "intermediaire", "avance"] }
