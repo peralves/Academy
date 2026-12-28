@@ -3,69 +3,489 @@
   "description": "Raconter au passé et placer correctement les pronoms.",
   "modules": [
     {
-      "id": "m1", "title": "Raconter", "summary": "Passé simple, imparfait et place des pronoms.",
+      "id": "m1",
+      "title": "Raconter",
+      "summary": "Passé simple, imparfait et place des pronoms.",
       "lessons": [
         {
-          "id": "l1", "title": "O pretérito perfeito simples", "duration": 10,
-          "essentiel": ["## Une action achevée", "Il correspond souvent au passé composé français : *Ontem falei com ela.* (Hier j’ai parlé avec elle.)", "| | falar | comer | abrir |", "|---|---|---|---|", "| eu | falei | comi | abri |", "| tu | falaste | comeste | abriste |", "| ele | falou | comeu | abriu |", "| nós | falámos | comemos | abrimos |", "| eles | falaram | comeram | abriram |"],
-          "approfondi": ["## Une particularité européenne", "Au Portugal, on écrit **falámos** (passé) avec accent, distinct de **falamos** (présent).", "## Irréguliers fréquents", "- *ser / ir* : fui, foste, foi, fomos, foram", "- *ter* : tive, tiveste, teve, tivemos, tiveram", "- *fazer* : fiz, fizeste, fez, fizemos, fizeram"],
-          "keyPoints": ["Action terminée → pretérito perfeito.", "falámos (passé) ≠ falamos (présent).", "ser et ir partagent la même forme : fui."],
-          "visuals": [{ "type": "timeline", "title": "Des actions terminées", "params": { "lang": "pt-PT", "items": [
-            { "label": "No ano passado", "at": 15, "example": "No ano passado fui ao Algarve.", "translation": "L’an dernier je suis allé(e) en Algarve." },
-            { "label": "Na semana passada", "at": 30, "example": "Na semana passada comemos bacalhau.", "translation": "La semaine dernière nous avons mangé de la morue." },
-            { "label": "Ontem", "at": 42, "example": "Ontem falei com o meu vizinho.", "translation": "Hier j’ai parlé à mon voisin." }
-          ] } }],
+          "id": "l1",
+          "title": "O pretérito perfeito simples",
+          "duration": 10,
+          "essentiel": [
+            "## Une action achevée",
+            "Le **pretérito perfeito simples** raconte ce qui est terminé. Il traduit le plus souvent notre passé composé : *Ontem falei com ela.* (Hier, je lui ai parlé.)",
+            "## Verbes réguliers",
+            "| | falar | comer | abrir |",
+            "|---|---|---|---|",
+            "| eu | falei | comi | abri |",
+            "| tu | falaste | comeste | abriste |",
+            "| ele / ela | falou | comeu | abriu |",
+            "| nós | falámos | comemos | abrimos |",
+            "| eles / elas | falaram | comeram | abriram |",
+            "## Falámos ou falamos ?",
+            "Particularité **européenne** : pour les verbes en -ar, l’accent distingue le passé (**falámos**, voyelle ouverte) du présent (**falamos**).",
+            "- *Ontem nós falámos com o professor.*",
+            "- *Falamos com ele todos os dias.*",
+            "## Ajustements d’orthographe à la 1re personne",
+            "| Verbe | eu | Pourquoi |",
+            "|---|---|---|",
+            "| chegar | cheguei | g → gu pour garder le son |",
+            "| ficar | fiquei | c → qu |",
+            "| começar | comecei | ç → c |",
+            "## Les irréguliers indispensables",
+            "| | ser / ir | ter | fazer | ver | vir |",
+            "|---|---|---|---|---|---|",
+            "| eu | fui | tive | fiz | vi | vim |",
+            "| tu | foste | tiveste | fizeste | viste | vieste |",
+            "| ele | foi | teve | fez | viu | veio |",
+            "| nós | fomos | tivemos | fizemos | vimos | viemos |",
+            "| eles | foram | tiveram | fizeram | viram | vieram |",
+            "*ser* et *ir* ont exactement les mêmes formes : le contexte tranche. *Ela foi ao mercado* (elle est allée), *Ela foi professora* (elle a été).",
+            "Ne confondez pas **vimos** (nous avons vu) et **viemos** (nous sommes venus).",
+            "## Les repères de temps",
+            "*ontem* (hier), *anteontem*, *na semana passada*, *no ano passado*, *há dois dias* (il y a deux jours).",
+            "- *Tu fizeste o jantar?* (C’est toi qui as préparé le dîner ?)"
+          ],
+          "approfondi": [
+            "## Un week-end raconté",
+            "*No sábado fui ao mercado, comprei peixe e encontrei a minha vizinha. Falámos durante uma hora! À noite fizemos um jantar em casa e os meus amigos vieram cá.*",
+            "## Et le passé composé portugais ?",
+            "*tenho falado* ne signifie pas « j’ai parlé », mais une action **répétée** jusqu’à maintenant : *Tenho estudado muito* = j’ai beaucoup étudié ces derniers temps.",
+            "## Questions fréquentes",
+            "*O que fizeste ontem?* (Qu’as-tu fait hier ?) *Já foste a Sintra?* (Es-tu déjà allé à Sintra ?)"
+          ],
+          "keyPoints": [
+            "Action terminée → pretérito perfeito.",
+            "*falámos* (passé) ≠ *falamos* (présent).",
+            "*fui* vaut pour *ser* et *ir* ; *fiz, tive, vi, vim*."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Des actions terminées",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "No ano passado",
+                    "at": 15,
+                    "example": "No ano passado fui ao Algarve.",
+                    "translation": "L’an dernier je suis allé(e) en Algarve."
+                  },
+                  {
+                    "label": "Na semana passada",
+                    "at": 30,
+                    "example": "Na semana passada comemos bacalhau.",
+                    "translation": "La semaine dernière nous avons mangé de la morue."
+                  },
+                  {
+                    "label": "Ontem",
+                    "at": 42,
+                    "example": "Ontem falei com o meu vizinho.",
+                    "translation": "Hier j’ai parlé à mon voisin."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "*Ontem nós ___ com o professor.* (falar, Portugal)", "ok": "falámos", "no": ["falamos", "falaram"], "why": "L’accent marque le passé en portugais européen." },
-            { "id": "q12", "q": "*Ela ___ ao mercado.* (ir)", "ok": "foi", "no": ["fui", "vai"], "why": "ele/ela → foi." },
-            { "id": "q13", "q": "*Tu ___ o jantar?* (fazer)", "ok": "fizeste", "no": ["fizeste-te", "fez"], "why": "tu → fizeste." }
+            {
+              "id": "q11",
+              "q": "*Ontem nós ___ com o professor.* (falar, Portugal)",
+              "ok": "falámos",
+              "no": [
+                "falamos",
+                "falaram"
+              ],
+              "why": "L’accent marque le passé en portugais européen."
+            },
+            {
+              "id": "q12",
+              "q": "*Ela ___ ao mercado.* (ir)",
+              "ok": "foi",
+              "no": [
+                "fui",
+                "vai"
+              ],
+              "why": "ele/ela → foi."
+            },
+            {
+              "id": "q13",
+              "q": "*Tu ___ o jantar?* (fazer)",
+              "ok": "fizeste",
+              "no": [
+                "fizeste-te",
+                "fez"
+              ],
+              "why": "tu → fizeste."
+            }
           ]
         },
         {
-          "id": "l2", "title": "O pretérito imperfeito", "duration": 10,
-          "essentiel": ["## Le décor et les habitudes", "- *Quando era criança, brincava na rua.* Quand j’étais enfant, je jouais dans la rue.", "- Verbes en -ar : **-ava** (*falava*)", "- Verbes en -er / -ir : **-ia** (*comia, abria*)", "Irréguliers principaux : *ser → era*, *ter → tinha*, *vir → vinha*, *pôr → punha*."],
-          "approfondi": ["## La politesse", "Au Portugal, l’imparfait adoucit une demande : *Queria um café.* *Podia ajudar-me?*", "Il remplace aussi souvent le conditionnel à l’oral : *Gostava de ir.* (J’aimerais y aller.)", "## Action en cours", "*estar a* + infinitif est la forme européenne : *Estava a ler quando ligaste.*"],
-          "keyPoints": ["-ava / -ia.", "Habitude ou décor → imparfait.", "estar a + infinitif (Portugal)."],
-          "visuals": [{ "type": "timeline", "title": "Décor contre événement", "params": { "lang": "pt-PT", "items": [
-            { "label": "Habitude", "at": 8, "to": 40, "example": "Antigamente morava no campo.", "translation": "Autrefois j’habitais à la campagne." },
-            { "label": "Action en cours", "at": 25, "to": 42, "example": "Estava a dormir.", "translation": "J’étais en train de dormir." },
-            { "label": "Événement", "at": 36, "example": "O telefone tocou.", "translation": "Le téléphone a sonné.", "note": "pretérito perfeito" }
-          ] } }],
+          "id": "l2",
+          "title": "O pretérito imperfeito",
+          "duration": 9,
+          "essentiel": [
+            "## Le temps du décor",
+            "L’**imparfait** décrit une habitude, une situation ou une action en cours dans le passé.",
+            "## Formation",
+            "| | falar | comer | abrir |",
+            "|---|---|---|---|",
+            "| eu | falava | comia | abria |",
+            "| tu | falavas | comias | abrias |",
+            "| ele | falava | comia | abria |",
+            "| nós | falávamos | comíamos | abríamos |",
+            "| eles | falavam | comiam | abriam |",
+            "## Les quatre irréguliers",
+            "| | ser | ter | vir | pôr |",
+            "|---|---|---|---|---|",
+            "| eu | era | tinha | vinha | punha |",
+            "| nós | éramos | tínhamos | vínhamos | púnhamos |",
+            "| eles | eram | tinham | vinham | punham |",
+            "Ne confondez pas **tinha** (j’avais), **tive** (j’ai eu) et **tenho** (j’ai).",
+            "## Les emplois",
+            "- Habitude : *Quando era pequeno, brincava muito na rua.*",
+            "- Situation : *Antigamente eles viviam aqui.*",
+            "- Âge et heure : *Tinha dez anos. Eram três horas.*",
+            "## Imparfait et passé simple ensemble",
+            "*Estava em casa quando o telefone tocou.* L’imparfait pose le cadre, le perfeito marque l’événement.",
+            "## « Être en train de »",
+            "Au Portugal : **estar a + infinitif**.",
+            "- *Estava a ler.* (J’étais en train de lire.)",
+            "- *Estavas a dormir?*",
+            "La forme *estava lendo* est surtout brésilienne.",
+            "## L’imparfait de politesse",
+            "Très courant pour adoucir une demande, là où le français met le conditionnel :",
+            "- *Queria um café.* (Je voudrais un café.)",
+            "- *Podia dizer-me as horas?* (Pourriez-vous me donner l’heure ?)",
+            "- *Gostava de ir.* (J’aimerais y aller.)"
+          ],
+          "approfondi": [
+            "## Souvenirs",
+            "*Os meus avós tinham uma casa perto de Braga. No verão íamos lá todos os anos. A minha avó fazia sopa e nós brincávamos no jardim.*",
+            "## Le verbe ir à l’imparfait",
+            "*ia, ias, ia, íamos, iam* : il est régulier en apparence mais très court.",
+            "## Costumar",
+            "*costumar + infinitif* exprime l’habitude : *Costumava acordar cedo.* (J’avais l’habitude de me lever tôt.)"
+          ],
+          "keyPoints": [
+            "-ava (verbes en -ar), -ia (-er et -ir).",
+            "*era, tinha, vinha, punha*.",
+            "*estar a* + infinitif.",
+            "*Podia…?* : demande polie."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Décor contre événement",
+              "params": {
+                "lang": "pt-PT",
+                "items": [
+                  {
+                    "label": "Habitude",
+                    "at": 8,
+                    "to": 40,
+                    "example": "Antigamente morava no campo.",
+                    "translation": "Autrefois j’habitais à la campagne."
+                  },
+                  {
+                    "label": "Action en cours",
+                    "at": 25,
+                    "to": 42,
+                    "example": "Estava a dormir.",
+                    "translation": "J’étais en train de dormir."
+                  },
+                  {
+                    "label": "Événement",
+                    "at": 36,
+                    "example": "O telefone tocou.",
+                    "translation": "Le téléphone a sonné.",
+                    "note": "pretérito perfeito"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "*Quando era pequeno, ___ muito.* (brincar)", "ok": "brincava", "no": ["brinquei", "brinco"], "why": "Habitude passée." },
-            { "id": "q22", "q": "« J’étais en train de lire » au Portugal :", "ok": "Estava a ler.", "no": ["Estava lendo.", "Estava de ler."], "why": "*Estava lendo* est surtout brésilien." },
-            { "id": "q23", "q": "Imparfait de *ter* (eu) :", "ok": "tinha", "no": ["tive", "tenho"], "why": "*tive* est le passé simple." }
+            {
+              "id": "q21",
+              "q": "*Quando era pequeno, ___ muito.* (brincar)",
+              "ok": "brincava",
+              "no": [
+                "brinquei",
+                "brinco"
+              ],
+              "why": "Habitude passée."
+            },
+            {
+              "id": "q22",
+              "q": "« J’étais en train de lire » au Portugal :",
+              "ok": "Estava a ler.",
+              "no": [
+                "Estava lendo.",
+                "Estava de ler."
+              ],
+              "why": "*Estava lendo* est surtout brésilien."
+            },
+            {
+              "id": "q23",
+              "q": "Imparfait de *ter* (eu) :",
+              "ok": "tinha",
+              "no": [
+                "tive",
+                "tenho"
+              ],
+              "why": "*tive* est le passé simple."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Placer les pronoms : ênclise et próclise", "duration": 11,
-          "essentiel": ["## Règle de base au Portugal", "Dans une phrase affirmative, le pronom suit le verbe : *Vi-o ontem.* (Je l’ai vu hier.) *Ela telefonou-me.*", "Certains mots l’attirent **devant** le verbe : *não, nunca, já, também, só, que, quando*, les mots interrogatifs.", "- *Não o vi.*", "- *Já me disseste.*", "- *Quem te disse?*"],
-          "approfondi": ["## Formes qui changent", "Après une forme en -r, -s ou -z, les pronoms o/a deviennent **-lo / -la** : *fazer + o → fazê-lo*, *comes + a → come-la*.", "Après une nasale (-m, -ão), ils deviennent **-no / -na** : *viram + o → viram-no*.", "## Mésoclise", "Au futur et au conditionnel, à l’écrit soutenu : *dir-te-ei* (je te dirai)."],
-          "keyPoints": ["Affirmative : verbe-pronom.", "não, já, que… → pronom devant.", "-r/-s/-z + o → -lo."],
-          "visuals": [{ "type": "builder", "title": "Le pronom qui change de place", "params": { "lang": "pt-PT", "states": [
-            { "label": "Affirmative : après", "tokens": [{ "id": "v", "text": "Disse", "role": "verbe" }, { "id": "p", "text": "-me", "role": "pronom" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il m’a tout dit." },
-            { "label": "Avec não : devant", "tokens": [{ "id": "n", "text": "Não", "role": "attracteur" }, { "id": "p", "text": "me", "role": "pronom" }, { "id": "v", "text": "disse", "role": "verbe" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il ne m’a pas tout dit." },
-            { "label": "Avec já : devant", "tokens": [{ "id": "j", "text": "Já", "role": "attracteur" }, { "id": "p", "text": "me", "role": "pronom" }, { "id": "v", "text": "disse", "role": "verbe" }, { "id": "o", "text": "tudo.", "role": "complément" }], "translation": "Il m’a déjà tout dit." }
-          ] } }],
+          "id": "l3",
+          "title": "Placer les pronoms : ênclise et próclise",
+          "duration": 9,
+          "essentiel": [
+            "## La grande différence avec le français",
+            "En portugais européen, les pronoms (*me, te, se, o, a, lhe, nos*) se placent **après** le verbe dans une phrase affirmative simple, avec un trait d’union. C’est l’**ênclise**.",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| Vi-o ontem. | Je l’ai vu hier. |",
+            "| Ela ajudou-me. | Elle m’a aidé. |",
+            "| Disse-lhe tudo. | Je lui ai tout dit. |",
+            "## Les mots qui attirent le pronom",
+            "Certains mots font passer le pronom **devant** le verbe (**próclise**) :",
+            "| Famille | Mots | Exemple |",
+            "|---|---|---|",
+            "| Négation | não, nunca, ninguém | Não me lembro. |",
+            "| Adverbes | já, também, só, ainda, sempre | Já me disseste. |",
+            "| Interrogatifs | quem, quando, onde, porque | Quando me viste? |",
+            "| Subordonnants | que, se, quando, porque | Acho que me viu. |",
+            "## Les pronoms o, a, os, as changent de forme",
+            "| Le verbe se termine par | Forme | Exemple |",
+            "|---|---|---|",
+            "| une voyelle | -o, -a | comprei-o |",
+            "| **-r, -s, -z** (la consonne tombe) | **-lo, -la** | ver + o → vê-lo ; comes + a → come-la |",
+            "| **une nasale** (-m, -ão, -õe) | **-no, -na** | chamaram + a → chamaram-na |",
+            "Après la chute du -r, un accent peut apparaître : *falar + o → falá-lo*, *fazer + o → fazê-lo*, *ver + o → vê-lo*.",
+            "## Avec deux verbes",
+            "*Quero vê-lo* est le plus naturel. Avec une négation, on peut aussi dire *Não o quero ver.*"
+          ],
+          "approfondi": [
+            "## La mésoclise",
+            "Au futur et au conditionnel, à l’écrit soutenu, le pronom se glisse **au milieu** du verbe : *dir-te-ei* (je te dirai), *far-se-ia* (cela se ferait). À l’oral, on préfère *vou dizer-te*.",
+            "## Pronoms combinés",
+            "*me + o = mo*, *te + o = to*, *lhe + o = lho* : *Dá-mo.* (Donne-le-moi.)",
+            "## Comparaison avec le Brésil",
+            "Au Brésil, on dit couramment *Me ajuda*. Au Portugal : *Ajuda-me*."
+          ],
+          "keyPoints": [
+            "Affirmative : verbe-pronom.",
+            "*não, já, que, quando…* : pronom devant.",
+            "-r/-s/-z + o → -lo ; nasale + o → -no."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Le pronom qui change de place",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Affirmative : après",
+                    "tokens": [
+                      {
+                        "id": "v",
+                        "text": "Disse",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "p",
+                        "text": "-me",
+                        "role": "pronom"
+                      },
+                      {
+                        "id": "o",
+                        "text": "tudo.",
+                        "role": "complément"
+                      }
+                    ],
+                    "translation": "Il m’a tout dit."
+                  },
+                  {
+                    "label": "Avec não : devant",
+                    "tokens": [
+                      {
+                        "id": "n",
+                        "text": "Não",
+                        "role": "attracteur"
+                      },
+                      {
+                        "id": "p",
+                        "text": "me",
+                        "role": "pronom"
+                      },
+                      {
+                        "id": "v",
+                        "text": "disse",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "o",
+                        "text": "tudo.",
+                        "role": "complément"
+                      }
+                    ],
+                    "translation": "Il ne m’a pas tout dit."
+                  },
+                  {
+                    "label": "Avec já : devant",
+                    "tokens": [
+                      {
+                        "id": "j",
+                        "text": "Já",
+                        "role": "attracteur"
+                      },
+                      {
+                        "id": "p",
+                        "text": "me",
+                        "role": "pronom"
+                      },
+                      {
+                        "id": "v",
+                        "text": "disse",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "o",
+                        "text": "tudo.",
+                        "role": "complément"
+                      }
+                    ],
+                    "translation": "Il m’a déjà tout dit."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "Phrase correcte au Portugal :", "ok": "Não me lembro.", "no": ["Não lembro-me.", "Me não lembro."], "why": "*não* attire le pronom." },
-            { "id": "q32", "q": "*Quero ver + o* donne :", "ok": "vê-lo", "no": ["ver-o", "ver-no"], "why": "Le -r tombe, le pronom devient -lo." },
-            { "id": "q33", "q": "*Eles chamaram + a* donne :", "ok": "chamaram-na", "no": ["chamaram-a", "chamaram-la"], "why": "Après une nasale : -na." }
+            {
+              "id": "q31",
+              "q": "Phrase correcte au Portugal :",
+              "ok": "Não me lembro.",
+              "no": [
+                "Não lembro-me.",
+                "Me não lembro."
+              ],
+              "why": "*não* attire le pronom."
+            },
+            {
+              "id": "q32",
+              "q": "*Quero ver + o* donne :",
+              "ok": "vê-lo",
+              "no": [
+                "ver-o",
+                "ver-no"
+              ],
+              "why": "Le -r tombe, le pronom devient -lo."
+            },
+            {
+              "id": "q33",
+              "q": "*Eles chamaram + a* donne :",
+              "ok": "chamaram-na",
+              "no": [
+                "chamaram-a",
+                "chamaram-la"
+              ],
+              "why": "Après une nasale : -na."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "*Ontem eu ___ cedo.* (chegar)", "ok": "cheguei", "no": ["chegei", "chegava"], "why": "g → gu devant e." },
-        { "id": "e2", "q": "*Antigamente eles ___ aqui.* (viver)", "ok": "viviam", "no": ["viveram", "vivem"], "why": "Habitude passée." },
-        { "id": "e3", "q": "*Nós ___ um bom filme ontem.* (ver)", "ok": "vimos", "no": ["vemos", "viemos"], "why": "*viemos* vient de *vir*." },
-        { "id": "e4", "q": "Phrase correcte :", "ok": "Ela ajudou-me.", "no": ["Ela me ajudou.", "Me ela ajudou."], "why": "Ênclise en phrase affirmative au Portugal." },
-        { "id": "e5", "q": "« Quand m’as-tu vu ? »", "ok": "Quando me viste?", "no": ["Quando viste-me?", "Quando viste mim?"], "why": "*Quando* interrogatif : próclise." },
-        { "id": "e6", "q": "Demande polie :", "ok": "Podia dizer-me as horas?", "no": ["Diz as horas!", "Quero as horas."], "why": "L’imparfait adoucit la demande." }
+        {
+          "id": "e1",
+          "q": "*Ontem eu ___ cedo.* (chegar)",
+          "ok": "cheguei",
+          "no": [
+            "chegei",
+            "chegava"
+          ],
+          "why": "g → gu devant e."
+        },
+        {
+          "id": "e2",
+          "q": "*Antigamente eles ___ aqui.* (viver)",
+          "ok": "viviam",
+          "no": [
+            "viveram",
+            "vivem"
+          ],
+          "why": "Habitude passée."
+        },
+        {
+          "id": "e3",
+          "q": "*Nós ___ um bom filme ontem.* (ver)",
+          "ok": "vimos",
+          "no": [
+            "vemos",
+            "viemos"
+          ],
+          "why": "*viemos* vient de *vir*."
+        },
+        {
+          "id": "e4",
+          "q": "Phrase correcte :",
+          "ok": "Ela ajudou-me.",
+          "no": [
+            "Ela me ajudou.",
+            "Me ela ajudou."
+          ],
+          "why": "Ênclise en phrase affirmative au Portugal."
+        },
+        {
+          "id": "e5",
+          "q": "« Quand m’as-tu vu ? »",
+          "ok": "Quando me viste?",
+          "no": [
+            "Quando viste-me?",
+            "Quando viste mim?"
+          ],
+          "why": "*Quando* interrogatif : próclise."
+        },
+        {
+          "id": "e6",
+          "q": "Demande polie :",
+          "ok": "Podia dizer-me as horas?",
+          "no": [
+            "Diz as horas!",
+            "Quero as horas."
+          ],
+          "why": "L’imparfait adoucit la demande."
+        }
       ]
     },
-    { "id": "m2", "title": "Faire des projets", "summary": "Futur avec ir, conditionnel.", "lessons": [] },
-    { "id": "m3", "title": "Donner des consignes", "summary": "Impératif et santé.", "lessons": [] },
-    { "id": "m4", "title": "Por ou para ?", "summary": "Prépositions et contractions.", "lessons": [] },
-    { "id": "m5", "title": "La vie au Portugal", "summary": "Logement, administration, travail.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Faire des projets",
+      "summary": "Futur avec ir, conditionnel.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Donner des consignes",
+      "summary": "Impératif et santé.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Por ou para ?",
+      "summary": "Prépositions et contractions.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "La vie au Portugal",
+      "summary": "Logement, administration, travail.",
+      "lessons": []
+    }
   ]
 }

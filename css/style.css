@@ -139,6 +139,11 @@ ul.levels, ul.lessons, ol.modules { list-style: none; margin: 0; padding: 0; }
 .prose { padding: .5rem 1.75rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
 .prose h2 { margin-top: 1.25rem; }
 .prose code, li code, td code, .choice code, legend code, .keypoints code { background: var(--soft); border-radius: 6px; padding: .05rem .4rem; font-size: .9em; }
+fieldset { min-width: 0; }
+.lesson :not(pre) > code, .choice code, legend code { overflow-wrap: anywhere; }
+.choice > * { min-width: 0; overflow-wrap: anywhere; }
+.lesson > * { min-width: 0; }
+.prose h2, .prose h3, .prose h4 { overflow-wrap: anywhere; }
 pre { background: var(--bg); border-radius: 14px; padding: .9rem 1.1rem; overflow-x: auto; }
 pre code { background: none; padding: 0; }
 .note { margin: 1rem 0; padding: .8rem 1.1rem; border-radius: 14px; background: color-mix(in srgb, var(--hot) 15%, transparent); }
@@ -276,7 +281,7 @@ svg text.end { text-anchor: end; }
 .device-icon { font-size: 2.2rem; filter: grayscale(1); opacity: .5; transition: .3s; }
 .device.on { border-color: var(--hot); background: color-mix(in srgb, var(--hot) 15%, transparent); }
 .device.on .device-icon { filter: none; opacity: 1; transform: scale(1.15); }
-.livecode { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.livecode { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .editor { display: grid; font-size: .85rem; color: var(--muted); }
 textarea { width: 100%; font: .85rem/1.5 Consolas, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
 iframe { width: 100%; min-height: 220px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }

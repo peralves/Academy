@@ -15,6 +15,10 @@ L'utilisateur écrit en français et demande les nouveaux cours dans le chat.
 ## Ajouter un sujet
 Ajouter le sujet dans `content/catalog.json`, puis créer un fichier par niveau.
 
+## Qualité des cours
+- Un vrai cours : explications, exemples, tableaux, pièges courants. `essentiel` vise 200 mots ou plus (le validateur refuse sous 120).
+- **Chaque réponse aux quiz et à l’examen doit être enseignée dans `essentiel`**, jamais seulement dans `approfondi`.
+
 ## Format
 Leçon : `id`, `title`, `duration` (minutes), `essentiel` et `approfondi` (tableaux de lignes Markdown), `keyPoints`, `visuals`, `quiz`.
 Question : `{ "id", "q", "ok", "no": [...], "why" }` — `ok` est la bonne réponse ; l'ordre est mélangé à l'affichage.

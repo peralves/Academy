@@ -3,71 +3,524 @@
   "description": "Subjonctifs et infinitif personnel, ce qui distingue un portugais fluide.",
   "modules": [
     {
-      "id": "m1", "title": "Les modes qui nuancent", "summary": "Subjonctif présent, futur du subjonctif, infinitif personnel.",
+      "id": "m1",
+      "title": "Les modes qui nuancent",
+      "summary": "Subjonctif présent, futur du subjonctif, infinitif personnel.",
       "lessons": [
         {
-          "id": "l1", "title": "O presente do conjuntivo", "duration": 11,
-          "essentiel": ["## Souhait, doute, volonté", "- *Espero que estejas bem.*", "- *Talvez ele venha.*", "- *Quero que fales com ela.*", "Formation : radical de la 1re personne du présent + terminaisons « croisées » : -ar → **e** (*fale*), -er/-ir → **a** (*coma, abra*)."],
-          "approfondi": ["## Irréguliers essentiels", "| ser | estar | ir | saber | haver |", "|---|---|---|---|---|", "| seja | esteja | vá | saiba | haja |", "## Conjonctions qui l’imposent", "*embora* (bien que), *para que* (pour que), *antes que* (avant que), *caso* (au cas où)."],
-          "keyPoints": ["-ar → -e ; -er/-ir → -a.", "espero que, talvez, embora + conjuntivo."],
-          "visuals": [{ "type": "builder", "title": "Du fait au souhait", "params": { "lang": "pt-PT", "states": [
-            { "label": "Indicatif : un fait", "tokens": [{ "id": "s", "text": "Ele", "role": "sujet" }, { "id": "v", "text": "vem", "role": "indicatif" }, { "id": "t", "text": "amanhã.", "role": "temps" }], "translation": "Il vient demain." },
-            { "label": "Doute", "tokens": [{ "id": "d", "text": "Talvez", "role": "doute" }, { "id": "s", "text": "ele", "role": "sujet" }, { "id": "v", "text": "venha", "role": "conjuntivo" }, { "id": "t", "text": "amanhã.", "role": "temps" }], "translation": "Peut-être viendra-t-il demain." },
-            { "label": "Souhait", "tokens": [{ "id": "d", "text": "Espero que", "role": "souhait" }, { "id": "s", "text": "ele", "role": "sujet" }, { "id": "v", "text": "venha", "role": "conjuntivo" }, { "id": "t", "text": "amanhã.", "role": "temps" }], "translation": "J’espère qu’il viendra demain." }
-          ] } }],
+          "id": "l1",
+          "title": "O presente do conjuntivo",
+          "duration": 9,
+          "essentiel": [
+            "## Le mode du non-réel",
+            "Le **conjuntivo** (subjonctif) exprime un souhait, un doute, une volonté, une émotion. Le portugais l’emploie davantage que le français, notamment après *talvez*.",
+            "## Formation",
+            "On part de la 1re personne du présent, on retire le **-o**, puis on ajoute les terminaisons « croisées » : les verbes en -ar prennent **e**, ceux en -er et -ir prennent **a**.",
+            "| | falar | comer | partir |",
+            "|---|---|---|---|",
+            "| eu | fale | coma | parta |",
+            "| tu | fales | comas | partas |",
+            "| ele | fale | coma | parta |",
+            "| nós | falemos | comamos | partamos |",
+            "| eles | falem | comam | partam |",
+            "Le radical irrégulier de la 1re personne se conserve : *digo → diga, digas* ; *faço → faça* ; *tenho → tenha* ; *vejo → veja* ; *percebo → perceba, percebam*.",
+            "## Les six irréguliers complets",
+            "| ser | estar | ir | saber | haver | dar |",
+            "|---|---|---|---|---|---|",
+            "| seja | esteja | vá | saiba | haja | dê |",
+            "| sejas | estejas | vás | saibas | hajas | dês |",
+            "## Quand l’employer",
+            "| Déclencheur | Exemple |",
+            "|---|---|",
+            "| espero que | Espero que estejas bem. |",
+            "| quero que | Quero que me digas a verdade. |",
+            "| talvez | Talvez nós partamos amanhã. |",
+            "| embora (bien que) | Embora seja tarde, fico. |",
+            "| para que (pour que) | Falo devagar para que todos percebam. |",
+            "| antes que | Sai antes que chova. |",
+            "| é possível que | É possível que venha. |",
+            "Après une simple affirmation, on garde l’indicatif : *Sei que vem.*"
+          ],
+          "approfondi": [
+            "## Placement de talvez",
+            "*Talvez ele venha* (subjonctif), mais *Ele vem, talvez* (indicatif) : le mode n’est imposé que si *talvez* précède le verbe.",
+            "## L’impératif négatif",
+            "Il utilise le conjuntivo : *Não fales tão alto!* *Não se preocupe.*",
+            "## Souhaits figés",
+            "*Que tenhas um bom dia!* *Oxalá corra tudo bem.* (Pourvu que tout se passe bien.) *Deus te ouça.*"
+          ],
+          "keyPoints": [
+            "-ar → -e ; -er et -ir → -a.",
+            "*espero que, quero que, talvez, embora, para que* + conjuntivo.",
+            "*seja, esteja, vá, saiba, haja, dê*."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Du fait au souhait",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Indicatif : un fait",
+                    "tokens": [
+                      {
+                        "id": "s",
+                        "text": "Ele",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "v",
+                        "text": "vem",
+                        "role": "indicatif"
+                      },
+                      {
+                        "id": "t",
+                        "text": "amanhã.",
+                        "role": "temps"
+                      }
+                    ],
+                    "translation": "Il vient demain."
+                  },
+                  {
+                    "label": "Doute",
+                    "tokens": [
+                      {
+                        "id": "d",
+                        "text": "Talvez",
+                        "role": "doute"
+                      },
+                      {
+                        "id": "s",
+                        "text": "ele",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "v",
+                        "text": "venha",
+                        "role": "conjuntivo"
+                      },
+                      {
+                        "id": "t",
+                        "text": "amanhã.",
+                        "role": "temps"
+                      }
+                    ],
+                    "translation": "Peut-être viendra-t-il demain."
+                  },
+                  {
+                    "label": "Souhait",
+                    "tokens": [
+                      {
+                        "id": "d",
+                        "text": "Espero que",
+                        "role": "souhait"
+                      },
+                      {
+                        "id": "s",
+                        "text": "ele",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "v",
+                        "text": "venha",
+                        "role": "conjuntivo"
+                      },
+                      {
+                        "id": "t",
+                        "text": "amanhã.",
+                        "role": "temps"
+                      }
+                    ],
+                    "translation": "J’espère qu’il viendra demain."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "*Espero que tu ___ bem.* (estar)", "ok": "estejas", "no": ["estás", "esteja"], "why": "tu → estejas." },
-            { "id": "q12", "q": "*Embora ___ tarde, fico.* (ser)", "ok": "seja", "no": ["é", "for"], "why": "*embora* impose le conjuntivo présent." },
-            { "id": "q13", "q": "*Talvez nós ___.* (partir)", "ok": "partamos", "no": ["partimos", "partemos"], "why": "-ir → terminaisons en a." }
+            {
+              "id": "q11",
+              "q": "*Espero que tu ___ bem.* (estar)",
+              "ok": "estejas",
+              "no": [
+                "estás",
+                "esteja"
+              ],
+              "why": "tu → estejas."
+            },
+            {
+              "id": "q12",
+              "q": "*Embora ___ tarde, fico.* (ser)",
+              "ok": "seja",
+              "no": [
+                "é",
+                "for"
+              ],
+              "why": "*embora* impose le conjuntivo présent."
+            },
+            {
+              "id": "q13",
+              "q": "*Talvez nós ___.* (partir)",
+              "ok": "partamos",
+              "no": [
+                "partimos",
+                "partemos"
+              ],
+              "why": "-ir → terminaisons en a."
+            }
           ]
         },
         {
-          "id": "l2", "title": "O futuro do conjuntivo", "duration": 11,
-          "essentiel": ["## Une condition à venir", "Après **quando, se, enquanto, logo que, quem**, quand on parle du futur :", "- *Quando puderes, liga-me.* Quand tu pourras, appelle-moi.", "- *Se fizer sol, vamos à praia.*", "Le français emploie ici le futur ou le présent."],
-          "approfondi": ["## Formation", "On part de la 3e personne du pluriel du pretérito perfeito et on retire **-am** : *fizeram → fizer*, *tiveram → tiver*, *foram → for*, *puderam → puder*.", "Terminaisons : —, -es, —, -mos, -em.", "Expressions figées : *seja como for* (quoi qu’il en soit), *o que vier* (advienne que pourra)."],
-          "keyPoints": ["quando/se + futur → futuro do conjuntivo.", "Base : 3e pers. pluriel du passé sans -am."],
-          "visuals": [{ "type": "steps", "title": "Fabriquer la forme", "params": { "code": ["infinitivo : fazer", "pretérito perfeito, eles : fizeram", "retirer -am : fizer", "eu fizer · tu fizeres · ele fizer", "nós fizermos · eles fizerem", "Quando fizer calor, abrimos as janelas."], "steps": [
-            { "line": 1, "text": "Partons du verbe fazer, irrégulier." },
-            { "line": 2, "text": "On prend la 3e personne du pluriel au passé." },
-            { "line": 3, "text": "On enlève -am : voici la base." },
-            { "line": 4, "text": "Au singulier, seul « tu » ajoute -es." },
-            { "line": 5, "text": "Au pluriel : -mos et -em." },
-            { "line": 6, "text": "Quand il fera chaud, nous ouvrirons les fenêtres." }
-          ] } }],
+          "id": "l2",
+          "title": "O futuro do conjuntivo",
+          "duration": 9,
+          "essentiel": [
+            "## Un temps vivant en portugais",
+            "Le **futuro do conjuntivo** exprime une condition ou un moment **à venir** et incertain. Le français emploie alors le futur ou le présent.",
+            "| Portugais | Français |",
+            "|---|---|",
+            "| Quando puderes, liga-me. | Quand tu pourras, appelle-moi. |",
+            "| Se fizer sol, vamos à praia. | S’il fait beau, nous irons à la plage. |",
+            "## Les mots déclencheurs",
+            "*quando, se, enquanto, logo que, assim que, como, quem, onde, o que*, lorsqu’ils renvoient au futur.",
+            "- *Logo que ele chegar, começamos.*",
+            "- *Se vocês puderem, digam.*",
+            "## Formation",
+            "1. Prendre la 3e personne du pluriel du **pretérito perfeito**.",
+            "2. Retirer **-am**.",
+            "3. Ajouter : rien, **-es**, rien, **-mos**, **-em**.",
+            "| Verbe | eles (passé) | eu / ele | tu | nós | eles |",
+            "|---|---|---|---|---|---|",
+            "| chegar | chegaram | chegar | chegares | chegarmos | chegarem |",
+            "| ter | tiveram | tiver | tiveres | tivermos | tiverem |",
+            "| ir / ser | foram | for | fores | formos | forem |",
+            "| poder | puderam | puder | puderes | pudermos | puderem |",
+            "| fazer | fizeram | fizer | fizeres | fizermos | fizerem |",
+            "| vir | vieram | vier | vieres | viermos | vierem |",
+            "| ver | viram | vir | vires | virmos | virem |",
+            "Pour les verbes réguliers, la forme ressemble à l’infinitif (*chegar*). Pour les irréguliers, elle s’en écarte (*tiver*, *for*).",
+            "## Exemples",
+            "- *Quando tiveres tempo, visita-nos.*",
+            "- *Se eu for a Lisboa, aviso.*",
+            "- *Quem quiser pode sair.*"
+          ],
+          "approfondi": [
+            "## Expressions figées",
+            "- *Seja como for.* (Quoi qu’il en soit.)",
+            "- *O que for, será.* (Advienne que pourra.)",
+            "- *Se Deus quiser.* (Si tout va bien.)",
+            "## Deux « se »",
+            "| Phrase | Temps | Sens |",
+            "|---|---|---|",
+            "| Se puder, vou. | futur du subjonctif | condition possible |",
+            "| Se pudesse, ia. | imparfait du subjonctif | hypothèse irréelle |"
+          ],
+          "keyPoints": [
+            "quando/se + futur → futuro do conjuntivo.",
+            "Base : 3e personne du pluriel du passé sans -am.",
+            "*tiver, for, puder, fizer*."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Fabriquer la forme",
+              "params": {
+                "code": [
+                  "infinitivo : fazer",
+                  "pretérito perfeito, eles : fizeram",
+                  "retirer -am : fizer",
+                  "eu fizer · tu fizeres · ele fizer",
+                  "nós fizermos · eles fizerem",
+                  "Quando fizer calor, abrimos as janelas."
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Partons du verbe fazer, irrégulier."
+                  },
+                  {
+                    "line": 2,
+                    "text": "On prend la 3e personne du pluriel au passé."
+                  },
+                  {
+                    "line": 3,
+                    "text": "On enlève -am : voici la base."
+                  },
+                  {
+                    "line": 4,
+                    "text": "Au singulier, seul « tu » ajoute -es."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Au pluriel : -mos et -em."
+                  },
+                  {
+                    "line": 6,
+                    "text": "Quand il fera chaud, nous ouvrirons les fenêtres."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "*Quando ___ tempo, visita-nos.* (tu, ter)", "ok": "tiveres", "no": ["tens", "tenhas"], "why": "quando + futur : tiveres." },
-            { "id": "q22", "q": "*Se eu ___ a Lisboa, aviso.* (ir)", "ok": "for", "no": ["vá", "vou ir"], "why": "foram → for." },
-            { "id": "q23", "q": "*Seja como ___.*", "ok": "for", "no": ["é", "seja"], "why": "Expression figée." }
+            {
+              "id": "q21",
+              "q": "*Quando ___ tempo, visita-nos.* (tu, ter)",
+              "ok": "tiveres",
+              "no": [
+                "tens",
+                "tenhas"
+              ],
+              "why": "quando + futur : tiveres."
+            },
+            {
+              "id": "q22",
+              "q": "*Se eu ___ a Lisboa, aviso.* (ir)",
+              "ok": "for",
+              "no": [
+                "vá",
+                "vou ir"
+              ],
+              "why": "foram → for."
+            },
+            {
+              "id": "q23",
+              "q": "*Seja como ___.*",
+              "ok": "for",
+              "no": [
+                "é",
+                "seja"
+              ],
+              "why": "Expression figée."
+            }
           ]
         },
         {
-          "id": "l3", "title": "O infinitivo pessoal", "duration": 10,
-          "essentiel": ["## Un infinitif qui se conjugue", "Propre au portugais : *É melhor irmos agora.* (Il vaut mieux que nous y allions.)", "| eu | tu | ele | nós | eles |", "|---|---|---|---|---|", "| falar | falares | falar | falarmos | falarem |", "Il évite une phrase au subjonctif."],
-          "approfondi": ["## Après une préposition", "- *Antes de saíres, fecha a porta.*", "- *Depois de jantarmos, saímos.*", "- *Sem eles saberem.* (sans qu’ils le sachent)", "Il se forme toujours sur l’infinitif, même pour les irréguliers : *fazeres, serem*. Ne pas confondre avec le futur du subjonctif : *fizeres, forem*."],
-          "keyPoints": ["infinitif + -es, -mos, -em.", "Pratique après antes de, depois de, sem, para."],
-          "visuals": [{ "type": "builder", "title": "Remplacer le subjonctif", "params": { "lang": "pt-PT", "states": [
-            { "label": "Avec le conjuntivo", "tokens": [{ "id": "a", "text": "É preciso", "role": "nécessité" }, { "id": "q", "text": "que", "role": "lien" }, { "id": "v", "text": "saiamos", "role": "conjuntivo" }, { "id": "t", "text": "já.", "role": "temps" }], "translation": "Il faut que nous partions tout de suite." },
-            { "label": "Avec l’infinitif personnel", "tokens": [{ "id": "a", "text": "É preciso", "role": "nécessité" }, { "id": "v", "text": "sairmos", "role": "infinitif personnel" }, { "id": "t", "text": "já.", "role": "temps" }], "translation": "Même sens, phrase plus courte." }
-          ] } }],
+          "id": "l3",
+          "title": "O infinitivo pessoal",
+          "duration": 9,
+          "essentiel": [
+            "## Un infinitif qui se conjugue",
+            "L’**infinitivo pessoal** est presque propre au portugais : il indique **qui** fait l’action sans recourir à une phrase conjuguée.",
+            "| Pronom | falar | ser | vir |",
+            "|---|---|---|---|",
+            "| eu | falar | ser | vir |",
+            "| tu | falares | seres | vires |",
+            "| ele | falar | ser | vir |",
+            "| nós | falarmos | sermos | virmos |",
+            "| eles / vocês | falarem | serem | virem |",
+            "Il se forme **toujours sur l’infinitif**, même pour les verbes irréguliers.",
+            "## Les emplois",
+            "Après une expression impersonnelle :",
+            "- *É melhor irmos agora.* (Il vaut mieux que nous y allions.)",
+            "- *É bom vocês estarem cá.* (C’est bien que vous soyez là.)",
+            "Après une préposition :",
+            "- *Antes de saíres, fecha a porta.*",
+            "- *Antes de vires, telefona.*",
+            "- *Depois de comermos, descansámos.*",
+            "- *Saiu sem nós vermos.* (Il est parti sans que nous le voyions.)",
+            "## Ne pas confondre avec le futur du subjonctif",
+            "Pour les verbes réguliers les formes sont identiques ; pour les irréguliers elles diffèrent.",
+            "| Verbe | Infinitif personnel | Futur du subjonctif |",
+            "|---|---|---|",
+            "| vir (venir) | antes de **vires** | quando **vieres** |",
+            "| ver (voir) | sem **vermos** | se **virmos** |",
+            "| estar | por **estarem** | se **estiverem** |",
+            "| fazer | para **fazeres** | quando **fizeres** |",
+            "La règle : après une **préposition**, infinitif personnel ; après **quando** ou **se**, futur du subjonctif."
+          ],
+          "approfondi": [
+            "## Raccourcir une phrase",
+            "*É preciso que saiamos já* = *É preciso sairmos já.* La seconde forme est plus légère.",
+            "## Pour préciser le sujet",
+            "*O professor pediu para os alunos saírem.* Sans la terminaison, on ne saurait pas qui sort.",
+            "## Cause et concession",
+            "*Por sermos amigos, digo-te.* (Parce que nous sommes amis…) *Apesar de estarem cansados, continuaram.*"
+          ],
+          "keyPoints": [
+            "Infinitif + -es, -mos, -em.",
+            "Après *antes de, depois de, sem, para*.",
+            "*vires* (infinitif) ≠ *vieres* (subjonctif futur)."
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "Remplacer le subjonctif",
+              "params": {
+                "lang": "pt-PT",
+                "states": [
+                  {
+                    "label": "Avec le conjuntivo",
+                    "tokens": [
+                      {
+                        "id": "a",
+                        "text": "É preciso",
+                        "role": "nécessité"
+                      },
+                      {
+                        "id": "q",
+                        "text": "que",
+                        "role": "lien"
+                      },
+                      {
+                        "id": "v",
+                        "text": "saiamos",
+                        "role": "conjuntivo"
+                      },
+                      {
+                        "id": "t",
+                        "text": "já.",
+                        "role": "temps"
+                      }
+                    ],
+                    "translation": "Il faut que nous partions tout de suite."
+                  },
+                  {
+                    "label": "Avec l’infinitif personnel",
+                    "tokens": [
+                      {
+                        "id": "a",
+                        "text": "É preciso",
+                        "role": "nécessité"
+                      },
+                      {
+                        "id": "v",
+                        "text": "sairmos",
+                        "role": "infinitif personnel"
+                      },
+                      {
+                        "id": "t",
+                        "text": "já.",
+                        "role": "temps"
+                      }
+                    ],
+                    "translation": "Même sens, phrase plus courte."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "*É bom vocês ___ cá.* (estar)", "ok": "estarem", "no": ["estejam", "estiverem"], "why": "Infinitif personnel : estar + em." },
-            { "id": "q32", "q": "*Antes de ___, telefona.* (tu, vir)", "ok": "vires", "no": ["vieres", "venhas"], "why": "Base : l’infinitif *vir* + es. *vieres* est le futur du subjonctif." },
-            { "id": "q33", "q": "*Depois de ___, descansámos.* (nós, comer)", "ok": "comermos", "no": ["comemos", "comamos"], "why": "infinitif + mos." }
+            {
+              "id": "q31",
+              "q": "*É bom vocês ___ cá.* (estar)",
+              "ok": "estarem",
+              "no": [
+                "estejam",
+                "estiverem"
+              ],
+              "why": "Infinitif personnel : estar + em."
+            },
+            {
+              "id": "q32",
+              "q": "*Antes de ___, telefona.* (tu, vir)",
+              "ok": "vires",
+              "no": [
+                "vieres",
+                "venhas"
+              ],
+              "why": "Base : l’infinitif *vir* + es. *vieres* est le futur du subjonctif."
+            },
+            {
+              "id": "q33",
+              "q": "*Depois de ___, descansámos.* (nós, comer)",
+              "ok": "comermos",
+              "no": [
+                "comemos",
+                "comamos"
+              ],
+              "why": "infinitif + mos."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "*Quero que me ___ a verdade.* (tu, dizer)", "ok": "digas", "no": ["dizes", "disseres"], "why": "Volonté : conjuntivo présent." },
-        { "id": "e2", "q": "*Logo que ele ___, começamos.* (chegar)", "ok": "chegar", "no": ["chegue", "chega"], "why": "*logo que* + futur : futuro do conjuntivo." },
-        { "id": "e3", "q": "*Para que todos ___.* (perceber)", "ok": "percebam", "no": ["percebem", "perceberão"], "why": "*para que* + conjuntivo." },
-        { "id": "e4", "q": "*Se vocês ___, digam.* (poder)", "ok": "puderem", "no": ["possam", "podiam"], "why": "puderam → puder + em." },
-        { "id": "e5", "q": "*Saiu sem nós ___.* (ver)", "ok": "vermos", "no": ["virmos", "vejamos"], "why": "Infinitif personnel de *ver* ; *virmos* serait le futur du subjonctif." },
-        { "id": "e6", "q": "Subjonctif de *saber* (ele) :", "ok": "saiba", "no": ["sabe", "souber"], "why": "Irrégulier." }
+        {
+          "id": "e1",
+          "q": "*Quero que me ___ a verdade.* (tu, dizer)",
+          "ok": "digas",
+          "no": [
+            "dizes",
+            "disseres"
+          ],
+          "why": "Volonté : conjuntivo présent."
+        },
+        {
+          "id": "e2",
+          "q": "*Logo que ele ___, começamos.* (chegar)",
+          "ok": "chegar",
+          "no": [
+            "chegue",
+            "chega"
+          ],
+          "why": "*logo que* + futur : futuro do conjuntivo."
+        },
+        {
+          "id": "e3",
+          "q": "*Para que todos ___.* (perceber)",
+          "ok": "percebam",
+          "no": [
+            "percebem",
+            "perceberão"
+          ],
+          "why": "*para que* + conjuntivo."
+        },
+        {
+          "id": "e4",
+          "q": "*Se vocês ___, digam.* (poder)",
+          "ok": "puderem",
+          "no": [
+            "possam",
+            "podiam"
+          ],
+          "why": "puderam → puder + em."
+        },
+        {
+          "id": "e5",
+          "q": "*Saiu sem nós ___.* (ver)",
+          "ok": "vermos",
+          "no": [
+            "virmos",
+            "vejamos"
+          ],
+          "why": "Infinitif personnel de *ver* ; *virmos* serait le futur du subjonctif."
+        },
+        {
+          "id": "e6",
+          "q": "Subjonctif de *saber* (ele) :",
+          "ok": "saiba",
+          "no": [
+            "sabe",
+            "souber"
+          ],
+          "why": "Irrégulier."
+        }
       ]
     },
-    { "id": "m2", "title": "Hipóteses", "summary": "Imparfait du subjonctif et conditionnel.", "lessons": [] },
-    { "id": "m3", "title": "Expressions idiomatiques", "summary": "Parler comme à Lisbonne et à Porto.", "lessons": [] },
-    { "id": "m4", "title": "Registre soutenu", "summary": "Mésoclise, correspondance formelle.", "lessons": [] },
-    { "id": "m5", "title": "Débattre", "summary": "Connecteurs et discours rapporté.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Hipóteses",
+      "summary": "Imparfait du subjonctif et conditionnel.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Expressions idiomatiques",
+      "summary": "Parler comme à Lisbonne et à Porto.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Registre soutenu",
+      "summary": "Mésoclise, correspondance formelle.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Débattre",
+      "summary": "Connecteurs et discours rapporté.",
+      "lessons": []
+    }
   ]
 }

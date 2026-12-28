@@ -153,7 +153,7 @@ async function lessonPage(id, lessonId) {
         <div class="lesson-head">
           <h1>${esc(lesson.title)}</h1>
           <div class="depth" role="group" aria-label="Longueur de la leçon">
-            <button type="button" data-depth="essentiel">Essentiel</button><button type="button" data-depth="approfondi">Approfondi</button>
+            <button type="button" data-depth="essentiel">Essentiel</button><button type="button" data-depth="approfondi">Cours complet</button>
           </div>
         </div>
         <div class="prose">${markdown(lesson.essentiel)}</div>
@@ -169,13 +169,13 @@ async function lessonPage(id, lessonId) {
     </div>`;
 
   const setDepth = depth => {
-    state.settings.depth = depth;
+    state.settings.detail = depth;
     persist();
     view.querySelector('.deep').hidden = depth !== 'approfondi';
     view.querySelectorAll('[data-depth]').forEach(b => b.setAttribute('aria-pressed', b.dataset.depth === depth));
   };
   view.querySelectorAll('[data-depth]').forEach(b => b.addEventListener('click', () => setDepth(b.dataset.depth)));
-  setDepth(state.settings.depth);
+  setDepth(state.settings.detail);
   const holder = view.querySelector('#visuals');
   cleanups.push(...lesson.visuals.map(v => mountVisual(holder, v)));
   questionSet(view.querySelector('#quiz'), lesson.quiz.map(q => ({ ...q, key: `${id}/${q.id}` })), {

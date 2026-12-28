@@ -3,74 +3,460 @@
   "description": "Comprendre les éléments d’une installation et créer une première automatisation.",
   "modules": [
     {
-      "id": "m1", "title": "Comprendre l’installation", "summary": "Capteurs, box, actionneurs, protocoles et première règle.",
+      "id": "m1",
+      "title": "Comprendre l’installation",
+      "summary": "Capteurs, box, actionneurs, protocoles et première règle.",
       "lessons": [
         {
-          "id": "l1", "title": "Capteurs, box et actionneurs", "duration": 7,
-          "essentiel": ["## Trois rôles", "- Le **capteur** observe : présence, température, ouverture.", "- La **box** (contrôleur) décide selon vos règles.", "- L’**actionneur** agit : prise, ampoule, volet.", "> Sécurité : toute intervention sur le câblage 230 V se fait courant coupé au disjoncteur, et de préférence par un électricien. Les prises et ampoules connectées s’installent sans câblage."],
-          "approfondi": ["## Local ou cloud ?", "Une box **locale** (Home Assistant, Jeedom) continue de fonctionner sans Internet et garde vos données chez vous. Un service **cloud** est plus simple à démarrer, mais dépend du fabricant : s’il ferme, les appareils peuvent perdre des fonctions.", "Commencez petit : une ampoule, un détecteur, une règle."],
-          "keyPoints": ["Capteur observe, box décide, actionneur agit.", "Le local survit à une panne Internet."],
-          "visuals": [{ "type": "flow", "title": "Le trajet d’un message", "params": { "nodes": [
-            { "id": "c", "icon": "👁️", "label": "Détecteur" }, { "id": "b", "icon": "📦", "label": "Box" }, { "id": "a", "icon": "💡", "label": "Lampe" }
-          ], "steps": [
-            { "from": "c", "to": "b", "message": "mouvement", "text": "Le détecteur signale un passage dans le couloir." },
-            { "from": "b", "to": "b", "message": "nuit ?", "text": "La box vérifie la règle : fait-il nuit ?" },
-            { "from": "b", "to": "a", "message": "allumer", "text": "La condition est vraie : elle envoie l’ordre à la lampe." },
-            { "from": "a", "to": "b", "message": "allumée", "text": "La lampe confirme son état." }
-          ] } }],
+          "id": "l1",
+          "title": "Capteurs, box et actionneurs",
+          "duration": 10,
+          "essentiel": [
+            "## Qu’est-ce que la domotique ?",
+            "C’est l’ensemble des techniques qui permettent à la maison de **mesurer**, **décider** et **agir** : allumer une lumière au passage, baisser le chauffage en votre absence, prévenir d’une fuite d’eau.",
+            "## Les trois rôles",
+            "| Rôle | Ce qu’il fait | Exemples |",
+            "|---|---|---|",
+            "| Capteur | observe | détecteur de mouvement, détecteur d’ouverture, thermomètre, détecteur de fuite |",
+            "| Contrôleur (box) | décide selon vos règles | Home Assistant, Jeedom, box du commerce |",
+            "| Actionneur | agit | prise connectée, ampoule, volet, sirène, vanne |",
+            "Certains appareils cumulent les rôles : une prise qui mesure sa consommation est à la fois actionneur et capteur.",
+            "## Le trajet d’une information",
+            "1. Le détecteur signale un mouvement.",
+            "2. La box, qui **exécute les règles**, vérifie les conditions.",
+            "3. Elle envoie un ordre à la lampe.",
+            "4. La lampe confirme son état.",
+            "## Box locale ou service cloud",
+            "| | Locale | Cloud |",
+            "|---|---|---|",
+            "| Sans Internet | fonctionne toujours | souvent en panne |",
+            "| Données | restent chez vous | chez le fabricant |",
+            "| Mise en route | un peu plus technique | très simple |",
+            "| Pérennité | maîtrisée | dépend de l’entreprise |",
+            "## Par où commencer",
+            "Des appareils qui **se branchent** ou se vissent : une prise connectée ou une ampoule n’exige **aucun câblage**. Ajoutez un détecteur, puis une première règle.",
+            "> Sécurité : toute intervention sur un interrupteur mural, une prise encastrée ou le tableau se fait après avoir **coupé le disjoncteur** et **vérifié l’absence de tension** avec un appareil adapté. Éteindre l’interrupteur ne suffit pas. Au moindre doute, faites appel à un électricien."
+          ],
+          "approfondi": [
+            "## Modules encastrés",
+            "Placés derrière un interrupteur, ils gardent la commande murale. Beaucoup demandent un fil neutre : vérifiez avant d’acheter.",
+            "## Puissance maximale",
+            "Une prise connectée a une limite. Un radiateur ou un four peut la dépasser : lisez la fiche technique.",
+            "## Un budget de départ",
+            "Une box, une prise, une ampoule et un détecteur suffisent pour apprendre."
+          ],
+          "keyPoints": [
+            "Capteur observe, box décide, actionneur agit.",
+            "Le local fonctionne sans Internet.",
+            "230 V : disjoncteur coupé et absence de tension vérifiée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le trajet d’un message",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "c",
+                    "icon": "👁️",
+                    "label": "Détecteur"
+                  },
+                  {
+                    "id": "b",
+                    "icon": "📦",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "a",
+                    "icon": "💡",
+                    "label": "Lampe"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "c",
+                    "to": "b",
+                    "message": "mouvement",
+                    "text": "Le détecteur signale un passage dans le couloir."
+                  },
+                  {
+                    "from": "b",
+                    "to": "b",
+                    "message": "nuit ?",
+                    "text": "La box vérifie la règle : fait-il nuit ?"
+                  },
+                  {
+                    "from": "b",
+                    "to": "a",
+                    "message": "allumer",
+                    "text": "La condition est vraie : elle envoie l’ordre à la lampe."
+                  },
+                  {
+                    "from": "a",
+                    "to": "b",
+                    "message": "allumée",
+                    "text": "La lampe confirme son état."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Une prise connectée est :", "ok": "un actionneur", "no": ["un capteur uniquement", "une box"], "why": "Elle agit en coupant ou rétablissant le courant." },
-            { "id": "q12", "q": "Avantage d’une box locale :", "ok": "elle fonctionne sans Internet", "no": ["elle n’a jamais besoin d’alimentation", "elle remplace le disjoncteur"], "why": "Les règles s’exécutent chez vous." },
-            { "id": "q13", "q": "Avant de toucher un interrupteur mural :", "ok": "couper le disjoncteur et vérifier l’absence de tension", "no": ["éteindre seulement l’interrupteur", "porter des chaussettes"], "why": "Un interrupteur éteint ne garantit pas l’absence de tension." }
+            {
+              "id": "q11",
+              "q": "Une prise connectée est :",
+              "ok": "un actionneur",
+              "no": [
+                "un capteur uniquement",
+                "une box"
+              ],
+              "why": "Elle agit en coupant ou rétablissant le courant."
+            },
+            {
+              "id": "q12",
+              "q": "Avantage d’une box locale :",
+              "ok": "elle fonctionne sans Internet",
+              "no": [
+                "elle n’a jamais besoin d’alimentation",
+                "elle remplace le disjoncteur"
+              ],
+              "why": "Les règles s’exécutent chez vous."
+            },
+            {
+              "id": "q13",
+              "q": "Avant de toucher un interrupteur mural :",
+              "ok": "couper le disjoncteur et vérifier l’absence de tension",
+              "no": [
+                "éteindre seulement l’interrupteur",
+                "porter des chaussettes"
+              ],
+              "why": "Un interrupteur éteint ne garantit pas l’absence de tension."
+            }
           ]
         },
         {
-          "id": "l2", "title": "Les protocoles : Wi-Fi, Zigbee, Z-Wave, Matter", "duration": 8,
-          "essentiel": ["## La langue des appareils", "| Protocole | Atout | Limite |", "|---|---|---|", "| Wi-Fi | aucun matériel en plus | consomme beaucoup |", "| Zigbee | sobre, maillé, abordable | il faut un coordinateur |", "| Z-Wave | peu d’interférences | plus cher |", "| Matter | compatibilité entre marques | encore récent |"],
-          "approfondi": ["## Le maillage", "En Zigbee et Z-Wave, les appareils branchés sur secteur relaient les messages : plus il y en a, meilleure est la couverture. Les appareils sur pile ne relaient pas.", "**Matter** est une norme d’application qui circule sur Wi-Fi, Ethernet ou **Thread** (un réseau maillé sobre).", "Zigbee et le Wi-Fi 2,4 GHz partagent la bande : choisir des canaux éloignés."],
-          "keyPoints": ["Zigbee : maillé et sobre.", "Secteur = relais, pile = non.", "Matter vise l’interopérabilité."],
-          "visuals": [{ "type": "flow", "title": "Le réseau maillé", "params": { "nodes": [
-            { "id": "co", "icon": "📦", "label": "Coordinateur" }, { "id": "p", "icon": "🔌", "label": "Prise (relais)" }, { "id": "am", "icon": "💡", "label": "Ampoule (relais)" }, { "id": "s", "icon": "🚪", "label": "Capteur sur pile" }
-          ], "steps": [
-            { "from": "s", "to": "am", "message": "porte ouverte", "text": "Le capteur, trop loin de la box, parle à son voisin." },
-            { "from": "am", "to": "p", "message": "relais", "text": "L’ampoule, alimentée en permanence, transmet." },
-            { "from": "p", "to": "co", "message": "relais", "text": "La prise rapporte le message au coordinateur." }
-          ] } }],
+          "id": "l2",
+          "title": "Les protocoles : Wi-Fi, Zigbee, Z-Wave, Matter",
+          "duration": 9,
+          "essentiel": [
+            "## Pourquoi des protocoles",
+            "Pour se comprendre, les appareils doivent parler la même langue et utiliser le même moyen radio. Le choix du protocole conditionne la portée, l’autonomie et la compatibilité.",
+            "## Les principaux",
+            "| Protocole | Atouts | Limites |",
+            "|---|---|---|",
+            "| Wi-Fi | aucun matériel en plus | consomme beaucoup, charge la box Internet |",
+            "| Zigbee | sobre, maillé, bon marché | demande un coordinateur |",
+            "| Z-Wave | maillé, peu d’interférences | plus cher |",
+            "| Bluetooth | très sobre | faible portée |",
+            "| Matter | compatibilité entre marques | encore jeune |",
+            "## Le maillage",
+            "En **Zigbee** et Z-Wave, les messages sautent d’appareil en appareil jusqu’au **coordinateur** (la clé branchée sur la box).",
+            "- Les appareils **branchés sur secteur** (prises, ampoules) **relaient** les messages.",
+            "- Les appareils **sur pile** dorment pour économiser l’énergie et **ne relaient pas**.",
+            "Pour améliorer la couverture, on ajoute donc des appareils sur secteur entre la box et la zone faible.",
+            "## Wi-Fi et piles",
+            "Rester connecté en Wi-Fi demande de l’énergie : un capteur sur pile s’épuise vite. Le Wi-Fi convient aux appareils alimentés en permanence.",
+            "## Matter et Thread",
+            "**Matter** est une norme commune qui permet à des appareils de **marques différentes** de coopérer. Il circule sur Wi-Fi, Ethernet ou **Thread**, un réseau radio maillé et sobre.",
+            "## Quel choix ?",
+            "Pour débuter avec des capteurs sur pile, Zigbee est le plus répandu et le plus abordable."
+          ],
+          "approfondi": [
+            "## Interférences",
+            "Zigbee et le Wi-Fi 2,4 GHz occupent la même bande. Éloignez la clé Zigbee du routeur avec une rallonge USB et choisissez des canaux distincts.",
+            "## Compatibilité réelle",
+            "Deux appareils « Zigbee » de marques différentes ne sont pas toujours gérés de la même façon. Consultez la liste de compatibilité de votre logiciel avant d’acheter.",
+            "## Ampoules et interrupteurs",
+            "Une ampoule coupée par son interrupteur n’est plus alimentée : elle disparaît du réseau et ne relaie plus."
+          ],
+          "keyPoints": [
+            "Zigbee : sobre et maillé.",
+            "Sur secteur : relaie ; sur pile : non.",
+            "Wi-Fi : gourmand. Matter : interopérabilité."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le réseau maillé",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "co",
+                    "icon": "📦",
+                    "label": "Coordinateur"
+                  },
+                  {
+                    "id": "p",
+                    "icon": "🔌",
+                    "label": "Prise (relais)"
+                  },
+                  {
+                    "id": "am",
+                    "icon": "💡",
+                    "label": "Ampoule (relais)"
+                  },
+                  {
+                    "id": "s",
+                    "icon": "🚪",
+                    "label": "Capteur sur pile"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "s",
+                    "to": "am",
+                    "message": "porte ouverte",
+                    "text": "Le capteur, trop loin de la box, parle à son voisin."
+                  },
+                  {
+                    "from": "am",
+                    "to": "p",
+                    "message": "relais",
+                    "text": "L’ampoule, alimentée en permanence, transmet."
+                  },
+                  {
+                    "from": "p",
+                    "to": "co",
+                    "message": "relais",
+                    "text": "La prise rapporte le message au coordinateur."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Quel appareil relaie en Zigbee ?", "ok": "une prise sur secteur", "no": ["un capteur sur pile", "une télécommande sur pile"], "why": "Les appareils sur pile dorment pour économiser." },
-            { "id": "q22", "q": "Matter sert surtout à :", "ok": "faire coopérer des marques différentes", "no": ["augmenter la puissance électrique", "remplacer le Wi-Fi par câble"], "why": "C’est une norme commune." },
-            { "id": "q23", "q": "Inconvénient du Wi-Fi pour un capteur sur pile :", "ok": "la consommation", "no": ["la portée toujours inférieure à 1 m", "l’absence de chiffrement"], "why": "La pile s’épuise vite." }
+            {
+              "id": "q21",
+              "q": "Quel appareil relaie en Zigbee ?",
+              "ok": "une prise sur secteur",
+              "no": [
+                "un capteur sur pile",
+                "une télécommande sur pile"
+              ],
+              "why": "Les appareils sur pile dorment pour économiser."
+            },
+            {
+              "id": "q22",
+              "q": "Matter sert surtout à :",
+              "ok": "faire coopérer des marques différentes",
+              "no": [
+                "augmenter la puissance électrique",
+                "remplacer le Wi-Fi par câble"
+              ],
+              "why": "C’est une norme commune."
+            },
+            {
+              "id": "q23",
+              "q": "Inconvénient du Wi-Fi pour un capteur sur pile :",
+              "ok": "la consommation",
+              "no": [
+                "la portée toujours inférieure à 1 m",
+                "l’absence de chiffrement"
+              ],
+              "why": "La pile s’épuise vite."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Votre première automatisation", "duration": 8,
-          "essentiel": ["## Si… alors…", "Une règle relie un **déclencheur** à une **action**, parfois sous **condition**.", "- Déclencheur : mouvement détecté", "- Condition : il fait sombre", "- Action : allumer le couloir", "N’oubliez pas la règle d’extinction."],
-          "approfondi": ["## Penser au confort", "Une lumière qui s’éteint trop tôt agace : ajoutez une temporisation (par exemple 2 minutes sans mouvement).", "Gardez toujours une commande manuelle : la maison doit rester utilisable si la box est en panne ou par un invité."],
-          "keyPoints": ["Déclencheur, condition, action.", "Prévoir l’extinction et la commande manuelle."],
-          "visuals": [{ "type": "scenario", "title": "Essayez la règle", "params": { "inputs": [
-            { "id": "mv", "label": "Mouvement détecté", "type": "toggle" }, { "id": "lux", "label": "Luminosité", "type": "range", "min": 0, "max": 500, "value": 300, "unit": "lux" }
-          ], "outputs": [
-            { "id": "l", "label": "Lumière du couloir", "icon": "💡", "when": [{ "input": "mv", "op": "=", "value": true }, { "input": "lux", "op": "<", "value": 50 }] }
-          ] } }],
+          "id": "l3",
+          "title": "Votre première automatisation",
+          "duration": 8,
+          "essentiel": [
+            "## La structure d’une règle",
+            "Une automatisation se lit comme une phrase : « **Quand** ceci arrive, **si** cela est vrai, **alors** faire cela. »",
+            "| Élément | Question | Exemple |",
+            "|---|---|---|",
+            "| Déclencheur | Quand ? | un mouvement est détecté |",
+            "| Condition | À quelle condition ? | il fait sombre |",
+            "| Action | Que faire ? | allumer le couloir |",
+            "Le **déclencheur** est un événement (la porte s’ouvre) ; la **condition** est un état vérifié à ce moment (il fait sombre). Si elle est fausse, rien ne se passe.",
+            "## Exemples",
+            "- Si la porte s’ouvre → sonner. (déclencheur : ouverture)",
+            "- À 7 h, si c’est un jour de travail → ouvrir les volets.",
+            "- Fuite détectée → couper l’eau et prévenir.",
+            "## Ne pas oublier l’extinction",
+            "Une règle qui allume doit avoir sa contrepartie : « après **2 minutes sans mouvement**, éteindre ». Cette **temporisation** évite de se retrouver dans le noir : un détecteur ne voit pas toujours une personne immobile.",
+            "## Les règles du confort",
+            "- Gardez une **commande manuelle** : la maison doit rester utilisable par un invité ou en cas de panne.",
+            "- Ajoutez une condition de luminosité pour ne pas allumer en plein jour.",
+            "- Testez la règle à différentes heures."
+          ],
+          "approfondi": [
+            "## Scènes",
+            "Une scène applique plusieurs réglages d’un coup : « cinéma » baisse les lumières et ferme le volet.",
+            "## Nommer clairement",
+            "`salon_lampe_canape` vaut mieux que `prise_3`. Vos règles resteront lisibles.",
+            "## Déboguer",
+            "Si rien ne se passe, vérifiez dans l’ordre : le capteur remonte-t-il un état ? la condition est-elle vraie ? l’actionneur répond-il à la main ?"
+          ],
+          "keyPoints": [
+            "Déclencheur, condition, action.",
+            "Prévoir la temporisation d’extinction.",
+            "Garder une commande manuelle."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Essayez la règle",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "mv",
+                    "label": "Mouvement détecté",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "lux",
+                    "label": "Luminosité",
+                    "type": "range",
+                    "min": 0,
+                    "max": 500,
+                    "value": 300,
+                    "unit": "lux"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "l",
+                    "label": "Lumière du couloir",
+                    "icon": "💡",
+                    "when": [
+                      {
+                        "input": "mv",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "lux",
+                        "op": "<",
+                        "value": 50
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "« Il fait sombre » est ici :", "ok": "une condition", "no": ["une action", "un actionneur"], "why": "Elle filtre l’exécution." },
-            { "id": "q32", "q": "Pourquoi temporiser l’extinction ?", "ok": "pour ne pas se retrouver dans le noir", "no": ["pour charger la box", "pour changer de protocole"], "why": "Un capteur ne voit pas toujours une personne immobile." },
-            { "id": "q33", "q": "Une bonne installation :", "ok": "garde une commande manuelle", "no": ["supprime les interrupteurs", "dépend d’un seul téléphone"], "why": "Elle reste utilisable par tous." }
+            {
+              "id": "q31",
+              "q": "« Il fait sombre » est ici :",
+              "ok": "une condition",
+              "no": [
+                "une action",
+                "un actionneur"
+              ],
+              "why": "Elle filtre l’exécution."
+            },
+            {
+              "id": "q32",
+              "q": "Pourquoi temporiser l’extinction ?",
+              "ok": "pour ne pas se retrouver dans le noir",
+              "no": [
+                "pour charger la box",
+                "pour changer de protocole"
+              ],
+              "why": "Un capteur ne voit pas toujours une personne immobile."
+            },
+            {
+              "id": "q33",
+              "q": "Une bonne installation :",
+              "ok": "garde une commande manuelle",
+              "no": [
+                "supprime les interrupteurs",
+                "dépend d’un seul téléphone"
+              ],
+              "why": "Elle reste utilisable par tous."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "Un détecteur d’ouverture est :", "ok": "un capteur", "no": ["un actionneur", "un protocole"], "why": "Il observe." },
-        { "id": "e2", "q": "Qui exécute les règles ?", "ok": "la box", "no": ["l’ampoule seule", "le disjoncteur"], "why": "Rôle du contrôleur." },
-        { "id": "e3", "q": "Protocole maillé et sobre courant :", "ok": "Zigbee", "no": ["HDMI", "USB"], "why": "Conçu pour les objets peu gourmands." },
-        { "id": "e4", "q": "Pour améliorer la couverture Zigbee :", "ok": "ajouter des appareils sur secteur", "no": ["ajouter des capteurs sur pile", "éteindre la box la nuit"], "why": "Ils relaient." },
-        { "id": "e5", "q": "Dans « si la porte s’ouvre, sonner », la porte qui s’ouvre est :", "ok": "le déclencheur", "no": ["l’action", "la temporisation"], "why": "L’événement de départ." },
-        { "id": "e6", "q": "Installer une prise connectée :", "ok": "ne demande pas de câblage", "no": ["exige de modifier le tableau électrique", "nécessite du 400 V"], "why": "Elle se branche." }
+        {
+          "id": "e1",
+          "q": "Un détecteur d’ouverture est :",
+          "ok": "un capteur",
+          "no": [
+            "un actionneur",
+            "un protocole"
+          ],
+          "why": "Il observe."
+        },
+        {
+          "id": "e2",
+          "q": "Qui exécute les règles ?",
+          "ok": "la box",
+          "no": [
+            "l’ampoule seule",
+            "le disjoncteur"
+          ],
+          "why": "Rôle du contrôleur."
+        },
+        {
+          "id": "e3",
+          "q": "Protocole maillé et sobre courant :",
+          "ok": "Zigbee",
+          "no": [
+            "HDMI",
+            "USB"
+          ],
+          "why": "Conçu pour les objets peu gourmands."
+        },
+        {
+          "id": "e4",
+          "q": "Pour améliorer la couverture Zigbee :",
+          "ok": "ajouter des appareils sur secteur",
+          "no": [
+            "ajouter des capteurs sur pile",
+            "éteindre la box la nuit"
+          ],
+          "why": "Ils relaient."
+        },
+        {
+          "id": "e5",
+          "q": "Dans « si la porte s’ouvre, sonner », la porte qui s’ouvre est :",
+          "ok": "le déclencheur",
+          "no": [
+            "l’action",
+            "la temporisation"
+          ],
+          "why": "L’événement de départ."
+        },
+        {
+          "id": "e6",
+          "q": "Installer une prise connectée :",
+          "ok": "ne demande pas de câblage",
+          "no": [
+            "exige de modifier le tableau électrique",
+            "nécessite du 400 V"
+          ],
+          "why": "Elle se branche."
+        }
       ]
     },
-    { "id": "m2", "title": "Choisir son matériel", "summary": "Éclairage, volets, chauffage, budget.", "lessons": [] },
-    { "id": "m3", "title": "Installer Home Assistant", "summary": "Matériel, premier démarrage, intégrations.", "lessons": [] },
-    { "id": "m4", "title": "Scènes et tableaux de bord", "summary": "Piloter simplement.", "lessons": [] },
-    { "id": "m5", "title": "Économies d’énergie", "summary": "Mesurer et automatiser.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Choisir son matériel",
+      "summary": "Éclairage, volets, chauffage, budget.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Installer Home Assistant",
+      "summary": "Matériel, premier démarrage, intégrations.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Scènes et tableaux de bord",
+      "summary": "Piloter simplement.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Économies d’énergie",
+      "summary": "Mesurer et automatiser.",
+      "lessons": []
+    }
   ]
 }

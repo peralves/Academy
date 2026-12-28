@@ -3,64 +3,461 @@
   "description": "Structurer avec HTML, mettre en forme avec CSS, animer avec JavaScript.",
   "modules": [
     {
-      "id": "m1", "title": "Les trois langages", "summary": "HTML, CSS et un premier script.",
+      "id": "m1",
+      "title": "Les trois langages",
+      "summary": "HTML, CSS et un premier script.",
       "lessons": [
         {
-          "id": "l1", "title": "HTML : la structure", "duration": 9,
-          "essentiel": ["## Des balises emboîtées", "Une page est un arbre d’éléments : une balise ouvrante, un contenu, une balise fermante.", "- `<h1>` à `<h6>` : titres", "- `<p>` : paragraphe", "- `<a href>` : lien", "- `<img src alt>` : image", "- `<ul>` et `<li>` : liste"],
-          "approfondi": ["## Le sens avant l’apparence", "Utilisez `header`, `nav`, `main`, `footer`, `button` pour leur signification : les lecteurs d’écran et les moteurs de recherche s’en servent.", "L’attribut `alt` décrit l’image pour qui ne la voit pas.", "Un document commence par `<!doctype html>` et déclare `<meta charset=\"utf-8\">`."],
-          "keyPoints": ["head : informations, body : contenu visible.", "Choisir les balises pour leur sens.", "Toujours un alt."],
-          "visuals": [{ "type": "tree", "title": "L’arbre d’une page", "params": { "root": { "tag": "<html>", "info": "La racine de tout le document.", "children": [
-            { "tag": "<head>", "info": "Informations non affichées : titre, encodage, styles.", "children": [{ "tag": "<title>", "text": "Mon site", "info": "Le nom affiché sur l’onglet." }] },
-            { "tag": "<body>", "info": "Tout ce qui est visible.", "children": [
-              { "tag": "<h1>", "text": "Bienvenue", "info": "Le titre principal, un par page." },
-              { "tag": "<p>", "text": "Un paragraphe.", "info": "Un bloc de texte." },
-              { "tag": "<a>", "text": "Un lien", "info": "href indique la destination." }
-            ] }
-          ] } } }],
+          "id": "l1",
+          "title": "HTML : la structure",
+          "duration": 9,
+          "essentiel": [
+            "## Les trois langages d’une page",
+            "| Langage | Rôle |",
+            "|---|---|",
+            "| HTML | **structurer** le contenu |",
+            "| CSS | le mettre en forme |",
+            "| JavaScript | le faire réagir |",
+            "## Balises et éléments",
+            "Un **élément** se compose d’une balise ouvrante, d’un contenu et d’une balise fermante : `<p>Bonjour</p>`. Certains n’ont pas de contenu : `<img>`, `<br>`, `<input>`.",
+            "Un **attribut** précise l’élément : `<a href=\"https://exemple.fr\">Visiter</a>`.",
+            "## Le squelette d’un document",
+            "```",
+            "<!doctype html>",
+            "<html lang=\"fr\">",
+            "  <head>",
+            "    <meta charset=\"utf-8\">",
+            "    <title>Mon site</title>",
+            "  </head>",
+            "  <body>",
+            "    <h1>Bienvenue</h1>",
+            "    <p>Mon premier paragraphe.</p>",
+            "  </body>",
+            "</html>",
+            "```",
+            "- `<head>` : les informations non affichées (encodage, titre de l’onglet, styles).",
+            "- `<body>` : **tout le contenu visible**.",
+            "## Les éléments de base",
+            "| Élément | Usage |",
+            "|---|---|",
+            "| `<h1>` à `<h6>` | titres, `<h1>` étant le **titre principal** |",
+            "| `<p>` | paragraphe |",
+            "| `<a href=\"…\">` | lien |",
+            "| `<img src=\"…\" alt=\"…\">` | image |",
+            "| `<ul>`, `<ol>`, `<li>` | listes |",
+            "| `<button>` | bouton |",
+            "| `<div>`, `<span>` | conteneurs neutres |",
+            "Ne confondez pas `<title>` (nom de l’onglet) et `<h1>` (titre affiché).",
+            "## L’attribut alt",
+            "`alt` **décrit l’image** pour les personnes qui ne la voient pas (lecteur d’écran) et s’affiche si l’image ne charge pas : `<img src=\"chat.jpg\" alt=\"Chat roux endormi sur un clavier\">`. Une image purement décorative reçoit `alt=\"\"`.",
+            "## L’imbrication",
+            "Les éléments se ferment dans l’ordre inverse de leur ouverture : `<p>Un <strong>mot</strong></p>`. La page forme ainsi un **arbre**."
+          ],
+          "approfondi": [
+            "## Les balises qui ont du sens",
+            "`header`, `nav`, `main`, `article`, `section`, `footer` décrivent le rôle d’une zone. Les lecteurs d’écran et les moteurs de recherche s’en servent.",
+            "## Hiérarchie des titres",
+            "Ne sautez pas de niveau et ne choisissez pas un titre pour sa taille : la taille se règle en CSS.",
+            "## Essayer chez soi",
+            "Enregistrez le squelette dans `index.html` avec un éditeur de texte, puis ouvrez le fichier dans le navigateur."
+          ],
+          "keyPoints": [
+            "HTML structure le contenu.",
+            "head : informations ; body : contenu visible.",
+            "`<h1>` : titre principal ; toujours un *alt*."
+          ],
+          "visuals": [
+            {
+              "type": "tree",
+              "title": "L’arbre d’une page",
+              "params": {
+                "root": {
+                  "tag": "<html>",
+                  "info": "La racine de tout le document.",
+                  "children": [
+                    {
+                      "tag": "<head>",
+                      "info": "Informations non affichées : titre, encodage, styles.",
+                      "children": [
+                        {
+                          "tag": "<title>",
+                          "text": "Mon site",
+                          "info": "Le nom affiché sur l’onglet."
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "<body>",
+                      "info": "Tout ce qui est visible.",
+                      "children": [
+                        {
+                          "tag": "<h1>",
+                          "text": "Bienvenue",
+                          "info": "Le titre principal, un par page."
+                        },
+                        {
+                          "tag": "<p>",
+                          "text": "Un paragraphe.",
+                          "info": "Un bloc de texte."
+                        },
+                        {
+                          "tag": "<a>",
+                          "text": "Un lien",
+                          "info": "href indique la destination."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Balise du titre principal :", "ok": "<h1>", "no": ["<title>", "<head>"], "why": "`title` nomme l’onglet ; `h1` s’affiche dans la page." },
-            { "id": "q12", "q": "L’attribut `alt` sert à :", "ok": "décrire une image", "no": ["changer sa taille", "créer un lien"], "why": "Accessibilité." },
-            { "id": "q13", "q": "Le contenu visible se place dans :", "ok": "<body>", "no": ["<head>", "<meta>"], "why": "head contient les métadonnées." }
+            {
+              "id": "q11",
+              "q": "Balise du titre principal :",
+              "ok": "<h1>",
+              "no": [
+                "<title>",
+                "<head>"
+              ],
+              "why": "`title` nomme l’onglet ; `h1` s’affiche dans la page."
+            },
+            {
+              "id": "q12",
+              "q": "L’attribut `alt` sert à :",
+              "ok": "décrire une image",
+              "no": [
+                "changer sa taille",
+                "créer un lien"
+              ],
+              "why": "Accessibilité."
+            },
+            {
+              "id": "q13",
+              "q": "Le contenu visible se place dans :",
+              "ok": "<body>",
+              "no": [
+                "<head>",
+                "<meta>"
+              ],
+              "why": "head contient les métadonnées."
+            }
           ]
         },
         {
-          "id": "l2", "title": "CSS : la mise en forme", "duration": 10,
-          "essentiel": ["## Sélecteur { propriété: valeur; }", "```", "h1 { color: teal; }", ".carte { padding: 16px; }", "#menu { background: #eee; }", "```", "- `h1` : toutes les balises h1", "- `.carte` : la classe carte", "- `#menu` : l’élément d’identifiant menu"],
-          "approfondi": ["## Le modèle de boîte", "Chaque élément : contenu, **padding** (marge intérieure), **border**, **margin** (marge extérieure). `box-sizing: border-box` fait inclure padding et bordure dans la largeur.", "En cas de conflit, la **spécificité** tranche : identifiant > classe > balise."],
-          "keyPoints": [".classe, #id, balise.", "padding dedans, margin dehors."],
-          "visuals": [{ "type": "boxmodel", "title": "Le modèle de boîte" }, { "type": "livecode", "title": "À vous d’essayer", "params": { "html": ["<h1>Bonjour</h1>", "<p class=\"carte\">Une carte</p>"], "css": ["h1 { color: teal; }", ".carte {", "  padding: 16px;", "  border: 2px solid coral;", "  border-radius: 12px;", "}"] } }],
+          "id": "l2",
+          "title": "CSS : la mise en forme",
+          "duration": 8,
+          "essentiel": [
+            "## La forme d’une règle",
+            "```",
+            "p {",
+            "  color: red;",
+            "  font-size: 18px;",
+            "}",
+            "```",
+            "| Partie | Dans l’exemple |",
+            "|---|---|",
+            "| sélecteur | `p` |",
+            "| propriété | `color` |",
+            "| valeur | `red` |",
+            "## Relier le CSS à la page",
+            "`<link rel=\"stylesheet\" href=\"style.css\">` dans le `<head>`.",
+            "## Les sélecteurs de base",
+            "| Sélecteur | Cible | Exemple |",
+            "|---|---|---|",
+            "| `p` | toutes les balises p | `p { … }` |",
+            "| `.bouton` | la **classe** bouton | `<a class=\"bouton\">` |",
+            "| `#titre` | l’**identifiant** titre (unique) | `<h1 id=\"titre\">` |",
+            "## Qui l’emporte ?",
+            "Si plusieurs règles visent le même élément, la **spécificité** tranche : **identifiant > classe > balise**. À égalité, la dernière écrite gagne. Ainsi `#titre` l’emporte sur `.titre` et sur `h1`.",
+            "## Le modèle de boîte",
+            "Chaque élément est une boîte formée de quatre couches, de l’intérieur vers l’extérieur :",
+            "1. le **contenu** ;",
+            "2. le **padding** : espace **à l’intérieur** de la bordure ;",
+            "3. la **border** : la bordure ;",
+            "4. la **margin** : espace **à l’extérieur**.",
+            "## Calculer la largeur",
+            "Par défaut, `width` ne concerne que le contenu. Avec `width: 100px` et `padding: 10px`, l’élément occupe 100 + 10 + 10 = **120 px** (plus la bordure).",
+            "Avec `box-sizing: border-box`, padding et bordure sont **inclus** dans les 100 px.",
+            "## Propriétés courantes",
+            "`color`, `background`, `font-family`, `font-size`, `margin`, `padding`, `border-radius`, `text-align`."
+          ],
+          "approfondi": [
+            "## Unités",
+            "`px` est fixe ; `rem` suit la taille de police choisie par l’utilisateur ; `%` dépend du parent.",
+            "## Variables",
+            "```",
+            ":root { --accent: teal; }",
+            "h1 { color: var(--accent); }",
+            "```",
+            "## Éviter les conflits",
+            "Préférez les classes : les identifiants sont si spécifiques qu’ils deviennent difficiles à surcharger."
+          ],
+          "keyPoints": [
+            "sélecteur { propriété: valeur; }",
+            "`.classe`, `#id`, balise ; id > classe > balise.",
+            "padding dedans, margin dehors."
+          ],
+          "visuals": [
+            {
+              "type": "boxmodel",
+              "title": "Le modèle de boîte"
+            },
+            {
+              "type": "livecode",
+              "title": "À vous d’essayer",
+              "params": {
+                "html": [
+                  "<h1>Bonjour</h1>",
+                  "<p class=\"carte\">Une carte</p>"
+                ],
+                "css": [
+                  "h1 { color: teal; }",
+                  ".carte {",
+                  "  padding: 16px;",
+                  "  border: 2px solid coral;",
+                  "  border-radius: 12px;",
+                  "}"
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Sélectionner la classe *bouton* :", "ok": ".bouton", "no": ["#bouton", "bouton"], "why": "Le point désigne une classe." },
-            { "id": "q22", "q": "L’espace à l’intérieur de la bordure :", "ok": "padding", "no": ["margin", "gap externe"], "why": "margin est à l’extérieur." },
-            { "id": "q23", "q": "Quel sélecteur l’emporte ?", "ok": "#titre", "no": [".titre", "h1"], "why": "L’identifiant est le plus spécifique." }
+            {
+              "id": "q21",
+              "q": "Sélectionner la classe *bouton* :",
+              "ok": ".bouton",
+              "no": [
+                "#bouton",
+                "bouton"
+              ],
+              "why": "Le point désigne une classe."
+            },
+            {
+              "id": "q22",
+              "q": "L’espace à l’intérieur de la bordure :",
+              "ok": "padding",
+              "no": [
+                "margin",
+                "gap externe"
+              ],
+              "why": "margin est à l’extérieur."
+            },
+            {
+              "id": "q23",
+              "q": "Quel sélecteur l’emporte ?",
+              "ok": "#titre",
+              "no": [
+                ".titre",
+                "h1"
+              ],
+              "why": "L’identifiant est le plus spécifique."
+            }
           ]
         },
         {
-          "id": "l3", "title": "JavaScript : réagir à un clic", "duration": 10,
-          "essentiel": ["## Variables et événements", "```", "let total = 0;", "const bouton = document.querySelector('button');", "bouton.addEventListener('click', () => {", "  total = total + 1;", "  bouton.textContent = total;", "});", "```", "`querySelector` trouve un élément, `addEventListener` écoute un événement."],
-          "approfondi": ["## let ou const ?", "`const` interdit de réaffecter la variable, `let` l’autorise. Préférez `const` par défaut.", "Pour afficher du texte, utilisez `textContent` et non `innerHTML` : un texte saisi par un utilisateur ne sera pas interprété comme du code.", "La console du navigateur (F12) affiche `console.log()` et les erreurs."],
-          "keyPoints": ["const par défaut.", "querySelector + addEventListener.", "textContent pour du texte."],
-          "visuals": [{ "type": "livecode", "title": "Un compteur", "params": { "html": ["<button>0</button>"], "css": ["button { font-size: 2rem; padding: 8px 24px; }"], "js": ["let total = 0;", "const bouton = document.querySelector('button');", "bouton.addEventListener('click', () => {", "  total = total + 1;", "  bouton.textContent = total;", "});"] } }],
+          "id": "l3",
+          "title": "JavaScript : réagir à un clic",
+          "duration": 8,
+          "essentiel": [
+            "## Ce que fait JavaScript",
+            "Il exécute des instructions dans le navigateur : réagir à un clic, modifier la page, vérifier une saisie. On l’ajoute avec `<script src=\"app.js\" type=\"module\"></script>`.",
+            "## Les variables",
+            "| Mot-clé | Réaffectation | Usage |",
+            "|---|---|---|",
+            "| `const` | impossible | par défaut |",
+            "| `let` | **possible** | quand la valeur change |",
+            "```",
+            "const nom = \"Alex\";",
+            "let total = 0;",
+            "total = total + 1;",
+            "```",
+            "## Types courants",
+            "Nombre (`42`), chaîne (`\"texte\"`), booléen (`true` / `false`), tableau (`[1, 2]`), objet (`{ age: 25 }`).",
+            "## Trouver un élément",
+            "`document.querySelector(sélecteur)` utilise les sélecteurs CSS et renvoie **le premier élément** correspondant, ou `null`. `querySelectorAll` les renvoie tous.",
+            "```",
+            "const bouton = document.querySelector('button');",
+            "const premier = document.querySelector('.a');",
+            "```",
+            "## Réagir à un événement",
+            "```",
+            "bouton.addEventListener('click', () => {",
+            "  total = total + 1;",
+            "  bouton.textContent = total;",
+            "});",
+            "```",
+            "`addEventListener(événement, fonction)` exécute la fonction à chaque fois que l’événement se produit.",
+            "## Afficher du texte en sécurité",
+            "Utilisez **textContent** : le texte est affiché tel quel. `innerHTML` l’interpréterait comme du HTML, et un texte saisi par un visiteur pourrait injecter du code.",
+            "## Voir les erreurs",
+            "Ouvrez les outils de développement (**F12**), onglet **Console** : les erreurs y apparaissent, ainsi que vos `console.log()`."
+          ],
+          "approfondi": [
+            "## Les conditions",
+            "```",
+            "if (total > 10) {",
+            "  console.log('beaucoup');",
+            "} else {",
+            "  console.log('peu');",
+            "}",
+            "```",
+            "## Les fonctions",
+            "`const doubler = x => x * 2;`",
+            "## Chaînes composées",
+            "`` `Total : ${total}` `` insère la valeur dans le texte.",
+            "## Comparer",
+            "Utilisez `===` et `!==`, qui ne convertissent pas les types."
+          ],
+          "keyPoints": [
+            "*const* par défaut, *let* si la valeur change.",
+            "querySelector + addEventListener.",
+            "textContent pour du texte ; F12 pour les erreurs."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Un compteur",
+              "params": {
+                "html": [
+                  "<button>0</button>"
+                ],
+                "css": [
+                  "button { font-size: 2rem; padding: 8px 24px; }"
+                ],
+                "js": [
+                  "let total = 0;",
+                  "const bouton = document.querySelector('button');",
+                  "bouton.addEventListener('click', () => {",
+                  "  total = total + 1;",
+                  "  bouton.textContent = total;",
+                  "});"
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "Déclarer une variable réaffectable :", "ok": "let", "no": ["const", "var immuable"], "why": "const bloque la réaffectation." },
-            { "id": "q32", "q": "Écouter un clic :", "ok": "addEventListener('click', …)", "no": ["querySelector('click')", "onPage.click"], "why": "Méthode standard." },
-            { "id": "q33", "q": "Insérer un texte saisi en sécurité :", "ok": "textContent", "no": ["innerHTML", "eval"], "why": "Pas d’interprétation du HTML." }
+            {
+              "id": "q31",
+              "q": "Déclarer une variable réaffectable :",
+              "ok": "let",
+              "no": [
+                "const",
+                "var immuable"
+              ],
+              "why": "const bloque la réaffectation."
+            },
+            {
+              "id": "q32",
+              "q": "Écouter un clic :",
+              "ok": "addEventListener('click', …)",
+              "no": [
+                "querySelector('click')",
+                "onPage.click"
+              ],
+              "why": "Méthode standard."
+            },
+            {
+              "id": "q33",
+              "q": "Insérer un texte saisi en sécurité :",
+              "ok": "textContent",
+              "no": [
+                "innerHTML",
+                "eval"
+              ],
+              "why": "Pas d’interprétation du HTML."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "HTML sert à :", "ok": "structurer le contenu", "no": ["colorer la page", "gérer la base de données"], "why": "CSS colore." },
-        { "id": "e2", "q": "Élément d’un lien :", "ok": "<a href>", "no": ["<link src>", "<url>"], "why": "`<a>` avec href." },
-        { "id": "e3", "q": "Dans `p { color: red; }`, *color* est :", "ok": "la propriété", "no": ["le sélecteur", "la valeur"], "why": "sélecteur { propriété: valeur }." },
-        { "id": "e4", "q": "Largeur 100 px, padding 10 px, sans border-box :", "ok": "120 px occupés", "no": ["100 px", "80 px"], "why": "Le padding s’ajoute de chaque côté." },
-        { "id": "e5", "q": "`document.querySelector('.a')` renvoie :", "ok": "le premier élément de classe a", "no": ["tous les éléments", "la feuille de style"], "why": "querySelectorAll pour tous." },
-        { "id": "e6", "q": "Voir les erreurs JavaScript :", "ok": "dans la console du navigateur", "no": ["dans le CSS", "dans la balise title"], "why": "Outils de développement." }
+        {
+          "id": "e1",
+          "q": "HTML sert à :",
+          "ok": "structurer le contenu",
+          "no": [
+            "colorer la page",
+            "gérer la base de données"
+          ],
+          "why": "CSS colore."
+        },
+        {
+          "id": "e2",
+          "q": "Élément d’un lien :",
+          "ok": "<a href>",
+          "no": [
+            "<link src>",
+            "<url>"
+          ],
+          "why": "`<a>` avec href."
+        },
+        {
+          "id": "e3",
+          "q": "Dans `p { color: red; }`, *color* est :",
+          "ok": "la propriété",
+          "no": [
+            "le sélecteur",
+            "la valeur"
+          ],
+          "why": "sélecteur { propriété: valeur }."
+        },
+        {
+          "id": "e4",
+          "q": "Largeur 100 px, padding 10 px, sans border-box :",
+          "ok": "120 px occupés",
+          "no": [
+            "100 px",
+            "80 px"
+          ],
+          "why": "Le padding s’ajoute de chaque côté."
+        },
+        {
+          "id": "e5",
+          "q": "`document.querySelector('.a')` renvoie :",
+          "ok": "le premier élément de classe a",
+          "no": [
+            "tous les éléments",
+            "la feuille de style"
+          ],
+          "why": "querySelectorAll pour tous."
+        },
+        {
+          "id": "e6",
+          "q": "Voir les erreurs JavaScript :",
+          "ok": "dans la console du navigateur",
+          "no": [
+            "dans le CSS",
+            "dans la balise title"
+          ],
+          "why": "Outils de développement."
+        }
       ]
     },
-    { "id": "m2", "title": "Mise en page", "summary": "Flexbox, Grid, responsive.", "lessons": [] },
-    { "id": "m3", "title": "Formulaires", "summary": "Champs, libellés, validation.", "lessons": [] },
-    { "id": "m4", "title": "Bases de JavaScript", "summary": "Conditions, boucles, fonctions.", "lessons": [] },
-    { "id": "m5", "title": "Publier son site", "summary": "Git et GitHub Pages.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Mise en page",
+      "summary": "Flexbox, Grid, responsive.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Formulaires",
+      "summary": "Champs, libellés, validation.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Bases de JavaScript",
+      "summary": "Conditions, boucles, fonctions.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Publier son site",
+      "summary": "Git et GitHub Pages.",
+      "lessons": []
+    }
   ]
 }

@@ -3,76 +3,496 @@
   "description": "Cloisonner le réseau, résister aux pannes et réguler finement.",
   "modules": [
     {
-      "id": "m1", "title": "Une installation robuste", "summary": "Réseau cloisonné, résilience et régulation.",
+      "id": "m1",
+      "title": "Une installation robuste",
+      "summary": "Réseau cloisonné, résilience et régulation.",
       "lessons": [
         {
-          "id": "l1", "title": "Isoler les objets connectés", "duration": 11,
-          "essentiel": ["## Ne pas tout mélanger", "Un objet mal sécurisé peut servir de porte d’entrée. On place les objets connectés dans un **réseau séparé** (VLAN ou réseau invité).", "Le pare-feu autorise la box à joindre les objets, et interdit aux objets d’initier des connexions vers vos ordinateurs."],
-          "approfondi": ["## En pratique", "- Découverte (mDNS) entre VLAN : un relais est nécessaire pour certains appareils.", "- Accès distant par **VPN** (WireGuard) plutôt que par redirection de ports.", "- Mots de passe uniques, mises à jour, double authentification sur la box.", "- Bloquer l’accès Internet aux appareils qui fonctionnent en local."],
-          "keyPoints": ["VLAN dédié aux objets.", "VPN plutôt qu’ouverture de ports.", "Flux autorisés au minimum."],
-          "visuals": [{ "type": "flow", "title": "Ce qui passe et ce qui est bloqué", "params": { "nodes": [
-            { "id": "pc", "icon": "💻", "label": "Réseau perso" }, { "id": "fw", "icon": "🧱", "label": "Pare-feu" }, { "id": "box", "icon": "📦", "label": "Box" }, { "id": "iot", "icon": "📷", "label": "VLAN objets" }
-          ], "steps": [
-            { "from": "pc", "to": "box", "message": "interface web", "text": "Vos appareils accèdent à la box." },
-            { "from": "box", "to": "iot", "message": "commande", "text": "La box commande les objets : autorisé." },
-            { "from": "iot", "to": "box", "message": "état", "text": "Les réponses reviennent." },
-            { "from": "iot", "to": "fw", "message": "⛔ vers le PC", "text": "Une caméra compromise tente d’atteindre votre ordinateur : le pare-feu bloque." }
-          ] } }],
+          "id": "l1",
+          "title": "Isoler les objets connectés",
+          "duration": 9,
+          "essentiel": [
+            "## Le risque",
+            "Un objet connecté est un petit ordinateur, souvent peu mis à jour. S’il est compromis et placé sur le même réseau que vos ordinateurs, il peut servir de porte d’entrée.",
+            "## Cloisonner avec un VLAN",
+            "Un **VLAN** est un réseau logique séparé sur le même matériel. On y place les objets (un réseau Wi-Fi invité est une version simple).",
+            "Objectif : **limiter la propagation d’une compromission**.",
+            "## Les règles du pare-feu",
+            "| Flux | Décision |",
+            "|---|---|",
+            "| réseau personnel → box | autorisé |",
+            "| box → objets | autorisé |",
+            "| objets → box (réponses, mesures) | autorisé |",
+            "| objets → ordinateurs | **bloqué** |",
+            "| objets → Internet | bloqué si l’appareil fonctionne en local |",
+            "C’est le **principe du moindre privilège** : n’autoriser **que les flux nécessaires**. Une caméra doit répondre à la box, pas parcourir vos fichiers.",
+            "## La découverte mDNS",
+            "Beaucoup d’appareils s’annoncent sur le réseau par **mDNS**. Ces annonces **ne traversent pas les VLAN** : il faut un relais (mDNS repeater ou reflector) pour que la box les trouve.",
+            "## L’accès à distance",
+            "- **VPN** (par exemple WireGuard) : vous entrez chez vous par un tunnel chiffré et authentifié. C’est la voie recommandée.",
+            "- **Redirection de port** : elle **expose un service directement sur Internet**, où il sera sondé en permanence. À éviter.",
+            "## Hygiène",
+            "Mots de passe uniques, mises à jour, double authentification sur la box, suppression des appareils inutilisés."
+          ],
+          "approfondi": [
+            "## Matériel nécessaire",
+            "Les VLAN demandent un routeur et un point d’accès qui les gèrent ; la box d’un opérateur ne le permet pas toujours.",
+            "## Plusieurs SSID",
+            "On associe généralement un nom de Wi-Fi à chaque VLAN.",
+            "## Vérifier",
+            "Depuis un appareil du réseau objets, tentez d’atteindre votre ordinateur : cela doit échouer."
+          ],
+          "keyPoints": [
+            "Un VLAN dédié aux objets.",
+            "Moindre privilège.",
+            "Relais mDNS entre VLAN.",
+            "VPN plutôt qu’ouverture de port."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Ce qui passe et ce qui est bloqué",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "pc",
+                    "icon": "💻",
+                    "label": "Réseau perso"
+                  },
+                  {
+                    "id": "fw",
+                    "icon": "🧱",
+                    "label": "Pare-feu"
+                  },
+                  {
+                    "id": "box",
+                    "icon": "📦",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "iot",
+                    "icon": "📷",
+                    "label": "VLAN objets"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "pc",
+                    "to": "box",
+                    "message": "interface web",
+                    "text": "Vos appareils accèdent à la box."
+                  },
+                  {
+                    "from": "box",
+                    "to": "iot",
+                    "message": "commande",
+                    "text": "La box commande les objets : autorisé."
+                  },
+                  {
+                    "from": "iot",
+                    "to": "box",
+                    "message": "état",
+                    "text": "Les réponses reviennent."
+                  },
+                  {
+                    "from": "iot",
+                    "to": "fw",
+                    "message": "⛔ vers le PC",
+                    "text": "Une caméra compromise tente d’atteindre votre ordinateur : le pare-feu bloque."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Accès distant le plus sûr :", "ok": "un VPN", "no": ["ouvrir le port de la box sans chiffrement", "partager le mot de passe par SMS"], "why": "Rien n’est exposé directement." },
-            { "id": "q12", "q": "Une caméra dans le VLAN objets doit pouvoir :", "ok": "répondre à la box", "no": ["parcourir les fichiers de votre PC", "modifier le pare-feu"], "why": "Moindre privilège." },
-            { "id": "q13", "q": "Pourquoi un relais mDNS ?", "ok": "la découverte ne traverse pas les VLAN", "no": ["pour alimenter les caméras", "pour compresser la vidéo"], "why": "mDNS reste sur son segment." }
+            {
+              "id": "q11",
+              "q": "Accès distant le plus sûr :",
+              "ok": "un VPN",
+              "no": [
+                "ouvrir le port de la box sans chiffrement",
+                "partager le mot de passe par SMS"
+              ],
+              "why": "Rien n’est exposé directement."
+            },
+            {
+              "id": "q12",
+              "q": "Une caméra dans le VLAN objets doit pouvoir :",
+              "ok": "répondre à la box",
+              "no": [
+                "parcourir les fichiers de votre PC",
+                "modifier le pare-feu"
+              ],
+              "why": "Moindre privilège."
+            },
+            {
+              "id": "q13",
+              "q": "Pourquoi un relais mDNS ?",
+              "ok": "la découverte ne traverse pas les VLAN",
+              "no": [
+                "pour alimenter les caméras",
+                "pour compresser la vidéo"
+              ],
+              "why": "mDNS reste sur son segment."
+            }
           ]
         },
         {
-          "id": "l2", "title": "Penser les pannes", "duration": 9,
-          "essentiel": ["## Que se passe-t-il si… ?", "Pour chaque fonction, envisagez la panne d’Internet, de la box, du courant.", "- Les interrupteurs restent fonctionnels.", "- La sécurité des personnes ne dépend jamais d’une automatisation maison : détecteurs de fumée autonomes.", "- Sauvegardes automatiques, copiées ailleurs."],
-          "approfondi": ["## Outils", "- **Onduleur** sur la box et le routeur.", "- Liaisons directes (binding Zigbee) entre interrupteur et ampoule : elles fonctionnent sans la box.", "- Supervision : alerte si un appareil important ne répond plus.", "- Tester la restauration d’une sauvegarde : une sauvegarde jamais testée est une hypothèse."],
-          "keyPoints": ["Commande manuelle conservée.", "La sécurité vitale reste autonome.", "Tester la restauration."],
-          "visuals": [{ "type": "scenario", "title": "Qu’est-ce qui fonctionne encore ?", "params": { "inputs": [
-            { "id": "net", "label": "Internet disponible", "type": "toggle", "value": true }, { "id": "box", "label": "Box domotique en marche", "type": "toggle", "value": true }
-          ], "outputs": [
-            { "id": "d", "label": "Accès à distance", "icon": "📱", "when": [{ "input": "net", "op": "=", "value": true }, { "input": "box", "op": "=", "value": true }] },
-            { "id": "a", "label": "Automatisations locales", "icon": "⚙️", "when": [{ "input": "box", "op": "=", "value": true }] },
-            { "id": "i", "label": "Interrupteurs et fumée", "icon": "🔥", "any": true, "when": [{ "input": "box", "op": "=", "value": true }, { "input": "box", "op": "=", "value": false }] }
-          ] } }],
+          "id": "l2",
+          "title": "Penser les pannes",
+          "duration": 8,
+          "essentiel": [
+            "## Penser d’abord à la panne",
+            "Une installation robuste reste utilisable quand un élément lâche. Posez la question pour chaque fonction.",
+            "| Panne | Ce qui doit continuer |",
+            "|---|---|",
+            "| Internet | automatisations locales, interrupteurs |",
+            "| Box | interrupteurs, liaisons directes, détecteurs autonomes |",
+            "| Courant | retour à un état sûr, redémarrage propre |",
+            "Avec une box locale, une coupure d’Internet n’empêche pas **les automatisations de s’exécuter** ; seuls l’accès à distance et les services en ligne manquent.",
+            "## La sécurité des personnes",
+            "Un **détecteur de fumée doit sonner même sans la box**, sans Wi-Fi et sans courant (pile). La domotique peut ajouter une notification, jamais remplacer l’alarme.",
+            "## Le binding Zigbee",
+            "Un **binding** lie directement un interrupteur à une ampoule : **la commande fonctionne sans la box**.",
+            "## L’onduleur",
+            "Une batterie de secours (**onduleur**) **maintient l’alimentation** de la box, du routeur et de la clé radio pendant une coupure, et permet un arrêt propre.",
+            "## Les sauvegardes",
+            "- Automatiques et régulières.",
+            "- **Stockées ailleurs** que sur la box : une carte SD finit par mourir.",
+            "- **Testées** : une sauvegarde jamais restaurée n’est qu’une hypothèse.",
+            "- Protégées, car elles contiennent des mots de passe."
+          ],
+          "approfondi": [
+            "## Choisir le stockage",
+            "Un SSD supporte bien mieux les écritures continues qu’une carte SD.",
+            "## Superviser",
+            "Une alerte quand un appareil important ne répond plus évite de découvrir la panne trop tard.",
+            "## Documenter",
+            "Notez la clé réseau, l’emplacement des appareils et la marche à suivre pour un proche."
+          ],
+          "keyPoints": [
+            "Commande manuelle et fonctions vitales autonomes.",
+            "Binding : sans box.",
+            "Onduleur, sauvegardes externes et testées."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Qu’est-ce qui fonctionne encore ?",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "net",
+                    "label": "Internet disponible",
+                    "type": "toggle",
+                    "value": true
+                  },
+                  {
+                    "id": "box",
+                    "label": "Box domotique en marche",
+                    "type": "toggle",
+                    "value": true
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "d",
+                    "label": "Accès à distance",
+                    "icon": "📱",
+                    "when": [
+                      {
+                        "input": "net",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "box",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "a",
+                    "label": "Automatisations locales",
+                    "icon": "⚙️",
+                    "when": [
+                      {
+                        "input": "box",
+                        "op": "=",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "i",
+                    "label": "Interrupteurs et fumée",
+                    "icon": "🔥",
+                    "any": true,
+                    "when": [
+                      {
+                        "input": "box",
+                        "op": "=",
+                        "value": true
+                      },
+                      {
+                        "input": "box",
+                        "op": "=",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Sans Internet, une installation locale :", "ok": "exécute toujours ses automatisations", "no": ["s’arrête entièrement", "efface ses règles"], "why": "La box décide sur place." },
-            { "id": "q22", "q": "Détecteur de fumée :", "ok": "doit sonner même sans la box", "no": ["doit dépendre du Wi-Fi", "peut être désactivé la nuit par une règle"], "why": "Fonction vitale." },
-            { "id": "q23", "q": "Le binding Zigbee permet :", "ok": "à un interrupteur de piloter une ampoule sans box", "no": ["d’augmenter la tension", "de sauvegarder la box"], "why": "Liaison directe entre appareils." }
+            {
+              "id": "q21",
+              "q": "Sans Internet, une installation locale :",
+              "ok": "exécute toujours ses automatisations",
+              "no": [
+                "s’arrête entièrement",
+                "efface ses règles"
+              ],
+              "why": "La box décide sur place."
+            },
+            {
+              "id": "q22",
+              "q": "Détecteur de fumée :",
+              "ok": "doit sonner même sans la box",
+              "no": [
+                "doit dépendre du Wi-Fi",
+                "peut être désactivé la nuit par une règle"
+              ],
+              "why": "Fonction vitale."
+            },
+            {
+              "id": "q23",
+              "q": "Le binding Zigbee permet :",
+              "ok": "à un interrupteur de piloter une ampoule sans box",
+              "no": [
+                "d’augmenter la tension",
+                "de sauvegarder la box"
+              ],
+              "why": "Liaison directe entre appareils."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Réguler avec une hystérésis", "duration": 10,
-          "essentiel": ["## Éviter le battement", "Allumer sous 19 °C et éteindre au-dessus de 19 °C provoque des commutations incessantes.", "On utilise **deux seuils** : allumer sous 18,7 °C, éteindre au-dessus de 19,3 °C. Entre les deux, on ne change rien."],
-          "approfondi": ["## Au-delà", "Ajoutez une durée minimale de marche et d’arrêt pour protéger chaudière ou pompe à chaleur.", "La régulation **PID** ou **TPI** module la puissance selon l’écart à la consigne et l’inertie de la pièce ; elle convient aux radiateurs électriques, avec un matériel prévu pour la charge."],
-          "keyPoints": ["Deux seuils distincts.", "Durées minimales de cycle."],
-          "visuals": [{ "type": "steps", "title": "La température oscille autour de 19 °C", "params": { "code": ["si temperature < 18.7 : chauffage = ON", "sinon si temperature > 19.3 : chauffage = OFF", "sinon : ne rien changer"], "steps": [
-            { "line": 1, "text": "Il fait 18,5 °C : on chauffe.", "vars": { "temperature": "18,5", "chauffage": "ON" } },
-            { "line": 3, "text": "19,0 °C : entre les seuils, on continue.", "vars": { "temperature": "19,0", "chauffage": "ON" } },
-            { "line": 2, "text": "19,4 °C : on coupe.", "vars": { "temperature": "19,4", "chauffage": "OFF" } },
-            { "line": 3, "text": "19,0 °C à nouveau : cette fois on reste éteint.", "vars": { "temperature": "19,0", "chauffage": "OFF" } },
-            { "line": 1, "text": "18,6 °C : on rallume.", "vars": { "temperature": "18,6", "chauffage": "ON" } }
-          ] } }],
+          "id": "l3",
+          "title": "Réguler avec une hystérésis",
+          "duration": 7,
+          "essentiel": [
+            "## Le problème du battement",
+            "Règle naïve : allumer sous 19 °C, éteindre au-dessus. La mesure oscille autour de 19 : le chauffage **s’allume et s’éteint sans cesse**, ce qui use l’équipement.",
+            "## La solution : l’hystérésis",
+            "On choisit **deux seuils**.",
+            "| Température | Action |",
+            "|---|---|",
+            "| sous 18,7 °C | allumer |",
+            "| au-dessus de 19,3 °C | éteindre |",
+            "| entre les deux | **ne rien changer** |",
+            "La zone centrale dépend de l’histoire : à 19,0 °C, le chauffage reste allumé s’il chauffait, et **reste éteint** s’il était arrêté.",
+            "## Exemple suivi",
+            "1. 18,5 °C : on allume.",
+            "2. 19,0 °C : on reste allumé.",
+            "3. 19,4 °C : on éteint.",
+            "4. 19,0 °C : on reste éteint.",
+            "5. 18,6 °C : on rallume.",
+            "## Les durées minimales",
+            "Imposer par exemple 10 minutes minimum de marche et d’arrêt **protège l’équipement de chauffage** (chaudière, compresseur de pompe à chaleur) des cycles courts.",
+            "## Choisir la largeur",
+            "Trop étroite : commutations fréquentes. Trop large : inconfort. 0,5 °C à 1 °C est un point de départ courant."
+          ],
+          "approfondi": [
+            "## Régulation proportionnelle",
+            "Les méthodes **TPI** ou **PID** dosent la puissance selon l’écart à la consigne et l’inertie de la pièce. Elles conviennent à certains radiateurs électriques, avec un matériel prévu pour la charge.",
+            "## Placer le capteur",
+            "Loin des fenêtres, du soleil direct et de la source de chaleur.",
+            "## Hors gel",
+            "Prévoyez une consigne minimale qui fonctionne même si la box tombe en panne : le thermostat d’origine doit garder cette sécurité."
+          ],
+          "keyPoints": [
+            "Deux seuils distincts.",
+            "Entre les seuils, on ne change rien.",
+            "Durées minimales de cycle."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "La température oscille autour de 19 °C",
+              "params": {
+                "code": [
+                  "si temperature < 18.7 : chauffage = ON",
+                  "sinon si temperature > 19.3 : chauffage = OFF",
+                  "sinon : ne rien changer"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Il fait 18,5 °C : on chauffe.",
+                    "vars": {
+                      "temperature": "18,5",
+                      "chauffage": "ON"
+                    }
+                  },
+                  {
+                    "line": 3,
+                    "text": "19,0 °C : entre les seuils, on continue.",
+                    "vars": {
+                      "temperature": "19,0",
+                      "chauffage": "ON"
+                    }
+                  },
+                  {
+                    "line": 2,
+                    "text": "19,4 °C : on coupe.",
+                    "vars": {
+                      "temperature": "19,4",
+                      "chauffage": "OFF"
+                    }
+                  },
+                  {
+                    "line": 3,
+                    "text": "19,0 °C à nouveau : cette fois on reste éteint.",
+                    "vars": {
+                      "temperature": "19,0",
+                      "chauffage": "OFF"
+                    }
+                  },
+                  {
+                    "line": 1,
+                    "text": "18,6 °C : on rallume.",
+                    "vars": {
+                      "temperature": "18,6",
+                      "chauffage": "ON"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "L’hystérésis évite :", "ok": "les allumages répétés autour du seuil", "no": ["toute consommation", "les pannes Internet"], "why": "Elle crée une zone neutre." },
-            { "id": "q32", "q": "Seuils 18,7 / 19,3, il fait 19,0 et le chauffage est éteint :", "ok": "il reste éteint", "no": ["il s’allume", "il clignote"], "why": "Dans la zone neutre, pas de changement." },
-            { "id": "q33", "q": "Une durée minimale de cycle protège :", "ok": "l’équipement de chauffage", "no": ["le mot de passe", "la sauvegarde"], "why": "Les cycles courts usent le matériel." }
+            {
+              "id": "q31",
+              "q": "L’hystérésis évite :",
+              "ok": "les allumages répétés autour du seuil",
+              "no": [
+                "toute consommation",
+                "les pannes Internet"
+              ],
+              "why": "Elle crée une zone neutre."
+            },
+            {
+              "id": "q32",
+              "q": "Seuils 18,7 / 19,3, il fait 19,0 et le chauffage est éteint :",
+              "ok": "il reste éteint",
+              "no": [
+                "il s’allume",
+                "il clignote"
+              ],
+              "why": "Dans la zone neutre, pas de changement."
+            },
+            {
+              "id": "q33",
+              "q": "Une durée minimale de cycle protège :",
+              "ok": "l’équipement de chauffage",
+              "no": [
+                "le mot de passe",
+                "la sauvegarde"
+              ],
+              "why": "Les cycles courts usent le matériel."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "Objectif d’un VLAN objets :", "ok": "limiter la propagation d’une compromission", "no": ["augmenter le débit Internet", "économiser des piles"], "why": "Cloisonnement." },
-        { "id": "e2", "q": "Redirection de port vers la box :", "ok": "expose un service à Internet", "no": ["est équivalente à un VPN", "isole les objets"], "why": "Surface d’attaque accrue." },
-        { "id": "e3", "q": "Une sauvegarde fiable est :", "ok": "stockée ailleurs et testée", "no": ["uniquement sur la carte SD de la box", "faite une fois à l’installation"], "why": "La carte peut mourir." },
-        { "id": "e4", "q": "Un onduleur sert à :", "ok": "maintenir l’alimentation lors d’une coupure", "no": ["créer un VLAN", "amplifier le Zigbee"], "why": "Batterie de secours." },
-        { "id": "e5", "q": "Avec seuils 18,7 / 19,3, à 18,6 °C :", "ok": "on chauffe", "no": ["on coupe", "on ne change rien"], "why": "Sous le seuil bas." },
-        { "id": "e6", "q": "Principe du moindre privilège :", "ok": "n’autoriser que les flux nécessaires", "no": ["tout autoriser puis surveiller", "donner le même mot de passe partout"], "why": "Réduit les risques." }
+        {
+          "id": "e1",
+          "q": "Objectif d’un VLAN objets :",
+          "ok": "limiter la propagation d’une compromission",
+          "no": [
+            "augmenter le débit Internet",
+            "économiser des piles"
+          ],
+          "why": "Cloisonnement."
+        },
+        {
+          "id": "e2",
+          "q": "Redirection de port vers la box :",
+          "ok": "expose un service à Internet",
+          "no": [
+            "est équivalente à un VPN",
+            "isole les objets"
+          ],
+          "why": "Surface d’attaque accrue."
+        },
+        {
+          "id": "e3",
+          "q": "Une sauvegarde fiable est :",
+          "ok": "stockée ailleurs et testée",
+          "no": [
+            "uniquement sur la carte SD de la box",
+            "faite une fois à l’installation"
+          ],
+          "why": "La carte peut mourir."
+        },
+        {
+          "id": "e4",
+          "q": "Un onduleur sert à :",
+          "ok": "maintenir l’alimentation lors d’une coupure",
+          "no": [
+            "créer un VLAN",
+            "amplifier le Zigbee"
+          ],
+          "why": "Batterie de secours."
+        },
+        {
+          "id": "e5",
+          "q": "Avec seuils 18,7 / 19,3, à 18,6 °C :",
+          "ok": "on chauffe",
+          "no": [
+            "on coupe",
+            "on ne change rien"
+          ],
+          "why": "Sous le seuil bas."
+        },
+        {
+          "id": "e6",
+          "q": "Principe du moindre privilège :",
+          "ok": "n’autoriser que les flux nécessaires",
+          "no": [
+            "tout autoriser puis surveiller",
+            "donner le même mot de passe partout"
+          ],
+          "why": "Réduit les risques."
+        }
       ]
     },
-    { "id": "m2", "title": "Énergie", "summary": "Tableau énergie, solaire, délestage.", "lessons": [] },
-    { "id": "m3", "title": "Voix et vie privée", "summary": "Assistants locaux.", "lessons": [] },
-    { "id": "m4", "title": "Conteneurs et supervision", "summary": "Docker, journaux, alertes.", "lessons": [] },
-    { "id": "m5", "title": "Automatisations avancées", "summary": "Gabarits, blueprints, Node-RED.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Énergie",
+      "summary": "Tableau énergie, solaire, délestage.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Voix et vie privée",
+      "summary": "Assistants locaux.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Conteneurs et supervision",
+      "summary": "Docker, journaux, alertes.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Automatisations avancées",
+      "summary": "Gabarits, blueprints, Node-RED.",
+      "lessons": []
+    }
   ]
 }

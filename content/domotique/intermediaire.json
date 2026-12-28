@@ -3,77 +3,544 @@
   "description": "Des règles robustes, MQTT et les automatisations Home Assistant.",
   "modules": [
     {
-      "id": "m1", "title": "Des automatisations solides", "summary": "Conditions combinées, MQTT et YAML.",
+      "id": "m1",
+      "title": "Des automatisations solides",
+      "summary": "Conditions combinées, MQTT et YAML.",
       "lessons": [
         {
-          "id": "l1", "title": "Combiner les conditions", "duration": 9,
-          "essentiel": ["## ET, OU", "- **ET** : toutes les conditions sont vraies.", "- **OU** : au moins une suffit.", "Exemple : arroser si le sol est sec **et** qu’il ne pleut pas.", "Testez chaque cas, y compris ceux où rien ne doit se passer."],
-          "approfondi": ["## Capteurs indisponibles", "Un capteur à pile vide peut rester figé sur sa dernière valeur ou passer « indisponible ». Prévoyez le cas : n’arrosez pas si la mesure date de plusieurs heures, et envoyez une alerte de pile faible.", "Limitez aussi la durée d’un arrosage ou d’un chauffage d’appoint : une **sécurité temporelle** protège d’une règle d’arrêt manquée."],
-          "keyPoints": ["ET restreint, OU élargit.", "Prévoir capteur en panne.", "Durée maximale de sécurité."],
-          "visuals": [{ "type": "scenario", "title": "Arrosage et alerte", "params": { "inputs": [
-            { "id": "h", "label": "Humidité du sol", "type": "range", "min": 0, "max": 100, "value": 60, "unit": "%" }, { "id": "p", "label": "Il pleut", "type": "toggle" }, { "id": "t", "label": "Température", "type": "range", "min": -5, "max": 40, "value": 18, "unit": "°C" }
-          ], "outputs": [
-            { "id": "a", "label": "Arrosage", "icon": "🚿", "when": [{ "input": "h", "op": "<", "value": 30 }, { "input": "p", "op": "=", "value": false }, { "input": "t", "op": ">", "value": 3 }] },
-            { "id": "n", "label": "Notification", "icon": "🔔", "any": true, "when": [{ "input": "t", "op": "<", "value": 2 }, { "input": "h", "op": "<", "value": 10 }] }
-          ] } }],
+          "id": "l1",
+          "title": "Combiner les conditions",
+          "duration": 9,
+          "essentiel": [
+            "## Au-delà du « si… alors »",
+            "Les bonnes automatisations combinent plusieurs conditions et restent sûres quand un capteur se trompe.",
+            "## ET et OU",
+            "| Opérateur | Vrai quand | Effet |",
+            "|---|---|---|",
+            "| **ET** | toutes les conditions sont vraies | restreint |",
+            "| **OU** | au moins une condition est vraie | élargit |",
+            "| **NON** | la condition est fausse | inverse |",
+            "Table de vérité :",
+            "| A | B | A ET B | A OU B |",
+            "|---|---|---|---|",
+            "| faux | faux | faux | faux |",
+            "| faux | vrai | faux | vrai |",
+            "| vrai | faux | faux | vrai |",
+            "| vrai | vrai | vrai | vrai |",
+            "## Exemple : l’arrosage",
+            "Arroser si le sol est sec **ET** qu’il ne pleut pas **ET** qu’il fait plus de 3 °C. Si le sol est sec mais qu’il pleut, l’arrosage **ne démarre pas** : une seule condition fausse suffit avec ET.",
+            "## Les capteurs qui mentent",
+            "Un capteur à pile vide peut rester figé sur sa dernière valeur ou devenir « indisponible ». Une valeur vieille de 6 heures n’est **pas fiable**.",
+            "- Vérifiez l’ancienneté de la dernière mesure.",
+            "- Traitez le cas « indisponible ».",
+            "- Envoyez une alerte de pile faible.",
+            "## La sécurité temporelle",
+            "Toute action qui peut coûter ou abîmer doit avoir une **durée maximale** : arrosage, chauffage d’appoint, pompe. Si la règle d’arrêt échoue, l’appareil s’éteint quand même.",
+            "> Un chauffage d’appoint automatisé exige une durée maximale, un appareil avec ses propres protections et une prise dimensionnée pour sa puissance.",
+            "## Tester",
+            "Passez en revue chaque cas, y compris ceux où **rien** ne doit se produire."
+          ],
+          "approfondi": [
+            "## Priorité des opérateurs",
+            "« A ET B OU C » est ambigu. Écrivez des groupes explicites : (A ET B) OU C.",
+            "## Entrées virtuelles",
+            "Un interrupteur virtuel « vacances » ou « invités » modifie plusieurs règles sans les réécrire.",
+            "## Éviter les rafales",
+            "Ajoutez un délai minimal entre deux notifications identiques."
+          ],
+          "keyPoints": [
+            "ET : tout ; OU : au moins un.",
+            "Se méfier des mesures périmées.",
+            "Toujours une durée maximale."
+          ],
+          "visuals": [
+            {
+              "type": "scenario",
+              "title": "Arrosage et alerte",
+              "params": {
+                "inputs": [
+                  {
+                    "id": "h",
+                    "label": "Humidité du sol",
+                    "type": "range",
+                    "min": 0,
+                    "max": 100,
+                    "value": 60,
+                    "unit": "%"
+                  },
+                  {
+                    "id": "p",
+                    "label": "Il pleut",
+                    "type": "toggle"
+                  },
+                  {
+                    "id": "t",
+                    "label": "Température",
+                    "type": "range",
+                    "min": -5,
+                    "max": 40,
+                    "value": 18,
+                    "unit": "°C"
+                  }
+                ],
+                "outputs": [
+                  {
+                    "id": "a",
+                    "label": "Arrosage",
+                    "icon": "🚿",
+                    "when": [
+                      {
+                        "input": "h",
+                        "op": "<",
+                        "value": 30
+                      },
+                      {
+                        "input": "p",
+                        "op": "=",
+                        "value": false
+                      },
+                      {
+                        "input": "t",
+                        "op": ">",
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "id": "n",
+                    "label": "Notification",
+                    "icon": "🔔",
+                    "any": true,
+                    "when": [
+                      {
+                        "input": "t",
+                        "op": "<",
+                        "value": 2
+                      },
+                      {
+                        "input": "h",
+                        "op": "<",
+                        "value": 10
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Sol sec **et** pas de pluie : s’il pleut sur sol sec, l’arrosage :", "ok": "ne démarre pas", "no": ["démarre", "démarre deux fois"], "why": "Avec ET, une condition fausse bloque." },
-            { "id": "q12", "q": "Une sécurité temporelle sert à :", "ok": "couper après une durée maximale", "no": ["accélérer le réseau", "recharger les piles"], "why": "Elle limite les dégâts d’une règle manquée." },
-            { "id": "q13", "q": "Un capteur muet depuis 6 h : on doit plutôt :", "ok": "ne pas se fier à sa dernière valeur", "no": ["considérer la valeur exacte", "redémarrer le disjoncteur"], "why": "La donnée est périmée." }
+            {
+              "id": "q11",
+              "q": "Sol sec **et** pas de pluie : s’il pleut sur sol sec, l’arrosage :",
+              "ok": "ne démarre pas",
+              "no": [
+                "démarre",
+                "démarre deux fois"
+              ],
+              "why": "Avec ET, une condition fausse bloque."
+            },
+            {
+              "id": "q12",
+              "q": "Une sécurité temporelle sert à :",
+              "ok": "couper après une durée maximale",
+              "no": [
+                "accélérer le réseau",
+                "recharger les piles"
+              ],
+              "why": "Elle limite les dégâts d’une règle manquée."
+            },
+            {
+              "id": "q13",
+              "q": "Un capteur muet depuis 6 h : on doit plutôt :",
+              "ok": "ne pas se fier à sa dernière valeur",
+              "no": [
+                "considérer la valeur exacte",
+                "redémarrer le disjoncteur"
+              ],
+              "why": "La donnée est périmée."
+            }
           ]
         },
         {
-          "id": "l2", "title": "MQTT : publier et s’abonner", "duration": 10,
-          "essentiel": ["## Un facteur central", "Les appareils **publient** des messages sur des **sujets** (topics) et s’**abonnent** à ceux qui les intéressent. Le **broker** (ex. Mosquitto) distribue.", "```", "maison/salon/temperature  → 21.4", "maison/salon/lampe/set    → ON", "```", "L’émetteur ignore qui écoute : on ajoute des abonnés sans rien changer."],
-          "approfondi": ["## Jokers et options", "- `+` remplace un niveau : `maison/+/temperature`", "- `#` remplace la suite : `maison/#`", "- **retain** : le broker garde la dernière valeur pour les nouveaux abonnés.", "- **LWT** (dernière volonté) : message publié si l’appareil disparaît.", "- **QoS** 0, 1 ou 2 : garantie de livraison croissante.", "Protégez le broker par identifiant et mot de passe, et ne l’exposez pas sur Internet."],
-          "keyPoints": ["Broker, publish, subscribe.", "+ un niveau, # tout le reste.", "Ne pas exposer le broker."],
-          "visuals": [{ "type": "flow", "title": "Publication et abonnements", "params": { "nodes": [
-            { "id": "c", "icon": "🌡️", "label": "Capteur" }, { "id": "b", "icon": "📮", "label": "Broker" }, { "id": "h", "icon": "📦", "label": "Box" }, { "id": "e", "icon": "🖥️", "label": "Écran" }
-          ], "steps": [
-            { "from": "h", "to": "b", "message": "SUBSCRIBE", "text": "La box s’abonne à maison/+/temperature." },
-            { "from": "e", "to": "b", "message": "SUBSCRIBE", "text": "L’écran s’abonne à maison/salon/temperature." },
-            { "from": "c", "to": "b", "message": "21.4", "text": "Le capteur publie la température du salon." },
-            { "from": "b", "to": "h", "message": "21.4", "text": "Le broker la remet à la box…" },
-            { "from": "b", "to": "e", "message": "21.4", "text": "…et à l’écran. Le capteur n’en sait rien." }
-          ] } }],
+          "id": "l2",
+          "title": "MQTT : publier et s’abonner",
+          "duration": 8,
+          "essentiel": [
+            "## Un bureau de poste pour les objets",
+            "**MQTT** est un protocole léger. Au centre, un **broker** (par exemple Mosquitto) **reçoit les messages et les redistribue**.",
+            "- Un appareil **publie** un message sur un **sujet** (topic).",
+            "- Ceux qui sont **abonnés** à ce sujet le reçoivent.",
+            "L’émetteur ignore qui écoute : on ajoute des abonnés sans rien modifier.",
+            "## Les sujets",
+            "Ils se structurent par niveaux séparés par `/`.",
+            "```",
+            "maison/salon/temperature   21.4",
+            "maison/cuisine/temperature 19.8",
+            "maison/salon/lampe/set     ON",
+            "```",
+            "## Les jokers (pour s’abonner)",
+            "| Joker | Remplace | Exemple | Reçoit |",
+            "|---|---|---|---|",
+            "| `+` | exactement un niveau | `maison/+/temperature` | la température de chaque pièce |",
+            "| `#` | tous les niveaux suivants | `maison/#` | tout ce qui concerne la maison |",
+            "`#` s’écrit seulement à la fin.",
+            "## Retain",
+            "Normalement, un abonné ne reçoit que les messages publiés après son abonnement. Avec l’option **retain**, le broker **conserve la dernière valeur** et la remet aux nouveaux abonnés : utile pour un état.",
+            "## LWT, la dernière volonté",
+            "À sa connexion, un appareil confie au broker un message à publier **s’il disparaît anormalement** (coupure, panne), par exemple `maison/capteur1/status offline`.",
+            "## Protéger le broker",
+            "Qui contrôle le broker peut commander la maison : identifiant et mot de passe obligatoires, et **jamais exposé sur Internet**."
+          ],
+          "approfondi": [
+            "## Qualité de service",
+            "| QoS | Garantie |",
+            "|---|---|",
+            "| 0 | au plus une fois |",
+            "| 1 | au moins une fois (doublons possibles) |",
+            "| 2 | exactement une fois |",
+            "## Chiffrement et droits",
+            "TLS chiffre les échanges ; des listes d’accès limitent les sujets de chaque appareil.",
+            "## Déboguer",
+            "La commande `mosquitto_sub -t \"maison/#\" -v` affiche tout ce qui circule."
+          ],
+          "keyPoints": [
+            "Publier, s’abonner, broker.",
+            "`+` : un niveau ; `#` : tout le reste.",
+            "Retain garde la dernière valeur ; LWT signale une disparition.",
+            "Broker protégé, non exposé."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Publication et abonnements",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "c",
+                    "icon": "🌡️",
+                    "label": "Capteur"
+                  },
+                  {
+                    "id": "b",
+                    "icon": "📮",
+                    "label": "Broker"
+                  },
+                  {
+                    "id": "h",
+                    "icon": "📦",
+                    "label": "Box"
+                  },
+                  {
+                    "id": "e",
+                    "icon": "🖥️",
+                    "label": "Écran"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "h",
+                    "to": "b",
+                    "message": "SUBSCRIBE",
+                    "text": "La box s’abonne à maison/+/temperature."
+                  },
+                  {
+                    "from": "e",
+                    "to": "b",
+                    "message": "SUBSCRIBE",
+                    "text": "L’écran s’abonne à maison/salon/temperature."
+                  },
+                  {
+                    "from": "c",
+                    "to": "b",
+                    "message": "21.4",
+                    "text": "Le capteur publie la température du salon."
+                  },
+                  {
+                    "from": "b",
+                    "to": "h",
+                    "message": "21.4",
+                    "text": "Le broker la remet à la box…"
+                  },
+                  {
+                    "from": "b",
+                    "to": "e",
+                    "message": "21.4",
+                    "text": "…et à l’écran. Le capteur n’en sait rien."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "`maison/+/temperature` reçoit :", "ok": "la température de chaque pièce", "no": ["tous les messages de la maison", "uniquement le salon"], "why": "+ remplace exactement un niveau." },
-            { "id": "q22", "q": "L’option *retain* :", "ok": "conserve la dernière valeur pour les nouveaux abonnés", "no": ["chiffre le message", "empêche la suppression de l’appareil"], "why": "Pratique pour les états." },
-            { "id": "q23", "q": "Le rôle du broker :", "ok": "recevoir et redistribuer les messages", "no": ["mesurer la température", "alimenter les capteurs"], "why": "Il est au centre des échanges." }
+            {
+              "id": "q21",
+              "q": "`maison/+/temperature` reçoit :",
+              "ok": "la température de chaque pièce",
+              "no": [
+                "tous les messages de la maison",
+                "uniquement le salon"
+              ],
+              "why": "+ remplace exactement un niveau."
+            },
+            {
+              "id": "q22",
+              "q": "L’option *retain* :",
+              "ok": "conserve la dernière valeur pour les nouveaux abonnés",
+              "no": [
+                "chiffre le message",
+                "empêche la suppression de l’appareil"
+              ],
+              "why": "Pratique pour les états."
+            },
+            {
+              "id": "q23",
+              "q": "Le rôle du broker :",
+              "ok": "recevoir et redistribuer les messages",
+              "no": [
+                "mesurer la température",
+                "alimenter les capteurs"
+              ],
+              "why": "Il est au centre des échanges."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Une automatisation Home Assistant en YAML", "duration": 11,
-          "essentiel": ["## Trois blocs", "- **triggers** : ce qui déclenche", "- **conditions** : ce qui doit être vrai", "- **actions** : ce qui se passe", "L’éditeur graphique produit le même YAML : pratique pour apprendre."],
-          "approfondi": ["## Bons réflexes", "Choisissez un **mode** adapté : `restart` relance la temporisation à chaque nouveau mouvement.", "Consultez les **traces** de l’automatisation pour comprendre pourquoi elle s’est, ou non, exécutée.", "L’indentation YAML compte : des espaces, jamais de tabulations. La syntaxe évolue entre versions : la documentation officielle fait foi."],
-          "keyPoints": ["triggers, conditions, actions.", "mode: restart pour les temporisations.", "Lire les traces."],
-          "visuals": [{ "type": "steps", "title": "Lire une automatisation", "params": { "code": ["alias: Couloir la nuit", "mode: restart", "triggers:", "  - trigger: state", "    entity_id: binary_sensor.couloir", "    to: \"on\"", "conditions:", "  - condition: state", "    entity_id: sun.sun", "    state: below_horizon", "actions:", "  - action: light.turn_on", "    target: { entity_id: light.couloir }", "  - delay: \"00:02:00\"", "  - action: light.turn_off", "    target: { entity_id: light.couloir }"], "steps": [
-            { "line": 2, "text": "restart : un nouveau mouvement recommence la séquence." },
-            { "line": 5, "text": "Le détecteur passe à « on » : l’automatisation se déclenche." },
-            { "line": 10, "text": "Condition : le soleil est couché." },
-            { "line": 12, "text": "La lumière s’allume.", "output": "lumière allumée" },
-            { "line": 14, "text": "Attente de 2 minutes." },
-            { "line": 15, "text": "Sans nouveau mouvement, la lumière s’éteint.", "output": "lumière éteinte" }
-          ] } }],
+          "id": "l3",
+          "title": "Une automatisation Home Assistant en YAML",
+          "duration": 9,
+          "essentiel": [
+            "## Pourquoi le YAML",
+            "Home Assistant permet de créer des automatisations avec un éditeur graphique, qui produit du **YAML**. Savoir le lire aide à comprendre et à corriger.",
+            "## Les règles du YAML",
+            "- L’indentation a un sens : on utilise des **espaces**, **jamais de tabulations**.",
+            "- `clé: valeur`.",
+            "- Un tiret `-` introduit un élément de liste.",
+            "## Les blocs",
+            "| Bloc | Rôle |",
+            "|---|---|",
+            "| `alias` | le nom |",
+            "| `triggers` | ce qui **démarre** l’automatisation |",
+            "| `conditions` | ce qui doit être vrai |",
+            "| `actions` | ce qui est exécuté, dans l’ordre |",
+            "| `mode` | que faire si elle est relancée |",
+            "## Un exemple complet",
+            "```",
+            "alias: Couloir la nuit",
+            "mode: restart",
+            "triggers:",
+            "  - trigger: state",
+            "    entity_id: binary_sensor.couloir",
+            "    to: \"on\"",
+            "conditions:",
+            "  - condition: state",
+            "    entity_id: sun.sun",
+            "    state: below_horizon",
+            "actions:",
+            "  - action: light.turn_on",
+            "    target: { entity_id: light.couloir }",
+            "  - delay: \"00:02:00\"",
+            "  - action: light.turn_off",
+            "    target: { entity_id: light.couloir }",
+            "```",
+            "## Les modes",
+            "| Mode | Si un nouveau déclenchement survient pendant l’exécution |",
+            "|---|---|",
+            "| single | il est ignoré (par défaut) |",
+            "| restart | la séquence repart du début : la **temporisation est relancée** |",
+            "| queued | il attend son tour |",
+            "| parallel | une seconde exécution démarre |",
+            "Avec `restart`, la lumière reste allumée tant qu’il y a du mouvement.",
+            "## Comprendre un échec",
+            "Les **traces** de l’automatisation montrent chaque étape : quel déclencheur, quelle condition a échoué, quelle action a été lancée."
+          ],
+          "approfondi": [
+            "## Attendre un état",
+            "`wait_for_trigger` attend un événement au lieu d’une durée fixe, par exemple « plus de mouvement depuis 2 minutes ».",
+            "## Gabarits",
+            "Des expressions entre `{{ }}` calculent des valeurs : utiles, mais commencez sans.",
+            "## Versions",
+            "La syntaxe évolue d’une version à l’autre : en cas d’écart, la documentation officielle fait foi."
+          ],
+          "keyPoints": [
+            "triggers, conditions, actions.",
+            "Espaces, jamais de tabulations.",
+            "*restart* relance la temporisation.",
+            "Lire les traces."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Lire une automatisation",
+              "params": {
+                "code": [
+                  "alias: Couloir la nuit",
+                  "mode: restart",
+                  "triggers:",
+                  "  - trigger: state",
+                  "    entity_id: binary_sensor.couloir",
+                  "    to: \"on\"",
+                  "conditions:",
+                  "  - condition: state",
+                  "    entity_id: sun.sun",
+                  "    state: below_horizon",
+                  "actions:",
+                  "  - action: light.turn_on",
+                  "    target: { entity_id: light.couloir }",
+                  "  - delay: \"00:02:00\"",
+                  "  - action: light.turn_off",
+                  "    target: { entity_id: light.couloir }"
+                ],
+                "steps": [
+                  {
+                    "line": 2,
+                    "text": "restart : un nouveau mouvement recommence la séquence."
+                  },
+                  {
+                    "line": 5,
+                    "text": "Le détecteur passe à « on » : l’automatisation se déclenche."
+                  },
+                  {
+                    "line": 10,
+                    "text": "Condition : le soleil est couché."
+                  },
+                  {
+                    "line": 12,
+                    "text": "La lumière s’allume.",
+                    "output": "lumière allumée"
+                  },
+                  {
+                    "line": 14,
+                    "text": "Attente de 2 minutes."
+                  },
+                  {
+                    "line": 15,
+                    "text": "Sans nouveau mouvement, la lumière s’éteint.",
+                    "output": "lumière éteinte"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "Quel bloc démarre l’automatisation ?", "ok": "triggers", "no": ["conditions", "alias"], "why": "Le déclencheur." },
-            { "id": "q32", "q": "Avec `mode: restart`, un second mouvement :", "ok": "relance la temporisation", "no": ["est toujours ignoré", "supprime l’automatisation"], "why": "La séquence repart du début." },
-            { "id": "q33", "q": "Pour comprendre un échec, on consulte :", "ok": "les traces", "no": ["le disjoncteur", "la facture"], "why": "Elles montrent chaque étape." }
+            {
+              "id": "q31",
+              "q": "Quel bloc démarre l’automatisation ?",
+              "ok": "triggers",
+              "no": [
+                "conditions",
+                "alias"
+              ],
+              "why": "Le déclencheur."
+            },
+            {
+              "id": "q32",
+              "q": "Avec `mode: restart`, un second mouvement :",
+              "ok": "relance la temporisation",
+              "no": [
+                "est toujours ignoré",
+                "supprime l’automatisation"
+              ],
+              "why": "La séquence repart du début."
+            },
+            {
+              "id": "q33",
+              "q": "Pour comprendre un échec, on consulte :",
+              "ok": "les traces",
+              "no": [
+                "le disjoncteur",
+                "la facture"
+              ],
+              "why": "Elles montrent chaque étape."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "Condition « A OU B » avec A faux, B vrai :", "ok": "vraie", "no": ["fausse", "indéterminée"], "why": "Une suffit." },
-        { "id": "e2", "q": "Joker MQTT pour tous les sous-niveaux :", "ok": "#", "no": ["+", "*"], "why": "# couvre toute la suite." },
-        { "id": "e3", "q": "Le message LWT est publié quand :", "ok": "l’appareil se déconnecte anormalement", "no": ["la box démarre", "un abonné arrive"], "why": "Dernière volonté." },
-        { "id": "e4", "q": "En YAML, on indente avec :", "ok": "des espaces", "no": ["des tabulations", "des points-virgules"], "why": "Les tabulations sont interdites." },
-        { "id": "e5", "q": "Le broker MQTT doit être :", "ok": "protégé et non exposé à Internet", "no": ["ouvert à tous", "installé dans chaque capteur"], "why": "Il peut commander la maison." },
-        { "id": "e6", "q": "Un chauffage d’appoint automatisé doit avoir :", "ok": "une durée maximale", "no": ["aucune commande manuelle", "une seule condition toujours vraie"], "why": "Sécurité." }
+        {
+          "id": "e1",
+          "q": "Condition « A OU B » avec A faux, B vrai :",
+          "ok": "vraie",
+          "no": [
+            "fausse",
+            "indéterminée"
+          ],
+          "why": "Une suffit."
+        },
+        {
+          "id": "e2",
+          "q": "Joker MQTT pour tous les sous-niveaux :",
+          "ok": "#",
+          "no": [
+            "+",
+            "*"
+          ],
+          "why": "# couvre toute la suite."
+        },
+        {
+          "id": "e3",
+          "q": "Le message LWT est publié quand :",
+          "ok": "l’appareil se déconnecte anormalement",
+          "no": [
+            "la box démarre",
+            "un abonné arrive"
+          ],
+          "why": "Dernière volonté."
+        },
+        {
+          "id": "e4",
+          "q": "En YAML, on indente avec :",
+          "ok": "des espaces",
+          "no": [
+            "des tabulations",
+            "des points-virgules"
+          ],
+          "why": "Les tabulations sont interdites."
+        },
+        {
+          "id": "e5",
+          "q": "Le broker MQTT doit être :",
+          "ok": "protégé et non exposé à Internet",
+          "no": [
+            "ouvert à tous",
+            "installé dans chaque capteur"
+          ],
+          "why": "Il peut commander la maison."
+        },
+        {
+          "id": "e6",
+          "q": "Un chauffage d’appoint automatisé doit avoir :",
+          "ok": "une durée maximale",
+          "no": [
+            "aucune commande manuelle",
+            "une seule condition toujours vraie"
+          ],
+          "why": "Sécurité."
+        }
       ]
     },
-    { "id": "m2", "title": "Chauffage et volets", "summary": "Planification et présence.", "lessons": [] },
-    { "id": "m3", "title": "Présence", "summary": "Détecter qui est là, sans fausses alertes.", "lessons": [] },
-    { "id": "m4", "title": "Appareils DIY avec ESPHome", "summary": "ESP32 et capteurs.", "lessons": [] },
-    { "id": "m5", "title": "Sauvegardes et maintenance", "summary": "Garder une installation saine.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Chauffage et volets",
+      "summary": "Planification et présence.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Présence",
+      "summary": "Détecter qui est là, sans fausses alertes.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Appareils DIY avec ESPHome",
+      "summary": "ESP32 et capteurs.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Sauvegardes et maintenance",
+      "summary": "Garder une installation saine.",
+      "lessons": []
+    }
   ]
 }

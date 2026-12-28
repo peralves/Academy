@@ -4,7 +4,7 @@ export const INTERVALS = [1, 3, 7, 21]; // jours entre deux révisions
 export const PASS_MARK = 0.7;
 
 export function emptyState() {
-  return { version: 1, lessons: {}, quizzes: {}, exams: {}, reviews: {}, time: {}, last: null, settings: { depth: 'essentiel', theme: 'auto' } };
+  return { version: 1, lessons: {}, quizzes: {}, exams: {}, reviews: {}, time: {}, last: null, settings: { detail: 'approfondi', theme: 'auto' } };
 }
 
 export function dayKey(date = new Date()) {
@@ -40,7 +40,7 @@ export function normalize(data) {
   }
   if (isObject(data.last) && typeof data.last.programId === 'string') state.last = data.last;
   if (isObject(data.settings)) {
-    if (['essentiel', 'approfondi'].includes(data.settings.depth)) state.settings.depth = data.settings.depth;
+    if (['essentiel', 'approfondi'].includes(data.settings.detail)) state.settings.detail = data.settings.detail;
     if (['auto', 'light', 'dark'].includes(data.settings.theme)) state.settings.theme = data.settings.theme;
   }
   return state;

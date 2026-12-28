@@ -3,78 +3,496 @@
   "description": "Comprendre le moteur, se protéger et servir vite.",
   "modules": [
     {
-      "id": "m1", "title": "Sous le capot", "summary": "Boucle d’événements, XSS et cache HTTP.",
+      "id": "m1",
+      "title": "Sous le capot",
+      "summary": "Boucle d’événements, XSS et cache HTTP.",
       "lessons": [
         {
-          "id": "l1", "title": "La boucle d’événements", "duration": 12,
-          "essentiel": ["## Un seul fil, plusieurs files", "JavaScript exécute d’abord le code synchrone, puis **toutes les microtâches** (promesses), puis **une tâche** (minuteur, événement), et recommence.", "Un calcul long bloque l’affichage et les clics."],
-          "approfondi": ["## Rendu et workers", "Le navigateur peint entre deux tâches, après les microtâches : une chaîne infinie de microtâches fige la page.", "Pour un calcul lourd, utilisez un **Web Worker** ou découpez le travail. `requestAnimationFrame` s’exécute juste avant le rendu suivant."],
-          "keyPoints": ["Synchrone, puis microtâches, puis tâche.", "Calcul lourd → Web Worker."],
-          "visuals": [{ "type": "steps", "title": "Dans quel ordre ?", "params": { "code": ["console.log('A');", "setTimeout(() => console.log('B'), 0);", "Promise.resolve().then(() => console.log('C'));", "console.log('D');"], "steps": [
-            { "line": 1, "text": "Code synchrone : exécuté tout de suite.", "output": "A" },
-            { "line": 2, "text": "Le minuteur range B dans la file des tâches.", "vars": { "tâches": "[B]" }, "output": "A" },
-            { "line": 3, "text": "La promesse range C dans les microtâches.", "vars": { "microtâches": "[C]", "tâches": "[B]" }, "output": "A" },
-            { "line": 4, "text": "Toujours synchrone.", "output": "A D" },
-            { "line": 3, "text": "Pile vide : les microtâches passent d’abord.", "vars": { "tâches": "[B]" }, "output": "A D C" },
-            { "line": 2, "text": "Enfin la tâche du minuteur.", "output": "A D C B" }
-          ] } }],
+          "id": "l1",
+          "title": "La boucle d’événements",
+          "duration": 8,
+          "essentiel": [
+            "## Un seul fil d’exécution",
+            "Dans une page, le JavaScript, le rendu et les événements partagent le même fil. Pendant qu’un calcul tourne, **rien d’autre ne se passe** : ni clic, ni affichage.",
+            "## La pile et les files",
+            "| Élément | Contient |",
+            "|---|---|",
+            "| Pile d’appels | le code en cours |",
+            "| File des **microtâches** | suites de promesses (`then`, après `await`), `queueMicrotask` |",
+            "| File des **tâches** | `setTimeout`, événements, messages |",
+            "## L’ordre",
+            "1. Tout le code **synchrone**.",
+            "2. **Toutes les microtâches**, y compris celles ajoutées entre-temps.",
+            "3. Le rendu éventuel.",
+            "4. **Une** tâche, puis retour à l’étape 2.",
+            "## Exemple",
+            "```",
+            "console.log('A');",
+            "setTimeout(() => console.log('B'), 0);",
+            "Promise.resolve().then(() => console.log('C'));",
+            "console.log('D');",
+            "// A, D, C, B",
+            "```",
+            "`setTimeout(f, 0)` ne signifie pas « tout de suite » : f s’exécute **après le code courant et les microtâches**.",
+            "## Figer une page",
+            "Une microtâche qui en crée sans fin une autre vide jamais sa file : **le rendu est bloqué**.",
+            "## Les calculs lourds",
+            "Un **Web Worker** exécute du code sur un autre fil et communique par messages, sans figer l’interface.",
+            "```",
+            "const worker = new Worker('calcul.js');",
+            "worker.postMessage(donnees);",
+            "worker.onmessage = e => afficher(e.data);",
+            "```",
+            "Un worker n’a pas accès au DOM."
+          ],
+          "approfondi": [
+            "## requestAnimationFrame",
+            "S’exécute juste avant le prochain rendu : idéal pour animer.",
+            "## Découper le travail",
+            "Traitez une grande liste par paquets en rendant la main entre deux avec une tâche.",
+            "## await n’est pas magique",
+            "`await` sur une promesse déjà résolue reprend en microtâche : il ne laisse pas la page se dessiner."
+          ],
+          "keyPoints": [
+            "Synchrone, puis microtâches, puis une tâche.",
+            "Des microtâches sans fin bloquent le rendu.",
+            "Calcul lourd → Web Worker."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Dans quel ordre ?",
+              "params": {
+                "code": [
+                  "console.log('A');",
+                  "setTimeout(() => console.log('B'), 0);",
+                  "Promise.resolve().then(() => console.log('C'));",
+                  "console.log('D');"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Code synchrone : exécuté tout de suite.",
+                    "output": "A"
+                  },
+                  {
+                    "line": 2,
+                    "text": "Le minuteur range B dans la file des tâches.",
+                    "vars": {
+                      "tâches": "[B]"
+                    },
+                    "output": "A"
+                  },
+                  {
+                    "line": 3,
+                    "text": "La promesse range C dans les microtâches.",
+                    "vars": {
+                      "microtâches": "[C]",
+                      "tâches": "[B]"
+                    },
+                    "output": "A"
+                  },
+                  {
+                    "line": 4,
+                    "text": "Toujours synchrone.",
+                    "output": "A D"
+                  },
+                  {
+                    "line": 3,
+                    "text": "Pile vide : les microtâches passent d’abord.",
+                    "vars": {
+                      "tâches": "[B]"
+                    },
+                    "output": "A D C"
+                  },
+                  {
+                    "line": 2,
+                    "text": "Enfin la tâche du minuteur.",
+                    "output": "A D C B"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Après le code synchrone viennent :", "ok": "les microtâches", "no": ["les minuteurs", "le rechargement"], "why": "Les promesses passent avant." },
-            { "id": "q12", "q": "`setTimeout(f, 0)` exécute f :", "ok": "après le code courant et les microtâches", "no": ["immédiatement", "avant la promesse"], "why": "C’est une tâche." },
-            { "id": "q13", "q": "Éviter qu’un gros calcul fige la page :", "ok": "Web Worker", "no": ["plus de console.log", "une boucle while"], "why": "Il s’exécute sur un autre fil." }
+            {
+              "id": "q11",
+              "q": "Après le code synchrone viennent :",
+              "ok": "les microtâches",
+              "no": [
+                "les minuteurs",
+                "le rechargement"
+              ],
+              "why": "Les promesses passent avant."
+            },
+            {
+              "id": "q12",
+              "q": "`setTimeout(f, 0)` exécute f :",
+              "ok": "après le code courant et les microtâches",
+              "no": [
+                "immédiatement",
+                "avant la promesse"
+              ],
+              "why": "C’est une tâche."
+            },
+            {
+              "id": "q13",
+              "q": "Éviter qu’un gros calcul fige la page :",
+              "ok": "Web Worker",
+              "no": [
+                "plus de console.log",
+                "une boucle while"
+              ],
+              "why": "Il s’exécute sur un autre fil."
+            }
           ]
         },
         {
-          "id": "l2", "title": "La faille XSS", "duration": 12,
-          "essentiel": ["## Du texte pris pour du code", "Si une saisie est insérée avec `innerHTML`, un attaquant peut faire exécuter son script chez d’autres visiteurs et voler leurs données.", "Défense : `textContent`, ou échapper systématiquement."],
-          "approfondi": ["## Défense en profondeur", "- **Content-Security-Policy** : restreint les scripts autorisés.", "- Cookies de session **HttpOnly**, **Secure**, **SameSite**.", "- Pour accepter du HTML riche, utiliser un nettoyeur éprouvé (DOMPurify).", "- Vérifier les URL : refuser le schéma `javascript:`."],
-          "keyPoints": ["Ne jamais faire confiance aux saisies.", "textContent ou échappement.", "CSP en complément."],
-          "visuals": [{ "type": "flow", "title": "Le scénario d’une XSS stockée", "params": { "nodes": [
-            { "id": "a", "icon": "🕵️", "label": "Attaquant" }, { "id": "s", "icon": "🗄️", "label": "Serveur" }, { "id": "v", "icon": "🙂", "label": "Victime" }
-          ], "steps": [
-            { "from": "a", "to": "s", "message": "commentaire piégé", "text": "L’attaquant publie un commentaire contenant du code." },
-            { "from": "s", "to": "v", "message": "page", "text": "La page l’insère sans échappement." },
-            { "from": "v", "to": "v", "message": "exécution", "text": "Le navigateur de la victime exécute le code avec ses droits." },
-            { "from": "v", "to": "a", "message": "données", "text": "Les informations partent vers l’attaquant. L’échappement aurait tout bloqué." }
-          ] } }],
+          "id": "l2",
+          "title": "La faille XSS",
+          "duration": 9,
+          "essentiel": [
+            "## Qu’est-ce qu’une faille XSS ?",
+            "**Cross-site scripting** : un attaquant parvient à faire exécuter **son script dans la page d’autrui**. Le script a alors tous les droits de la page : lire les données, agir au nom de la victime.",
+            "## Les variantes",
+            "| Type | Le code piégé vient |",
+            "|---|---|",
+            "| stockée | de la base du site (commentaire) |",
+            "| réfléchie | de l’URL, renvoyée par le serveur |",
+            "| DOM | du JavaScript de la page lui-même |",
+            "## La cause",
+            "Un texte est traité comme du code :",
+            "```",
+            "zone.innerHTML = saisie;    // dangereux",
+            "zone.textContent = saisie;  // sûr",
+            "```",
+            "Avec une saisie telle que `<img src=x onerror=\"…\">`, la première ligne exécute le code. `eval` est pire encore.",
+            "## La règle",
+            "Toute donnée venant de l’extérieur est **non fiable** : saisie, URL, réponse d’une API, fichier importé.",
+            "- Afficher avec `textContent`, ou échapper `< > & \" \\'`.",
+            "- Vérifier les liens : refuser les URL en `javascript:`.",
+            "## Accepter du HTML riche",
+            "Si des utilisateurs doivent mettre en forme leur texte, on utilise un **nettoyeur éprouvé** comme DOMPurify. Une expression régulière maison se contourne facilement.",
+            "## Les défenses complémentaires",
+            "| Mesure | Effet |",
+            "|---|---|",
+            "| **Content-Security-Policy** (CSP) | **limite les sources de scripts** autorisées |",
+            "| Cookie **HttpOnly** | **illisible par JavaScript** |",
+            "| Cookie Secure | envoyé seulement en HTTPS |",
+            "| Cookie SameSite | limite l’envoi depuis d’autres sites |",
+            "Elles réduisent les dégâts mais ne remplacent pas l’échappement."
+          ],
+          "approfondi": [
+            "## Une CSP de départ",
+            "`Content-Security-Policy: default-src 'self'` n’autorise que les ressources du site et bloque les scripts en ligne.",
+            "## Les frameworks",
+            "Ils échappent le texte par défaut. Les échappatoires (`dangerouslySetInnerHTML`, `v-html`) réintroduisent le risque.",
+            "## Pratiquer légalement",
+            "Testez uniquement vos propres applications ou des plateformes d’entraînement prévues pour cela."
+          ],
+          "keyPoints": [
+            "Ne jamais faire confiance aux données externes.",
+            "textContent ; nettoyeur éprouvé pour le HTML riche.",
+            "CSP et cookies HttpOnly en complément."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Le scénario d’une XSS stockée",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "a",
+                    "icon": "🕵️",
+                    "label": "Attaquant"
+                  },
+                  {
+                    "id": "s",
+                    "icon": "🗄️",
+                    "label": "Serveur"
+                  },
+                  {
+                    "id": "v",
+                    "icon": "🙂",
+                    "label": "Victime"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "a",
+                    "to": "s",
+                    "message": "commentaire piégé",
+                    "text": "L’attaquant publie un commentaire contenant du code."
+                  },
+                  {
+                    "from": "s",
+                    "to": "v",
+                    "message": "page",
+                    "text": "La page l’insère sans échappement."
+                  },
+                  {
+                    "from": "v",
+                    "to": "v",
+                    "message": "exécution",
+                    "text": "Le navigateur de la victime exécute le code avec ses droits."
+                  },
+                  {
+                    "from": "v",
+                    "to": "a",
+                    "message": "données",
+                    "text": "Les informations partent vers l’attaquant. L’échappement aurait tout bloqué."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Insertion sûre d’une saisie :", "ok": "element.textContent = saisie", "no": ["element.innerHTML = saisie", "eval(saisie)"], "why": "Aucune interprétation." },
-            { "id": "q22", "q": "Un cookie HttpOnly :", "ok": "est illisible par JavaScript", "no": ["n’est envoyé qu’en HTTP non chiffré", "n’expire jamais"], "why": "Limite le vol de session." },
-            { "id": "q23", "q": "CSP sert à :", "ok": "limiter les sources de scripts", "no": ["compresser les pages", "gérer la base de données"], "why": "Défense complémentaire." }
+            {
+              "id": "q21",
+              "q": "Insertion sûre d’une saisie :",
+              "ok": "element.textContent = saisie",
+              "no": [
+                "element.innerHTML = saisie",
+                "eval(saisie)"
+              ],
+              "why": "Aucune interprétation."
+            },
+            {
+              "id": "q22",
+              "q": "Un cookie HttpOnly :",
+              "ok": "est illisible par JavaScript",
+              "no": [
+                "n’est envoyé qu’en HTTP non chiffré",
+                "n’expire jamais"
+              ],
+              "why": "Limite le vol de session."
+            },
+            {
+              "id": "q23",
+              "q": "CSP sert à :",
+              "ok": "limiter les sources de scripts",
+              "no": [
+                "compresser les pages",
+                "gérer la base de données"
+              ],
+              "why": "Défense complémentaire."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Le cache HTTP", "duration": 11,
-          "essentiel": ["## Ne pas retélécharger", "- `Cache-Control: max-age=3600` : réutiliser une heure sans demander.", "- `no-cache` : conserver, mais **revalider** avant usage.", "- `no-store` : ne rien conserver.", "- `ETag` + `304 Not Modified` : la copie est encore bonne."],
-          "approfondi": ["## Stratégie courante", "Fichiers dont le nom contient une empreinte (`app.3f9a.js`) : `max-age=31536000, immutable`. Le HTML : `no-cache`, pour qu’il pointe toujours vers les bons fichiers.", "`private` interdit aux caches partagés de garder une réponse personnelle."],
-          "keyPoints": ["no-cache = revalider ; no-store = ne pas garder.", "Empreinte dans le nom + longue durée."],
-          "visuals": [{ "type": "flow", "title": "Revalidation avec ETag", "params": { "nodes": [
-            { "id": "n", "icon": "🖥️", "label": "Navigateur" }, { "id": "c", "icon": "🗃️", "label": "Cache local" }, { "id": "s", "icon": "🗄️", "label": "Serveur" }
-          ], "steps": [
-            { "from": "n", "to": "s", "message": "GET", "text": "Première visite : tout est demandé au serveur." },
-            { "from": "s", "to": "c", "message": "200 + ETag v1", "text": "La réponse est conservée avec son étiquette." },
-            { "from": "n", "to": "s", "message": "If-None-Match: v1", "text": "Visite suivante : « ma version v1 est-elle à jour ? »" },
-            { "from": "s", "to": "n", "message": "304", "text": "Oui : aucun contenu renvoyé, la copie locale est utilisée." }
-          ] } }],
+          "id": "l3",
+          "title": "Le cache HTTP",
+          "duration": 8,
+          "essentiel": [
+            "## Pourquoi mettre en cache",
+            "Réutiliser une réponse évite du réseau : pages plus rapides, serveur moins sollicité. Le serveur dicte la règle avec l’en-tête **Cache-Control**.",
+            "## Les directives",
+            "| Directive | Signification |",
+            "|---|---|",
+            "| `max-age=3600` | réutiliser sans demander pendant une heure |",
+            "| `no-cache` | conserver, mais **revalider** avant chaque usage |",
+            "| `no-store` | **ne rien écrire** en cache |",
+            "| `private` | seul le navigateur peut garder la réponse, pas un cache partagé |",
+            "| `public` | un cache partagé (CDN) peut la garder |",
+            "| `immutable` | ne changera jamais |",
+            "`no-cache` ne veut pas dire « pas de cache ».",
+            "## La revalidation",
+            "1. Le serveur envoie la ressource avec une étiquette : `ETag: \"v1\"`.",
+            "2. Plus tard, le navigateur demande : `If-None-Match: \"v1\"`.",
+            "3. Si rien n’a changé : **304 Not Modified**, **sans contenu**. Sinon : 200 avec la nouvelle version.",
+            "## L’empreinte dans le nom",
+            "`app.3f9a.js` : le nom contient une empreinte du contenu. Si le code change, **le nom change**. On peut donc le garder très longtemps :",
+            "```",
+            "Cache-Control: max-age=31536000, immutable",
+            "```",
+            "Le HTML, lui, est en `no-cache` pour toujours désigner les bons fichiers.",
+            "## Données personnelles",
+            "Une page de compte : `private`. Des données très sensibles : `no-store`."
+          ],
+          "approfondi": [
+            "## Sans Cache-Control",
+            "Le navigateur peut deviner une durée à partir de `Last-Modified` : mieux vaut être explicite.",
+            "## stale-while-revalidate",
+            "Servir la copie tout en la rafraîchissant en arrière-plan.",
+            "## Observer",
+            "L’onglet Réseau des outils de développement indique si une réponse vient du cache et son code d’état."
+          ],
+          "keyPoints": [
+            "no-cache = revalider ; no-store = ne rien garder.",
+            "ETag + 304 : pas de contenu renvoyé.",
+            "Empreinte dans le nom + longue durée."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Revalidation avec ETag",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "n",
+                    "icon": "🖥️",
+                    "label": "Navigateur"
+                  },
+                  {
+                    "id": "c",
+                    "icon": "🗃️",
+                    "label": "Cache local"
+                  },
+                  {
+                    "id": "s",
+                    "icon": "🗄️",
+                    "label": "Serveur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "n",
+                    "to": "s",
+                    "message": "GET",
+                    "text": "Première visite : tout est demandé au serveur."
+                  },
+                  {
+                    "from": "s",
+                    "to": "c",
+                    "message": "200 + ETag v1",
+                    "text": "La réponse est conservée avec son étiquette."
+                  },
+                  {
+                    "from": "n",
+                    "to": "s",
+                    "message": "If-None-Match: v1",
+                    "text": "Visite suivante : « ma version v1 est-elle à jour ? »"
+                  },
+                  {
+                    "from": "s",
+                    "to": "n",
+                    "message": "304",
+                    "text": "Oui : aucun contenu renvoyé, la copie locale est utilisée."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "`no-cache` signifie :", "ok": "revalider avant de réutiliser", "no": ["ne jamais stocker", "garder un an"], "why": "no-store interdit le stockage." },
-            { "id": "q32", "q": "Un 304 :", "ok": "ne renvoie pas le contenu", "no": ["signale une erreur serveur", "redirige vers un autre site"], "why": "La copie est valide." },
-            { "id": "q33", "q": "`app.3f9a.js` peut être mis en cache longtemps car :", "ok": "son nom change quand son contenu change", "no": ["il est petit", "JavaScript n’est jamais modifié"], "why": "Pas de risque de version périmée." }
+            {
+              "id": "q31",
+              "q": "`no-cache` signifie :",
+              "ok": "revalider avant de réutiliser",
+              "no": [
+                "ne jamais stocker",
+                "garder un an"
+              ],
+              "why": "no-store interdit le stockage."
+            },
+            {
+              "id": "q32",
+              "q": "Un 304 :",
+              "ok": "ne renvoie pas le contenu",
+              "no": [
+                "signale une erreur serveur",
+                "redirige vers un autre site"
+              ],
+              "why": "La copie est valide."
+            },
+            {
+              "id": "q33",
+              "q": "`app.3f9a.js` peut être mis en cache longtemps car :",
+              "ok": "son nom change quand son contenu change",
+              "no": [
+                "il est petit",
+                "JavaScript n’est jamais modifié"
+              ],
+              "why": "Pas de risque de version périmée."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "Ordre : synchrone, promesse, setTimeout. Ce qui sort en dernier :", "ok": "setTimeout", "no": ["la promesse", "le synchrone"], "why": "Tâche après microtâches." },
-        { "id": "e2", "q": "Une chaîne infinie de microtâches :", "ok": "bloque le rendu", "no": ["est sans effet", "crée un worker"], "why": "La file doit se vider avant de peindre." },
-        { "id": "e3", "q": "XSS signifie injecter :", "ok": "du script dans la page d’autrui", "no": ["du CSS dans le serveur DNS", "un câble"], "why": "Cross-site scripting." },
-        { "id": "e4", "q": "Pour du HTML riche saisi par un utilisateur :", "ok": "un nettoyeur éprouvé", "no": ["une expression régulière maison", "innerHTML direct"], "why": "Le filtrage maison se contourne." },
-        { "id": "e5", "q": "Réponse personnelle à ne pas garder en cache partagé :", "ok": "Cache-Control: private", "no": ["public", "immutable"], "why": "Seul le navigateur peut la garder." },
-        { "id": "e6", "q": "Ne rien écrire en cache :", "ok": "no-store", "no": ["no-cache", "max-age=60"], "why": "Données sensibles." }
+        {
+          "id": "e1",
+          "q": "Ordre : synchrone, promesse, setTimeout. Ce qui sort en dernier :",
+          "ok": "setTimeout",
+          "no": [
+            "la promesse",
+            "le synchrone"
+          ],
+          "why": "Tâche après microtâches."
+        },
+        {
+          "id": "e2",
+          "q": "Une chaîne infinie de microtâches :",
+          "ok": "bloque le rendu",
+          "no": [
+            "est sans effet",
+            "crée un worker"
+          ],
+          "why": "La file doit se vider avant de peindre."
+        },
+        {
+          "id": "e3",
+          "q": "XSS signifie injecter :",
+          "ok": "du script dans la page d’autrui",
+          "no": [
+            "du CSS dans le serveur DNS",
+            "un câble"
+          ],
+          "why": "Cross-site scripting."
+        },
+        {
+          "id": "e4",
+          "q": "Pour du HTML riche saisi par un utilisateur :",
+          "ok": "un nettoyeur éprouvé",
+          "no": [
+            "une expression régulière maison",
+            "innerHTML direct"
+          ],
+          "why": "Le filtrage maison se contourne."
+        },
+        {
+          "id": "e5",
+          "q": "Réponse personnelle à ne pas garder en cache partagé :",
+          "ok": "Cache-Control: private",
+          "no": [
+            "public",
+            "immutable"
+          ],
+          "why": "Seul le navigateur peut la garder."
+        },
+        {
+          "id": "e6",
+          "q": "Ne rien écrire en cache :",
+          "ok": "no-store",
+          "no": [
+            "no-cache",
+            "max-age=60"
+          ],
+          "why": "Données sensibles."
+        }
       ]
     },
-    { "id": "m2", "title": "Mesurer la performance", "summary": "Core Web Vitals et profilage.", "lessons": [] },
-    { "id": "m3", "title": "Authentification", "summary": "Sessions, OAuth, passkeys.", "lessons": [] },
-    { "id": "m4", "title": "Tests et intégration continue", "summary": "Tests unitaires et de bout en bout.", "lessons": [] },
-    { "id": "m5", "title": "Architectures", "summary": "Rendu serveur, statique, côté client.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Mesurer la performance",
+      "summary": "Core Web Vitals et profilage.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Authentification",
+      "summary": "Sessions, OAuth, passkeys.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Tests et intégration continue",
+      "summary": "Tests unitaires et de bout en bout.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Architectures",
+      "summary": "Rendu serveur, statique, côté client.",
+      "lessons": []
+    }
   ]
 }

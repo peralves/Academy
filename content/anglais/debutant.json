@@ -3,70 +3,556 @@
   "description": "Se présenter, nommer ce qui vous entoure et parler de vos habitudes.",
   "modules": [
     {
-      "id": "m1", "title": "Se présenter", "summary": "Saluer, nommer les objets, décrire ses habitudes.",
+      "id": "m1",
+      "title": "Se présenter",
+      "summary": "Saluer, nommer les objets, décrire ses habitudes.",
       "lessons": [
         {
-          "id": "l1", "title": "Saluer et dire qui l’on est (to be)", "duration": 8,
-          "essentiel": ["## Le verbe *to be*", "Il sert à dire qui l’on est, d’où l’on vient, comment on va.", "| Personne | Forme | Contraction |", "|---|---|---|", "| I | am | I’m |", "| you / we / they | are | you’re |", "| he / she / it | is | he’s |", "- *Hello, I’m Alex.* Bonjour, je m’appelle Alex.", "- *I’m from France.* Je viens de France.", "- *Nice to meet you.* Enchanté."],
-          "approfondi": ["## Questions et négations", "Pour poser une question, le verbe passe devant : *Are you French?* Pour nier, on ajoute **not** : *I’m not tired*, *She isn’t here*.", "Réponses courtes : *Yes, I am.* / *No, I’m not.* On ne contracte pas la réponse positive : on dit *Yes, I am*, jamais *Yes, I’m*.", "> L’âge se dit avec to be : *I am thirty* (et non *I have thirty*)."],
-          "keyPoints": ["I am, you are, he/she/it is.", "Question : on inverse verbe et sujet.", "L’âge : *I am 30*."],
-          "visuals": [{ "type": "builder", "title": "De l’affirmation à la question", "params": { "lang": "en-GB", "states": [
-            { "label": "Affirmation", "tokens": [{ "id": "s", "text": "You", "role": "sujet" }, { "id": "v", "text": "are", "role": "verbe" }, { "id": "c", "text": "French", "role": "attribut" }], "translation": "Tu es français(e)." },
-            { "label": "Question", "tokens": [{ "id": "v", "text": "Are", "role": "verbe" }, { "id": "s", "text": "you", "role": "sujet" }, { "id": "c", "text": "French?", "role": "attribut" }], "translation": "Es-tu français(e) ?" },
-            { "label": "Négation", "tokens": [{ "id": "s", "text": "You", "role": "sujet" }, { "id": "v", "text": "are", "role": "verbe" }, { "id": "n", "text": "not", "role": "négation" }, { "id": "c", "text": "French.", "role": "attribut" }], "translation": "Tu n’es pas français(e)." }
-          ] } }],
+          "id": "l1",
+          "title": "Saluer et dire qui l’on est (to be)",
+          "duration": 11,
+          "essentiel": [
+            "## Pourquoi commencer par là",
+            "En anglais, presque toute première conversation repose sur un seul verbe : **to be** (être). Il sert à dire son nom, son origine, son âge, son métier et son humeur.",
+            "## Saluer",
+            "| Anglais | Français | Quand |",
+            "|---|---|---|",
+            "| Hello / Hi | Bonjour / Salut | à tout moment |",
+            "| Good morning | Bonjour | le matin |",
+            "| Good evening | Bonsoir | en arrivant le soir |",
+            "| Nice to meet you. | Enchanté. | à une première rencontre |",
+            "| See you later. | À plus tard. | en partant |",
+            "| Thank you. — You’re welcome. | Merci. — De rien. | |",
+            "## Conjuguer to be",
+            "| Sujet | Forme | Forme courte | Exemple |",
+            "|---|---|---|---|",
+            "| I | am | I’m | I’m Alex. |",
+            "| you | are | you’re | You’re kind. |",
+            "| he / she / it | is | he’s, she’s, it’s | She is from Spain. |",
+            "| we | are | we’re | We are students. |",
+            "| they | are | they’re | They’re at home. |",
+            "**He** désigne un homme, **she** une femme, **it** une chose ou un animal en général. **You** signifie à la fois « tu » et « vous ».",
+            "## Se présenter, phrase par phrase",
+            "- *Hello, I’m Alex.* (Bonjour, je m’appelle Alex.)",
+            "- *I’m from France.* (Je viens de France.)",
+            "- *I’m 25.* (J’ai 25 ans.)",
+            "- *I’m a nurse.* (Je suis infirmier.) Le métier prend **a** ou **an**.",
+            "> Piège classique : l’âge se dit avec **to be**, jamais avec *have*. On dit *I am 25*, pas *I have 25*.",
+            "## Poser une question",
+            "On place le verbe **avant** le sujet.",
+            "- *You are French.* → **Are** you French?",
+            "- *He is a teacher.* → **Is** he a teacher?",
+            "- *Where are you from?* (D’où viens-tu ?)",
+            "## Dire non",
+            "On ajoute **not** après le verbe : *I’m not tired.* *She is not (isn’t) here.* *We are not (aren’t) ready.*",
+            "## Répondre brièvement",
+            "| Question | Oui | Non |",
+            "|---|---|---|",
+            "| Are you ready? | Yes, I am. | No, I’m not. |",
+            "| Is she French? | Yes, she is. | No, she isn’t. |",
+            "La réponse positive ne se contracte jamais : on dit *Yes, I am*, pas *Yes, I’m*."
+          ],
+          "approfondi": [
+            "## Un dialogue complet",
+            "*— Hi! I’m Sam. Are you new here?*",
+            "*— Yes, I am. My name is Julie.*",
+            "*— Nice to meet you, Julie. Where are you from?*",
+            "*— I’m from Belgium. And you?*",
+            "*— I’m from Canada.*",
+            "## Les possessifs utiles",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| my name | mon nom |",
+            "| your name | ton / votre nom |",
+            "| his name | son nom (à lui) |",
+            "| her name | son nom (à elle) |",
+            "L’anglais accorde le possessif avec le **possesseur**, et non avec l’objet : *his sister* = sa sœur (à lui).",
+            "## Majuscules",
+            "Les nationalités et les langues prennent toujours une majuscule : *French, English, Portuguese*."
+          ],
+          "keyPoints": [
+            "I am, you are, he/she/it is, we/they are.",
+            "Question : le verbe passe devant le sujet.",
+            "L’âge : *I am 25*.",
+            "Réponse courte positive sans contraction : *Yes, I am.*"
+          ],
+          "visuals": [
+            {
+              "type": "builder",
+              "title": "De l’affirmation à la question",
+              "params": {
+                "lang": "en-GB",
+                "states": [
+                  {
+                    "label": "Affirmation",
+                    "tokens": [
+                      {
+                        "id": "s",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "v",
+                        "text": "are",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "c",
+                        "text": "French",
+                        "role": "attribut"
+                      }
+                    ],
+                    "translation": "Tu es français(e)."
+                  },
+                  {
+                    "label": "Question",
+                    "tokens": [
+                      {
+                        "id": "v",
+                        "text": "Are",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "s",
+                        "text": "you",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "c",
+                        "text": "French?",
+                        "role": "attribut"
+                      }
+                    ],
+                    "translation": "Es-tu français(e) ?"
+                  },
+                  {
+                    "label": "Négation",
+                    "tokens": [
+                      {
+                        "id": "s",
+                        "text": "You",
+                        "role": "sujet"
+                      },
+                      {
+                        "id": "v",
+                        "text": "are",
+                        "role": "verbe"
+                      },
+                      {
+                        "id": "n",
+                        "text": "not",
+                        "role": "négation"
+                      },
+                      {
+                        "id": "c",
+                        "text": "French.",
+                        "role": "attribut"
+                      }
+                    ],
+                    "translation": "Tu n’es pas français(e)."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "Complétez : *She ___ from Spain.*", "ok": "is", "no": ["are", "am"], "why": "He, she et it prennent *is*." },
-            { "id": "q12", "q": "Comment dit-on « J’ai 25 ans » ?", "ok": "I am 25.", "no": ["I have 25.", "I have 25 years."], "why": "L’âge s’exprime avec *to be*." },
-            { "id": "q13", "q": "Réponse courte correcte à *Are you ready?*", "ok": "Yes, I am.", "no": ["Yes, I’m.", "Yes, I are."], "why": "Pas de contraction dans une réponse courte positive." }
+            {
+              "id": "q11",
+              "q": "Complétez : *She ___ from Spain.*",
+              "ok": "is",
+              "no": [
+                "are",
+                "am"
+              ],
+              "why": "He, she et it prennent *is*."
+            },
+            {
+              "id": "q12",
+              "q": "Comment dit-on « J’ai 25 ans » ?",
+              "ok": "I am 25.",
+              "no": [
+                "I have 25.",
+                "I have 25 years."
+              ],
+              "why": "L’âge s’exprime avec *to be*."
+            },
+            {
+              "id": "q13",
+              "q": "Réponse courte correcte à *Are you ready?*",
+              "ok": "Yes, I am.",
+              "no": [
+                "Yes, I’m.",
+                "Yes, I are."
+              ],
+              "why": "Pas de contraction dans une réponse courte positive."
+            }
           ]
         },
         {
-          "id": "l2", "title": "Nommer les objets : a, an, this, that", "duration": 8,
-          "essentiel": ["## Un ou une", "**a** devant un son consonne, **an** devant un son voyelle : *a chair*, *an apple*.", "## Montrer", "- **this** : près de vous. *This is my phone.*", "- **that** : plus loin. *That is a window.*", "- Au pluriel : **these** et **those**."],
-          "approfondi": ["## C’est le son qui compte", "On écrit *an hour* (le h est muet) mais *a university* (on entend « you »).", "## Le pluriel", "On ajoute généralement **-s** : *keys*. Après s, x, ch, sh on ajoute **-es** : *boxes*. Quelques formes sont irrégulières : *man → men*, *child → children*."],
-          "keyPoints": ["*a* + consonne, *an* + voyelle (à l’oreille).", "*this/these* près, *that/those* loin."],
-          "visuals": [{ "type": "scene", "title": "Dans le salon", "params": { "lang": "en-GB", "items": [
-            { "icon": "🪑", "word": "a chair", "translation": "une chaise" }, { "icon": "🛋️", "word": "a sofa", "translation": "un canapé" },
-            { "icon": "🪟", "word": "a window", "translation": "une fenêtre" }, { "icon": "🚪", "word": "a door", "translation": "une porte" },
-            { "icon": "🔑", "word": "a key", "translation": "une clé" }, { "icon": "🍎", "word": "an apple", "translation": "une pomme" },
-            { "icon": "☂️", "word": "an umbrella", "translation": "un parapluie" }, { "icon": "📱", "word": "a phone", "translation": "un téléphone" }
-          ] } }],
+          "id": "l2",
+          "title": "Nommer les objets : a, an, this, that",
+          "duration": 10,
+          "essentiel": [
+            "## Nommer les choses",
+            "En français, on choisit « un » ou « une » selon le genre. En anglais, les objets n’ont pas de genre : on choisit **a** ou **an** selon le **premier son** du mot suivant.",
+            "## a ou an",
+            "| Article | Devant | Exemples |",
+            "|---|---|---|",
+            "| a | un son consonne | a chair, a door, a phone |",
+            "| an | un son voyelle | an apple, an umbrella, an egg |",
+            "C’est bien le son qui compte, pas la lettre :",
+            "- *an hour* (une heure) : le h est muet, on entend « aour ».",
+            "- *a university* : on entend « you », donc un son consonne.",
+            "L’article **the** (le, la, les) désigne une chose précise et ne change pas : *the door, the windows*.",
+            "## Le vocabulaire de la maison",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| a chair | une chaise |",
+            "| a table | une table |",
+            "| a sofa | un canapé |",
+            "| a window | une fenêtre |",
+            "| a door | une porte |",
+            "| a wall | un mur |",
+            "| a key | une clé |",
+            "| an umbrella | un parapluie |",
+            "## Montrer : this, that, these, those",
+            "| | Près de soi | Loin de soi |",
+            "|---|---|---|",
+            "| Singulier | **this** | **that** |",
+            "| Pluriel | **these** | **those** |",
+            "- *This is my phone.* (le téléphone que je tiens)",
+            "- *That is a window.* (la fenêtre là-bas)",
+            "- *These are my keys.*",
+            "- *Those are your books.*",
+            "Pour demander un nom d’objet : *What is this?* → *It’s a key.*",
+            "## Le pluriel",
+            "On ajoute en général **-s** : *a key → keys*, *a door → doors*. Au pluriel, il n’y a plus d’article a/an : *I have keys.*",
+            "Après **s, x, ch, sh**, on ajoute **-es** : *box → boxes*, *watch → watches*.",
+            "Quelques pluriels sont irréguliers et s’apprennent par cœur :",
+            "| Singulier | Pluriel |",
+            "|---|---|",
+            "| man | men |",
+            "| woman | women |",
+            "| child | children |",
+            "| person | people |",
+            "| foot | feet |"
+          ],
+          "approfondi": [
+            "## There is, there are",
+            "Pour dire « il y a » : **there is** devant un singulier, **there are** devant un pluriel.",
+            "- *There is a sofa in the room.*",
+            "- *There are two windows.*",
+            "- *Is there a key?* — *Yes, there is.*",
+            "## Situer un objet",
+            "| Préposition | Sens | Exemple |",
+            "|---|---|---|",
+            "| on | sur | The key is on the table. |",
+            "| under | sous | The bag is under the chair. |",
+            "| in | dans | The phone is in my bag. |",
+            "| next to | à côté de | The sofa is next to the door. |",
+            "## Les mots en y",
+            "Après une consonne, **y** devient **-ies** : *city → cities*. Après une voyelle, on ajoute simplement -s : *day → days*."
+          ],
+          "keyPoints": [
+            "*a* + son consonne, *an* + son voyelle.",
+            "*this/these* près, *that/those* loin.",
+            "Pluriel : -s, -es, et quelques irréguliers (*children, people*)."
+          ],
+          "visuals": [
+            {
+              "type": "scene",
+              "title": "Dans le salon",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "icon": "🪑",
+                    "word": "a chair",
+                    "translation": "une chaise"
+                  },
+                  {
+                    "icon": "🛋️",
+                    "word": "a sofa",
+                    "translation": "un canapé"
+                  },
+                  {
+                    "icon": "🪟",
+                    "word": "a window",
+                    "translation": "une fenêtre"
+                  },
+                  {
+                    "icon": "🚪",
+                    "word": "a door",
+                    "translation": "une porte"
+                  },
+                  {
+                    "icon": "🔑",
+                    "word": "a key",
+                    "translation": "une clé"
+                  },
+                  {
+                    "icon": "🍎",
+                    "word": "an apple",
+                    "translation": "une pomme"
+                  },
+                  {
+                    "icon": "☂️",
+                    "word": "an umbrella",
+                    "translation": "un parapluie"
+                  },
+                  {
+                    "icon": "📱",
+                    "word": "a phone",
+                    "translation": "un téléphone"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Quel article ? *___ umbrella*", "ok": "an", "no": ["a", "these"], "why": "*Umbrella* commence par un son voyelle." },
-            { "id": "q22", "q": "*Window* signifie :", "ok": "fenêtre", "no": ["porte", "mur"], "why": "*Door* est la porte, *window* la fenêtre." },
-            { "id": "q23", "q": "Pour montrer plusieurs objets éloignés :", "ok": "those", "no": ["these", "that"], "why": "*those* est le pluriel de *that*." }
+            {
+              "id": "q21",
+              "q": "Quel article ? *___ umbrella*",
+              "ok": "an",
+              "no": [
+                "a",
+                "these"
+              ],
+              "why": "*Umbrella* commence par un son voyelle."
+            },
+            {
+              "id": "q22",
+              "q": "*Window* signifie :",
+              "ok": "fenêtre",
+              "no": [
+                "porte",
+                "mur"
+              ],
+              "why": "*Door* est la porte, *window* la fenêtre."
+            },
+            {
+              "id": "q23",
+              "q": "Pour montrer plusieurs objets éloignés :",
+              "ok": "those",
+              "no": [
+                "these",
+                "that"
+              ],
+              "why": "*those* est le pluriel de *that*."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Ses habitudes au présent simple", "duration": 10,
-          "essentiel": ["## Ce qui est habituel", "- *I work in Lyon.*", "- *She works at home.*", "À la 3e personne du singulier (he, she, it), on ajoute **-s**.", "Questions et négations utilisent **do / does** : *Do you like tea?* — *He doesn’t drink coffee.*"],
-          "approfondi": ["## Les adverbes de fréquence", "*always* (toujours), *often* (souvent), *sometimes* (parfois), *never* (jamais). Ils se placent avant le verbe : *I often walk*, mais après *to be* : *I am often late*.", "> Avec *does*, le verbe reste à la base : *Does she work?* (pas *works*)."],
-          "keyPoints": ["he/she/it : verbe + s.", "Question et négation avec do/does.", "Après does, verbe sans s."],
-          "visuals": [{ "type": "timeline", "title": "Habitude ou fait permanent", "params": { "lang": "en-GB", "items": [
-            { "label": "Habitude répétée", "at": 15, "to": 85, "example": "I get up at seven.", "translation": "Je me lève à sept heures.", "note": "hier, aujourd’hui, demain" },
-            { "label": "Fait durable", "at": 5, "to": 95, "example": "She lives in London.", "translation": "Elle habite à Londres." },
-            { "label": "Horaire fixé", "at": 75, "example": "The train leaves at six.", "translation": "Le train part à six heures.", "note": "un futur au présent simple" }
-          ] } }],
+          "id": "l3",
+          "title": "Ses habitudes au présent simple",
+          "duration": 9,
+          "essentiel": [
+            "## À quoi sert le présent simple",
+            "Il décrit ce qui est **habituel**, **permanent** ou **toujours vrai** : un travail, des goûts, une routine, un horaire.",
+            "- *I work in Lyon.* (Je travaille à Lyon.)",
+            "- *We live in a flat.* (Nous habitons un appartement.)",
+            "- *The train leaves at six.* (Le train part à six heures.)",
+            "## La forme affirmative",
+            "| Sujet | to play |",
+            "|---|---|",
+            "| I / you / we / they | play |",
+            "| he / she / it | **plays** |",
+            "La seule difficulté : à la 3e personne du singulier, on ajoute **-s**.",
+            "- *I play tennis.* → *He plays tennis on Sundays.*",
+            "- Après o, ch, sh, s, x : **-es** (*go → goes*, *watch → watches*).",
+            "- Consonne + y : **-ies** (*study → studies*).",
+            "- *have* est irrégulier : *she has*.",
+            "## Poser une question : do, does",
+            "L’anglais ajoute un auxiliaire en début de phrase : **do**, ou **does** pour he, she, it.",
+            "- *Do you like tea?*",
+            "- *Does she work here?*",
+            "- *Where does he live?*",
+            "> Une fois que **does** est là, le verbe reprend sa forme de base : *Does she work?* et non *Does she works?*",
+            "## Dire non : don’t, doesn’t",
+            "- *I don’t drink coffee.*",
+            "- *He doesn’t like coffee.* (sans -s sur *like*)",
+            "## Les adverbes de fréquence",
+            "| Anglais | Français |",
+            "|---|---|",
+            "| always | toujours |",
+            "| usually | d’habitude |",
+            "| often | souvent |",
+            "| sometimes | parfois |",
+            "| never | jamais |",
+            "Ils se placent **avant le verbe principal** : *I often walk to work.* *She never eats meat.*",
+            "Mais **après to be** : *He is always late.*"
+          ],
+          "approfondi": [
+            "## Une journée type",
+            "*I get up at seven. I have breakfast, then I take the bus. My partner works at home. She usually starts at nine. In the evening, we often cook together.*",
+            "## Prononcer le -s",
+            "| Son | Après | Exemple |",
+            "|---|---|---|",
+            "| /s/ | p, t, k, f | works, likes |",
+            "| /z/ | voyelles et sons sonores | plays, lives |",
+            "| /ɪz/ | s, ch, sh, x | watches, washes |",
+            "## Parler de ses goûts",
+            "**like, love, hate** peuvent être suivis d’un verbe en -ing : *I love reading.* *She hates cooking.*"
+          ],
+          "keyPoints": [
+            "he/she/it : verbe + s.",
+            "Question et négation avec do/does.",
+            "Après *does* ou *doesn’t*, le verbe reste à la base.",
+            "*often, always, never* : avant le verbe, après *to be*."
+          ],
+          "visuals": [
+            {
+              "type": "timeline",
+              "title": "Habitude ou fait permanent",
+              "params": {
+                "lang": "en-GB",
+                "items": [
+                  {
+                    "label": "Habitude répétée",
+                    "at": 15,
+                    "to": 85,
+                    "example": "I get up at seven.",
+                    "translation": "Je me lève à sept heures.",
+                    "note": "hier, aujourd’hui, demain"
+                  },
+                  {
+                    "label": "Fait durable",
+                    "at": 5,
+                    "to": 95,
+                    "example": "She lives in London.",
+                    "translation": "Elle habite à Londres."
+                  },
+                  {
+                    "label": "Horaire fixé",
+                    "at": 75,
+                    "example": "The train leaves at six.",
+                    "translation": "Le train part à six heures.",
+                    "note": "un futur au présent simple"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "*He ___ tennis on Sundays.*", "ok": "plays", "no": ["play", "is play"], "why": "Troisième personne : verbe + s." },
-            { "id": "q32", "q": "Question correcte :", "ok": "Does she work here?", "no": ["Does she works here?", "Do she work here?"], "why": "*does* porte la marque, le verbe reste à la base." },
-            { "id": "q33", "q": "Où placer *often* ? *I ___ walk to work.*", "ok": "I often walk to work.", "no": ["I walk often to work.", "Often I to work walk."], "why": "L’adverbe de fréquence précède le verbe principal." }
+            {
+              "id": "q31",
+              "q": "*He ___ tennis on Sundays.*",
+              "ok": "plays",
+              "no": [
+                "play",
+                "is play"
+              ],
+              "why": "Troisième personne : verbe + s."
+            },
+            {
+              "id": "q32",
+              "q": "Question correcte :",
+              "ok": "Does she work here?",
+              "no": [
+                "Does she works here?",
+                "Do she work here?"
+              ],
+              "why": "*does* porte la marque, le verbe reste à la base."
+            },
+            {
+              "id": "q33",
+              "q": "Où placer *often* ? *I ___ walk to work.*",
+              "ok": "I often walk to work.",
+              "no": [
+                "I walk often to work.",
+                "Often I to work walk."
+              ],
+              "why": "L’adverbe de fréquence précède le verbe principal."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "*We ___ students.*", "ok": "are", "no": ["is", "am"], "why": "we → are." },
-        { "id": "e2", "q": "*___ you from Canada?*", "ok": "Are", "no": ["Do", "Is"], "why": "Question avec to be : *Are you…?*" },
-        { "id": "e3", "q": "*It takes ___ hour.*", "ok": "an", "no": ["a", "one of"], "why": "Le h de *hour* est muet." },
-        { "id": "e4", "q": "Pluriel de *child* :", "ok": "children", "no": ["childs", "childes"], "why": "Pluriel irrégulier." },
-        { "id": "e5", "q": "*She ___ like coffee.*", "ok": "doesn’t", "no": ["don’t", "isn’t"], "why": "3e personne : doesn’t." },
-        { "id": "e6", "q": "« Enchanté » se dit :", "ok": "Nice to meet you.", "no": ["See you later.", "You’re welcome."], "why": "*See you later* = à plus tard, *You’re welcome* = de rien." }
+        {
+          "id": "e1",
+          "q": "*We ___ students.*",
+          "ok": "are",
+          "no": [
+            "is",
+            "am"
+          ],
+          "why": "we → are."
+        },
+        {
+          "id": "e2",
+          "q": "*___ you from Canada?*",
+          "ok": "Are",
+          "no": [
+            "Do",
+            "Is"
+          ],
+          "why": "Question avec to be : *Are you…?*"
+        },
+        {
+          "id": "e3",
+          "q": "*It takes ___ hour.*",
+          "ok": "an",
+          "no": [
+            "a",
+            "one of"
+          ],
+          "why": "Le h de *hour* est muet."
+        },
+        {
+          "id": "e4",
+          "q": "Pluriel de *child* :",
+          "ok": "children",
+          "no": [
+            "childs",
+            "childes"
+          ],
+          "why": "Pluriel irrégulier."
+        },
+        {
+          "id": "e5",
+          "q": "*She ___ like coffee.*",
+          "ok": "doesn’t",
+          "no": [
+            "don’t",
+            "isn’t"
+          ],
+          "why": "3e personne : doesn’t."
+        },
+        {
+          "id": "e6",
+          "q": "« Enchanté » se dit :",
+          "ok": "Nice to meet you.",
+          "no": [
+            "See you later.",
+            "You’re welcome."
+          ],
+          "why": "*See you later* = à plus tard, *You’re welcome* = de rien."
+        }
       ]
     },
-    { "id": "m2", "title": "La vie quotidienne", "summary": "Heure, journée type, courses et prix.", "lessons": [] },
-    { "id": "m3", "title": "Se déplacer", "summary": "Demander son chemin, transports, prépositions de lieu.", "lessons": [] },
-    { "id": "m4", "title": "En train de…", "summary": "Présent continu, météo, vêtements.", "lessons": [] },
-    { "id": "m5", "title": "Raconter simplement", "summary": "Premier contact avec le prétérit.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "La vie quotidienne",
+      "summary": "Heure, journée type, courses et prix.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Se déplacer",
+      "summary": "Demander son chemin, transports, prépositions de lieu.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "En train de…",
+      "summary": "Présent continu, météo, vêtements.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Raconter simplement",
+      "summary": "Premier contact avec le prétérit.",
+      "lessons": []
+    }
   ]
 }

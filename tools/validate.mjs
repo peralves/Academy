@@ -41,6 +41,8 @@ for (const subject of catalog.categories.flatMap(c => c.subjects)) {
         lessons++;
         check(text(l.title) && l.duration > 0, `${where} ${l.id} : titre ou durée manquant`);
         check(lines(l.essentiel) && lines(l.approfondi) && lines(l.keyPoints), `${where} ${l.id} : texte manquant`);
+        const words = (l.essentiel ?? []).join(' ').split(/\s+/).filter(w => /\p{L}/u.test(w)).length;
+        check(words >= 120, `${where} ${l.id} : cours trop court (${words} mots, 120 au moins)`);
         check(l.quiz?.length >= 3, `${where} ${l.id} : quiz de moins de 3 questions`);
         l.quiz?.forEach(question);
         check(l.visuals?.length > 0, `${where} ${l.id} : aucune illustration`);

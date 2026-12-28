@@ -3,70 +3,485 @@
   "description": "Manipuler des données, le DOM et des API.",
   "modules": [
     {
-      "id": "m1", "title": "Données et interactions", "summary": "Tableaux, DOM et requêtes asynchrones.",
+      "id": "m1",
+      "title": "Données et interactions",
+      "summary": "Tableaux, DOM et requêtes asynchrones.",
       "lessons": [
         {
-          "id": "l1", "title": "map, filter, reduce", "duration": 11,
-          "essentiel": ["## Transformer sans boucle manuelle", "- `map` : transforme chaque élément", "- `filter` : garde ceux qui conviennent", "- `reduce` : réduit à une seule valeur", "Aucune de ces méthodes ne modifie le tableau d’origine."],
-          "approfondi": ["## Pièges", "`sort` et `splice`, eux, **modifient** le tableau ; `toSorted` et `toSpliced` renvoient une copie.", "`sort()` sans fonction compare des chaînes : `[10, 2].sort()` donne `[10, 2]`. Écrivez `sort((a, b) => a - b)`.", "Donnez toujours une valeur initiale à `reduce`."],
-          "keyPoints": ["map transforme, filter sélectionne, reduce cumule.", "sort modifie le tableau."],
-          "visuals": [{ "type": "steps", "title": "Un panier calculé pas à pas", "params": { "code": ["const prix = [5, 12, 8];", "const chers = prix.filter(p => p > 6);", "const ttc = chers.map(p => p * 1.2);", "const total = ttc.reduce((s, p) => s + p, 0);", "console.log(total);"], "steps": [
-            { "line": 1, "text": "Trois prix de départ.", "vars": { "prix": "[5, 12, 8]" } },
-            { "line": 2, "text": "filter garde les prix supérieurs à 6.", "vars": { "chers": "[12, 8]" } },
-            { "line": 3, "text": "map applique la taxe à chacun.", "vars": { "ttc": "[14.4, 9.6]" } },
-            { "line": 4, "text": "reduce additionne en partant de 0.", "vars": { "total": 24 } },
-            { "line": 5, "text": "Résultat affiché.", "output": "24" }
-          ] } }],
+          "id": "l1",
+          "title": "map, filter, reduce",
+          "duration": 8,
+          "essentiel": [
+            "## Travailler sur des listes",
+            "La plupart des applications manipulent des tableaux : produits, messages, utilisateurs. Trois méthodes remplacent la majorité des boucles.",
+            "Chacune reçoit une **fonction** appliquée à chaque élément.",
+            "## map : transformer",
+            "Renvoie un nouveau tableau de **même longueur**.",
+            "```",
+            "[1, 2, 3].map(x => x * 2);      // [2, 4, 6]",
+            "users.map(u => u.nom);          // la liste des noms",
+            "```",
+            "## filter : sélectionner",
+            "Garde les éléments pour lesquels la fonction renvoie vrai.",
+            "```",
+            "[1, 2, 3, 4].filter(x => x % 2 === 0);  // [2, 4]",
+            "```",
+            "`%` est le reste de la division : `x % 2 === 0` teste la parité.",
+            "## reduce : cumuler",
+            "```",
+            "[2, 3].reduce((somme, x) => somme + x, 10);  // 15",
+            "```",
+            "`somme` part de la valeur initiale (10), puis reçoit le résultat précédent : 10 + 2 = 12, puis 12 + 3 = 15.",
+            "## Enchaîner",
+            "```",
+            "const total = prix.filter(p => p > 6)",
+            "  .map(p => p * 1.2)",
+            "  .reduce((s, p) => s + p, 0);",
+            "```",
+            "## Méthodes qui modifient l’original",
+            "`map`, `filter` et `reduce` laissent le tableau intact. En revanche **sort**, `reverse`, `splice`, `push` et `pop` le **modifient**.",
+            "## Le piège de sort",
+            "Sans fonction de comparaison, `sort()` compare les éléments comme des **textes** :",
+            "```",
+            "[10, 9, 1].sort();                 // [1, 10, 9]",
+            "[10, 9, 1].sort((a, b) => a - b);  // [1, 9, 10]",
+            "```"
+          ],
+          "approfondi": [
+            "## Copier avant de trier",
+            "`[...liste].sort()` ou `liste.toSorted()` préservent l’original.",
+            "## Autres méthodes",
+            "`find` (premier élément), `some` (au moins un), `every` (tous), `includes`.",
+            "## reduce pour regrouper",
+            "```",
+            "mots.reduce((acc, m) => { acc[m] = (acc[m] ?? 0) + 1; return acc; }, {});",
+            "```",
+            "Donnez toujours une valeur initiale."
+          ],
+          "keyPoints": [
+            "map transforme, filter sélectionne, reduce cumule.",
+            "sort modifie le tableau et trie comme du texte par défaut."
+          ],
+          "visuals": [
+            {
+              "type": "steps",
+              "title": "Un panier calculé pas à pas",
+              "params": {
+                "code": [
+                  "const prix = [5, 12, 8];",
+                  "const chers = prix.filter(p => p > 6);",
+                  "const ttc = chers.map(p => p * 1.2);",
+                  "const total = ttc.reduce((s, p) => s + p, 0);",
+                  "console.log(total);"
+                ],
+                "steps": [
+                  {
+                    "line": 1,
+                    "text": "Trois prix de départ.",
+                    "vars": {
+                      "prix": "[5, 12, 8]"
+                    }
+                  },
+                  {
+                    "line": 2,
+                    "text": "filter garde les prix supérieurs à 6.",
+                    "vars": {
+                      "chers": "[12, 8]"
+                    }
+                  },
+                  {
+                    "line": 3,
+                    "text": "map applique la taxe à chacun.",
+                    "vars": {
+                      "ttc": "[14.4, 9.6]"
+                    }
+                  },
+                  {
+                    "line": 4,
+                    "text": "reduce additionne en partant de 0.",
+                    "vars": {
+                      "total": 24
+                    }
+                  },
+                  {
+                    "line": 5,
+                    "text": "Résultat affiché.",
+                    "output": "24"
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "`[1,2,3].map(x => x * 2)` donne :", "ok": "[2,4,6]", "no": ["12", "[1,2,3]"], "why": "Chaque élément est doublé." },
-            { "id": "q12", "q": "`[1,2,3,4].filter(x => x % 2 === 0)` :", "ok": "[2,4]", "no": ["[1,3]", "[true,false]"], "why": "Les pairs sont conservés." },
-            { "id": "q13", "q": "Laquelle modifie le tableau ?", "ok": "sort", "no": ["map", "filter"], "why": "sort trie sur place." }
+            {
+              "id": "q11",
+              "q": "`[1,2,3].map(x => x * 2)` donne :",
+              "ok": "[2,4,6]",
+              "no": [
+                "12",
+                "[1,2,3]"
+              ],
+              "why": "Chaque élément est doublé."
+            },
+            {
+              "id": "q12",
+              "q": "`[1,2,3,4].filter(x => x % 2 === 0)` :",
+              "ok": "[2,4]",
+              "no": [
+                "[1,3]",
+                "[true,false]"
+              ],
+              "why": "Les pairs sont conservés."
+            },
+            {
+              "id": "q13",
+              "q": "Laquelle modifie le tableau ?",
+              "ok": "sort",
+              "no": [
+                "map",
+                "filter"
+              ],
+              "why": "sort trie sur place."
+            }
           ]
         },
         {
-          "id": "l2", "title": "Le DOM et la délégation", "duration": 11,
-          "essentiel": ["## Créer des éléments", "`document.createElement`, puis `append`.", "## Délégation", "Un seul écouteur sur le parent gère tous les enfants, même ajoutés plus tard : les événements **remontent**."],
-          "approfondi": ["## Formulaires", "Écoutez l’événement `submit` du formulaire plutôt que le clic du bouton, et appelez `event.preventDefault()` pour éviter le rechargement.", "`event.target` est l’élément d’origine, `event.currentTarget` celui qui écoute. `closest('li')` retrouve l’ancêtre voulu."],
-          "keyPoints": ["Les événements remontent.", "Un écouteur sur le parent suffit.", "preventDefault sur submit."],
-          "visuals": [{ "type": "livecode", "title": "Liste de courses", "params": { "html": ["<form><input placeholder=\"Article\" required> <button>Ajouter</button></form>", "<p>Cliquez un article pour le retirer.</p>", "<ul></ul>"], "js": ["const liste = document.querySelector('ul');", "document.querySelector('form').addEventListener('submit', e => {", "  e.preventDefault();", "  const li = document.createElement('li');", "  li.textContent = e.target.querySelector('input').value;", "  liste.append(li);", "  e.target.reset();", "});", "liste.addEventListener('click', e => e.target.closest('li')?.remove());"] } }],
+          "id": "l2",
+          "title": "Le DOM et la délégation",
+          "duration": 8,
+          "essentiel": [
+            "## Le DOM",
+            "Le navigateur représente la page par un arbre d’objets, le **DOM**, que JavaScript peut lire et modifier.",
+            "## Créer et insérer",
+            "```",
+            "const li = document.createElement('li');",
+            "li.textContent = 'Pommes';",
+            "document.querySelector('ul').append(li);",
+            "```",
+            "Et pour retirer : `li.remove()`.",
+            "## La remontée des événements",
+            "Un clic sur un `<li>` se propage à son parent `<ul>`, puis plus haut : les événements **remontent** (*bubbling*).",
+            "## La délégation",
+            "On place **un seul écouteur sur le parent**, qui gère tous ses enfants, y compris ceux ajoutés plus tard.",
+            "```",
+            "liste.addEventListener('click', event => {",
+            "  const ligne = event.target.closest('li');",
+            "  if (ligne) ligne.remove();",
+            "});",
+            "```",
+            "| Propriété | Désigne |",
+            "|---|---|",
+            "| `event.target` | l’élément **à l’origine** de l’événement |",
+            "| `event.currentTarget` | l’élément qui porte l’écouteur |",
+            "`closest('li')` remonte jusqu’au premier ancêtre correspondant.",
+            "## Les formulaires",
+            "L’envoi d’un formulaire recharge la page par défaut. On écoute **submit** (qui couvre aussi la touche Entrée) et on annule ce comportement :",
+            "```",
+            "form.addEventListener('submit', event => {",
+            "  event.preventDefault();  // pas de rechargement",
+            "  const valeur = form.querySelector('input').value;",
+            "});",
+            "```",
+            "Puis `form.reset()` vide les champs."
+          ],
+          "approfondi": [
+            "## classList et dataset",
+            "`element.classList.toggle('actif')` ; `<li data-id=\"3\">` se lit avec `li.dataset.id`.",
+            "## Validation native",
+            "`required`, `type=\"email\"`, `min` évitent beaucoup de code. Le serveur doit malgré tout revérifier.",
+            "## Performance",
+            "Insérer de nombreux éléments en un seul `append(...elements)` limite les recalculs."
+          ],
+          "keyPoints": [
+            "createElement puis append.",
+            "Les événements remontent : un écouteur sur le parent suffit.",
+            "preventDefault sur submit."
+          ],
+          "visuals": [
+            {
+              "type": "livecode",
+              "title": "Liste de courses",
+              "params": {
+                "html": [
+                  "<form><input placeholder=\"Article\" required> <button>Ajouter</button></form>",
+                  "<p>Cliquez un article pour le retirer.</p>",
+                  "<ul></ul>"
+                ],
+                "js": [
+                  "const liste = document.querySelector('ul');",
+                  "document.querySelector('form').addEventListener('submit', e => {",
+                  "  e.preventDefault();",
+                  "  const li = document.createElement('li');",
+                  "  li.textContent = e.target.querySelector('input').value;",
+                  "  liste.append(li);",
+                  "  e.target.reset();",
+                  "});",
+                  "liste.addEventListener('click', e => e.target.closest('li')?.remove());"
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "La délégation d’événements repose sur :", "ok": "la remontée des événements", "no": ["la duplication des écouteurs", "le rechargement"], "why": "L’événement traverse les parents." },
-            { "id": "q22", "q": "`preventDefault()` sur submit :", "ok": "empêche le rechargement de la page", "no": ["vide le formulaire", "valide les champs"], "why": "Il annule l’action par défaut." },
-            { "id": "q23", "q": "`event.target` désigne :", "ok": "l’élément à l’origine de l’événement", "no": ["toujours le document", "l’écouteur"], "why": "currentTarget est l’écouteur." }
+            {
+              "id": "q21",
+              "q": "La délégation d’événements repose sur :",
+              "ok": "la remontée des événements",
+              "no": [
+                "la duplication des écouteurs",
+                "le rechargement"
+              ],
+              "why": "L’événement traverse les parents."
+            },
+            {
+              "id": "q22",
+              "q": "`preventDefault()` sur submit :",
+              "ok": "empêche le rechargement de la page",
+              "no": [
+                "vide le formulaire",
+                "valide les champs"
+              ],
+              "why": "Il annule l’action par défaut."
+            },
+            {
+              "id": "q23",
+              "q": "`event.target` désigne :",
+              "ok": "l’élément à l’origine de l’événement",
+              "no": [
+                "toujours le document",
+                "l’écouteur"
+              ],
+              "why": "currentTarget est l’écouteur."
+            }
           ]
         },
         {
-          "id": "l3", "title": "fetch et async / await", "duration": 12,
-          "essentiel": ["## Attendre sans bloquer", "```", "async function charger() {", "  const reponse = await fetch('/api/livres');", "  if (!reponse.ok) throw new Error(reponse.status);", "  return await reponse.json();", "}", "```", "`fetch` ne rejette pas sur une erreur 404 : vérifiez `ok`."],
-          "approfondi": ["## Gérer les erreurs", "Entourez l’appel de `try / catch` et montrez un message à l’utilisateur.", "Pour plusieurs requêtes indépendantes : `await Promise.all([...])` les lance en parallèle.", "Un autre domaine doit autoriser votre page via **CORS**. Ne placez jamais de clé secrète dans le code envoyé au navigateur."],
-          "keyPoints": ["await dans une fonction async.", "Vérifier response.ok.", "Promise.all pour paralléliser."],
-          "visuals": [{ "type": "flow", "title": "Une requête de bout en bout", "params": { "nodes": [
-            { "id": "p", "icon": "🖥️", "label": "Page" }, { "id": "n", "icon": "🌐", "label": "Réseau" }, { "id": "s", "icon": "🗄️", "label": "Serveur" }
-          ], "steps": [
-            { "from": "p", "to": "n", "message": "GET /api/livres", "text": "fetch envoie la requête et renvoie une promesse." },
-            { "from": "n", "to": "s", "message": "requête", "text": "Pendant ce temps, la page reste réactive." },
-            { "from": "s", "to": "n", "message": "200 + JSON", "text": "Le serveur répond avec un code d’état et des données." },
-            { "from": "n", "to": "p", "message": "réponse", "text": "await reprend ; response.json() transforme le texte en objet." }
-          ] } }],
+          "id": "l3",
+          "title": "fetch et async / await",
+          "duration": 9,
+          "essentiel": [
+            "## L’asynchrone",
+            "Demander des données à un serveur prend du temps. JavaScript ne bloque pas la page : il reçoit une **promesse** (*Promise*), valeur disponible plus tard.",
+            "`await` attend le résultat d’une promesse. Il s’utilise dans une **fonction async** ou au niveau supérieur d’un **module**.",
+            "## fetch",
+            "```",
+            "async function charger() {",
+            "  const reponse = await fetch('/api/livres');",
+            "  if (!reponse.ok) throw new Error(reponse.status);",
+            "  return await reponse.json();",
+            "}",
+            "```",
+            "- Le premier `await` obtient la réponse (état et en-têtes).",
+            "- `reponse.json()` lit le corps : elle renvoie elle aussi **une promesse**.",
+            "## Les erreurs HTTP",
+            "`fetch` **ne rejette pas** sur une réponse 404 ou 500 : la promesse réussit, avec `ok` à `false`. Seule une panne réseau (ou un blocage) provoque un rejet.",
+            "```",
+            "try {",
+            "  const livres = await charger();",
+            "} catch (erreur) {",
+            "  afficher('Impossible de charger les livres.');",
+            "}",
+            "```",
+            "## En parallèle",
+            "Deux `await` successifs s’enchaînent. Pour des requêtes indépendantes :",
+            "```",
+            "const [a, b] = await Promise.all([fetch('/a'), fetch('/b')]);",
+            "```",
+            "## CORS",
+            "Une page ne peut lire la réponse d’un **autre domaine** que si ce serveur l’autorise par des en-têtes. C’est **le navigateur** qui applique cette règle.",
+            "## Les secrets",
+            "Tout le code envoyé au navigateur est lisible : une **clé d’API secrète reste côté serveur**, jamais dans le JavaScript client ni dans l’URL."
+          ],
+          "approfondi": [
+            "## Envoyer des données",
+            "```",
+            "fetch('/api/livres', {",
+            "  method: 'POST',",
+            "  headers: { 'Content-Type': 'application/json' },",
+            "  body: JSON.stringify({ titre: 'Dune' })",
+            "});",
+            "```",
+            "## Annuler",
+            "`AbortSignal.timeout(5000)` passé en option `signal` abandonne après 5 secondes.",
+            "## Codes d’état",
+            "2xx succès, 3xx redirection, 4xx erreur du client, 5xx erreur du serveur."
+          ],
+          "keyPoints": [
+            "await dans une fonction async ou un module.",
+            "Vérifier *response.ok*.",
+            "Promise.all pour paralléliser.",
+            "Secrets côté serveur."
+          ],
+          "visuals": [
+            {
+              "type": "flow",
+              "title": "Une requête de bout en bout",
+              "params": {
+                "nodes": [
+                  {
+                    "id": "p",
+                    "icon": "🖥️",
+                    "label": "Page"
+                  },
+                  {
+                    "id": "n",
+                    "icon": "🌐",
+                    "label": "Réseau"
+                  },
+                  {
+                    "id": "s",
+                    "icon": "🗄️",
+                    "label": "Serveur"
+                  }
+                ],
+                "steps": [
+                  {
+                    "from": "p",
+                    "to": "n",
+                    "message": "GET /api/livres",
+                    "text": "fetch envoie la requête et renvoie une promesse."
+                  },
+                  {
+                    "from": "n",
+                    "to": "s",
+                    "message": "requête",
+                    "text": "Pendant ce temps, la page reste réactive."
+                  },
+                  {
+                    "from": "s",
+                    "to": "n",
+                    "message": "200 + JSON",
+                    "text": "Le serveur répond avec un code d’état et des données."
+                  },
+                  {
+                    "from": "n",
+                    "to": "p",
+                    "message": "réponse",
+                    "text": "await reprend ; response.json() transforme le texte en objet."
+                  }
+                ]
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "Sur une réponse 404, `fetch` :", "ok": "réussit, avec ok à false", "no": ["lève une exception", "réessaie seul"], "why": "Seules les erreurs réseau rejettent." },
-            { "id": "q32", "q": "Lancer deux requêtes en parallèle :", "ok": "Promise.all", "no": ["deux await successifs", "setTimeout"], "why": "Les await successifs s’enchaînent." },
-            { "id": "q33", "q": "Une clé d’API secrète :", "ok": "reste côté serveur", "no": ["se met dans le JavaScript du navigateur", "se met dans l’URL"], "why": "Tout code client est lisible." }
+            {
+              "id": "q31",
+              "q": "Sur une réponse 404, `fetch` :",
+              "ok": "réussit, avec ok à false",
+              "no": [
+                "lève une exception",
+                "réessaie seul"
+              ],
+              "why": "Seules les erreurs réseau rejettent."
+            },
+            {
+              "id": "q32",
+              "q": "Lancer deux requêtes en parallèle :",
+              "ok": "Promise.all",
+              "no": [
+                "deux await successifs",
+                "setTimeout"
+              ],
+              "why": "Les await successifs s’enchaînent."
+            },
+            {
+              "id": "q33",
+              "q": "Une clé d’API secrète :",
+              "ok": "reste côté serveur",
+              "no": [
+                "se met dans le JavaScript du navigateur",
+                "se met dans l’URL"
+              ],
+              "why": "Tout code client est lisible."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "`[2,3].reduce((s,x) => s + x, 10)` :", "ok": "15", "no": ["5", "60"], "why": "10 + 2 + 3." },
-        { "id": "e2", "q": "`[10,9,1].sort()` sans comparateur :", "ok": "[1,10,9]", "no": ["[1,9,10]", "[10,9,1]"], "why": "Tri alphabétique." },
-        { "id": "e3", "q": "Créer un élément :", "ok": "document.createElement('li')", "no": ["new li()", "document.make('li')"], "why": "API standard." },
-        { "id": "e4", "q": "`await` s’utilise dans :", "ok": "une fonction async ou un module", "no": ["une feuille CSS", "uniquement une boucle"], "why": "Règle du langage." },
-        { "id": "e5", "q": "`response.json()` renvoie :", "ok": "une promesse", "no": ["une chaîne immédiate", "un booléen"], "why": "La lecture du corps est asynchrone." },
-        { "id": "e6", "q": "CORS est appliqué par :", "ok": "le navigateur", "no": ["le câble réseau", "la feuille de style"], "why": "Selon les en-têtes du serveur." }
+        {
+          "id": "e1",
+          "q": "`[2,3].reduce((s,x) => s + x, 10)` :",
+          "ok": "15",
+          "no": [
+            "5",
+            "60"
+          ],
+          "why": "10 + 2 + 3."
+        },
+        {
+          "id": "e2",
+          "q": "`[10,9,1].sort()` sans comparateur :",
+          "ok": "[1,10,9]",
+          "no": [
+            "[1,9,10]",
+            "[10,9,1]"
+          ],
+          "why": "Tri alphabétique."
+        },
+        {
+          "id": "e3",
+          "q": "Créer un élément :",
+          "ok": "document.createElement('li')",
+          "no": [
+            "new li()",
+            "document.make('li')"
+          ],
+          "why": "API standard."
+        },
+        {
+          "id": "e4",
+          "q": "`await` s’utilise dans :",
+          "ok": "une fonction async ou un module",
+          "no": [
+            "une feuille CSS",
+            "uniquement une boucle"
+          ],
+          "why": "Règle du langage."
+        },
+        {
+          "id": "e5",
+          "q": "`response.json()` renvoie :",
+          "ok": "une promesse",
+          "no": [
+            "une chaîne immédiate",
+            "un booléen"
+          ],
+          "why": "La lecture du corps est asynchrone."
+        },
+        {
+          "id": "e6",
+          "q": "CORS est appliqué par :",
+          "ok": "le navigateur",
+          "no": [
+            "le câble réseau",
+            "la feuille de style"
+          ],
+          "why": "Selon les en-têtes du serveur."
+        }
       ]
     },
-    { "id": "m2", "title": "Modules et outils", "summary": "import, export, npm.", "lessons": [] },
-    { "id": "m3", "title": "Stockage", "summary": "localStorage et IndexedDB.", "lessons": [] },
-    { "id": "m4", "title": "Accessibilité", "summary": "Clavier, lecteurs d’écran, contrastes.", "lessons": [] },
-    { "id": "m5", "title": "Un premier serveur", "summary": "Node.js et une API.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Modules et outils",
+      "summary": "import, export, npm.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Stockage",
+      "summary": "localStorage et IndexedDB.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Accessibilité",
+      "summary": "Clavier, lecteurs d’écran, contrastes.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Un premier serveur",
+      "summary": "Node.js et une API.",
+      "lessons": []
+    }
   ]
 }

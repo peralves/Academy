@@ -3,57 +3,373 @@
   "description": "Comprendre un circuit et allumer une LED sans la griller.",
   "modules": [
     {
-      "id": "m1", "title": "Le circuit électrique", "summary": "Tension, courant, résistance, LED, montages série et parallèle.",
+      "id": "m1",
+      "title": "Le circuit électrique",
+      "summary": "Tension, courant, résistance, LED, montages série et parallèle.",
       "lessons": [
         {
-          "id": "l1", "title": "Tension, courant, résistance", "duration": 9,
-          "essentiel": ["## L’image de l’eau", "- **Tension U** (volts, V) : la pression qui pousse.", "- **Courant I** (ampères, A) : le débit de charges.", "- **Résistance R** (ohms, Ω) : le rétrécissement du tuyau.", "## Loi d’Ohm", "**U = R × I**, donc **I = U / R**.", "Un circuit doit être **fermé** pour que le courant circule.", "> Sécurité : on expérimente uniquement en très basse tension (piles, USB). Jamais sur le secteur 230 V."],
-          "approfondi": ["## Unités usuelles", "1 mA = 0,001 A et 1 kΩ = 1000 Ω. Avec 9 V et 1 kΩ, I = 9 mA.", "## Puissance", "**P = U × I** (watts). Une résistance qui dissipe plus que sa puissance admise chauffe et se détruit : les modèles courants supportent 0,25 W.", "Dans les schémas, le courant conventionnel va du + vers le − ; les électrons se déplacent en réalité dans l’autre sens."],
-          "keyPoints": ["U = R × I.", "Circuit ouvert : pas de courant.", "P = U × I."],
-          "visuals": [{ "type": "circuit", "title": "Faites varier U et R", "params": { "mode": "ohm" } }],
+          "id": "l1",
+          "title": "Tension, courant, résistance",
+          "duration": 10,
+          "essentiel": [
+            "## Qu’est-ce que l’électricité dans un circuit ?",
+            "Dans un fil métallique, des charges (les électrons) peuvent se déplacer. Un **générateur** (pile, alimentation USB) les met en mouvement. Pour comprendre, comparez avec de l’eau dans un tuyau.",
+            "| Grandeur | Symbole | Unité | Image de l’eau |",
+            "|---|---|---|---|",
+            "| Tension | U | volt (V) | la pression qui pousse |",
+            "| Courant (intensité) | I | ampère (A) | le débit |",
+            "| Résistance | R | ohm (Ω) | un rétrécissement du tuyau |",
+            "## Le circuit fermé",
+            "Le courant ne circule que si la boucle est **fermée** : il part d’une borne du générateur, traverse les composants et revient à l’autre borne. Un interrupteur ouvert coupe la boucle. Un **court-circuit** relie les deux bornes sans résistance : le courant devient énorme et chauffe dangereusement.",
+            "## La loi d’Ohm",
+            "**U = R × I**, qu’on retourne en **I = U / R** ou **R = U / I**.",
+            "- À tension égale, si R **augmente**, le courant **diminue**.",
+            "- À résistance égale, si U augmente, le courant augmente.",
+            "## Exemples calculés",
+            "1. Une pile de 9 V et une résistance de 450 Ω : I = 9 / 450 = 0,02 A = **20 mA**.",
+            "2. 5 V et 1 kΩ : I = 5 / 1000 = 0,005 A = **5 mA**.",
+            "## Les préfixes",
+            "| Préfixe | Valeur | Exemple |",
+            "|---|---|---|",
+            "| m (milli) | 0,001 | 1 mA = 0,001 A |",
+            "| k (kilo) | 1000 | 1 kΩ = 1000 Ω |",
+            "Avant de calculer, convertissez tout en volts, ampères et ohms.",
+            "## La puissance",
+            "**P = U × I**, en watts (W). Exemple : 10 V et 0,02 A donnent 0,2 W. Cette énergie devient de la chaleur dans une résistance.",
+            "> Sécurité : on expérimente uniquement en **très basse tension** (piles, alimentation USB). Jamais sur le secteur 230 V, qui peut tuer. Une batterie de voiture sans fusible est aussi dangereuse : en court-circuit elle peut provoquer brûlures et incendie."
+          ],
+          "approfondi": [
+            "## Sens du courant",
+            "Par convention, le courant va du **+** vers le **−** à l’extérieur du générateur. Les électrons, eux, se déplacent dans l’autre sens. Les schémas utilisent la convention.",
+            "## Puissance admissible",
+            "Les résistances courantes supportent 0,25 W. Pour 12 V sur 100 Ω : I = 0,12 A et P = 1,44 W ; la résistance brûlerait.",
+            "## Autonomie d’une pile",
+            "Une capacité de 2000 mAh permet de fournir environ 20 mA pendant 100 heures. C’est un ordre de grandeur : la capacité réelle baisse quand le courant demandé augmente."
+          ],
+          "keyPoints": [
+            "U = R × I ; I = U / R.",
+            "Circuit ouvert : pas de courant.",
+            "P = U × I."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "Faites varier U et R",
+              "params": {
+                "mode": "ohm"
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q11", "q": "12 V aux bornes de 600 Ω : quel courant ?", "ok": "20 mA", "no": ["50 mA", "2 mA"], "why": "I = 12 / 600 = 0,02 A." },
-            { "id": "q12", "q": "À tension égale, si R augmente, le courant :", "ok": "diminue", "no": ["augmente", "ne change pas"], "why": "I = U / R." },
-            { "id": "q13", "q": "L’unité de la tension est :", "ok": "le volt", "no": ["l’ampère", "l’ohm"], "why": "Ampère pour le courant, ohm pour la résistance." }
+            {
+              "id": "q11",
+              "q": "12 V aux bornes de 600 Ω : quel courant ?",
+              "ok": "20 mA",
+              "no": [
+                "50 mA",
+                "2 mA"
+              ],
+              "why": "I = 12 / 600 = 0,02 A."
+            },
+            {
+              "id": "q12",
+              "q": "À tension égale, si R augmente, le courant :",
+              "ok": "diminue",
+              "no": [
+                "augmente",
+                "ne change pas"
+              ],
+              "why": "I = U / R."
+            },
+            {
+              "id": "q13",
+              "q": "L’unité de la tension est :",
+              "ok": "le volt",
+              "no": [
+                "l’ampère",
+                "l’ohm"
+              ],
+              "why": "Ampère pour le courant, ohm pour la résistance."
+            }
           ]
         },
         {
-          "id": "l2", "title": "Allumer une LED", "duration": 9,
-          "essentiel": ["## La LED a un sens", "La patte longue (**anode**) va vers le +, la courte (**cathode**) vers le −.", "Elle a besoin d’une **résistance en série** pour limiter le courant.", "**R = (U alimentation − U LED) / I**", "Exemple : (5 V − 2 V) / 0,01 A = 300 Ω, on prend 330 Ω."],
-          "approfondi": ["## Selon la couleur", "Tension de seuil approximative : rouge 2 V, vert 2 à 3 V, bleu et blanc environ 3 V. La fiche technique fait foi.", "## Code des couleurs", "330 Ω : orange, orange, marron. Chiffres : noir 0, marron 1, rouge 2, orange 3, jaune 4, vert 5, bleu 6, violet 7, gris 8, blanc 9. Le troisième anneau donne le nombre de zéros."],
-          "keyPoints": ["Toujours une résistance en série.", "R = (U − Uled) / I.", "Patte longue vers le +."],
-          "visuals": [{ "type": "circuit", "title": "Trouvez la bonne résistance", "params": { "mode": "led" } }],
+          "id": "l2",
+          "title": "Allumer une LED",
+          "duration": 9,
+          "essentiel": [
+            "## Ce qu’est une LED",
+            "Une **diode électroluminescente** produit de la lumière quand le courant la traverse. Comme toute diode, elle ne laisse passer le courant que dans **un seul sens**.",
+            "| Borne | Repère | Se relie vers |",
+            "|---|---|---|",
+            "| anode | patte longue | le + |",
+            "| cathode | patte courte, méplat sur le boîtier | le − |",
+            "Montée à l’envers en basse tension, elle reste simplement éteinte.",
+            "## Pourquoi une résistance est obligatoire",
+            "Une LED ne se comporte pas comme une résistance. Au-delà de sa tension de seuil, le courant monte très vite. **Sans résistance, elle risque de griller.** On place donc une résistance **en série**.",
+            "## Calculer la résistance",
+            "La LED « garde » à ses bornes sa tension de seuil. La résistance reçoit le reste.",
+            "**R = (U alimentation − U LED) / I**",
+            "Exemple détaillé avec 5 V, une LED rouge (2 V) et 10 mA :",
+            "1. Tension aux bornes de la résistance : 5 − 2 = 3 V.",
+            "2. R = 3 / 0,01 = 300 Ω.",
+            "3. On choisit la valeur normalisée au-dessus : 330 Ω.",
+            "Autre exemple : 9 V, LED de 2 V, 10 mA → (9 − 2) / 0,01 = **700 Ω**.",
+            "## Lire le code des couleurs",
+            "| Couleur | Chiffre |",
+            "|---|---|",
+            "| noir | 0 |",
+            "| marron | 1 |",
+            "| rouge | 2 |",
+            "| orange | 3 |",
+            "| jaune | 4 |",
+            "| vert | 5 |",
+            "| bleu | 6 |",
+            "| violet | 7 |",
+            "| gris | 8 |",
+            "| blanc | 9 |",
+            "Sur une résistance à 4 anneaux : les deux premiers donnent des chiffres, le troisième le **nombre de zéros**, le dernier la tolérance (or = 5 %).",
+            "- marron, noir, rouge = 1, 0, puis deux zéros = 1000 Ω = **1 kΩ**",
+            "- orange, orange, marron = 330 Ω"
+          ],
+          "approfondi": [
+            "## Tensions de seuil indicatives",
+            "| Couleur de LED | Seuil approximatif |",
+            "|---|---|",
+            "| rouge | 1,8 à 2,2 V |",
+            "| jaune, vert | 2 à 3 V |",
+            "| bleu, blanc | environ 3 V |",
+            "La fiche technique du composant fait foi.",
+            "## Plusieurs LED",
+            "On met **une résistance par LED** quand elles sont en parallèle. Partager une seule résistance répartit mal le courant.",
+            "## Courant raisonnable",
+            "La plupart des petites LED supportent environ 20 mA. À 5 mA elles sont souvent déjà bien visibles."
+          ],
+          "keyPoints": [
+            "Patte longue vers le +.",
+            "Toujours une résistance en série.",
+            "R = (U − Uled) / I."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "Trouvez la bonne résistance",
+              "params": {
+                "mode": "led"
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q21", "q": "Alimentation 9 V, LED 2 V, 10 mA : R = ?", "ok": "700 Ω", "no": ["900 Ω", "200 Ω"], "why": "(9 − 2) / 0,01 = 700." },
-            { "id": "q22", "q": "Sans résistance, la LED :", "ok": "risque de griller", "no": ["éclaire moins", "se recharge"], "why": "Rien ne limite le courant." },
-            { "id": "q23", "q": "Une résistance marron, noir, rouge vaut :", "ok": "1 kΩ", "no": ["102 Ω", "10 Ω"], "why": "1, 0, puis deux zéros." }
+            {
+              "id": "q21",
+              "q": "Alimentation 9 V, LED 2 V, 10 mA : R = ?",
+              "ok": "700 Ω",
+              "no": [
+                "900 Ω",
+                "200 Ω"
+              ],
+              "why": "(9 − 2) / 0,01 = 700."
+            },
+            {
+              "id": "q22",
+              "q": "Sans résistance, la LED :",
+              "ok": "risque de griller",
+              "no": [
+                "éclaire moins",
+                "se recharge"
+              ],
+              "why": "Rien ne limite le courant."
+            },
+            {
+              "id": "q23",
+              "q": "Une résistance marron, noir, rouge vaut :",
+              "ok": "1 kΩ",
+              "no": [
+                "102 Ω",
+                "10 Ω"
+              ],
+              "why": "1, 0, puis deux zéros."
+            }
           ]
         },
         {
-          "id": "l3", "title": "Série et parallèle", "duration": 10,
-          "essentiel": ["## En série", "Un seul chemin : même courant partout, les résistances s’ajoutent : **R = R1 + R2**.", "## En parallèle", "Plusieurs chemins : même tension sur chaque branche, les courants s’ajoutent.", "**1/R = 1/R1 + 1/R2**"],
-          "approfondi": ["## Le pont diviseur", "Deux résistances en série découpent la tension : **Us = U × R2 / (R1 + R2)**. Avec 9 V et deux résistances égales, on obtient 4,5 V. C’est la base de nombreux capteurs (thermistance, photorésistance).", "En parallèle, la résistance équivalente est toujours plus petite que la plus petite des deux."],
-          "keyPoints": ["Série : même courant, R s’ajoutent.", "Parallèle : même tension, courants s’ajoutent."],
-          "visuals": [{ "type": "circuit", "title": "En série", "params": { "mode": "series" } }, { "type": "circuit", "title": "En parallèle", "params": { "mode": "parallel" } }],
+          "id": "l3",
+          "title": "Série et parallèle",
+          "duration": 9,
+          "essentiel": [
+            "## Deux façons d’assembler",
+            "## En série",
+            "Les composants sont **à la suite** : il n’y a qu’un seul chemin.",
+            "- Le courant est **le même partout**.",
+            "- Les tensions **s’additionnent** jusqu’à la tension du générateur.",
+            "- **R totale = R1 + R2**. Exemple : 100 Ω + 200 Ω = 300 Ω.",
+            "- Si un élément est coupé, tout s’arrête.",
+            "## En parallèle",
+            "Les composants sont branchés **entre les deux mêmes points** : plusieurs chemins.",
+            "- Chaque branche reçoit **la même tension**.",
+            "- Les courants **s’additionnent**.",
+            "- **1/R = 1/R1 + 1/R2**, soit R = (R1 × R2) / (R1 + R2).",
+            "- Deux résistances identiques de 100 Ω donnent **50 Ω**.",
+            "La résistance équivalente est toujours plus petite que la plus petite des deux.",
+            "## Dans la maison",
+            "Les prises et les lampes sont câblées **en parallèle** : chaque appareil reçoit la même tension et peut être éteint sans couper les autres.",
+            "## Le pont diviseur",
+            "Deux résistances en série partagent la tension. La tension aux bornes de R2 vaut :",
+            "**U2 = U × R2 / (R1 + R2)**",
+            "Exemple : 9 V, R1 = 2 kΩ, R2 = 1 kΩ → 9 × 1 / 3 = **3 V** (et 6 V aux bornes de R1).",
+            "La plus grande résistance reçoit la plus grande part.",
+            "## Vérifier un calcul",
+            "En série : U1 + U2 = U. En parallèle : I1 + I2 = I total."
+          ],
+          "approfondi": [
+            "## Des capteurs avec un diviseur",
+            "Remplacez une résistance par une **photorésistance** ou une **thermistance** : la tension de sortie varie avec la lumière ou la température. Un microcontrôleur peut alors la mesurer.",
+            "## Limite du diviseur",
+            "Ce n’est pas une alimentation : dès qu’on branche une charge sur la sortie, la tension chute.",
+            "## Montage mixte",
+            "Pour un circuit mêlant série et parallèle, on remplace d’abord chaque groupe parallèle par sa résistance équivalente, puis on additionne."
+          ],
+          "keyPoints": [
+            "Série : même courant, les R s’ajoutent.",
+            "Parallèle : même tension, les courants s’ajoutent.",
+            "U2 = U × R2 / (R1 + R2)."
+          ],
+          "visuals": [
+            {
+              "type": "circuit",
+              "title": "En série",
+              "params": {
+                "mode": "series"
+              }
+            },
+            {
+              "type": "circuit",
+              "title": "En parallèle",
+              "params": {
+                "mode": "parallel"
+              }
+            }
+          ],
           "quiz": [
-            { "id": "q31", "q": "100 Ω et 200 Ω en série :", "ok": "300 Ω", "no": ["67 Ω", "150 Ω"], "why": "On additionne." },
-            { "id": "q32", "q": "Deux résistances de 100 Ω en parallèle :", "ok": "50 Ω", "no": ["200 Ω", "100 Ω"], "why": "Deux chemins identiques : la moitié." },
-            { "id": "q33", "q": "Les prises d’une maison sont câblées :", "ok": "en parallèle", "no": ["en série", "en pont diviseur"], "why": "Chaque appareil reçoit la même tension." }
+            {
+              "id": "q31",
+              "q": "100 Ω et 200 Ω en série :",
+              "ok": "300 Ω",
+              "no": [
+                "67 Ω",
+                "150 Ω"
+              ],
+              "why": "On additionne."
+            },
+            {
+              "id": "q32",
+              "q": "Deux résistances de 100 Ω en parallèle :",
+              "ok": "50 Ω",
+              "no": [
+                "200 Ω",
+                "100 Ω"
+              ],
+              "why": "Deux chemins identiques : la moitié."
+            },
+            {
+              "id": "q33",
+              "q": "Les prises d’une maison sont câblées :",
+              "ok": "en parallèle",
+              "no": [
+                "en série",
+                "en pont diviseur"
+              ],
+              "why": "Chaque appareil reçoit la même tension."
+            }
           ]
         }
       ],
       "exam": [
-        { "id": "e1", "q": "5 V et 1 kΩ : courant ?", "ok": "5 mA", "no": ["50 mA", "0,5 mA"], "why": "5 / 1000 = 0,005 A." },
-        { "id": "e2", "q": "Puissance pour 10 V et 0,02 A :", "ok": "0,2 W", "no": ["2 W", "500 W"], "why": "P = U × I." },
-        { "id": "e3", "q": "La cathode d’une LED est :", "ok": "la patte courte", "no": ["la patte longue", "le boîtier"], "why": "Elle va vers le −." },
-        { "id": "e4", "q": "Dans un montage série, le courant est :", "ok": "le même partout", "no": ["partagé entre les composants", "nul après la première résistance"], "why": "Un seul chemin." },
-        { "id": "e5", "q": "9 V sur R1 = 2 kΩ et R2 = 1 kΩ : tension aux bornes de R2 ?", "ok": "3 V", "no": ["6 V", "4,5 V"], "why": "9 × 1 / 3." },
-        { "id": "e6", "q": "Pour apprendre sans danger, on utilise :", "ok": "des piles ou une alimentation USB", "no": ["le secteur 230 V", "une batterie de voiture sans fusible"], "why": "La très basse tension limite les risques ; une batterie en court-circuit est dangereuse." }
+        {
+          "id": "e1",
+          "q": "5 V et 1 kΩ : courant ?",
+          "ok": "5 mA",
+          "no": [
+            "50 mA",
+            "0,5 mA"
+          ],
+          "why": "5 / 1000 = 0,005 A."
+        },
+        {
+          "id": "e2",
+          "q": "Puissance pour 10 V et 0,02 A :",
+          "ok": "0,2 W",
+          "no": [
+            "2 W",
+            "500 W"
+          ],
+          "why": "P = U × I."
+        },
+        {
+          "id": "e3",
+          "q": "La cathode d’une LED est :",
+          "ok": "la patte courte",
+          "no": [
+            "la patte longue",
+            "le boîtier"
+          ],
+          "why": "Elle va vers le −."
+        },
+        {
+          "id": "e4",
+          "q": "Dans un montage série, le courant est :",
+          "ok": "le même partout",
+          "no": [
+            "partagé entre les composants",
+            "nul après la première résistance"
+          ],
+          "why": "Un seul chemin."
+        },
+        {
+          "id": "e5",
+          "q": "9 V sur R1 = 2 kΩ et R2 = 1 kΩ : tension aux bornes de R2 ?",
+          "ok": "3 V",
+          "no": [
+            "6 V",
+            "4,5 V"
+          ],
+          "why": "9 × 1 / 3."
+        },
+        {
+          "id": "e6",
+          "q": "Pour apprendre sans danger, on utilise :",
+          "ok": "des piles ou une alimentation USB",
+          "no": [
+            "le secteur 230 V",
+            "une batterie de voiture sans fusible"
+          ],
+          "why": "La très basse tension limite les risques ; une batterie en court-circuit est dangereuse."
+        }
       ]
     },
-    { "id": "m2", "title": "Le matériel", "summary": "Plaque d’essai, multimètre, lecture de schémas.", "lessons": [] },
-    { "id": "m3", "title": "Composants passifs", "summary": "Condensateurs, potentiomètres, capteurs résistifs.", "lessons": [] },
-    { "id": "m4", "title": "Diodes et transistors", "summary": "Premiers interrupteurs électroniques.", "lessons": [] },
-    { "id": "m5", "title": "Premier Arduino", "summary": "Faire clignoter, lire un bouton.", "lessons": [] }
+    {
+      "id": "m2",
+      "title": "Le matériel",
+      "summary": "Plaque d’essai, multimètre, lecture de schémas.",
+      "lessons": []
+    },
+    {
+      "id": "m3",
+      "title": "Composants passifs",
+      "summary": "Condensateurs, potentiomètres, capteurs résistifs.",
+      "lessons": []
+    },
+    {
+      "id": "m4",
+      "title": "Diodes et transistors",
+      "summary": "Premiers interrupteurs électroniques.",
+      "lessons": []
+    },
+    {
+      "id": "m5",
+      "title": "Premier Arduino",
+      "summary": "Faire clignoter, lire un bouton.",
+      "lessons": []
+    }
   ]
 }
