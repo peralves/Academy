@@ -986,7 +986,8 @@
             "## Delay n’est pas dormir",
             "**delay()** laisse le processeur actif : il consomme autant.",
             "## Usure",
-            "Ne pas écrire en flash ou EEPROM à chaque réveil : le nombre de cycles est limité."
+            "Ne pas écrire en flash ou EEPROM à chaque réveil : le nombre de cycles est limité.",
+            "Une entrée laissée **flottante** capte du bruit, bascule sans cesse et peut **augmenter la consommation** : on la fixe par une résistance ou on la configure."
           ],
           "approfondi": [
             "## AVR",
