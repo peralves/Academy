@@ -501,7 +501,12 @@
             "## Budget",
             "Fixer des limites (poids, temps) et les surveiller.",
             "## Un exemple",
-            "Une grande photo d’accueil non compressée dégrade le LCP ; une bannière insérée tardivement au-dessus du texte dégrade le CLS ; un gros calcul au clic dégrade l’INP."
+            "Une grande photo d’accueil non compressée dégrade le LCP ; une bannière insérée tardivement au-dessus du texte dégrade le CLS ; un gros calcul au clic dégrade l’INP.",
+            "## Comprendre ce que l’on ressent",
+            "LCP répond à « est-ce que la page arrive ? », INP à « est-ce qu’elle réagit ? », CLS à « est-ce qu’elle reste en place ? ».",
+            "## Exemple de diagnostic",
+            "Un article s’affiche en 4 s sur téléphone. L’élément le plus grand est la photo, de 1,8 Mo. Redimensionnée et convertie, elle pèse 150 Ko : on mesure à nouveau pour confirmer le gain avant de passer au problème suivant.",
+            "Notez chaque mesure avec sa date."
           ],
           "approfondi": [
             "## Médiane et centiles",
@@ -613,7 +618,11 @@
             "## Ne pas sur-optimiser",
             "Le score n’est qu’un indicateur ; le ressenti compte.",
             "## Une démarche",
-            "Commencez par le rapport Lighthouse, ouvrez l’onglet Réseau pour trouver les fichiers les plus lourds, puis enregistrez une interaction lente dans l’onglet Performance pour voir quelle fonction occupe le temps."
+            "Commencez par le rapport Lighthouse, ouvrez l’onglet Réseau pour trouver les fichiers les plus lourds, puis enregistrez une interaction lente dans l’onglet Performance pour voir quelle fonction occupe le temps.",
+            "## Lire une requête",
+            "En cliquant sur une ligne de l’onglet Réseau, on voit ses phases : attente, connexion, réponse du serveur, téléchargement. Une longue attente du premier octet désigne le serveur ; un long téléchargement désigne le poids.",
+            "## Exemple",
+            "La police n’est découverte qu’après le CSS : la cascade montre un escalier. Un *preload* ou une police système raccourcit la chaîne. Comparez les deux captures, avant et après."
           ],
           "approfondi": [
             "## Graphe en flammes",
@@ -717,7 +726,21 @@
             "## Le DOM",
             "Listes énormes : n’afficher que la partie visible.",
             "## Tiers",
-            "Chaque script externe coûte : en limiter le nombre."
+            "Chaque script externe coûte : en limiter le nombre.",
+            "## Exemple d’image bien déclarée",
+            "```",
+            "<img src=\"photo-800.webp\" width=\"800\" height=\"450\"",
+            "     srcset=\"photo-400.webp 400w, photo-800.webp 800w\"",
+            "     sizes=\"(max-width: 600px) 100vw, 800px\" alt=\"Vue du port\">",
+            "```",
+            "Le navigateur choisit le fichier adapté et réserve la place avant le téléchargement : le texte ne saute pas.",
+            "## Exemple de debounce",
+            "```",
+            "let t;",
+            "champ.oninput = () => { clearTimeout(t); t = setTimeout(chercher, 300); };",
+            "```",
+            "La recherche ne part qu’après 300 ms sans frappe. Corrigez d’abord ce que la mesure désigne.",
+            "Une correction qui ne change rien aux chiffres peut être retirée : elle ajoute du code à maintenir sans bénéfice pour les visiteurs. Vérifiez sur un vrai téléphone."
           ],
           "approfondi": [
             "## Rendu serveur",
@@ -896,7 +919,11 @@
             "## Le plus sûr",
             "Ajouter un second facteur, ou utiliser des **passkeys**, ou déléguer à un fournisseur d’identité éprouvé.",
             "## En pratique",
-            "Utilisez la fonction prévue par une bibliothèque reconnue : elle produit le sel, calcule l’empreinte et compare sans que vous ayez à l’écrire."
+            "Utilisez la fonction prévue par une bibliothèque reconnue : elle produit le sel, calcule l’empreinte et compare sans que vous ayez à l’écrire.",
+            "## Exemple d’inscription",
+            "Le serveur reçoit le mot de passe par HTTPS, vérifie sa longueur, calcule l’empreinte avec *argon2* puis n’enregistre que celle-ci. Il n’écrit jamais le mot de passe dans un journal.",
+            "## À la connexion",
+            "Il recalcule à partir de la saisie et compare. Personne, pas même l’administrateur, ne peut relire le mot de passe : un service qui vous le renvoie par e-mail le conserve mal. Proposez la réinitialisation, jamais la récupération."
           ],
           "approfondi": [
             "## TOTP",
@@ -1004,7 +1031,15 @@
             "## HTTPS",
             "Obligatoire, sinon le cookie peut être intercepté.",
             "## Se déconnecter",
-            "La déconnexion supprime la session côté serveur et efface le cookie : un identifiant copié auparavant ne doit plus fonctionner."
+            "La déconnexion supprime la session côté serveur et efface le cookie : un identifiant copié auparavant ne doit plus fonctionner.",
+            "## Exemple d’en-tête",
+            "```",
+            "Set-Cookie: sid=V3x…; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600",
+            "```",
+            "*HttpOnly* empêche un script de le lire, *Secure* impose HTTPS, *SameSite=Lax* bloque la plupart des envois depuis un autre site.",
+            "## Appareils multiples",
+            "Garder les sessions dans une table permet de les lister et de proposer « déconnecter tous les appareils », utile après un changement de mot de passe ou la perte d’un téléphone.",
+            "Testez aussi l’expiration."
           ],
           "approfondi": [
             "## Vérifier le JWT",
@@ -1113,7 +1148,18 @@
             "## Tester",
             "Essayer d’accéder aux données d’un autre compte **de test**, sur sa propre application uniquement.",
             "## Un exemple",
-            "La requête à la base inclut le propriétaire : chercher la facture par son numéro **et** par l’identifiant de la personne connectée."
+            "La requête à la base inclut le propriétaire : chercher la facture par son numéro **et** par l’identifiant de la personne connectée.",
+            "## Exemple de vérification",
+            "```",
+            "const facture = db.get(",
+            "  'SELECT * FROM factures WHERE id = ? AND proprietaire = ?',",
+            "  id, session.userId);",
+            "if (!facture) return res.status(404).end();",
+            "```",
+            "Répondre 404 évite même de révéler que la facture existe.",
+            "## Écrire la matrice des droits",
+            "Un tableau simple (rôle, action, ressource) rend les règles visibles et donne directement la liste des tests à écrire, y compris les refus.",
+            "Vérifiez-la à chaque nouvelle route ajoutée au serveur."
           ],
           "approfondi": [
             "## Identifiants imprévisibles",
@@ -1298,7 +1344,16 @@
             "## Un bug",
             "Écrire d’abord un test qui **échoue**, puis corriger.",
             "## Un exemple de limites",
-            "Pour une fonction de remise : un montant ordinaire, zéro, un montant exactement au seuil, une valeur négative qui doit déclencher une erreur. La plupart des bugs se cachent à ces frontières. La commande affiche pour chaque échec la valeur attendue et la valeur obtenue."
+            "Pour une fonction de remise : un montant ordinaire, zéro, un montant exactement au seuil, une valeur négative qui doit déclencher une erreur. La plupart des bugs se cachent à ces frontières. La commande affiche pour chaque échec la valeur attendue et la valeur obtenue.",
+            "## Exemple complet",
+            "```",
+            "export function remise(total) {",
+            "  if (total < 0) throw new Error('montant négatif');",
+            "  return total >= 100 ? total * 0.9 : total;",
+            "}",
+            "```",
+            "Trois tests suffisent à décrire ce comportement : 50 reste 50, 100 devient 90, et −1 lève une erreur, vérifiée avec *assert.throws*. Relus plus tard, ils documentent la règle mieux qu’un commentaire.",
+            "Lancez-les après chaque changement."
           ],
           "approfondi": [
             "## Couverture",
@@ -1398,7 +1453,11 @@
             "## Diagnostiquer",
             "Captures, traces et vidéo en cas d’échec.",
             "## Peu mais solides",
-            "Ces tests sont lents et demandent de l’entretien : on en garde quelques-uns, sur les parcours dont la panne coûterait le plus cher. Les détails de calcul se vérifient plutôt avec des tests unitaires, plus rapides et plus précis sur la cause."
+            "Ces tests sont lents et demandent de l’entretien : on en garde quelques-uns, sur les parcours dont la panne coûterait le plus cher. Les détails de calcul se vérifient plutôt avec des tests unitaires, plus rapides et plus précis sur la cause.",
+            "## Exemple de parcours",
+            "Ouvrir la page, se connecter avec le compte de test, ajouter une tâche, recharger et vérifier qu’elle est toujours là. Ce scénario traverse l’interface, le serveur et la base.",
+            "## Isoler les essais",
+            "Chaque test crée les données dont il a besoin et ne dépend pas de l’ordre d’exécution. Sinon, un premier échec en entraîne dix autres et le diagnostic devient pénible."
           ],
           "approfondi": [
             "## Plusieurs navigateurs",
@@ -1514,7 +1573,12 @@
             "## Actions tierces",
             "Ce sont du code externe : choisir des sources fiables et fixer les versions.",
             "## Lire un échec",
-            "Ouvrez l’exécution en rouge, repérez la première étape en échec et lisez son message. Reproduisez la commande sur votre machine, corrigez, puis poussez à nouveau."
+            "Ouvrez l’exécution en rouge, repérez la première étape en échec et lisez son message. Reproduisez la commande sur votre machine, corrigez, puis poussez à nouveau.",
+            "## Exemple de garde-fou",
+            "Une personne ouvre une *pull request*. La CI échoue sur un test : le bouton de fusion reste bloqué. Elle corrige, pousse, tout passe au vert, puis une autre personne relit.",
+            "## Commencer modestement",
+            "Un fichier qui lance les tests apporte déjà beaucoup. On ajoutera ensuite le linter, le build, puis le déploiement. Une CI qui dure vingt minutes finit contournée : surveillez sa durée.",
+            "Affichez l’état dans le README."
           ],
           "approfondi": [
             "## Retour arrière",
@@ -1688,7 +1752,12 @@
             "## Frameworks",
             "React, Vue, Svelte ; Next, Nuxt, SvelteKit pour le rendu serveur.",
             "## Composants",
-            "Des blocs réutilisables dont l’affichage découle de l’**état**."
+            "Des blocs réutilisables dont l’affichage découle de l’**état**.",
+            "## Exemple : trois sites",
+            "Une documentation change quelques fois par mois : génération statique. Une boutique avec des prix à jour et un bon référencement : rendu serveur. Un éditeur de dessin utilisé après connexion : application dans le navigateur.",
+            "## Mélanger",
+            "Un même projet peut combiner les approches : pages d’accueil statiques et espace personnel dynamique. Le critère reste le besoin de chaque page : fraîcheur, référencement, interactivité.",
+            "Commencez simple et mesurez : on pourra passer au rendu serveur plus tard, page par page."
           ],
           "approfondi": [
             "## ISR",
@@ -1798,7 +1867,11 @@
             "## Décider",
             "Écrire la décision et ses raisons (ADR).",
             "## Un exemple",
-            "La règle « un adhérent emprunte au plus trois livres » vit dans la couche métier : l’interface et la base peuvent changer sans la réécrire."
+            "La règle « un adhérent emprunte au plus trois livres » vit dans la couche métier : l’interface et la base peuvent changer sans la réécrire.",
+            "## Exemple : emprunter un livre",
+            "La présentation reçoit le clic et transmet « emprunter le livre 12 ». Le métier vérifie la limite et la disponibilité. La couche de données enregistre. Chacune ignore les détails des autres.",
+            "## Reconnaître un mauvais découpage",
+            "Si changer un bouton oblige à modifier une requête SQL, ou si la même règle est copiée dans trois fichiers, les responsabilités sont mélangées. Corrigez petit à petit, avec des tests."
           ],
           "approfondi": [
             "## API d’abord",
@@ -1907,7 +1980,12 @@
             "## Observer",
             "Journaux, métriques, traces et alertes.",
             "## Ne pas anticiper à l’excès",
-            "Mesurer avant de complexifier."
+            "Mesurer avant de complexifier.",
+            "## Exemple : une page lente",
+            "La liste de 100 commandes déclenche 101 requêtes, une pour la liste puis une par client. Une jointure les ramène en une seule. Ce gain précède tout ajout de serveur.",
+            "## Réessayer sans doublon",
+            "Un paiement expire sans réponse : a-t-il eu lieu ? Le client envoie avec chaque tentative la même **clé d’idempotence** ; le serveur la reconnaît et ne débite pas deux fois.",
+            "Mesurez le temps avant et après chaque correction, avec un volume de données réaliste."
           ],
           "approfondi": [
             "## Limitation de débit",

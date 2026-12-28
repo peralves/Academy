@@ -474,7 +474,15 @@
             "## Piège",
             "En colonne, l’axe principal devient vertical : *justify-content* agit alors de haut en bas.",
             "## Un cas courant",
-            "Pour une barre de navigation, le logo va à gauche et les liens à droite : le conteneur est en *display: flex* avec *justify-content: space-between* et *align-items: center*. Quand la place manque, *flex-wrap: wrap* envoie les éléments à la ligne au lieu de les écraser."
+            "Pour une barre de navigation, le logo va à gauche et les liens à droite : le conteneur est en *display: flex* avec *justify-content: space-between* et *align-items: center*. Quand la place manque, *flex-wrap: wrap* envoie les éléments à la ligne au lieu de les écraser.",
+            "## Raisonner avant d’écrire",
+            "Posez-vous deux questions : dans quel sens les éléments doivent-ils se suivre, et que faire de la place restante ? La première fixe *flex-direction*, la seconde *justify-content* ou *flex*.",
+            "## Exemple : une page en colonne",
+            "```",
+            "body { display: flex; flex-direction: column; min-height: 100vh; }",
+            "main { flex: 1; }",
+            "```",
+            "Le contenu principal grandit et pousse le pied de page en bas, même quand la page contient peu de texte."
           ],
           "approfondi": [
             "## order",
@@ -564,7 +572,20 @@
             "## Zones nommées",
             "*grid-template-areas* dessine la page avec des noms : en-tête, menu, contenu.",
             "## Inspecter",
-            "Les outils de développement affichent les lignes de la grille."
+            "Les outils de développement affichent les lignes de la grille.",
+            "## Exemple : une page complète",
+            "```",
+            ".page {",
+            "  display: grid;",
+            "  grid-template-columns: 200px 1fr;",
+            "  grid-template-areas: \"tete tete\" \"menu contenu\";",
+            "}",
+            "header { grid-area: tete; }",
+            "nav    { grid-area: menu; }",
+            "main   { grid-area: contenu; }",
+            "```",
+            "La colonne du menu garde 200 px et le contenu prend tout le reste. L’en-tête, cité deux fois sur la première ligne, s’étend sur les deux colonnes. Sur un petit écran, on redéfinit les zones en une seule colonne.",
+            "Essayez en changeant *200px* : la mise en page suit immédiatement, sans toucher au HTML."
           ],
           "approfondi": [
             "## Alignement",
@@ -659,7 +680,11 @@
             "## Préférences",
             "*@media (prefers-color-scheme: dark)* suit le thème du système.",
             "## Choisir les points de rupture",
-            "On ne vise pas un modèle de téléphone précis : on élargit la fenêtre et on ajoute une requête média au moment où la mise en page devient mal proportionnée. Deux ou trois points de rupture suffisent à la plupart des sites."
+            "On ne vise pas un modèle de téléphone précis : on élargit la fenêtre et on ajoute une requête média au moment où la mise en page devient mal proportionnée. Deux ou trois points de rupture suffisent à la plupart des sites.",
+            "## Exemple : un menu adaptable",
+            "Sur téléphone, les liens s’empilent avec *flex-direction: column*. À partir de 600 px, une requête média les remet sur une ligne avec *row*. Le HTML ne change pas.",
+            "## Le piège du débordement",
+            "Une barre de défilement horizontale signale souvent une largeur fixe, une grande image ou un long mot. Dans les outils de développement, réduisez la largeur et cherchez l’élément qui dépasse."
           ],
           "approfondi": [
             "## Largeurs fixes",
@@ -824,7 +849,19 @@
             "## Regrouper",
             "*fieldset* et *legend*.",
             "## Cases et boutons radio",
-            "Des boutons radio qui partagent le même *name* forment un groupe où un seul choix est possible ; des cases *checkbox* permettent d’en cocher plusieurs. L’attribut *value* indique ce qui sera envoyé."
+            "Des boutons radio qui partagent le même *name* forment un groupe où un seul choix est possible ; des cases *checkbox* permettent d’en cocher plusieurs. L’attribut *value* indique ce qui sera envoyé.",
+            "## Exemple : un formulaire de contact",
+            "```",
+            "<label for=\"sujet\">Sujet</label>",
+            "<select id=\"sujet\" name=\"sujet\">",
+            "  <option value=\"info\">Information</option>",
+            "  <option value=\"aide\">Aide</option>",
+            "</select>",
+            "<label for=\"msg\">Message</label>",
+            "<textarea id=\"msg\" name=\"msg\" rows=\"5\"></textarea>",
+            "```",
+            "À l’envoi, le serveur reçoit les paires *sujet=aide* et *msg=…*, identifiées par les attributs *name*. L’attribut *id* sert à la page ; *name* sert aux données.",
+            "Vérifiez l’envoi dans l’onglet Réseau des outils de développement."
           ],
           "approfondi": [
             "## autocomplete",
@@ -914,7 +951,16 @@
             "## Éviter l’excès",
             "Demander le strict nécessaire.",
             "## Un exemple",
-            "Pour un âge, *type=\"number\"* avec *min=\"18\"* bloque une valeur trop basse avant l’envoi. Pour un code postal, l’attribut *pattern* décrit le format attendu, et le texte d’aide près du champ l’explique en mots simples."
+            "Pour un âge, *type=\"number\"* avec *min=\"18\"* bloque une valeur trop basse avant l’envoi. Pour un code postal, l’attribut *pattern* décrit le format attendu, et le texte d’aide près du champ l’explique en mots simples.",
+            "## Longueur et format",
+            "```",
+            "<input name=\"pseudo\" required minlength=\"3\" maxlength=\"20\">",
+            "<input name=\"cp\" pattern=\"[0-9]{5}\">",
+            "```",
+            "Le premier champ exige de 3 à 20 caractères, le second exactement cinq chiffres. Un champ facultatif avec *pattern* reste accepté s’il est vide : ajoutez *required* si la valeur est obligatoire.",
+            "## Quand prévenir",
+            "Signaler une erreur à chaque frappe agace. Attendre que la personne quitte le champ, ou tente l’envoi, est plus confortable.",
+            "Gardez la saisie affichée après une erreur, pour éviter à la personne de tout retaper."
           ],
           "approfondi": [
             "## setCustomValidity",
@@ -989,7 +1035,17 @@
             "## Confirmer",
             "Indiquer que l’envoi a réussi, et désactiver le bouton pendant l’envoi pour éviter les doublons.",
             "## Données personnelles",
-            "Expliquer à quoi elles servent ; en Europe, le RGPD s’applique."
+            "Expliquer à quoi elles servent ; en Europe, le RGPD s’applique.",
+            "## Exemple d’erreur bien reliée",
+            "```",
+            "<label for=\"mail\">E-mail</label>",
+            "<input id=\"mail\" type=\"email\" aria-describedby=\"err\">",
+            "<p id=\"err\">Il manque le signe @.</p>",
+            "```",
+            "Le lecteur d’écran annonce l’étiquette, puis le message.",
+            "## Se mettre à la place",
+            "Essayez votre formulaire sur un téléphone, d’une main, puis sans souris sur ordinateur. Chaque hésitation révèle une étiquette floue, un champ inutile ou un bouton mal placé. Demander moins d’informations augmente souvent le nombre de formulaires terminés.",
+            "Corrigez un problème à la fois, puis refaites l’essai."
           ],
           "approfondi": [
             "## Autocomplétion",
@@ -1180,7 +1236,17 @@
             "## Boucle infinie",
             "Une condition toujours vraie fige la page.",
             "## Lire une boucle",
-            "La boucle *for* classique se lit en trois temps : on initialise le compteur, on teste la condition avant chaque tour, puis on augmente le compteur après le tour. Avec *i* de 0 à 2, le bloc s’exécute trois fois. Une boucle *while* convient quand on ne connaît pas à l’avance le nombre de tours."
+            "La boucle *for* classique se lit en trois temps : on initialise le compteur, on teste la condition avant chaque tour, puis on augmente le compteur après le tour. Avec *i* de 0 à 2, le bloc s’exécute trois fois. Une boucle *while* convient quand on ne connaît pas à l’avance le nombre de tours.",
+            "## Exemple : classer des notes",
+            "```",
+            "for (const note of [8, 14, 17]) {",
+            "  if (note >= 16) console.log('très bien');",
+            "  else if (note >= 10) console.log('reçu');",
+            "  else console.log('à revoir');",
+            "}",
+            "```",
+            "L’ordre des tests compte : en testant *note >= 10* en premier, 17 afficherait seulement « reçu ». On va donc du cas le plus exigeant au plus large. Déroulez la boucle à la main avant de l’exécuter.",
+            "Ajoutez ensuite un *console.log* dans la boucle pour vérifier votre prévision ligne par ligne."
           ],
           "approfondi": [
             "## Ternaire",
@@ -1292,7 +1358,19 @@
             "## Liste d’objets",
             "*const livres = [{ titre: 'Dune' }, { titre: 'Ubik' }];*",
             "## Transformer une liste",
-            "Les tableaux offrent des méthodes qui reçoivent une fonction : *map* transforme chaque élément, *filter* garde ceux qui passent un test, *find* renvoie le premier qui convient. Par exemple *fruits.filter(f => f.length > 4)* garde les noms longs sans modifier le tableau d’origine."
+            "Les tableaux offrent des méthodes qui reçoivent une fonction : *map* transforme chaque élément, *filter* garde ceux qui passent un test, *find* renvoie le premier qui convient. Par exemple *fruits.filter(f => f.length > 4)* garde les noms longs sans modifier le tableau d’origine.",
+            "## Exemple : un panier",
+            "```",
+            "const panier = [{ nom: 'stylo', prix: 2 }, { nom: 'cahier', prix: 3 }];",
+            "function total(articles) {",
+            "  let somme = 0;",
+            "  for (const a of articles) somme += a.prix;",
+            "  return somme;",
+            "}",
+            "total(panier); // 5",
+            "```",
+            "La fonction reçoit la liste en paramètre : elle marche avec n’importe quel panier et se teste facilement. Des noms clairs valent mieux que des commentaires.",
+            "Commencez par écrire ce que la fonction reçoit et ce qu’elle doit renvoyer. Essayez-la avec un panier vide : le total vaut alors 0, ce qui est bien le résultat attendu."
           ],
           "approfondi": [
             "## Déstructuration",
@@ -1392,7 +1470,18 @@
             "## Déboguer",
             "*console.log*, et les messages d’erreur avec le numéro de ligne dans la console.",
             "## La recette",
-            "Presque toute interaction suit les mêmes étapes : sélectionner les éléments, écouter un événement, calculer un nouvel état, puis mettre la page à jour. Garder l’état dans une variable, et non dans le texte affiché, rend le code plus simple à corriger."
+            "Presque toute interaction suit les mêmes étapes : sélectionner les éléments, écouter un événement, calculer un nouvel état, puis mettre la page à jour. Garder l’état dans une variable, et non dans le texte affiché, rend le code plus simple à corriger.",
+            "## Exemple : filtrer une liste",
+            "```",
+            "champ.addEventListener('input', () => {",
+            "  const texte = champ.value.toLowerCase();",
+            "  for (const li of document.querySelectorAll('li')) {",
+            "    li.hidden = !li.textContent.toLowerCase().includes(texte);",
+            "  }",
+            "});",
+            "```",
+            "À chaque frappe, les lignes qui ne contiennent pas le texte sont masquées. N’insérez jamais une saisie avec *innerHTML* : *textContent* évite qu’elle soit interprétée comme du code.",
+            "Testez avec une saisie en majuscules et avec un champ vidé : toutes les lignes doivent réapparaître. Essayer les cas limites fait partie de la mise au point d’une page."
           ],
           "approfondi": [
             "## Ajouter un élément",
@@ -1549,7 +1638,11 @@
             "## Vérifier",
             "Titre, favicon, liens, affichage mobile, console sans erreur.",
             "## Liens entre fichiers",
-            "La page relie les autres fichiers avec *link* pour le style et *script* pour le code. Si un fichier ne se charge pas, l’onglet Réseau des outils de développement montre une erreur 404 et le chemin demandé."
+            "La page relie les autres fichiers avec *link* pour le style et *script* pour le code. Si un fichier ne se charge pas, l’onglet Réseau des outils de développement montre une erreur 404 et le chemin demandé.",
+            "## Exemple de chemins",
+            "Depuis *pages/contact.html*, le style se trouve à *../css/style.css* : on sort de *pages*, puis on entre dans *css*. Depuis *index.html*, le même fichier est simplement *css/style.css*.",
+            "## Le texte des images",
+            "Ajoutez à chaque image un *alt* et ses dimensions. Gardez les originaux hors du dossier publié : seules les versions compressées doivent être en ligne. Une page rapide commence par un dossier rangé."
           ],
           "approfondi": [
             "## README",
@@ -1652,7 +1745,18 @@
             "## Adresse e-mail",
             "Git l’inscrit dans chaque commit : GitHub propose une adresse *noreply*.",
             "## La routine",
-            "Après chaque petite étape qui fonctionne : *git status*, *git add .*, *git commit*, puis *git push*. De petits commits fréquents sont bien plus faciles à relire et à annuler qu’un gros envoi en fin de semaine."
+            "Après chaque petite étape qui fonctionne : *git status*, *git add .*, *git commit*, puis *git push*. De petits commits fréquents sont bien plus faciles à relire et à annuler qu’un gros envoi en fin de semaine.",
+            "## Un premier dépôt",
+            "```",
+            "git init",
+            "git add .",
+            "git commit -m \"Première version\"",
+            "git remote add origin https://github.com/nom/depot.git",
+            "git push -u origin main",
+            "```",
+            "La commande *remote add* indique où envoyer ; *-u* mémorise la destination, et un simple *git push* suffira ensuite.",
+            "## Lire l’historique",
+            "*git log --oneline* liste les commits, *git diff* montre ce qui n’est pas encore enregistré. Relisez ce diff avant chaque commit."
           ],
           "approfondi": [
             "## Branches",
@@ -1759,7 +1863,11 @@
             "## Nom de domaine",
             "On peut en associer un, acheté auprès d’un bureau d’enregistrement, avec une configuration DNS.",
             "## Si la page reste vide",
-            "Vérifiez que le fichier s’appelle bien *index.html*, qu’il est à la racine choisie et que les chemins sont relatifs. La console du navigateur indique les fichiers introuvables, souvent à cause d’une majuscule différente."
+            "Vérifiez que le fichier s’appelle bien *index.html*, qu’il est à la racine choisie et que les chemins sont relatifs. La console du navigateur indique les fichiers introuvables, souvent à cause d’une majuscule différente.",
+            "## Vérifier la publication",
+            "Après le *push*, l’onglet *Actions* ou la page *Pages* montre l’état du déploiement. Ouvrez ensuite l’adresse dans une fenêtre privée, pour voir le site comme un nouveau visiteur.",
+            "## Essayer sur téléphone",
+            "Envoyez-vous le lien et parcourez chaque page. Testez les liens, les images et le formulaire. Les différences avec votre ordinateur viennent souvent de la casse des noms de fichiers ou d’un chemin qui commence par une barre."
           ],
           "approfondi": [
             "## Autres hébergeurs",

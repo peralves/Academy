@@ -496,7 +496,17 @@
             "## Organiser",
             "Un module, une responsabilité : accès aux données, affichage, calculs. La logique pure se teste facilement.",
             "## Les erreurs fréquentes",
-            "Oublier *./* ou l’extension *.js*, ouvrir la page en *file://*, ou appeler depuis le HTML une fonction d’un module, qui n’est pas globale : on attache l’événement dans le module avec *addEventListener*."
+            "Oublier *./* ou l’extension *.js*, ouvrir la page en *file://*, ou appeler depuis le HTML une fonction d’un module, qui n’est pas globale : on attache l’événement dans le module avec *addEventListener*.",
+            "## Exemple à deux modules",
+            "```",
+            "// stockage.js",
+            "export function lire() { return JSON.parse(localStorage.getItem('t') ?? '[]'); }",
+            "// app.js",
+            "import { lire } from './stockage.js';",
+            "console.log(lire().length);",
+            "```",
+            "L’application ignore comment les tâches sont conservées : on pourrait remplacer *localStorage* par une API sans toucher à *app.js*. C’est tout l’intérêt d’une frontière nette entre les modules.",
+            "Dans le navigateur, l’onglet Réseau montre chaque module chargé. Un chemin mal écrit y apparaît aussitôt en erreur 404, avec le nom du fichier demandé."
           ],
           "approfondi": [
             "## Cycles",
@@ -610,7 +620,11 @@
             "## En a-t-on besoin ?",
             "Le navigateur sait déjà beaucoup de choses.",
             "## Récupérer un projet",
-            "Après avoir cloné un dépôt, on lance *npm ci* : le dossier *node_modules* est reconstruit d’après le fichier de verrou. Mettre à jour se fait ensuite de façon volontaire, avec *npm outdated* pour voir ce qui est ancien, puis les tests pour vérifier que rien n’est cassé."
+            "Après avoir cloné un dépôt, on lance *npm ci* : le dossier *node_modules* est reconstruit d’après le fichier de verrou. Mettre à jour se fait ensuite de façon volontaire, avec *npm outdated* pour voir ce qui est ancien, puis les tests pour vérifier que rien n’est cassé.",
+            "## Choisir une dépendance",
+            "Avant d’installer, posez-vous trois questions : le navigateur ou Node le fait-il déjà ? le paquet est-il maintenu récemment ? combien de dépendances entraîne-t-il ?",
+            "## Exemple",
+            "Pour formater une date simple, *new Date().toLocaleDateString('fr-FR')* suffit. Une bibliothèque se justifie pour des calculs de fuseaux ou de durées complexes. Retirez ce qui ne sert plus avec *npm uninstall*."
           ],
           "approfondi": [
             "## dev et production",
@@ -707,7 +721,11 @@
             "## Sans build",
             "Un petit site en HTML, CSS et modules ES fonctionne très bien.",
             "## Une chaîne typique",
-            "Pendant le travail : le serveur de développement. Avant chaque commit : formateur, linter et tests. Pour publier : *npm run build*, qui produit le dossier *dist* à mettre en ligne."
+            "Pendant le travail : le serveur de développement. Avant chaque commit : formateur, linter et tests. Pour publier : *npm run build*, qui produit le dossier *dist* à mettre en ligne.",
+            "## Lire une erreur d’outil",
+            "ESLint indique le fichier, la ligne et la règle : *'total' is assigned a value but never used* signale une variable inutilisée, parfois une faute de frappe.",
+            "## Développement et production",
+            "En développement, on veut des messages détaillés et un rechargement rapide. En production, des fichiers petits et mis en cache. Testez toujours le résultat du build avec *npm run preview* avant de publier : certaines erreurs n’apparaissent que là."
           ],
           "approfondi": [
             "## Arbre secoué",
@@ -886,7 +904,19 @@
             "## Effacement",
             "L’utilisateur peut vider les données : prévoir un export.",
             "## Un exemple complet",
-            "Pour garder une liste de tâches : on lit la liste au chargement avec une valeur de secours *[]*, on la modifie en mémoire, puis on la réécrit entière à chaque changement. Pour des milliers d’éléments, on passera à IndexedDB."
+            "Pour garder une liste de tâches : on lit la liste au chargement avec une valeur de secours *[]*, on la modifie en mémoire, puis on la réécrit entière à chaque changement. Pour des milliers d’éléments, on passera à IndexedDB.",
+            "## Exemple avec valeur de secours",
+            "```",
+            "function charger() {",
+            "  try {",
+            "    return JSON.parse(localStorage.getItem('taches') ?? '[]');",
+            "  } catch {",
+            "    return [];",
+            "  }",
+            "}",
+            "```",
+            "La première utilisation et une donnée abîmée donnent toutes deux une liste vide, et la page continue de fonctionner. Pensez à conserver la donnée illisible à part avant de l’écraser, pour pouvoir la récupérer.",
+            "Testez en abîmant la valeur à la main dans les outils de développement."
           ],
           "approfondi": [
             "## storage",
@@ -984,7 +1014,11 @@
             "## Quota",
             "Le navigateur peut évincer des données ; *navigator.storage.persist()* demande à les conserver.",
             "## Un exemple",
-            "Une application de notes peut servir son interface depuis le cache, garder les notes dans IndexedDB et les synchroniser quand le réseau revient."
+            "Une application de notes peut servir son interface depuis le cache, garder les notes dans IndexedDB et les synchroniser quand le réseau revient.",
+            "## Exemple de stratégie",
+            "Pour le CSS et le JavaScript dont le nom change à chaque version : cache d’abord. Pour la liste des articles : réseau d’abord, avec le cache en secours. Pour les images : affichage immédiat puis rafraîchissement.",
+            "## Déboguer",
+            "L’onglet *Application* montre les caches, les bases et le service worker. La case « mettre à jour au rechargement » évite de travailler avec un ancien script pendant le développement."
           ],
           "approfondi": [
             "## PWA",
@@ -1101,7 +1135,13 @@
             "## Ne pas faire",
             "Stocker des informations sensibles en clair, ou faire confiance à un cookie que l’utilisateur peut modifier.",
             "## Voir les cookies",
-            "Les outils de développement, onglet *Application* ou *Stockage*, listent les cookies du site avec leurs attributs. C’est le moyen le plus simple de vérifier qu’un cookie de session est bien *HttpOnly* et *Secure*."
+            "Les outils de développement, onglet *Application* ou *Stockage*, listent les cookies du site avec leurs attributs. C’est le moyen le plus simple de vérifier qu’un cookie de session est bien *HttpOnly* et *Secure*.",
+            "## Exemple de parcours",
+            "1. La personne envoie ses identifiants.",
+            "2. Le serveur répond avec *Set-Cookie: session=…; HttpOnly*.",
+            "3. À la requête suivante, le navigateur ajoute *Cookie: session=…*.",
+            "4. Le serveur retrouve la session et sait qui parle.",
+            "HTTP ne garde aucune mémoire entre deux requêtes : le cookie fournit ce lien. Supprimez-le dans les outils, rechargez la page, et vous êtes déconnecté."
           ],
           "approfondi": [
             "## Cookies tiers",
@@ -1275,7 +1315,13 @@
             "## Médias",
             "Sous-titres pour les vidéos, transcription pour l’audio.",
             "## Un test rapide",
-            "Désactivez le CSS : la page doit rester lisible et dans un ordre logique."
+            "Désactivez le CSS : la page doit rester lisible et dans un ordre logique.",
+            "## Exemple avant et après",
+            "Avant : *<div class=\"btn\" onclick=\"envoyer()\">Envoyer</div>*. Le clavier ne peut pas l’atteindre et rien n’annonce un bouton.",
+            "Après : *<button type=\"button\">Envoyer</button>*. Le focus, les touches et l’annonce sont fournis par le navigateur.",
+            "## Les tableaux",
+            "Pour des données, utilisez *table* avec des cellules d’en-tête *th* : un lecteur d’écran associe alors chaque valeur à sa colonne. N’utilisez pas de tableau pour la mise en page.",
+            "Essayez ensuite la page au clavier."
           ],
           "approfondi": [
             "## Lien d’évitement",
@@ -1376,7 +1422,12 @@
             "## Cibles tactiles",
             "Assez grandes et espacées.",
             "## Un test rapide",
-            "Rangez la souris et parcourez une page entière : on doit toujours voir où l’on est, ouvrir les menus, les refermer avec Échap et envoyer les formulaires."
+            "Rangez la souris et parcourez une page entière : on doit toujours voir où l’on est, ouvrir les menus, les refermer avec Échap et envoyer les formulaires.",
+            "## Mesurer un contraste",
+            "Dans les outils de développement, cliquez sur la pastille de couleur d’un texte : le rapport s’affiche avec le niveau atteint. Un gris clair sur blanc, à la mode, échoue souvent.",
+            "## Exemple : un état d’erreur",
+            "Au lieu d’une bordure rouge seule, ajoutez une icône et la phrase « Adresse incomplète ». La même information passe par la forme, le texte et la couleur, et chacun la reçoit.",
+            "Testez les deux thèmes, clair et sombre."
           ],
           "approfondi": [
             "## Fenêtres modales",
@@ -1459,7 +1510,14 @@
             "## Obligations",
             "Certains sites y sont tenus par la loi.",
             "## Un exemple",
-            "Pour un panier : une zone *aria-live=\"polite\"* déjà présente dans la page reçoit le texte « Article ajouté ». La personne est informée sans que le focus se déplace."
+            "Pour un panier : une zone *aria-live=\"polite\"* déjà présente dans la page reçoit le texte « Article ajouté ». La personne est informée sans que le focus se déplace.",
+            "## Exemple : un menu dépliable",
+            "```",
+            "<button aria-expanded=\"false\" aria-controls=\"menu\">Menu</button>",
+            "<ul id=\"menu\" hidden>…</ul>",
+            "```",
+            "Au clic, le script retire *hidden* et passe *aria-expanded* à *true*. L’état annoncé et l’état visible changent ensemble : un attribut oublié induirait la personne en erreur. Prévoyez aussi la touche Échap pour refermer et rendre le focus au bouton.",
+            "Vérifiez avec un lecteur d’écran que l’ouverture est bien annoncée."
           ],
           "approfondi": [
             "## Utilisateurs",
@@ -1644,7 +1702,16 @@
             "## Essayer son serveur",
             "On lance le fichier avec *node serveur.js*, puis on ouvre *http://localhost:3000* dans le navigateur. La commande *curl -i* affiche aussi le code d’état et les en-têtes, ce qui aide à comprendre ce que le serveur renvoie réellement. On arrête le serveur avec Ctrl+C.",
             "## Routes",
-            "Une **route** associe une méthode et un chemin à une fonction. Si aucune route ne correspond, le serveur répond 404. Une erreur non prévue doit donner un 500 sans arrêter tout le programme."
+            "Une **route** associe une méthode et un chemin à une fonction. Si aucune route ne correspond, le serveur répond 404. Une erreur non prévue doit donner un 500 sans arrêter tout le programme.",
+            "## Exemple : deux routes",
+            "```",
+            "if (req.method === 'GET' && req.url === '/') { res.end('Accueil'); }",
+            "else { res.writeHead(404); res.end('Introuvable'); }",
+            "```",
+            "Chaque requête doit recevoir **une** réponse : sans *res.end*, le navigateur attend indéfiniment.",
+            "## Observer",
+            "Affichez la méthode et le chemin de chaque requête avec *console.log* : vous verrez aussi la demande automatique du fichier *favicon.ico*.",
+            "Essayez une adresse qui n’existe pas."
           ],
           "approfondi": [
             "## Redémarrage",
@@ -1753,7 +1820,22 @@
             "## Limiter",
             "Pagination et limite de requêtes protègent le serveur.",
             "## Un échange complet",
-            "Le client envoie *POST /livres* avec *{ \"titre\": \"Dune\" }*. L’API vérifie que le titre est un texte non vide, l’enregistre, puis répond 201 avec le livre créé et son identifiant. Si le titre manque, elle répond 400 sans rien enregistrer. On teste ces deux cas avant d’écrire l’interface."
+            "Le client envoie *POST /livres* avec *{ \"titre\": \"Dune\" }*. L’API vérifie que le titre est un texte non vide, l’enregistre, puis répond 201 avec le livre créé et son identifiant. Si le titre manque, elle répond 400 sans rien enregistrer. On teste ces deux cas avant d’écrire l’interface.",
+            "## Exemple avec Express",
+            "```",
+            "app.post('/livres', express.json(), (req, res) => {",
+            "  const titre = req.body?.titre;",
+            "  if (typeof titre !== 'string' || !titre.trim()) {",
+            "    return res.status(400).json({ error: 'titre requis' });",
+            "  }",
+            "  const livre = { id: livres.length + 1, titre };",
+            "  livres.push(livre);",
+            "  res.status(201).json(livre);",
+            "});",
+            "```",
+            "La validation précède toute écriture. Le *return* évite d’envoyer une seconde réponse.",
+            "Essayez avec *curl* un titre vide, un nombre à la place du texte et un corps absent : chaque cas doit donner une erreur 400 claire, jamais un 500.",
+            "Notez que ce tableau en mémoire s’efface au redémarrage : la base de données vient à la leçon suivante."
           ],
           "approfondi": [
             "## Versionner",
@@ -1868,7 +1950,11 @@
             "## Sauvegarder",
             "Une base sans sauvegarde testée est fragile.",
             "## Tables et clés",
-            "Une base relationnelle range les données dans des **tables**. Chaque ligne a une **clé primaire** unique, et une **clé étrangère** relie par exemple un livre à son auteur. Les contraintes *NOT NULL* ou *UNIQUE* empêchent les données incohérentes, même si le code contient un oubli."
+            "Une base relationnelle range les données dans des **tables**. Chaque ligne a une **clé primaire** unique, et une **clé étrangère** relie par exemple un livre à son auteur. Les contraintes *NOT NULL* ou *UNIQUE* empêchent les données incohérentes, même si le code contient un oubli.",
+            "## Exemple d’attaque évitée",
+            "Avec *'… WHERE nom = ' + saisie*, une saisie comme *x' OR '1'='1* transformerait la condition pour renvoyer toutes les lignes. Avec un paramètre *?*, ce texte est cherché tel quel et ne trouve rien.",
+            "## Faire évoluer",
+            "Les changements de structure s’écrivent dans des fichiers de **migration**, versionnés avec le code et appliqués dans l’ordre."
           ],
           "approfondi": [
             "## ORM",
